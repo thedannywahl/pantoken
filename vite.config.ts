@@ -276,7 +276,7 @@ export default defineConfig({
       },
       "lint:cssdoc": {
         command:
-          'vp exec cssdoc lint --max-warnings 0 "renderers/web-components/src/**/*.css" "formats/components/src/{components,utilities,rules}/*.css" "formats/components/generated/*.css" "plugins/pantoken/*/generated/*.css"',
+          'vp exec cssdoc lint --max-warnings 0 "renderers/web-components/src/**/*.css" "formats/components/src/{components,utilities,rules}/**/*.css" "plugins/pantoken/{custom-components,layouts}/src/**/*.css" "formats/components/generated/*.css" "plugins/pantoken/*/generated/*.css"',
         dependsOn: ["build:all"],
       },
       // ── Property-based testing ────────────────────────────────────────────────────────────────

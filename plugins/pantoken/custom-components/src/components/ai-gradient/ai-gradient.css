@@ -1,7 +1,6 @@
 /**
- * @utility ai-gradient
+ * @utility ai-gradient - AI-accent gradient helpers intended for custom surfaces, not the shared InstUI contract.
  * @selector .--background-ai-horizontal
- * @summary AI-accent gradient helpers intended for custom surfaces, not the shared InstUI contract.
  * @global
  * @modifier --border-color-ai — A transparent border framed by the shared AI gradient.
  * @modifier --border-color-ai-horizontal — Direction-aware horizontal variant.

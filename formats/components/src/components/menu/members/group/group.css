@@ -1,14 +1,13 @@
 /**
- * @component menu.group
+ * @component menu.group - A labelled group heading (InstUI `Menu.Group`/`Menu.ItemGroup`).
  * @memberOf menu
  * @selector .group
- * @a11y Wrap the grouped items in an element with `role="group"` and point `aria-labelledby` at the group heading so assistive technology announces the group name.
- * @summary A labelled group heading (InstUI `Menu.Group`/`Menu.ItemGroup`).
+ * @remarks a11y - Wrap the grouped items in an element with `role="group"` and point `aria-labelledby` at the group heading so assistive technology announces the group name.
  * @structure
  * @component menu {
  *   .group {}
  * }
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * ```html
  * <button type="button" popovertarget="actions-menu" aria-haspopup="menu" aria-controls="actions-menu" aria-expanded="false" data-a11y-trigger>Actions</button>
  * <div class="pfx-menu" id="actions-menu" popover="auto" role="menu" aria-label="Actions" data-menu-navigation data-a11y-root>

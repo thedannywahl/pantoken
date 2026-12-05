@@ -90,12 +90,17 @@ keyboard interaction, and focus management.
 
 ## cssdoc
 
-`./model.json` publishes the documented component records as a `CssDocEntry[]` model. Add it
+`./model.json` publishes the documented component records in a cssdoc 1.0 versioned model. Add it
 to your `cssdoc.json` `providers` so a consumer project resolves these classes/modifiers:
 
 ```jsonc
 {
-  "providers": [{ "path": "./node_modules/@pantoken/plugin-custom-components/model.json" }],
+  "providers": [
+    {
+      "id": "custom-components",
+      "path": "./node_modules/@pantoken/plugin-custom-components/dist/model.json",
+    },
+  ],
   // Built with a different prefix than the default "instui-" (or none)? Rewrite it — `to` is used
   // verbatim, no separator assumed:
   //   "prefix": { "from": "instui-", "to": "acme-" }

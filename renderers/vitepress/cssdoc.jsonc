@@ -1,5 +1,6 @@
 {
-  "$schema": "https://cssdoc.dev/cssdoc.schema.json",
+  "configVersion": 1,
+  "$schema": "https://cssdoc.dev/schemas/1.0.0-beta.2/cssdoc.schema.json",
   "extends": ["../../cssdoc.jsonc"],
   "inlineComments": "replace"
 }

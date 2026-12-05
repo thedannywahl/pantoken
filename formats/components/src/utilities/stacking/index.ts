@@ -22,22 +22,21 @@ export const stacking: Definition = defineUtility({
 
     return css`
       /**
- * @utility stacking
+ * @utility stacking - z-index depth utilities — \`.--stack-<level>\` (\`deepest\`, \`below\`, \`above\`, \`topmost\`) — usable bare or chained onto any component, so layers stack predictably instead of by hand-tuned numbers.
  * @selector .--stack-topmost
  * @global
- * @summary z-index depth utilities — \`.--stack-<level>\` (\`deepest\`, \`below\`, \`above\`, \`topmost\`) — usable bare or chained onto any component, so layers stack predictably instead of by hand-tuned numbers.
  * @modifier --stack-deepest — The lowest stacking depth.
  * @modifier --stack-below — Below the default flow.
  * @modifier --stack-above — Above the default flow.
  * @modifier --stack-topmost — The highest stacking depth (overlays, menus).
- * @a11y Stacking order is visual only: a layered surface that covers focusable content hides the focus indicator. Overlays that take over the page also need focus management and an accessible name.
- * @example labels=[automatica11y]
+ * @remarks a11y - Stacking order is visual only: a layered surface that covers focusable content hides the focus indicator. Overlays that take over the page also need focus management and an accessible name.
+ * @example automatica11y -
  * \`\`\`html
  * <div class="--stack-above">
  *   <p>Content raised above the default flow.</p>
  * </div>
  * \`\`\`
- * @example labels=[canvas-rce]
+ * @example canvas-rce -
  * <div class="--stack-topmost">Always on top.</div>
  */
       ${rules.join("\n")}

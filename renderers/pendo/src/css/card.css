@@ -1,8 +1,7 @@
 /**
- * @component pendo-card
+ * @component pendo-card - Row spacing, content layout, and the shared card-container shell for all guide layouts.
  * @selector [class*="instui"]
- * @summary Row spacing, content layout, and the shared card-container shell for all guide layouts.
- * @remarks Covers three concerns in one file:
+ * @remarks - Covers three concerns in one file:
  *   (1) `._pendo-row` margins, with per-layout overrides for close-button clearance;
  *   (2) Pendo's fake-flexbox replacement — Pendo uses `position:absolute` children inside
  *       `.pendo-mock-flexbox-row`, which collapses row height; this replaces it with real

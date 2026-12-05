@@ -1,0 +1,35 @@
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { CssDocConfigFile, loadProject } from "@cssdoc/config";
+import { parseCssDocs, toJson } from "@cssdoc/core";
+import { expect, test } from "vite-plus/test";
+
+test("scaffold cssdoc configs load the published Pantoken files", () => {
+  const root = resolve(import.meta.dirname, "../../..");
+  for (const template of [
+    "packages/scaffold/templates/cssdoc.json",
+    "packages/scaffold-base/templates/cssdoc.jsonc",
+  ]) {
+    const dir = mkdtempSync(join(tmpdir(), "pantoken-cssdoc-scaffold-"));
+    try {
+      const dist = join(dir, "node_modules/@pantoken/pantoken/dist");
+      mkdirSync(dist, { recursive: true });
+      copyFileSync(
+        join(root, "packages/pantoken/src/cssdoc-base.json"),
+        join(dist, "cssdoc-base.json"),
+      );
+      writeFileSync(
+        join(dist, "model.json"),
+        toJson(parseCssDocs("/** @component widget - A widget. */\n.widget {}")),
+      );
+      const config = join(dir, "cssdoc.jsonc");
+      writeFileSync(config, readFileSync(join(root, template)));
+      const project = loadProject(CssDocConfigFile.loadFile(config));
+      expect(project.messages).toEqual([]);
+      expect(project.providers.get("pantoken")?.sources.length).toBeGreaterThan(0);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+});

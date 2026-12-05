@@ -1,9 +1,9 @@
 /**
- * @component segmented-control.segment
+ * @component segmented-control.segment - A selectable segmented-control label and its native radio input.
  * @memberOf segmented-control
- * @selector .pfx-segmented-control > label, .pfx-segmented-control > .viewport > .track > label
- * @summary A selectable segmented-control label and its native radio input.
- * @remarks A `-icon-*` class may live on the label or its native input; the interaction helper
+ * @selector .pfx-segmented-control
+ * @remarks - Segment labels can be direct children or appear inside `.viewport > .track`.
+ * @remarks - A `-icon-*` class may live on the label or its native input; the interaction helper
  *   promotes input classes to the label so the shared glyph painter can render it.
  * @structure
  * @component segmented-control {
@@ -11,7 +11,7 @@
  *     input {}
  *   }
  * }
- * @a11y Keep the native radio in the label so checked, focus, disabled, and keyboard semantics remain available.
+ * @remarks a11y - Keep the native radio in the label so checked, focus, disabled, and keyboard semantics remain available.
  */
 @scope (.pfx-segmented-control) {
   :scope {

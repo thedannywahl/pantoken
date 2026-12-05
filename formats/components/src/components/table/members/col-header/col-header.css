@@ -1,16 +1,15 @@
 /**
- * @component table.col-header
+ * @component table.col-header - A column-header cell (InstUI `Table.ColHeader`); the default `th` styling, overridden by `table.row-header` for `th[scope="row"]`.
  * @memberOf table
  * @selector th
- * @a11y Use `<th scope="col">` so each column header is associated with the cells beneath it.
- * @summary A column-header cell (InstUI `Table.ColHeader`); the default `th` styling, overridden by `table.row-header` for `th[scope="row"]`.
+ * @remarks a11y - Use `<th scope="col">` so each column header is associated with the cells beneath it.
  * @structure
  * @component table {
  *   thead {
  *     th {}
  *   }
  * }
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * ```html
  * <table class="pfx-table -hover">
  *   <caption id="table-col-header-caption">Top-rated films</caption>

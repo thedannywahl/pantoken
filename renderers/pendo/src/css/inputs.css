@@ -1,8 +1,7 @@
 /**
- * @component pendo-inputs
+ * @component pendo-inputs - All Pendo survey form input controls: open-text textarea, dropdown select, radio groups, and number-scale/NPS buttons.
  * @selector [class*="instui"]
- * @summary All Pendo survey form input controls: open-text textarea, dropdown select, radio groups, and number-scale/NPS buttons.
- * @remarks Four input types in one layer:
+ * @remarks - Four input types in one layer:
  *   (1) Textarea — `._pendo-open-text-poll-input`; full-width with auto height between min/max.
  *   (2) Select — `._pendo-multi-choice-poll-select`; custom-appearance dropdown with chevron icon; opts
  *       into Chromium's base-select model under `@supports (appearance: base-select)`.
@@ -14,20 +13,18 @@
  * @part ._pendo-open-text-poll-input — Open-text textarea; full-width with auto height.
  * @part ._pendo-multi-choice-poll-select-border — Select wrapper; supplies the chevron via `::after`.
  * @part select._pendo-multi-choice-poll-select — The `<select>` element.
- * @part select._pendo-multi-choice-poll-select option select-option — The dropdown options (via `::picker(select)` in Chromium base-select mode).
- * @part label.pendo-radio radio-label — Radio label; maps to `instui-component-radio-input` tokens in groups, or button tokens in scale polls.
- * @part input.pendo-radio radio-input — Radio control; custom appearance.
- * @part input[type="radio"] radio — Hidden radio in scale polls; stretched to cover container for click area.
+ * @part select._pendo-multi-choice-poll-select option {@as select-option} — The dropdown options (via `::picker(select)` in Chromium base-select mode).
+ * @part label.pendo-radio {@as radio-label} — Radio label; maps to `instui-component-radio-input` tokens in groups, or button tokens in scale polls.
+ * @part input.pendo-radio {@as radio-input} — Radio control; custom appearance.
+ * @part input[type="radio"] {@as radio} — Hidden radio in scale polls; stretched to cover container for click area.
  * @part ._pendo-number-scale-poll-wrapper — Number-scale poll wrapper.
  * @part ._pendo-nps-poll-wrapper — NPS (0–10) poll wrapper.
  * @part .pendo-survey-wrapper — Generic survey wrapper.
  * @part [class$="-description"] — Scale endpoint description label.
- * @part [class$="-poll-question"] poll-label — Form-field label container above a poll group.
+ * @part [class$="-poll-question"] {@as poll-label} — Form-field label container above a poll group.
  * @pseudo ::after — Chevron-down icon on the select wrapper (base-select); check icon on selected option (base-select only).
  * @pseudo ::placeholder — Placeholder text colour on textarea.
- * @pseudo ::picker(select) — Chromium only: customizable dropdown panel for `base-select` (appearance: base-select).
- * @pseudo ::picker-icon — Chromium only: browser-generated picker icon (hidden via `display: none`).
- * @pseudo ::checkmark — Chromium only: check mark icon on selected option (hidden for custom implementation).
+ * @remarks compat - Chromium only: `::picker(select)` is the customizable dropdown panel for `base-select` (appearance: base-select). The select's `::picker-icon` and selected option's `::checkmark` are hidden in favor of custom icons.
  * @related pendo-button — Standard CTA buttons using the same button tokens.
  * @related pendo-card — Provides the row/flexbox context that inputs live in.
  * @related pendo-vars — Defines textarea min/max-height local tokens.

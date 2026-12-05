@@ -1,10 +1,9 @@
 /**
- * @component table.row-header
+ * @component table.row-header - A row-header cell (InstUI `Table.RowHeader`); styled from the row-header tokens, not the column-header ones.
  * @memberOf table
  * @selector th[scope="row"]
- * @a11y Use `<th scope="row">` so the cell names its row for assistive technology.
- * @summary A row-header cell (InstUI `Table.RowHeader`); styled from the row-header tokens, not the column-header ones.
- * @remarks The parent `table`'s `-layout-stacked` modifier stacks this member as a block and labels it via `::before` — see `table`'s own doc for that modifier.
+ * @remarks a11y - Use `<th scope="row">` so the cell names its row for assistive technology.
+ * @remarks - The parent `table`'s `-layout-stacked` modifier stacks this member as a block and displays its `data-label` via `::before` — see `table`'s own doc for that modifier.
  * @structure
  * @component table {
  *   tbody {
@@ -13,7 +12,7 @@
  *     }
  *   }
  * }
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * ```html
  * <table class="pfx-table -hover">
  *   <caption id="table-row-header-caption">Top-rated films</caption>

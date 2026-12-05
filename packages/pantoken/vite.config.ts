@@ -12,6 +12,7 @@ export default extendBase({
   run: {
     tasks: {
       build: {
+        dependsOn: ["@pantoken/cssdoc-model#build"],
         command: ["vp run aggregate", "vp pack", "node scripts/generate-custom-data.ts"],
       },
     },

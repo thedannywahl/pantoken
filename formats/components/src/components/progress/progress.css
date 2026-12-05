@@ -1,8 +1,7 @@
 /**
- * @component progress
+ * @component progress - A determinate progress bar with a coloured meter, sizes, and an optional value label.
  * @selector .pfx-progress
- * @summary A determinate progress bar with a coloured meter, sizes, and an optional value label.
- * @remarks `.value` is a sibling of `.bar`, both children of the root — mirroring how progress-circle nests its own `.value` part. Native `<progress>` and `<meter>` use vendor value parts with the same semantic fill. InstUI has no indeterminate state; `:indeterminate` is a pantoken-only best guess (native `<progress>` without a `value` attribute), using a CSS-owned sliding segment and hiding `.value` since there's no meaningful number to show. Reduced motion keeps a static segment; `<meter>` has no indeterminate state.
+ * @remarks - `.value` is a sibling of `.bar`, both children of the root — mirroring how progress-circle nests its own `.value` part. Native `<progress>` and `<meter>` use vendor value parts with the same semantic fill. InstUI has no indeterminate state; `:indeterminate` is a pantoken-only best guess (native `<progress>` without a `value` attribute), using a CSS-owned sliding segment and hiding `.value` since there's no meaningful number to show. Reduced motion keeps a static segment; `<meter>` has no indeterminate state.
  * @element progress, meter
  * @modifier -color-brand — Brand meter colour.
  * @modifier -color-info — Informational meter colour.
@@ -15,35 +14,36 @@
  * @modifier -size-sm — Small.
  * @modifier -size-md — Medium (default).
  * @modifier -size-lg — Large.
- * @modifier -should-animate — @interaction Animate meter changes over half a second.
+ * @modifier -should-animate {@interaction} — Animate meter changes over half a second.
  * @modifier -render-value-inside — Renders `.value` inside the track, aligned to its start, instead of beside it; style it for legibility over the meter colour.
- * @modifier -meter-color-brand — @deprecated {@link -color-brand}
- * @modifier -meter-color-info — @deprecated {@link -color-info}
- * @modifier -meter-color-success — @deprecated {@link -color-success}
- * @modifier -meter-color-warning — @deprecated {@link -color-warning}
- * @modifier -meter-color-alert — @deprecated {@link -color-warning}
- * @modifier -meter-color-danger — @deprecated {@link -color-danger}
+ * @modifier -meter-color-brand {@deprecated} {@replacement -color-brand}
+ * @modifier -meter-color-info {@deprecated} {@replacement -color-info}
+ * @modifier -meter-color-success {@deprecated} {@replacement -color-success}
+ * @modifier -meter-color-warning {@deprecated} {@replacement -color-warning}
+ * @modifier -meter-color-alert {@deprecated} {@replacement -color-warning}
+ * @modifier -meter-color-danger {@deprecated} {@replacement -color-danger}
  * @part .bar — The filled meter bar.
  * @part .value — The value text beside the bar.
  * @pseudo ::after — Draws the track's bottom rule as its own layer over the meter, so the full border and the bottom border stay independent across themes.
  * @pseudo ::before — Draws the native indeterminate segment without relying on the browser's built-in animation.
- * @pseudo :indeterminate — Custom, not part of InstUI. Applies only to a native `<progress>` missing its `value` attribute; draws a sliding segment on `::before` and hides `.value`.
- * @cssproperty --value <number> — The current progress value.
- * @cssproperty --value-now <number> — @alias Alias for `--value`.
- * @cssproperty --min <number> — The minimum meter value (default `0`).
- * @cssproperty --max <number> — The maximum progress value (default `100`).
- * @cssproperty --value-max <number> — @alias {@link --max} The maximum progress value (default `100`).
- * @cssproperty --pantoken-progress-fill <color> — The native value part and `.bar` fill; the -color-* modifiers set it.
- * @accessibility Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values.
- * @compat Scopes the meter part rules with the `@scope` at-rule; browsers without `@scope` support ignore those scoped rules.
- * @example labels=[canvas-rce,docs]
+ * @cssstate :indeterminate — Custom, not part of InstUI. Applies only to a native `<progress>` missing its `value` attribute; draws a sliding segment on `::before` and hides `.value`.
+ * @keyframes pantoken-progress-indeterminate — Slides the indeterminate segment across the track.
+ * @property --value {@syntax "<number>"} — The current progress value.
+ * @property --value-now {@syntax "<number>"} — @alias Alias for `--value`.
+ * @property --min {@syntax "<number>"} — The minimum meter value (default `0`).
+ * @property --max {@syntax "<number>"} — The maximum progress value (default `100`).
+ * @property --value-max {@syntax "<number>"} — @alias {@link --max} The maximum progress value (default `100`).
+ * @property --pantoken-progress-fill {@syntax "<color>"} — The native value part and `.bar` fill; the -color-* modifiers set it.
+ * @remarks a11y - Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values.
+ * @remarks compat - Scopes the meter part rules with the `@scope` at-rule; browsers without `@scope` support ignore those scoped rules.
+ * @example canvas-rce,docs -
  * ### Nested label
  * ```html
  * <label>
  *   Uploading Document: <progress class="pfx-progress -color-brand" value="70">70%</progress>
  * </label>
  * ```
- * @example labels=[reference]
+ * @example reference -
  * ### External label
  * ```html
  * <label for="storage-used">Storage used</label>
@@ -66,9 +66,9 @@
  *   }
  * }
  * @related progress-circle — The circular form of the same determinate progress.
- * @stable
+ * @stage stable
  * @sealed
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * ```html
  * <div><label>Uploading notes <progress class="pfx-progress -color-brand -size-xs" value="70" max="100">70%</progress></label></div>
  * <div><label>Preparing files <progress class="pfx-progress -color-info -size-sm" value="40" max="100">40%</progress></label></div>

@@ -1,15 +1,14 @@
 /**
- * @component tabs.panel
+ * @component tabs.panel - The content panel for a tab (InstUI `Tabs.Panel`).
  * @memberOf tabs
  * @selector .panel
- * @a11y Give each panel `role="tabpanel"` and an `aria-labelledby` that references its tab, and keep inactive panels `hidden`.
- * @summary The content panel for a tab (InstUI `Tabs.Panel`).
+ * @remarks a11y - Give each panel `role="tabpanel"` and an `aria-labelledby` that references its tab, and keep inactive panels `hidden`.
  * @cssstate hidden
  * @structure
  * @component tabs {
  *   .panel {}
  * }
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * ```html
  * <div class="pfx-tabs" data-a11y-root>
  *   <div class="list" role="tablist" aria-label="Account settings">

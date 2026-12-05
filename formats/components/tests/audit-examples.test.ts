@@ -15,7 +15,10 @@ test.each(PLUGIN_AUDIT_RECORDS)("documents and audits the plugin component $name
   const entry = parseCssDocs(record.rules("instui-"), { configuration }).find(
     (candidate) => candidate.name === record.name,
   );
-  expect(entry?.accessibility?.trim(), record.name).toBeTruthy();
+  expect(
+    entry?.prose?.some((prose) => prose.remarkKind === "a11y" && prose.text.trim()),
+    record.name,
+  ).toBe(true);
   expect(resolveExampleTargets(entry!).automatica11y.length, record.name).toBeGreaterThan(0);
 });
 
@@ -23,7 +26,10 @@ test.each(records)("documents accessibility guidance for $name", (record) => {
   const entry = parseCssDocs(record.rules("instui-"), { configuration }).find(
     (candidate) => candidate.name === record.name,
   );
-  expect(entry?.accessibility?.trim(), record.name).toBeTruthy();
+  expect(
+    entry?.prose?.some((prose) => prose.remarkKind === "a11y" && prose.text.trim()),
+    record.name,
+  ).toBe(true);
 });
 
 test.each([...records, ...PLUGIN_AUDIT_RECORDS])(
@@ -38,7 +44,7 @@ test.each([...records, ...PLUGIN_AUDIT_RECORDS])(
       expect(selected.length, record.name).toBeGreaterThan(0);
     else expect(selected.length, record.name).toBe(1);
     for (const index of selected) {
-      const example = examples[index]!;
+      const example = examples[index]!.text;
       expect(
         example,
         `${record.name}: keep rationale outside audit fences; CSS parsing escapes HTML comments`,

@@ -1,8 +1,7 @@
 /**
- * @component text-input
- * @a11y Associate the field with a visible `<label>`, use `aria-invalid` and `disabled` for state, and explain errors in text, not border color alone. Date and time types use the browser's own picker and keyboard support.
- * @summary A styled native `<input>` — including `date`, `time`, and `datetime-local`, where the browser supplies the picker — with validation states and sizes.
- * @remarks Shares its border, background, and state chrome with `text-area`, `simple-select`, `number-input`, and `input-group`; for `date`/`time`/`datetime-local` types the browser supplies its own picker UI, which this stylesheet doesn't style.
+ * @component text-input - A styled native `<input>` — including `date`, `time`, and `datetime-local`, where the browser supplies the picker — with validation states and sizes.
+ * @remarks a11y - Associate the field with a visible `<label>`, use `aria-invalid` and `disabled` for state, and explain errors in text, not border color alone. Date and time types use the browser's own picker and keyboard support.
+ * @remarks - Shares its border, background, and state chrome with `text-area`, `simple-select`, `number-input`, and `input-group`; for `date`/`time`/`datetime-local` types the browser supplies its own picker UI, which this stylesheet doesn't style.
  * @selector .pfx-text-input
  * @modifier -disabled — Disabled state.
  * @modifier -invalid — Invalid (error) state.
@@ -12,8 +11,8 @@
  * @modifier -size-md — (default) Medium.
  * @modifier -size-lg — Large.
  * @pseudo ::placeholder — The placeholder text, in a muted color that shifts on hover.
- * @cssstate disabled
- * @example labels=[canvas-rce,docs]
+ * @cssstate :disabled — Styles the natively disabled input.
+ * @example canvas-rce,docs -
  * ```html
  * <input class="pfx-text-input" placeholder="Default">
  * ```
@@ -21,7 +20,7 @@
  * @related number-input — The numeric-entry input sharing this chrome.
  * @related simple-select — The native select sharing this field chrome.
  * @related input-group — Wraps this input with leading and trailing slots.
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * ```html
  * <p><label>Small display name <input class="pfx-text-input -size-sm" autocomplete="nickname" placeholder="Display name"></label></p>
  * <p><label>Medium display name <input class="pfx-text-input -size-md" value="Alex" autocomplete="nickname"></label></p>

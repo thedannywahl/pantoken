@@ -1,12 +1,11 @@
 /**
- * @component calendar
- * @summary A static month grid with navigation, weekday headers, and day cells.
+ * @component calendar - A static month grid with navigation, weekday headers, and day cells.
  * @part .nav — The month navigation row.
  * @part .grid — The seven-column day grid.
  * @part .weekday — A weekday column header.
- * @remarks See the `calendar.day` member for the individual day cells.
- * @a11y Expose the grid with `role="table"` and a descriptive `aria-label`, and give each navigation button its own `aria-label`.
- * @example labels=[canvas-rce,docs]
+ * @remarks - See the `calendar.day` member for the individual day cells.
+ * @remarks a11y - Expose the grid with `role="table"` and a descriptive `aria-label`, and give each navigation button its own `aria-label`.
+ * @example canvas-rce,docs -
  * ```html
  * <div class="pfx-calendar" role="table" aria-label="March 2026">
  *   <div class="nav">
@@ -57,7 +56,7 @@
  *     .day:many {}
  *   }
  * }
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * ```html
  * <div class="pfx-calendar">
  *   <div class="nav"><strong>March 2026</strong></div>

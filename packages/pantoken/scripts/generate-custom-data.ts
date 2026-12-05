@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildCssDocModel as buildModel } from "@pantoken/cssdoc-model";
+import { buildCssDocModel as buildModel, writeCssDocModel } from "@pantoken/cssdoc-model";
 import { tokens } from "@pantoken/tokens";
 import { COMPONENTS } from "../../../formats/components/src/components/index.ts";
 import { DECLARATIONS } from "../../../formats/components/src/declarations/index.ts";
@@ -148,7 +148,7 @@ export function buildCssCustomData(): CssCustomData {
   };
 }
 
-/** Build a published provider model in the cssdoc `CssDocEntry[]` shape. */
+/** Build the entries for a published cssdoc provider model. */
 export function buildCssDocModel(): ReturnType<typeof buildModel> {
   const generatedDir = join(
     import.meta.dirname,
@@ -189,7 +189,7 @@ export function emitCustomData(distDir: string = join(import.meta.dirname, "..",
   writeFileSync(htmlPath, `${JSON.stringify(htmlData, null, 2)}\n`);
   writeFileSync(cssPath, `${JSON.stringify(cssData, null, 2)}\n`);
   writeFileSync(cssdocPath, readFileSync(cssdocTemplatePath, "utf8"));
-  writeFileSync(modelPath, `${JSON.stringify(model, null, 2)}\n`);
+  writeCssDocModel(model, modelPath);
 
   const classValues = htmlData.globalAttributes.find((attr) => attr.name === "class")?.values ?? [];
   return {

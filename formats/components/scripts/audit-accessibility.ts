@@ -87,7 +87,8 @@ export const ARCHETYPES: Readonly<Record<string, string>> = {
 };
 
 /** Normalize only class tokens in trusted authored HTML, never text or script contents. */
-export function exampleHtml(example: string): string {
+export function exampleHtml(input: string | { text: string }): string {
+  const example = typeof input === "string" ? input : input.text;
   const fences: string[] = [];
   let cursor = 0;
   while (cursor < example.length) {

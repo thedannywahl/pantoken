@@ -35,7 +35,7 @@ afterEach(() => {
   for (const dir of directories.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 const entry = (
-  example = 'labels=[automatica11y]\n```html\n<button class="pfx-button">Save</button>\n```',
+  example = 'automatica11y -\n```html\n<button class="pfx-button">Save</button>\n```',
 ) =>
   parseCssDocs(
     `/**\n * @component button\n * @example ${example.replaceAll("\n", "\n * ")}\n */\n.pfx-button { color: red; }`,

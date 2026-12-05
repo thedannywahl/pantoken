@@ -1,8 +1,7 @@
 /**
- * @component billboard
- * @a11y Render the `.heading` as a real heading element. A `-clickable` billboard only gains hover styling, so give it `tabindex="0"`, an appropriate role, and a keyboard handler.
- * @summary A large empty-state or call-to-action block: a hero icon or image, a heading, and a message.
- * @remarks The `.hero`/`.heading`/`.message` parts are composed by the consumer's markup, not enforced structure; `-clickable` only adds hover styling, so a real click target still needs `tabindex` and a keyboard handler.
+ * @component billboard - A large empty-state or call-to-action block: a hero icon or image, a heading, and a message.
+ * @remarks a11y - Render the `.heading` as a real heading element. A `-clickable` billboard only gains hover styling, so give it `tabindex="0"`, an appropriate role, and a keyboard handler.
+ * @remarks - The `.hero`/`.heading`/`.message` parts are composed by the consumer's markup, not enforced structure; `-clickable` only adds hover styling, so a real click target still needs `tabindex` and a keyboard handler.
  * @modifier -clickable — Interactive (clickable) styling with hover feedback.
  * @modifier -icon-* — Render a leading icon glyph on `.hero` (e.g. `<span class="hero -icon-inbox"></span>`).
  * @modifier -size-sm — Small: tighter spacing with smaller heading, message, and hero icon.
@@ -14,8 +13,8 @@
  * @part .hero — The optional leading icon or image.
  * @part .heading — The billboard heading.
  * @part .message — The supporting message.
- * @compat Contains its element styles with the CSS `@scope` at-rule; needs a recent Chromium, Firefox, or Safari.
- * @example labels=[canvas-rce,docs]
+ * @remarks compat - Contains its element styles with the CSS `@scope` at-rule; needs a recent Chromium, Firefox, or Safari.
+ * @example canvas-rce,docs -
  * ```html
  * <div class="pfx-billboard -size-md -clickable" tabindex="0">
  *   <span class="hero -icon-inbox"></span>
@@ -29,8 +28,8 @@
  *   .heading {}
  *   .message {}
  * }
- * @todo `instructure-design-tokens` is missing several values defined in the `Billboard` component, so we hardcode them here for now. When the tokens are added, we should remove the hardcoded values and use the tokens instead.
- * @example labels=[automatica11y]
+ * @remarks todo - `instructure-design-tokens` is missing several values defined in the `Billboard` component, so we hardcode them here for now. When the tokens are added, we should remove the hardcoded values and use the tokens instead.
+ * @example automatica11y -
  * ```html
  * <div class="pfx-billboard -size-sm">
  *   <span class="hero -icon-inbox" aria-hidden="true"></span>

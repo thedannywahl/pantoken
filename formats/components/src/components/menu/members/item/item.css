@@ -1,20 +1,22 @@
 /**
- * @component menu.item
+ * @component menu.item - A menu entry (InstUI `Menu.Item`); add -disabled, -highlighted, or -active/[aria-checked].
  * @memberOf menu
  * @selector .item
- * @summary A menu entry (InstUI `Menu.Item`); add -disabled, -highlighted, or -active/[aria-checked].
  * @modifier -disabled — Muted, non-interactive.
  * @modifier -highlighted — Highlighted background/text (keyboard focus or hover).
  * @modifier -active — Active/checked highlight; same styling as `[aria-checked="true"]`.
  * @part .item-info — Secondary info text within the item.
- * @a11y Checked actions use `menuitemcheckbox` or `menuitemradio` with `aria-checked`; applications update that state on activation. Pair `-disabled` with `aria-disabled="true"` or native `disabled`, not the CSS class alone. Opt-in menu navigation keeps ARIA-disabled items reachable but prevents their activation.
+ * @cssstate :disabled — Styles a natively disabled menu item.
+ * @cssstate [aria-disabled="true"] — Styles a menu item marked as unavailable with ARIA.
+ * @cssstate [aria-checked="true"] — Highlights a checked menu item.
+ * @remarks a11y - Checked actions use `menuitemcheckbox` or `menuitemradio` with `aria-checked`; applications update that state on activation. Pair `-disabled` with `aria-disabled="true"` or native `disabled`, not the CSS class alone. Opt-in menu navigation keeps ARIA-disabled items reachable but prevents their activation.
  * @structure
  * @component menu {
  *   .item {
  *     .item-info {}
  *   }
  * }
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * ```html
  * <button type="button" popovertarget="actions-menu" aria-haspopup="menu" aria-controls="actions-menu" aria-expanded="false" data-a11y-trigger>Actions</button>
  * <div class="pfx-menu" id="actions-menu" popover="auto" role="menu" aria-label="Actions" data-menu-navigation data-a11y-root>

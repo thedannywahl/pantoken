@@ -91,23 +91,25 @@ export const spacing: Definition = defineUtility({
 
     return css`
       /**
- * @utility spacing
+ * @utility spacing - Margin and padding utilities — \`.--m<side>-<step>\` / \`.--margin-<side>-<step>\` and \`.--p<side>-<step>\` / \`.--padding-<side>-<step>\` on the spacing scale (sides \`t\`/\`b\`/\`s\`/\`e\`/\`x\`/\`y\` or none, spelled short or fully long — for example \`--mb-sm\` and \`--margin-bottom-small\` are the same rule; margin also takes \`auto\`). Usable bare or chained onto any component (for example \`class="instui-view --mb-sm"\`).
  * @selector .--p-md
  * @global
- * @summary Margin and padding utilities — \`.--m<side>-<step>\` / \`.--margin-<side>-<step>\` and \`.--p<side>-<step>\` / \`.--padding-<side>-<step>\` on the spacing scale (sides \`t\`/\`b\`/\`s\`/\`e\`/\`x\`/\`y\` or none, spelled short or fully long — for example \`--mb-sm\` and \`--margin-bottom-small\` are the same rule; margin also takes \`auto\`). Usable bare or chained onto any component (for example \`class="instui-view --mb-sm"\`).
  * @modifier --p-md — Applies medium padding on all sides.
  * @modifier --m* — Margin utilities across short, legacy-long, and fully long spellings.
  * @modifier --p* — Padding utilities across short, legacy-long, and fully long spellings.
- * @demo self:spacing
- * @a11y Spacing is visual only: use it to keep text and controls from crowding, not to convey structure — use headings, lists, and landmarks for that. Leave enough space around interactive targets for WCAG 2.5.8, and don't rely on fixed spacing that breaks when users increase text spacing.
- * @example labels=[automatica11y]
+ * @example docs -
+ * \`\`\`demo
+ * self:spacing
+ * \`\`\`
+ * @remarks a11y - Spacing is visual only: use it to keep text and controls from crowding, not to convey structure — use headings, lists, and landmarks for that. Leave enough space around interactive targets for WCAG 2.5.8, and don't rely on fixed spacing that breaks when users increase text spacing.
+ * @example automatica11y -
  * \`\`\`html
  * <div class="--p-md --mt-lg">
  *   <h2>Office hours</h2>
  *   <p>Mondays and Wednesdays, 2–4 pm.</p>
  * </div>
  * \`\`\`
- * @example labels=[canvas-rce]
+ * @example canvas-rce -
  * <div class="--p-md --mt-lg">Padded box with a large top margin.</div>
  */
       ${rules.join("\n")}

@@ -29,23 +29,22 @@ export const position: Definition = defineUtility({
 
     return css`
       /**
- * @utility position
+ * @utility position - \`position\` as a composable, global class — \`.--position-<value>\` — usable bare or chained onto any component (\`.instui-button.--position-relative\`).
  * @selector .--position-relative
  * @global
- * @summary \`position\` as a composable, global class — \`.--position-<value>\` — usable bare or chained onto any component (\`.instui-button.--position-relative\`).
  * @modifier --position-static — position: static.
  * @modifier --position-relative — position: relative.
  * @modifier --position-absolute — position: absolute.
  * @modifier --position-fixed — position: fixed.
  * @modifier --position-sticky — position: sticky.
- * @a11y Positioning changes where content appears, not where it sits in the DOM: keep the visual order matching the reading and focus order, and don't let positioned content cover a focused control.
- * @example labels=[automatica11y]
+ * @remarks a11y - Positioning changes where content appears, not where it sits in the DOM: keep the visual order matching the reading and focus order, and don't let positioned content cover a focused control.
+ * @example automatica11y -
  * \`\`\`html
  * <div class="--position-relative">
  *   <p>Positioned content stays in reading order.</p>
  * </div>
  * \`\`\`
- * @example labels=[canvas-rce]
+ * @example canvas-rce -
  * <div class="--position-relative">…</div>
  */
       ${rules.join("\n")}

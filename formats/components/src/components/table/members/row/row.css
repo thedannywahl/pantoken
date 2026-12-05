@@ -1,17 +1,16 @@
 /**
- * @component table.row
+ * @component table.row - A table row (InstUI `Table.Row`).
  * @memberOf table
  * @selector tr
- * @a11y Use a native `<tr>`. The `-hover` styling is visual only, so give a clickable row a real control rather than relying on the highlight.
- * @summary A table row (InstUI `Table.Row`).
- * @remarks The parent `table`'s `-hover` and `-layout-stacked` modifiers restyle this member — see `table`'s own doc for those modifiers.
+ * @remarks a11y - Use a native `<tr>`. The `-hover` styling is visual only, so give a clickable row a real control rather than relying on the highlight.
+ * @remarks - The parent `table`'s `-hover` and `-layout-stacked` modifiers restyle this member — see `table`'s own doc for those modifiers.
  * @structure
  * @component table {
  *   tbody {
  *     tr {}
  *   }
  * }
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * ```html
  * <table class="pfx-table -hover">
  *   <caption id="table-row-caption">Top-rated films</caption>

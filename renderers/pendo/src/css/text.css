@@ -1,8 +1,7 @@
 /**
- * @component pendo-text
+ * @component pendo-text - Styles all Pendo text content elements using InstUI typography tokens.
  * @selector [class*="instui"]
- * @summary Styles all Pendo text content elements using InstUI typography tokens.
- * @remarks Covers body text, bold, italic, strikethrough, headings (h2/h3), links, and lists.
+ * @remarks - Covers body text, bold, italic, strikethrough, headings (h2/h3), links, and lists.
  *   Headings use smaller font-size overrides inside the tooltipBlank (popover) layout.
  *   Survey text has additional overrides for NPS question titles, bound labels, and CSAT/UX-Lite
  *   scale labels — these are handled at the end of the file and marked `@TODO` for cleanup.
@@ -11,8 +10,8 @@
  * @part ._pendo-text-bold — Bold inline text.
  * @part ._pendo-text-italic — Italic inline text; uses `text-content-important` tokens.
  * @part ._pendo-text-strike — Strikethrough inline text.
- * @part h2._pendo-text-title heading — Guide heading; maps to `heading-title-card-large` font-size.
- * @part h3._pendo-simple-text subheading — Guide subheading; maps to `heading-title-card-regular` font-size.
+ * @part h2._pendo-text-title {@as heading} — Guide heading; maps to `heading-title-card-large` font-size.
+ * @part h3._pendo-simple-text {@as subheading} — Guide subheading; maps to `heading-title-card-regular` font-size.
  * @part ._pendo-text-link — Inline link; maps to InstUI Link tokens with a focus-outline border-radius.
  * @related pendo-card — Provides the card container where text content is rendered.
  */

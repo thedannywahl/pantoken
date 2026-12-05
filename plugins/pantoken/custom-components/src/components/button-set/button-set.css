@@ -1,7 +1,6 @@
 /**
- * @component button-set
- * @summary A non-wrapping, flush row of buttons joined by 1px seams, with only its outer two corners rounded.
- * @remarks Its own chained modifiers (`-color-*`, `-size-*`, `-shape-*`, `-toggle`, `-condensed`,
+ * @component button-set - A non-wrapping, flush row of buttons joined by 1px seams, with only its outer two corners rounded.
+ * @remarks - Its own chained modifiers (`-color-*`, `-size-*`, `-shape-*`, `-toggle`, `-condensed`,
  *   `-without-background`, `-without-border`, `-display-block`) set a default for every child
  *   `.pfx-button` that doesn't carry its own modifier in that same category — a button's own
  *   modifier class always wins over the group's default. `-icon-*` is always per-button; it's
@@ -32,19 +31,19 @@
  * @modifier -without-background — Default every unmodified child to no fill.
  * @modifier -without-border — Default every unmodified child to no border.
  * @modifier -display-block — Lay every unmodified child out full-width.
- * @a11y Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Give icon-only buttons an accessible name. Half-width triggers are narrow targets (16px, 20px, or 24px at the standard sizes); ensure sufficient target spacing or use a full-width square button for touch interfaces.
+ * @remarks a11y - Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Give icon-only buttons an accessible name. Half-width triggers are narrow targets (16px, 20px, or 24px at the standard sizes); ensure sufficient target spacing or use a full-width square button for touch interfaces.
  * @structure
  * .pfx-button-set {
  *   @component button:one-or-more {}
  * }
- * @example labels=[canvas-rce]
+ * @example canvas-rce -
  * ```html
  * <div class="pfx-button-set -size-sm -toggle">
  *   <button class="pfx-button">Left</button>
  *   <button class="pfx-button">Right</button>
  * </div>
  * ```
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * -nocard
  * ```html
  * <div class="pfx-button-set -toggle" role="group" aria-label="Calendar view" data-a11y-root>
@@ -109,7 +108,7 @@
  *   <button class="pfx-button -width-half -icon-chevron-down" type="button" aria-label="More save actions"></button>
  * </div>
  * ```
- * @example labels=[docs]
+ * @example docs -
  * ### Per-button override
  * ```html
  * <div class="pfx-button-set -color-secondary">
