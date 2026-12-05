@@ -18,7 +18,7 @@ test("mask docs preserve loading feedback and the audit isolates every empty mas
   for (const [index, example] of record.examples.entries()) {
     const window = new Window();
     try {
-      window.document.body.innerHTML = exampleHtml(example);
+      window.document.body.innerHTML = exampleHtml(example.text);
       if (targets.automatica11y.includes(index)) {
         expect(window.document.querySelector(".instui-spinner")).toBeNull();
         const masks = [...window.document.querySelectorAll(".instui-mask")];

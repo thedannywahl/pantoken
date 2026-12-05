@@ -26,7 +26,7 @@ test("number-input examples keep redundant hidden arrows out of the tab order", 
   for (const example of record!.examples) {
     const window = new Window();
     try {
-      window.document.body.innerHTML = exampleHtml(example);
+      window.document.body.innerHTML = exampleHtml(example.text);
       const facades = [...window.document.querySelectorAll(".instui-number-input")];
       expect(facades.length).toBeGreaterThan(0);
       for (const facade of facades) {

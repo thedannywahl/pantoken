@@ -36,9 +36,12 @@ test("independent radio-group examples have distinct names, legends, and selecti
   const auditExamples = resolveExampleTargets(record!).automatica11y;
   const nonAuditExamples = record!.examples.filter((_, index) => !auditExamples.includes(index));
   const examples = [
-    { html: nonAuditExamples.map(exampleHtml).join("\n"), isAudit: false },
+    {
+      html: nonAuditExamples.map((example) => exampleHtml(example.text)).join("\n"),
+      isAudit: false,
+    },
     ...auditExamples.map((index) => ({
-      html: exampleHtml(record!.examples[index]!),
+      html: exampleHtml(record!.examples[index]!.text),
       isAudit: true,
     })),
   ];

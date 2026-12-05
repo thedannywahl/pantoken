@@ -30,7 +30,7 @@ test("checkbox examples retain native label associations even when a label match
   for (const [index, example] of record!.examples.entries()) {
     const window = new Window();
     try {
-      window.document.body.innerHTML = exampleHtml(example);
+      window.document.body.innerHTML = exampleHtml(example.text);
       const inputs = [...window.document.querySelectorAll("input")];
       if (auditExamples.includes(index)) {
         expect(inputs.length).toBeGreaterThan(2);

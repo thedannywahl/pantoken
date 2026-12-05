@@ -29,7 +29,7 @@ test("documentation and audit examples retain complete names without hiding acce
     const window = new Window();
     try {
       const { document } = window;
-      document.body.innerHTML = exampleHtml(example);
+      document.body.innerHTML = exampleHtml(example.text);
       const isAudit = targets.automatica11y.includes(index);
       const avatars = document.querySelectorAll(".instui-avatar");
       if (isAudit) expect(avatars.length).toBeGreaterThan(5);

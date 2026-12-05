@@ -61,7 +61,7 @@ test("pill documentation wraps and audit examples stack without changing compact
     const window = new Window();
     try {
       const { document } = window;
-      document.body.innerHTML = exampleHtml(record.examples[index]!);
+      document.body.innerHTML = exampleHtml(record.examples[index]!.text);
       const pills = document.querySelectorAll(".instui-pill");
       expect(pills.length).toBeGreaterThan(0);
       if (targets.docs.includes(index)) {
