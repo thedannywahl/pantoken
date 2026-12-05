@@ -64,6 +64,23 @@ test("Canvas falls back to the first unlabeled example without hiding it from do
   });
 });
 
+test("selects cssdoc 1.0 examples using their own labels", () => {
+  const entry = {
+    examples: [
+      { text: "Interactive", labels: ["canvas-rce", "docs"] },
+      { text: "Static", labels: ["canvas-rce-no-interactions"] },
+      { text: "Audit", labels: ["automatica11y"] },
+      { text: "Unlabeled" },
+    ],
+  };
+  expect(resolveExampleTargets(entry)).toEqual({
+    automatica11y: [2],
+    canvasRce: [0],
+    docs: [0, 3],
+  });
+  expect(resolveExampleTargets(entry, { interactions: false }).canvasRce).toEqual([1]);
+});
+
 test("returns no targets for an empty example list", () => {
   expect(resolveExampleTargets({ examples: [] })).toEqual({
     automatica11y: [],

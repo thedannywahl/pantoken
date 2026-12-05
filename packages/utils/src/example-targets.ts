@@ -13,7 +13,7 @@ export interface ExampleTargetSelection {
 }
 
 interface LabeledExamples {
-  examples: readonly string[];
+  examples: readonly (string | { text: string; labels?: readonly string[] })[];
   exampleLabels?: Readonly<Record<number, readonly string[]>>;
 }
 
@@ -53,7 +53,9 @@ export function resolveExampleTargets(
   { examples, exampleLabels }: LabeledExamples,
   options: { interactions?: boolean } = {},
 ): ExampleTargetSelection {
-  const labels = examples.map((_, index) => exampleLabels?.[index] ?? []);
+  const labels = examples.map((example, index) =>
+    typeof example === "string" ? (exampleLabels?.[index] ?? []) : (example.labels ?? []),
+  );
   const explicit = (audience: ExampleAudience): number[] =>
     labels.flatMap((exampleLabels, index) => (exampleLabels.includes(audience) ? [index] : []));
   const automatica11y = explicit("automatica11y");
