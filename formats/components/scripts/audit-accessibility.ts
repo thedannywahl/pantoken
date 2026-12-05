@@ -87,8 +87,7 @@ export const ARCHETYPES: Readonly<Record<string, string>> = {
 };
 
 /** Normalize only class tokens in trusted authored HTML, never text or script contents. */
-export function exampleHtml(input: string | { text: string }): string {
-  const example = typeof input === "string" ? input : input.text;
+export function exampleHtml(example: string): string {
   const fences: string[] = [];
   let cursor = 0;
   while (cursor < example.length) {
@@ -129,7 +128,7 @@ export function collectExamples(
     const selected = resolveExampleTargets(entry).automatica11y;
     if (!selected.length) throw new Error(`Missing automatica11y-labeled example: ${name}`);
     for (const index of selected)
-      examples.push({ record: name, index, html: exampleHtml(entry.examples[index]!) });
+      examples.push({ record: name, index, html: exampleHtml(entry.examples[index]!.text) });
   }
   return examples;
 }

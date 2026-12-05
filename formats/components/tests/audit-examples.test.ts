@@ -124,7 +124,7 @@ test.each([...records, ...PLUGIN_AUDIT_RECORDS])(
       (item) => item.name === record.name,
     )!;
     const markup = resolveExampleTargets(entry)
-      .automatica11y.map((index) => exampleHtml(entry.examples[index]!))
+      .automatica11y.map((index) => exampleHtml(entry.examples[index]!.text))
       .join("\n");
     const window = new Window();
     window.document.body.innerHTML = markup;
