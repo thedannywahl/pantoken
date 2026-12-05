@@ -1,7 +1,7 @@
 /**
- * @layout rubric-note
- * @summary Structured note with rubric categories and scoring indicators.
- * @remarks
+ * @component rubric-note - Structured note with rubric categories and scoring indicators.
+ * @group Layouts
+ * @remarks -
  * ✅ Use Rubric-Note when:
  * - Displaying grading rubric or assessment criteria
  * - You need to structure content by category with scores or indicators
@@ -9,11 +9,11 @@
  * 🚫 Don't use Rubric-Note when:
  * - Displaying simple notes or comments — use Callout instead
  * - Complex grading logic is needed — consider a custom component
- * @accessibility
+ * @remarks a11y -
  * - Use table semantics if displaying a true rubric with rows and columns
  * - Ensure score indicators are not color-only
  * - Provide descriptive labels for each category
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * -nocard
  * ```html
  * <div class="pfx-rubric-note" aria-labelledby="writing-rubric-title" data-a11y-root>

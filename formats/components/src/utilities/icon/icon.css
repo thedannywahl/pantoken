@@ -1,13 +1,12 @@
 /**
- * @utility icon
+ * @utility icon - The icon system: `.instui-icon` sizing plus the shared `-icon-<name>` painter that masks a glyph (in `currentColor`) before any element.
  * @selector .pfx-icon
- * @summary The icon system: `.instui-icon` sizing plus the shared `-icon-<name>` painter that masks a glyph (in `currentColor`) before any element.
  * @modifier -icon-* — Set the glyph token (`--pantoken-glyph`) and render it via the shared painter (for example `-icon-search`).
- * @pseudo ::before — The glyph itself: a 1em box masked from `--pantoken-glyph` and filled with `currentColor`.
- * @accessibility The glyph is decorative, so mark it `aria-hidden="true"`; give it a `role` or label only when the icon conveys meaning on its own.
- * @example labels=[canvas-rce]
+ * @remarks - The shared icon painter's `::before` renders the glyph: a 1em box masked from `--pantoken-glyph` and filled with `currentColor`.
+ * @remarks a11y - The glyph is decorative, so mark it `aria-hidden="true"`; give it a `role` or label only when the icon conveys meaning on its own.
+ * @example canvas-rce -
  * <span class="instui-icon -icon-megaphone" aria-hidden="true"></span>
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * ```html
  * <button data-a11y-root data-a11y-trigger>
  *   <span class="pfx-icon -icon-search" aria-hidden="true"></span>

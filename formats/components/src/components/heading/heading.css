@@ -1,7 +1,6 @@
 /**
- * @component heading
- * @summary Heading typography from `-level-h1` to `-level-h6`.
- * @remarks The `-variant-*` presets override a `-level-*`'s font-size and font-weight, so combine only one of each family per element.
+ * @component heading - Heading typography from `-level-h1` to `-level-h6`.
+ * @remarks - The `-variant-*` presets override a `-level-*`'s font-size and font-weight, so combine only one of each family per element.
  * @selector .pfx-heading
  * @modifier -level-h1 — Render at the h1 type scale.
  * @modifier -level-h2 — Render at the h2 type scale.
@@ -21,13 +20,13 @@
  * @modifier -variant-title-card-mini — Mini card-title preset.
  * @modifier -variant-title-card-regular — Regular card-title preset.
  * @modifier -variant-title-card-section — Card section-title preset.
- * @accessibility These classes set the visual level only, so render a real `<h1>`–`<h6>` (or use `role="heading"` with `aria-level`) to convey the heading level.
- * @example labels=[canvas-rce,docs]
+ * @remarks a11y - These classes set the visual level only, so render a real `<h1>`–`<h6>` (or use `role="heading"` with `aria-level`) to convey the heading level.
+ * @example canvas-rce,docs -
  * ```html
  * <div class="pfx-heading -level-h1">Heading h1</div>
  * ```
  * @related text — Body typography for non-heading text.
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * ```html
  * <h1 class="pfx-heading -level-h1">Course overview</h1>
  * <h2 class="pfx-heading -level-h2">Getting started</h2>

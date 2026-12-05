@@ -1,30 +1,32 @@
 /**
- * @component spinner
+ * @component spinner - An animated loading ring or AI spinner; give it role="status" and an aria-label.
  * @selector .pfx-spinner
- * @summary An animated loading ring or AI spinner; give it role="status" and an aria-label.
- * @remarks `-color-inverse` only repaints the animated top border segment, not the whole track, so it still reads correctly on a dark card without needing a separate track color. The AI variants replace the ring with the centred `ai-spinner` glyph while keeping the same size scale.
+ * @remarks - `-color-inverse` only repaints the animated top border segment, not the whole track, so it still reads correctly on a dark card without needing a separate track color. The AI variants replace the ring with the centred `ai-spinner` glyph while keeping the same size scale.
  * @modifier -size-xs — Extra-small.
  * @modifier -size-sm — Small.
  * @modifier -size-lg — Large.
  * @modifier -color-inverse — On a dark surface.
  * @modifier -color-ai — Rotating AI-gradient star.
  * @modifier -color-ai-on-color — Rotating on-colour AI star for a coloured or dark surface.
- * @animation pantoken-spinner-rotate — Rotates the ring, or the AI star at the slower 2.25-second cadence.
- * @a11y Give the spinner role="status" and an aria-label so screen readers announce it as a live loading status.
- * @a11y With reduced motion enabled, the ring or AI glyph remains visible without rotation; keep the loading status and label while work is pending.
- * @example labels=[canvas-rce,docs]
+ * @keyframes pantoken-spinner-rotate — Rotates the ring, or the AI star at the slower 2.25-second cadence.
+ * @remarks a11y - Give the spinner role="status" and an aria-label so screen readers announce it as a live loading status.
+ * @remarks a11y - With reduced motion enabled, the ring or AI glyph remains visible without rotation; keep the loading status and label while work is pending.
+ * @example canvas-rce,docs -
  * ```html
  * <span class="pfx-spinner" role="status" aria-label="Loading"></span>
  * ```
- * @example labels=[reference]
+ * @example reference -
  * ### Inverse color -nocard
  * ```html
  * <div class="instui-view instui-card -background-primary-inverse">
  *   <span class="pfx-spinner -color-inverse" role="status" aria-label="Loading"></span>
  * </div>
  * ```
- * @demo self:spinner
- * @example labels=[automatica11y]
+ * @example docs -
+ * ```demo
+ * self:spinner
+ * ```
+ * @example automatica11y -
  * ```html
  * <div><span class="pfx-spinner -size-xs" role="status" aria-label="Loading thumbnail"></span></div>
  * <div><span class="pfx-spinner -size-sm" role="status" aria-label="Loading profile"></span></div>

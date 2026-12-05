@@ -1,13 +1,15 @@
 /**
- * @component tooltip
+ * @component tooltip - A hover and focus tooltip bubble, positionable on any side.
  * @selector .pfx-tooltip
- * @summary A hover and focus tooltip bubble, positionable on any side.
- * @remarks Load `@pantoken/interactions/tooltip.iife.js` for managed delays, Escape dismissal, and combined pointer/focus state. Without JavaScript, hover/focus remains a fallback without Escape or delay guarantees. Use a popover for interactive content.
+ * @remarks - Load `@pantoken/interactions/tooltip.iife.js` for managed delays, Escape dismissal, and combined pointer/focus state. Without JavaScript, hover/focus remains a fallback without Escape or delay guarantees. Use a popover for interactive content.
  * @modifier -icon-* — Render a trigger glyph icon next to the tooltip bubble.
  * @part .tip — The bubble; `-placement-*` sets its preferred side. Initialized tooltips flip/clamp to fit the viewport.
- * @a11y Use a named, focusable trigger with aria-describedby pointing at the role="tooltip" bubble. Keep the content noninteractive. Initialized tooltips stay dismissed after Escape until both pointer and focus leave; the next entry can reopen them.
- * @demo self:tooltip
- * @example labels=[canvas-rce]
+ * @remarks a11y - Use a named, focusable trigger with aria-describedby pointing at the role="tooltip" bubble. Keep the content noninteractive. Initialized tooltips stay dismissed after Escape until both pointer and focus leave; the next entry can reopen them.
+ * @example docs -
+ * ```demo
+ * self:tooltip
+ * ```
+ * @example canvas-rce -
  * ```html
  * <span class="pfx-tooltip">
  *   <button class="pfx-icon-button" type="button" aria-label="Information" aria-describedby="tt-1">
@@ -16,7 +18,7 @@
  *   <span class="tip" id="tt-1" role="tooltip">Default placement is top</span>
  * </span>
  * ```
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * ```html
  * <p style="padding-block: 3rem">
  * <span class="pfx-tooltip">
@@ -28,7 +30,7 @@
  * <p style="padding-block: 3rem"><span class="pfx-tooltip"><button type="button" aria-describedby="start-tip">Start help</button><span class="tip -placement-start -show" id="start-tip" role="tooltip">Find answers.</span></span></p>
  * <p style="padding-block: 3rem"><span class="pfx-tooltip"><button type="button" aria-describedby="end-tip">End help</button><span class="tip -placement-end -show" id="end-tip" role="tooltip">Find answers.</span></span></p>
  * ```
- * @example labels=[docs]
+ * @example docs -
  * ```html
  * <span class="pfx-tooltip">
  *   <button class="pfx-button" type="button" aria-describedby="placement-tip">Placement</button>

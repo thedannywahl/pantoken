@@ -1,7 +1,7 @@
 /**
- * @layout testimonial
- * @summary Quote or testimonial display with attribution and optional imagery.
- * @remarks
+ * @component testimonial - Quote or testimonial display with attribution and optional imagery.
+ * @group Layouts
+ * @remarks -
  * ✅ Use Testimonial when:
  * - Displaying customer or user testimonials and quotes
  * - You want to highlight a statement with visual emphasis
@@ -9,11 +9,11 @@
  * 🚫 Don't use Testimonial when:
  * - Displaying inline quotes in body text — use a blockquote element instead
  * - The statement is the main focus — use Hero or Card instead
- * @accessibility
+ * @remarks a11y -
  * - Use `<blockquote>` semantically for the quote
  * - Ensure attribution is clear and associated with the quote
  * - If using images, provide alt text
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * -nocard
  * ```html
  * <div class="pfx-testimonial" data-a11y-root>

@@ -1,7 +1,8 @@
 {
-  "$schema": "https://cssdoc.dev/cssdoc.schema.json",
-  "extends": ["./node_modules/@pantoken/pantoken/cssdoc-base.json"],
+  "configVersion": 1,
+  "$schema": "https://cssdoc.dev/schemas/1.0.0-beta.2/cssdoc.schema.json",
+  "extends": ["./node_modules/@pantoken/pantoken/dist/cssdoc-base.json"],
   "modifierConvention": "rscss",
   "inlineComments": "ignore",
-  "providers": [{ "path": "./node_modules/@pantoken/pantoken/model.json" }]
+  "providers": [{ "id": "pantoken", "path": "./node_modules/@pantoken/pantoken/dist/model.json" }]
 }

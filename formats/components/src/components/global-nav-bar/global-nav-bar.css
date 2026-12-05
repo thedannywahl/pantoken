@@ -1,17 +1,17 @@
 /**
- * @component global-nav-bar
+ * @component global-nav-bar - A vertical navigation rail of icon-over-label items, with a minimized icons-only mode.
  * @selector .pfx-global-nav-bar
- * @summary A vertical navigation rail of icon-over-label items, with a minimized icons-only mode.
- * @remarks Sets its own `gap` between nav items and its own `padding`; chaining a `-gap-*`/`-p-*`/`-padding-*` spacing utility modifier overrides those built-in values. See the `global-nav-bar.item` member for the individual nav entries.
- * @modifier -minimized — Collapse to icons only (labels hidden). @affects global-nav-bar.item — Hides the item's label.
- * @modifier -icon-* — Render a glyph icon in each nav item.
+ * @remarks - Sets its own `gap` between nav items and its own `padding`; chaining a `-gap-*`/`-p-*`/`-padding-*` spacing utility modifier overrides those built-in values. See the `global-nav-bar.item` member for the individual nav entries.
+ * @modifier -minimized — Collapse to icons only (labels hidden).
+ * @affects modifier(.-minimized) -> component:global-nav-bar.item — Hides the item's label.
+ * @remarks - Use a `pfx-icon` with an `-icon-*` class to render a glyph in each nav item.
  * @part .label — The nav item's text label.
- * @a11y Label the `<nav>` with aria-label so it's announced as a named navigation landmark.
+ * @remarks a11y - Label the `<nav>` with aria-label so it's announced as a named navigation landmark.
  * @structure
  * .pfx-global-nav-bar {
  *   .item:one-or-more {}
  * }
- * @example labels=[canvas-rce,docs]
+ * @example canvas-rce,docs -
  * ```html
  * <nav class="pfx-global-nav-bar" aria-label="Primary">
  *   <a class="item -selected" href="#">
@@ -32,7 +32,7 @@
  *   </a>
  * </nav>
  * ```
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * ```html
  * <nav class="pfx-global-nav-bar" aria-label="Primary">
  *   <a class="item -selected" href="#home" aria-current="page">

@@ -1,8 +1,7 @@
 /**
- * @component radio
+ * @component radio - A native radio button and its label.
  * @selector .pfx-radio
- * @summary A native radio button and its label.
- * @remarks Sets its own `gap` between the control and its label; chaining a `-gap-*` spacing utility modifier overrides that built-in value.
+ * @remarks - Sets its own `gap` between the control and its label; chaining a `-gap-*` spacing utility modifier overrides that built-in value.
  * @modifier -context-off — Off/neutral context colour (toggle variant).
  * @modifier -context-success — Success context colour (toggle variant).
  * @modifier -context-warning — Warning context colour (toggle variant).
@@ -11,19 +10,19 @@
  * @modifier -variant-toggle — Render as a segmented toggle button.
  * @modifier -size-sm — Small.
  * @modifier -size-lg — Large.
- * @modifier -toggle — @alias {@link -variant-toggle}
+ * @modifier -toggle {@alias -variant-toggle}
  * @pseudo ::before — The filled inner dot shown when checked; on `-variant-toggle` it is the focus ring drawn just outside the pill.
- * @cssproperty --pantoken-rt-fill <color> — The toggle's selected fill colour; the -context-* modifiers set it.
+ * @property --pantoken-rt-fill {@syntax "<color>"} — The toggle's selected fill colour; the -context-* modifiers set it.
  * @cssstate checked
  * @cssstate disabled
- * @accessibility A native `<input type="radio">` drives `:checked` and `:disabled`; `-readonly` is styling only, since radios have no native readonly attribute.
- * @example labels=[canvas-rce,docs]
+ * @remarks a11y - A native `<input type="radio">` drives `:checked` and `:disabled`; `-readonly` is styling only, since radios have no native readonly attribute.
+ * @example canvas-rce,docs -
  * ```html
  * <label class="pfx-radio"><input type="radio" name="r" checked> Option A</label>
  * ```
  * @related checkbox — The multi-select counterpart to a single-select radio.
  * @related radio-input-group — Collects radios into one single-select fieldset.
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * ```html
  * <fieldset>
  *   <legend>Standard radio sizes and states</legend>
@@ -197,7 +196,7 @@
      NO background. Only the SELECTED segment shows a pill: the context fill, the resting (depth1) shadow,
      rounded corners, and white text. The fill is indirected through --pantoken-rt-fill so -context-* is a
      one-line override (default success/green). */
-  &.-variant-toggle {
+  &:is(.-variant-toggle, .-toggle) {
     --pantoken-rt-fill: var(--instui-component-radio-input-toggle-background-success);
     position: relative;
     justify-content: center;
@@ -220,7 +219,7 @@
   }
 
   /* Clip the native control (still focusable + in the a11y tree); the label is the button. */
-  &.-variant-toggle input[type="radio"] {
+  &:is(.-variant-toggle, .-toggle) input[type="radio"] {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -232,24 +231,24 @@
     border: 0;
   }
 
-  &.-variant-toggle.-context-off {
+  &:is(.-variant-toggle, .-toggle).-context-off {
     --pantoken-rt-fill: var(--instui-component-radio-input-toggle-background-off);
   }
 
-  &.-variant-toggle.-context-success {
+  &:is(.-variant-toggle, .-toggle).-context-success {
     --pantoken-rt-fill: var(--instui-component-radio-input-toggle-background-success);
   }
 
-  &.-variant-toggle.-context-danger {
+  &:is(.-variant-toggle, .-toggle).-context-danger {
     --pantoken-rt-fill: var(--instui-component-radio-input-toggle-background-danger);
   }
 
-  &.-variant-toggle.-context-warning {
+  &:is(.-variant-toggle, .-toggle).-context-warning {
     --pantoken-rt-fill: var(--instui-component-radio-input-toggle-background-warning);
   }
 
   /* Selected: the pill appears — the context fill, white label, and the resting elevation shadow. */
-  &.-variant-toggle:has(input:checked) {
+  &:is(.-variant-toggle, .-toggle):has(input:checked) {
     background: var(--pantoken-rt-fill);
     color: var(--instui-component-radio-input-toggle-handle-text);
     box-shadow: var(--instui-elevation-depth1);
@@ -259,11 +258,11 @@
   }
 
   /* Focus: underline the label and draw a ring offset just outside the pill (the InstUI focus facade). */
-  &.-variant-toggle:has(input:focus-visible) {
+  &:is(.-variant-toggle, .-toggle):has(input:focus-visible) {
     text-decoration: underline;
   }
 
-  &.-variant-toggle:has(input:focus-visible)::before {
+  &:is(.-variant-toggle, .-toggle):has(input:focus-visible)::before {
     content: "";
     position: absolute;
     inset: -0.25rem;
@@ -273,7 +272,7 @@
     pointer-events: none;
   }
 
-  &.-variant-toggle:has(input:disabled) {
+  &:is(.-variant-toggle, .-toggle):has(input:disabled) {
     opacity: 0.5;
     cursor: not-allowed;
 
@@ -283,13 +282,13 @@
     }
   }
 
-  &.-variant-toggle.-size-sm {
+  &:is(.-variant-toggle, .-toggle).-size-sm {
     height: var(--instui-component-radio-input-toggle-small-height);
     font-size: var(--instui-component-radio-input-toggle-small-font-size);
     padding-inline: 0.5rem;
   }
 
-  &.-variant-toggle.-size-lg {
+  &:is(.-variant-toggle, .-toggle).-size-lg {
     height: var(--instui-component-radio-input-toggle-large-height);
     font-size: var(--instui-component-radio-input-toggle-large-font-size);
     padding-inline: 1rem;

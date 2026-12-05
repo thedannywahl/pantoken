@@ -1,8 +1,7 @@
 /**
- * @component banner
- * @summary A styled container for display of important information with two size variants and color themes.
- * @remarks Banners present key information with a heading and content in a contained block. Use `-size-compact` for minimal spacing and `-size-relaxed` for expanded spacing. Apply a color theme with `-theme-sea` or `-theme-violet` to change the background and icon colors. Close buttons and icons can be positioned within the banner structure.
- * @selector .PFX-banner
+ * @component banner - A styled container for display of important information with two size variants and color themes.
+ * @remarks - Banners present key information with a heading and content in a contained block. Use `-size-compact` for minimal spacing and `-size-relaxed` for expanded spacing. Apply a color theme with `-theme-sea` or `-theme-violet` to change the background and icon colors. Close buttons and icons can be positioned within the banner structure.
+ * @selector .pfx-banner
  * @modifier -size-compact — Compact sizing with smaller heading, content font size, and tighter spacing.
  * @modifier -size-relaxed — Relaxed sizing (default) with larger heading, content font size, and expanded spacing.
  * @modifier -theme-sea — Sea/teal color theme.
@@ -11,8 +10,8 @@
  * @part .content — The banner content area.
  * @part .icon — Optional leading icon or image container.
  * @part .close-button — Optional close/dismiss button.
- * @accessibility Use semantically appropriate heading elements (h1-h6) for `.heading`. Ensure sufficient color contrast between text and background. For dismissible banners, provide an accessible close button with `aria-label`.
- * @example labels=[canvas-rce,docs]
+ * @remarks a11y - Use semantically appropriate heading elements (h1-h6) for `.heading`. Ensure sufficient color contrast between text and background. For dismissible banners, provide an accessible close button with `aria-label`.
+ * @example canvas-rce,docs -
  * ```html
  * <div class="pfx-banner -size-relaxed -theme-sea">
  *   <span class="icon" aria-hidden="true"></span>
@@ -21,7 +20,7 @@
  *   <button class="pfx-close-button" aria-label="Close banner"></button>
  * </div>
  * ```
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * -nocard
  * ```html
  * <div class="pfx-banner -size-relaxed -theme-sea">
@@ -42,7 +41,7 @@
  *   <div class="content">This banner uses compact sizing with violet theme.</div>
  * </div>
  * ```
- * @example labels=[docs]
+ * @example docs -
  * ```html
  * <div class="pfx-banner -size-compact -theme-sea">
  *   <div class="heading">Compact Banner</div>
@@ -53,7 +52,7 @@
  *   <div class="content">This banner uses relaxed sizing.</div>
  * </div>
  * ```
- * @example labels=[canvas-rce-no-interactions]
+ * @example canvas-rce-no-interactions -
  * ```html
  * <div class="pfx-banner -size-relaxed -theme-sea">
  *   <div class="heading">Important Information</div>
@@ -61,7 +60,7 @@
  * </div>
  * ```
  */
-.PFX-banner {
+.pfx-banner {
   display: block;
   font-family: var(--instui-component-banner-font-family);
   color: var(--instui-component-banner-color);
@@ -70,7 +69,7 @@
   border-radius: var(--instui-component-banner-border-radius);
 }
 
-@scope (.PFX-banner) {
+@scope (.pfx-banner) {
   :scope {
     &.-size-relaxed {
       padding: var(--instui-component-banner-relaxed-padding-vertical)

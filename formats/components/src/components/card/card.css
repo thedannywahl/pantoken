@@ -1,17 +1,16 @@
 /**
- * @component card
- * @summary A surface container that accepts arbitrary content.
- * @remarks `base` is the default elevated surface. Use `nested` for a bordered card inside a base card. Padding and corner radii scale with the Card's own width; legacy markup without a `.content` wrapper uses viewport breakpoints.
+ * @component card - A surface container that accepts arbitrary content.
+ * @remarks - `base` is the default elevated surface. Use `nested` for a bordered card inside a base card. Padding and corner radii scale with the Card's own width; legacy markup without a `.content` wrapper uses viewport breakpoints.
  * @selector .pfx-card
  * @modifier -variant-base — Standard content card; children are unstyled. Default when no variant is set.
  * @modifier -variant-nested — Border-only surface for a card inside a base card.
- * @modifier -variant-content — @deprecated {@link -variant-base}
- * @modifier -variant-container — @deprecated {@link -variant-nested}
- * @a11y Use `<article>` as the card element when the card is a self-contained unit of content;
+ * @modifier -variant-content {@deprecated} {@replacement -variant-base}
+ * @modifier -variant-container {@deprecated} {@replacement -variant-nested}
+ * @remarks a11y - Use `<article>` as the card element when the card is a self-contained unit of content;
  *   use `<section>` when grouped within a larger landmark. In `-variant-container`, prefer
  *   `<section>` elements as direct children so each bordered region carries semantic meaning.
- * @usage @import "@pantoken/components/components.css";
- * @example labels=[canvas-rce]
+ * @remarks usage - @import "@pantoken/components/components.css";
+ * @example canvas-rce -
  * Content card -nocard
  * ```html
  * <article class="pfx-card -variant-base">
@@ -21,7 +20,7 @@
  *   </div>
  * </article>
  * ```
- * @example
+ * @example -
  * Container card -nocard
  * ```html
  * <article class="pfx-card -variant-base">
@@ -35,7 +34,7 @@
  *   </div>
  * </article>
  * ```
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * -nocard
  * ```html
  * <article class="pfx-card -variant-base" data-a11y-root>
@@ -53,7 +52,7 @@
  * </article>
  * ```
  * @sealed
- * @stable
+ * @stage stable
  */
 .pfx-card {
   container-type: inline-size;

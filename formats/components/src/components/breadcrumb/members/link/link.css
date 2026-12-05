@@ -1,13 +1,12 @@
 /**
- * @component breadcrumb.link
+ * @component breadcrumb.link - A crumb (InstUI `Breadcrumb.Link`), an `<li>` in the parent's `<ol>`; the last one is the current page.
  * @memberOf breadcrumb
  * @selector li
- * @summary A crumb (InstUI `Breadcrumb.Link`), an `<li>` in the parent's `<ol>`; the last one is the current page.
- * @remarks The parent `breadcrumb`'s `-size-sm`/`-size-lg` modifiers adjust this member's separator spacing — see `breadcrumb`'s own doc for those modifiers.
+ * @remarks - The parent `breadcrumb`'s `-size-sm`/`-size-lg` modifiers adjust this member's separator spacing — see `breadcrumb`'s own doc for those modifiers.
  * @pseudo ::after — Renders the chevron separator after every crumb except the last; mirrors to `chevron-left` in `[dir="rtl"]`.
  * @pseudo ::before — In a collapsed parent draws a masked back-arrow before this crumb's second-to-last link.
  * @media (--breakpoint-large-down) — Collapses the trail, showing only the previous crumb and a back arrow.
- * @a11y Mark the current page's crumb with `aria-current="page"` — on its `<a>` if it's a link, otherwise on the `<li>` itself.
+ * @remarks a11y Mark the current page's crumb with `aria-current="page"` — on its `<a>` if it's a link, otherwise on the `<li>` itself.
  * @structure
  * @component breadcrumb {
  *   ol {
@@ -17,8 +16,8 @@
  *   }
  * }
  * @sealed
- * @stable
- * @example labels=[automatica11y]
+ * @stage stable
+ * @example automatica11y -
  * ```html
  * <nav class="pfx-breadcrumb -size-sm" aria-label="Small breadcrumb"><ol><li><a href="#home">Home</a></li><li aria-current="page">Guides</li></ol></nav>
  * <nav class="pfx-breadcrumb -size-md" aria-label="Medium breadcrumb"><ol><li><a href="#home">Home</a></li><li aria-current="page">Guides</li></ol></nav>

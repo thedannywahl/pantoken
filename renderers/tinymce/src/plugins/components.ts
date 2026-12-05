@@ -43,8 +43,7 @@ interface ComponentRecord {
   className: string;
   kind: "component" | "utility" | "custom-component";
   description?: string;
-  examples: string[];
-  exampleLabels?: CssDocEntry["exampleLabels"];
+  examples: CssDocEntry["examples"];
 }
 
 const COMPONENT_PICKER_EXCLUDED_COMPONENTS = new Set([
@@ -66,7 +65,7 @@ const COMPONENT_PICKER_EXCLUDED_COMPONENTS = new Set([
   "tray",
 ]);
 
-const customComponentNames = new Set(customComponentsModel.map((entry) => entry.name));
+const customComponentNames = new Set(customComponentsModel.entries.map((entry) => entry.name));
 
 function normalizeExample(example: string): string {
   const flag = /-[a-z][a-z0-9-]*/iuy;
@@ -158,7 +157,6 @@ function buildComponentList(model: CssDocEntry[]): ComponentRecord[] {
       kind: entry.kind as any,
       description: (entry as any).description || "",
       examples: entry.examples ?? [],
-      exampleLabels: entry.exampleLabels,
     });
   }
 
@@ -217,7 +215,7 @@ function openComponentsDialog(
           api.close();
           return;
         }
-        const html = normalizeExample(component.examples[exampleIndex]);
+        const html = normalizeExample(component.examples[exampleIndex]!.text);
         insertHtml(editor, html);
 
         // If this component has a CSS file, inject it into the content area.

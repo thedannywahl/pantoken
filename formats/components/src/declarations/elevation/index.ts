@@ -23,20 +23,22 @@ export { ELEVATION_NAMES, elevationDeclarations } from "@pantoken/utils";
 
 const ELEVATION_DOC = css`
   /**
- * @declaration elevation
- * @summary The \`--instui-elevation-*\` shadow scale: multi-layer \`box-shadow\` custom properties (\`resting\`, \`above\`, \`topmost\`, plus the \`depth1\`–\`depth3\`, \`card\`, and \`cardHover\` aliases) declared on \`:root\` and themed via the drop-shadow colour tokens, so shadows adapt per theme wherever a token sheet is loaded.
- * @cssproperty --instui-elevation-resting — The resting (lowest) elevation shadow.
- * @cssproperty --instui-elevation-above — The raised elevation shadow.
- * @cssproperty --instui-elevation-topmost — The highest elevation shadow, for modals and menus.
- * @cssproperty --instui-elevation-depth1 — Alias of \`resting\`.
- * @cssproperty --instui-elevation-depth2 — Alias of \`above\`.
- * @cssproperty --instui-elevation-depth3 — Alias of \`topmost\`.
- * @cssproperty --instui-elevation-card — Alias of \`resting\`, for card surfaces.
- * @cssproperty --instui-elevation-cardHover — Alias of \`topmost\`, for hovered cards.
+ * @declaration elevation - The \`--instui-elevation-*\` shadow scale: multi-layer \`box-shadow\` custom properties (\`resting\`, \`above\`, \`topmost\`, plus the \`depth1\`–\`depth3\`, \`card\`, and \`cardHover\` aliases) declared on \`:root\` and themed via the drop-shadow colour tokens, so shadows adapt per theme wherever a token sheet is loaded.
+ * @property --instui-elevation-resting — The resting (lowest) elevation shadow.
+ * @property --instui-elevation-above — The raised elevation shadow.
+ * @property --instui-elevation-topmost — The highest elevation shadow, for modals and menus.
+ * @property --instui-elevation-depth1 — Alias of \`resting\`.
+ * @property --instui-elevation-depth2 — Alias of \`above\`.
+ * @property --instui-elevation-depth3 — Alias of \`topmost\`.
+ * @property --instui-elevation-card — Alias of \`resting\`, for card surfaces.
+ * @property --instui-elevation-cardHover — Alias of \`topmost\`, for hovered cards.
  * @related view — The View primitive's \`-shadow-*\` modifiers read these shadows.
- * @remarks Every level also ships as a global \`box-shadow\` utility class (via \`utilities.css\`), usable
+ * @remarks - Every level also ships as a global \`box-shadow\` utility class (via \`utilities.css\`), usable
  *   bare (\`.instui-elevation-resting\`) or chained onto any component (\`.instui-button.-elevation-above\`).
- * @demo self:elevation
+ * @example docs -
+ * \`\`\`demo
+ * self:elevation
+ * \`\`\`
  */
 `;
 

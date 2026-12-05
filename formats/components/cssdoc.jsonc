@@ -1,16 +1,28 @@
 {
+  "configVersion": 1,
   // Scoped cssdoc config for @pantoken/components' SOURCE `.css` linting. Extends the repo-root config
   // (tag definitions, render options, structureIgnore, rule severities) but adds a `providers` entry so
   // per-file linting of a single record's `.css` can still resolve SIBLING records referenced in
   // `@structure` (e.g. tree-browser's structure names `.pfx-icon`).
-  "$schema": "https://cssdoc.dev/cssdoc.schema.json",
+  "$schema": "https://cssdoc.dev/schemas/1.0.0-beta.2/cssdoc.schema.json",
   "extends": ["../../cssdoc.jsonc"],
-  "providers": [
-    { "path": "./src/generated/_records.css" },
-    // @global utilities (spacing/gap/layout/etc.) — authored in .ts, so this is their only doc-comment source.
-    { "path": "./generated/utilities.css" }
+  "sources": [
+    "src/components/**/*.css",
+    "src/utilities/**/*.css",
+    "src/rules/**/*.css",
+    "src/declarations/**/*.css"
   ],
-  "rules": {
-    "name-not-in-css": "off"
+  "providers": [
+    { "id": "components", "path": "./src/generated/_records.css" },
+    // @global utilities (spacing/gap/layout/etc.) — authored in .ts, so this is their only doc-comment source.
+    { "id": "utilities", "path": "./generated/utilities.css" }
+  ],
+  "ruleSeveritiesByTag": {
+    "modifier": {
+      "surface-not-found": "off"
+    },
+    "part": {
+      "surface-not-found": "off"
+    }
   }
 }

@@ -1,8 +1,7 @@
 /**
- * @component pendo-button
+ * @component pendo-button - Styles `._pendo-button` elements as InstUI BaseButton (small size).
  * @selector [class*="instui"]
- * @summary Styles `._pendo-button` elements as InstUI BaseButton (small size).
- * @remarks Applies to all three layout types (tooltipBlank, lightboxBlank, surveys).
+ * @remarks - Applies to all three layout types (tooltipBlank, lightboxBlank, surveys).
  *   In surveys, a lone primary button in its container is centred via a `:has()` rule.
  *   Adjacent button spacing belongs to the owning row wrapper, using the shared button-group gap.
  * @part ._pendo-button — Shared button base; always small-height.

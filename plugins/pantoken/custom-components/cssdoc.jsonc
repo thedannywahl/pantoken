@@ -1,10 +1,12 @@
 {
+  "configVersion": 1,
   // Scoped cssdoc config for @pantoken/plugin-custom-components generated CSS linting.
   // Extends the repo-root config and adds providers for records referenced by plugin-authored CSS.
-  "$schema": "https://cssdoc.dev/cssdoc.schema.json",
+  "$schema": "https://cssdoc.dev/schemas/1.0.0-beta.2/cssdoc.schema.json",
   "extends": ["../../../cssdoc.jsonc"],
+  "sources": ["src/components/**/*.css"],
   "providers": [
-    { "path": "../../../formats/components/src/generated/_records.css" },
-    { "path": "../../../formats/components/generated/utilities.css" }
+    { "id": "components", "path": "../../../formats/components/src/generated/_records.css" },
+    { "id": "utilities", "path": "../../../formats/components/generated/utilities.css" }
   ]
 }

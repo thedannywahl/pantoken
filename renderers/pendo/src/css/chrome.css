@@ -1,8 +1,7 @@
 /**
- * @component pendo-chrome
+ * @component pendo-chrome - Decorative guide content (backdrop, image, video, divider) and the close/dismiss button.
  * @selector [class*="instui"]
- * @summary Decorative guide content (backdrop, image, video, divider) and the close/dismiss button.
- * @remarks "Chrome" refers to structural content elements Pendo can insert into any guide layout.
+ * @remarks - "Chrome" refers to structural content elements Pendo can insert into any guide layout.
  *   The backdrop display state (block/none) is set via inline style by Pendo's runtime.
  *   The close button is positioned absolutely inside `._pendo-step-container-styles`
  *   (`position:relative`); its inset values differ between the popover and alert layouts.

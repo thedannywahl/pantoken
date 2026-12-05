@@ -1,8 +1,7 @@
 /**
- * @component simple-select
- * @a11y It's a native `<select>`, so role, keyboard support, and option announcement come from the browser; associate it with a visible `<label>` and convey errors in text, not color alone.
- * @summary A styled native `<select>` with a caret, matching the text-input states and sizes.
- * @remarks Wraps a plain native `<select>` with no custom dropdown/menu markup, so browser-native option rendering and keyboard behavior apply as-is; it shares its field chrome with `text-input`.
+ * @component simple-select - A styled native `<select>` with a caret, matching the text-input states and sizes.
+ * @remarks a11y - It's a native `<select>`, so role, keyboard support, and option announcement come from the browser; associate it with a visible `<label>` and convey errors in text, not color alone.
+ * @remarks - Wraps a plain native `<select>` with no custom dropdown/menu markup, so browser-native option rendering and keyboard behavior apply as-is; it shares its field chrome with `text-input`.
  * @selector .pfx-simple-select
  * @modifier -disabled — Disabled state.
  * @modifier -invalid — Invalid (error) state.
@@ -12,15 +11,15 @@
  * @modifier -size-md — (default) Medium.
  * @modifier -size-lg — Large.
  * @pseudo ::placeholder — The placeholder text, in a muted color that shifts on hover.
- * @cssstate disabled
- * @example labels=[canvas-rce]
+ * @cssstate :disabled — Styles the natively disabled select.
+ * @example canvas-rce -
  * <select class="pfx-simple-select">
  *   <option>Choose a fruit…</option>
  *   <option>Apple</option>
  *   <option>Orange</option>
  *   <option>Pear</option>
  * </select>
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * ```html
  * <p><label>Small fruit selector
  *   <select class="pfx-simple-select -size-sm" data-a11y-trigger data-a11y-root>
@@ -39,7 +38,7 @@
  * <p><label>Validated fruit <select class="pfx-simple-select -success" aria-describedby="audit-select-success"><option>Orange</option><option>Apple</option></select></label></p>
  * <p id="audit-select-success">Fruit selection accepted.</p>
  * ```
- * @example labels=[docs]
+ * @example docs -
  * ```html
  * <label>Preferred contact method
  *   <select class="pfx-simple-select">

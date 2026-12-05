@@ -1,7 +1,7 @@
 /**
- * @layout hero
- * @summary Full-width header section with title, subtitle, and optional background image.
- * @remarks
+ * @component hero - Full-width header section with title, subtitle, and optional background image.
+ * @group Layouts
+ * @remarks -
  * ✅ Use Hero when:
  * - You need a prominent page header with visual hierarchy
  * - The page benefits from a large, eye-catching opening section
@@ -9,11 +9,11 @@
  * 🚫 Don't use Hero when:
  * - Building a simple page header — use Page-Layout instead
  * - The hero competes with critical content — prioritize readability
- * @accessibility
+ * @remarks a11y -
  * - Ensure the title is in an `<h1>` tag for semantic structure
  * - If using background images, provide sufficient color contrast for text
  * - Avoid autoplay on video or animation that could distract from content
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * -nocard
  * ```html
  * <div class="pfx-hero" data-a11y-root>

@@ -15,9 +15,23 @@ interface EmitOpts {
   outSubdir: string;
   label: string;
   groups: string[];
+  project: unknown;
 }
-const emitCssApi = vi.fn<(opts: EmitOpts) => { entries: unknown[]; sidebarMerged: boolean }>();
+const emitCssApi =
+  vi.fn<(opts: EmitOpts) => { entries: unknown[]; pages: string[]; sidebarMerged: boolean }>();
 const parseCssDocs = vi.fn<() => unknown[]>();
+const project = {
+  workspace: {
+    sources: [
+      ...["components", "utilities", "prose", "base"].map((name) => ({
+        sourceKey: `formats/components/generated/${name}.css`,
+      })),
+      ...["visual-debug", "logos", "primitives", "custom-components", "layouts"].map((name) => ({
+        sourceKey: `plugins/pantoken/${name}/generated/${name}.css`,
+      })),
+    ],
+  },
+};
 
 vi.mock("node:fs", () => ({ readFileSync, readdirSync, writeFileSync }));
 vi.mock("@cssdoc/typedoc", () => ({ emitCssApi }));
@@ -27,7 +41,8 @@ vi.mock("@pantoken/tokens", () => ({
 }));
 vi.mock("@pantoken/utils", () => ({ makeResolver, unknownReferences, BESPOKE_SYNTAX: [] }));
 vi.mock("@cssdoc/config", () => ({
-  CssDocConfigFile: { loadForFolder: () => ({ toConfiguration: () => ({}) }) },
+  CssDocConfigFile: { loadFile: () => ({ toConfiguration: () => ({}) }) },
+  loadProject: () => project,
 }));
 const annotateAccessibility = vi.fn();
 vi.mock("./accessibility-evidence.ts", () => ({
@@ -46,7 +61,7 @@ beforeEach(() => {
     p.endsWith("typedoc-sidebar.json") ? "[]" : ".x { color: red; }",
   );
   readdirSync.mockReturnValue([]); // component source dirs are empty
-  emitCssApi.mockReturnValue({ entries: [], sidebarMerged: true });
+  emitCssApi.mockReturnValue({ entries: [], pages: [], sidebarMerged: true });
   parseCssDocs.mockReturnValue([]);
   makeResolver.mockReturnValue((value: string) => value);
   unknownReferences.mockImplementation((css: string) =>
@@ -70,6 +85,7 @@ test("build wires the sheets into emitCssApi and writes the index blurb", async 
   const opts = emitCssApi.mock.calls[0][0];
   expect(opts.outSubdir).toBe("css");
   expect(opts.label).toBe("CSS");
+  expect(opts.project).toBe(project);
   expect(opts.groups).toEqual([
     "Components",
     "Utilities",
@@ -91,6 +107,33 @@ test("build throws when the sheets reference an unknown token", async () => {
   );
   const { build } = await import("./build-css-api.ts");
   expect(() => build()).toThrow(/unknown token reference/u);
+});
+
+test("keeps core evidence off a distinct plugin record with the same name", async () => {
+  const core = {
+    name: "banner",
+    kind: "component",
+    source: { file: "formats/components/generated/components.css" },
+  };
+  const plugin = {
+    name: "banner",
+    kind: "component",
+    source: { file: "plugins/pantoken/custom-components/generated/custom-components.css" },
+  };
+  const unique = {
+    name: "agent-shell",
+    kind: "component",
+    source: { file: "plugins/pantoken/custom-components/generated/custom-components.css" },
+  };
+  emitCssApi.mockReturnValue({
+    entries: [core, plugin, unique],
+    pages: ["core.md", "plugin.md", "unique.md"],
+    sidebarMerged: false,
+  });
+  const { build } = await import("./build-css-api.ts");
+  build();
+  expect(annotateAccessibility.mock.calls[0][0]).toEqual([core, unique]);
+  expect(annotateAccessibility.mock.calls[0][1]).toEqual(["core.md", "unique.md"]);
 });
 
 test("build re-nests CSS sidebar members under their parent when the sidebar was merged", async () => {
@@ -116,6 +159,7 @@ test("build re-nests CSS sidebar members under their parent when the sidebar was
       { name: "breadcrumb" },
       { name: "breadcrumb.link", memberOf: { component: "breadcrumb", private: false } },
     ],
+    pages: ["breadcrumb.md", "breadcrumb.link.md"],
     sidebarMerged: true,
   });
 
@@ -136,7 +180,7 @@ test("build re-nests CSS sidebar members under their parent when the sidebar was
 });
 
 test("build skips the sidebar rewrite when emitCssApi didn't merge one", async () => {
-  emitCssApi.mockReturnValue({ entries: [], sidebarMerged: false });
+  emitCssApi.mockReturnValue({ entries: [], pages: [], sidebarMerged: false });
   const { build } = await import("./build-css-api.ts");
   build();
 
@@ -197,6 +241,17 @@ test("nestCssSidebarMembers leaves an orphaned memberOf flat", async () => {
   expect(nested[0].items![0].items).toEqual([
     { text: "orphan.link", link: "/api/css/orphan.link.md" },
   ]);
+});
+
+test("nestCssSidebarMembers preserves same-named records with distinct destinations", async () => {
+  const { nestCssSidebarMembers } = await import("./build-css-api.ts");
+  const items = [
+    { text: "banner", link: "/api/css/banner.md" },
+    { text: "banner", link: "/api/css/plugins/custom-components/banner.md" },
+  ];
+  const sidebar = [{ text: "CSS", items: [{ text: "Components", items }] }];
+  const entries = [{ name: "banner" }, { name: "banner" }] as CssDocEntry[];
+  expect(nestCssSidebarMembers(sidebar, entries, "CSS")[0].items![0].items).toEqual(items);
 });
 
 test("nestCssSidebarMembers leaves non-CSS sections untouched", async () => {

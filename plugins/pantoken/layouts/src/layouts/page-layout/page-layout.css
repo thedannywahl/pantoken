@@ -1,7 +1,7 @@
 /**
- * @layout page-layout
- * @summary Standard three-column page layout with header, sidebar, and main content.
- * @remarks
+ * @component page-layout - Standard three-column page layout with header, sidebar, and main content.
+ * @group Layouts
+ * @remarks -
  * ✅ Use Page-Layout when:
  * - You need a classic page structure with navigation and content areas
  * - The page has a clear main content area flanked by complementary regions
@@ -9,11 +9,11 @@
  * 🚫 Don't use Page-Layout when:
  * - Building a single-column page — use a simpler layout instead
  * - The sidebar competes with main content for importance
- * @accessibility
+ * @remarks a11y -
  * - Map the main content area to a `<main>` landmark
  * - Give the sidebar `role="navigation"` or `role="complementary"` as appropriate
  * - Ensure landmark regions have distinct aria-labels
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * -nocard
  * ```html
  * <div class="pfx-page-layout" data-a11y-root>

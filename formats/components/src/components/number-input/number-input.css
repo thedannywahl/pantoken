@@ -1,7 +1,6 @@
 /**
- * @component number-input
- * @summary A number-input facade with a +/- spinner column.
- * @remarks The `.arrows` buttons are redundant pointer controls, hidden from assistive technology and excluded from sequential keyboard focus. Consumers wire pointer activation and keep focus on the input; the native number input provides keyboard increment/decrement.
+ * @component number-input - A number-input facade with a +/- spinner column.
+ * @remarks - The `.arrows` buttons are redundant pointer controls, hidden from assistive technology and excluded from sequential keyboard focus. Consumers wire pointer activation and keep focus on the input; the native number input provides keyboard increment/decrement.
  * @selector .pfx-number-input
  * @modifier -disabled — Disabled state.
  * @modifier -invalid — Invalid (error) state.
@@ -12,11 +11,10 @@
  * @modifier -size-lg — Large.
  * @part .arrows — The +/- spinner column at the inline-end.
  * @part .down — The decrement button; the unclassed button increments.
- * @pseudo ::before — The masked chevron glyph on each spinner button: up to increment, down on `.down`.
- * @pseudo ::placeholder — The placeholder text of the inner input, in a muted color.
+ * @remarks - Each spinner button's `::before` renders a masked chevron: up to increment, down on `.down`. The inner input's `::placeholder` displays placeholder text in a muted color.
  * @cssstate disabled
- * @accessibility Name the native `<input type="number">` so it owns the value and keyboard controls. Mark redundant arrow buttons with both `aria-hidden="true"` and `tabindex="-1"`; never leave an assistive-technology-hidden button in the tab order.
- * @example labels=[canvas-rce,docs]
+ * @remarks a11y - Name the native `<input type="number">` so it owns the value and keyboard controls. Mark redundant arrow buttons with both `aria-hidden="true"` and `tabindex="-1"`; never leave an assistive-technology-hidden button in the tab order.
+ * @example canvas-rce,docs -
  * ```html
  * <span class="pfx-number-input">
  *   <input id="qty" type="number" value="1" aria-label="Quantity">
@@ -36,7 +34,7 @@
  * }
  * @related text-input — Shares the same input facade chrome.
  * @related range-input — Another numeric input control.
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * ```html
  * <p><label for="audit-qty-small">Small quantity</label><span class="pfx-number-input -size-sm">
  *   <input id="audit-qty-small" type="number" min="0" max="10" value="1">

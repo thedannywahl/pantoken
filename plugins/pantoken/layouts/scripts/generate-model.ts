@@ -1,5 +1,5 @@
 /**
- * Build and write `dist/model.json` — the cssdoc `CssDocEntry[]` model for `generated/layouts.css`
+ * Build and write `dist/model.json` — the versioned cssdoc model for `generated/layouts.css`
  * (unminified, comments intact), published as a stable provider path for downstream `cssdoc` configs
  * (e.g. `@pantoken/plugin-layouts/model.json`). Run after `vp pack` (`dist/` is otherwise cleaned by
  * the build).

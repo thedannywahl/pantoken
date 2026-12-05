@@ -1,8 +1,7 @@
 /**
- * @component badge
+ * @component badge - A small count or status dot placed over a target's corner.
  * @selector .pfx-badge
- * @a11y The count or dot is visual only, so don't rely on color to carry its meaning; put the status in text, such as visually hidden text or an `aria-label` on the target it decorates.
- * @summary A small count or status dot placed over a target's corner.
+ * @remarks a11y - The count or dot is visual only, so don't rely on color to carry its meaning; put the status in text, such as visually hidden text or an `aria-label` on the target it decorates.
  * @modifier -color-success — A positive/complete count.
  * @modifier -color-danger — An attention/error count.
  * @modifier -color-inverse — On-dark: a light chip with dark text.
@@ -16,11 +15,11 @@
  * @modifier -placement-start-center — Position centred on the start edge.
  * @modifier -placement-end-center — Position centred on the end edge.
  * @pseudo ::before — The pulsing attention ring drawn in the badge's accent colour (the `-pulse` variant).
- * @cssproperty --pantoken-badge-accent <color> — The chip fill; each `-color-*` variant and the pulse ring read from it.
- * @cssproperty --pantoken-badge-text <color> — The text colour, paired to the accent so it stays legible.
- * @remarks To place a badge over a target, wrap both in a `.pfx-badge-wrapper` (the position anchor) and pin the badge with a `-placement-*` modifier.
- * @animation pantoken-badge-pulse — The pulse ring animation.
- * @example labels=[canvas-rce,docs]
+ * @property --pantoken-badge-accent {@syntax "<color>"} — The chip fill; each `-color-*` variant and the pulse ring read from it.
+ * @property --pantoken-badge-text {@syntax "<color>"} — The text colour, paired to the accent so it stays legible.
+ * @remarks - To place a badge over a target, wrap both in a `.pfx-badge-wrapper` (the position anchor) and pin the badge with a `-placement-*` modifier.
+ * @keyframes pantoken-badge-pulse — The pulse ring animation.
+ * @example canvas-rce,docs -
  * ```html
  * <span class="pfx-badge-wrapper">
  *   <button class="pfx-button">Inbox</button>
@@ -35,8 +34,11 @@
  *   .pfx-badge {}
  * }
  * @related pill — The inline label-chip counterpart.
- * @demo self:badge
- * @example labels=[automatica11y]
+ * @example docs -
+ * ```demo
+ * self:badge
+ * ```
+ * @example automatica11y -
  * ```html
  * <div><span class="pfx-badge -standalone" role="img" aria-label="4 unread messages">4</span></div>
  * <div><span class="pfx-badge -standalone -color-success" role="img" aria-label="2 completed reviews">2</span></div>

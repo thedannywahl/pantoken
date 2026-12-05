@@ -1,7 +1,6 @@
 /**
- * @component button
- * @summary An accessible action control, styled from the token palette; primary by default.
- * @remarks The AI variants layer two gradients — a padding-box fill and a border-box stroke — for their frame, and `-color-ai-secondary` can't paint gradient text and a fill at once, so its centre stays transparent at rest and fills on hover or active. `-without-background` reads the resolved ghost-state tokens. Buttons with an icon and no visible label become square automatically. Also sets its own icon/label `gap` and horizontal `padding`; chaining a `-gap-*`/`-p-*`/`-padding-*` spacing utility modifier overrides those built-in values. The optional `.pfx-button-group` wrapper maps Figma's `.buttonGroup` and owns adjacent button spacing.
+ * @component button - An accessible action control, styled from the token palette; primary by default.
+ * @remarks - The AI variants layer two gradients — a padding-box fill and a border-box stroke — for their frame, and `-color-ai-secondary` can't paint gradient text and a fill at once, so its centre stays transparent at rest and fills on hover or active. `-without-background` reads the resolved ghost-state tokens. Buttons with an icon and no visible label become square automatically. Also sets its own icon/label `gap` and horizontal `padding`; chaining a `-gap-*`/`-p-*`/`-padding-*` spacing utility modifier overrides those built-in values. The optional `.pfx-button-group` wrapper maps Figma's `.buttonGroup` and owns adjacent button spacing.
  * @selector .pfx-button
  * @modifier -color-primary — (default) the primary action.
  * @modifier -color-secondary — A lower-emphasis secondary action.
@@ -14,29 +13,30 @@
  * @modifier -color-success — A positive/confirming action.
  * @modifier -color-ai — An AI action.
  * @modifier -color-ai-secondary — A lower-emphasis AI action.
- * @modifier -color-primary-inverse — @deprecated {@link -on-color}
+ * @modifier -color-primary-inverse {@deprecated} {@replacement -on-color}
  * @modifier -on-color — For a button placed on a coloured (non-neutral) surface. Composed with `-color-primary` (default) fills white with dark text; composed with `-color-secondary` stays transparent with a white border and text.
  * @modifier -size-sm — Small.
  * @modifier -size-md — (default) medium size.
  * @modifier -size-lg — Large.
  * @modifier -shape-square — A square icon button.
  * @modifier -display-block — Full-width block button.
- * @modifier -ghost — @deprecated {@link -color-tertiary}
+ * @modifier -ghost {@deprecated} {@replacement -color-tertiary}
  * @modifier -without-border — Remove the border.
  * @modifier -icon-* — Render a glyph from the icon set before the label (e.g. `-icon-arrow-right`), painted in the button's text colour; pair with `-shape-square`/`-shape-circle` for an icon-only button.
  * @pseudo ::before — The AI glyph, added automatically to AI buttons and masked in the variant's own colour.
  * @pseudo ::after — The AI-secondary gradient border ring, masked to just the button's frame.
- * @cssstate disabled
- * @cssstate pressed
- * @a11y Drive the `-toggle` variant's pressed state with `aria-pressed`, and mark a disabled button with `aria-disabled` (or the native `disabled`).
- * @example labels=[canvas-rce]
+ * @cssstate :disabled — Styles a natively disabled button.
+ * @cssstate [aria-disabled="true"] — Styles a button marked as unavailable with ARIA.
+ * @cssstate [aria-pressed="true"] — Styles the pressed `-toggle` variant.
+ * @remarks a11y - Drive the `-toggle` variant's pressed state with `aria-pressed`, and mark a disabled button with `aria-disabled` (or the native `disabled`).
+ * @example canvas-rce -
  * ```html
  * <div class="pfx-button-group">
  *   <button class="pfx-button">Primary</button>
  *   <button class="pfx-button -color-secondary">Secondary</button>
  * </div>
  * ```
- * @example labels=[automatica11y]
+ * @example automatica11y -
  * ```html
  * <div>
  *   <div><button class="pfx-button -color-primary -size-sm" type="button" data-a11y-trigger data-a11y-root>Save draft</button></div>
@@ -72,7 +72,7 @@
  *   </div>
  * </div>
  * ```
- * @example labels=[docs]
+ * @example docs -
  * ```html
  * <div class="pfx-button-group">
  *   <button class="pfx-button -color-danger">Delete</button>
@@ -86,7 +86,10 @@
  *   .pfx-button:one-or-more {}
  * }
  * @related close-button — The icon-only dismiss button.
- * @demo self:button
+ * @example docs -
+ * ```demo
+ * self:button
+ * ```
  */
 @scope (.pfx-button) {
   & {

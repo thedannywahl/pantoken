@@ -16,7 +16,7 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CssDocConfigFile } from "@cssdoc/config";
+import { CssDocConfigFile, loadProject } from "@cssdoc/config";
 import { emitCssApi } from "@cssdoc/typedoc";
 import { parseCssDocs, type CssDocEntry, type CssModifier } from "@cssdoc/core";
 import { JS_CALLOUT_MARKER } from "./segment-markdown.ts";
@@ -273,11 +273,12 @@ const SOURCE_URL_BASE = "https://github.com/thedannywahl/pantoken/blob/main";
 
 /** Map each record name → its authoring source file (repo-relative), by scanning for the record tag. */
 export function sourceMap(files: string[]): Map<string, string> {
-  const RECORD = /@(?:component|utility|rule|boilerplate|declaration)\s+([a-z][\w-]*)/u;
+  const RECORD = /@(?:component|utility|rule|boilerplate|declaration)\s+([a-z][\w.-]*)/gu;
   const map = new Map<string, string>();
   for (const file of files) {
-    const m = readFileSync(file, "utf8").match(RECORD);
-    if (m && !map.has(m[1])) map.set(m[1], relative(repoRoot, file));
+    for (const m of readFileSync(file, "utf8").matchAll(RECORD)) {
+      if (!map.has(m[1])) map.set(m[1], relative(repoRoot, file));
+    }
   }
   return map;
 }
@@ -382,17 +383,37 @@ export function rebuildResolver(): void {
 
 /**
  * The `**Source:**` `resolveSource` hook covering each record's authoring source: a component
- * `.ts`/`.css`, or a plugin's `scripts/generate.ts` (where its doc block is authored). Record names
- * don't collide, so one map.
+ * `.ts`/`.css`, or a plugin's `scripts/generate.ts` (where its doc block is authored).
  */
 export function makeSourceResolver(
   componentsRoot: string,
   pluginRecordDefs: PluginRecord[],
 ): (entry: CssDocEntry) => { href: string; label?: string } | undefined {
-  const pluginSources = pluginRecordDefs.map((r) =>
-    join(repoRoot, r.pkg, "scripts", "generate.ts"),
+  const core = makeResolveSource(sourceMap(componentSources(componentsRoot)));
+  const plugins = new Map<string, ReturnType<typeof makeResolveSource>>(
+    pluginRecordDefs.map((record) => {
+      const root = join(repoRoot, record.pkg);
+      const files = walkSourceFiles(join(root, "src")).filter(
+        (path) => !path.includes(`${join("src", "generated")}/`),
+      );
+      files.push(join(root, "scripts", "generate.ts"));
+      return [
+        `${record.pkg}/generated/${record.sheet}`,
+        makeResolveSource(sourceMap(files)),
+      ] as const;
+    }),
   );
-  return makeResolveSource(sourceMap([...componentSources(componentsRoot), ...pluginSources]));
+  return (entry) => {
+    const plugin = entry.source?.file && plugins.get(entry.source.file);
+    if (!plugin) return core(entry);
+    const source = plugin(entry);
+    if (source) return source;
+    // The custom-components card is a compatibility export of the core card.
+    return entry.source?.file ===
+      "plugins/pantoken/custom-components/generated/custom-components.css" && entry.name === "card"
+      ? core(entry)
+      : undefined;
+  };
 }
 
 /**
@@ -466,9 +487,23 @@ export function makeImportSnippet(
 ): (entry: CssDocEntry) => string | undefined {
   const recordSheet = indexRecordSheets(sheets, configuration, readSheet);
   const pluginImportByName = indexPluginImports(pluginRecordDefs, configuration, readPluginSheet);
+  const pluginImportsBySource = new Map(
+    pluginRecordDefs.map((record) => [`${record.pkg}/generated/${record.sheet}`, record.import]),
+  );
+  const coreSheetsBySource = new Map(
+    sheets.map((sheet) => [relative(repoRoot, cssPath(sheet)).replaceAll("\\", "/"), sheet]),
+  );
 
-  return (entry: CssDocEntry): string | undefined =>
-    generateImportSnippet(entry, pluginImportByName, recordSheet);
+  return (entry: CssDocEntry): string | undefined => {
+    const source = entry.source?.file;
+    const plugin = source && pluginImportsBySource.get(source);
+    const coreSheet = source && coreSheetsBySource.get(source);
+    if (coreSheet)
+      return generateImportSnippet(entry, new Map(), new Map([[entry.name, coreSheet]]));
+    return plugin
+      ? `@import "${plugin}";`
+      : generateImportSnippet(entry, pluginImportByName, recordSheet);
+  };
 }
 
 /**
@@ -593,18 +628,23 @@ export function nestCssSidebarMembers(
   entries: readonly CssDocEntry[],
   label: string,
 ): SidebarItem[] {
-  const entryByName = new Map(entries.map((e) => [e.name, e]));
+  const entriesByName = new Map<string, CssDocEntry[]>();
+  for (const entry of entries) {
+    const matches = entriesByName.get(entry.name) ?? [];
+    matches.push(entry);
+    entriesByName.set(entry.name, matches);
+  }
 
   /** Get the parent component name for an item, if it exists in the group. */
   // fallow-ignore-next-line complexity
   const getParent = (
     item: SidebarItem,
-    byText: Map<string, SidebarItem>,
+    byText: Map<string, SidebarItem[]>,
   ): SidebarItem | undefined => {
-    const parentName = entryByName.get(item.text)?.memberOf?.component;
-    return parentName && byText.has(parentName) && byText.get(parentName) !== byText.get(item.text)
-      ? byText.get(parentName)
-      : undefined;
+    const matches = entriesByName.get(item.text);
+    const parentName = matches?.length === 1 ? matches[0].memberOf?.component : undefined;
+    const parents = parentName ? byText.get(parentName) : undefined;
+    return parents?.length === 1 && parents[0] !== item ? parents[0] : undefined;
   };
 
   /** Compute the display label for a child item (strip parent prefix). */
@@ -612,23 +652,27 @@ export function nestCssSidebarMembers(
     childText.startsWith(`${parentName}.`) ? childText.slice(parentName.length + 1) : childText;
 
   const nestGroup = (groupItems: readonly SidebarItem[]): SidebarItem[] => {
-    const byText = new Map(groupItems.map((item) => [item.text, { ...item }]));
-    const topLevel: string[] = [];
+    const items = groupItems.map((item) => ({ ...item }));
+    const byText = new Map<string, SidebarItem[]>();
+    for (const item of items) {
+      const matches = byText.get(item.text) ?? [];
+      matches.push(item);
+      byText.set(item.text, matches);
+    }
+    const topLevel: SidebarItem[] = [];
 
-    for (const item of groupItems) {
+    for (const item of items) {
       const parent = getParent(item, byText);
       if (parent) {
-        const child = byText.get(item.text)!;
-        const parentName = entryByName.get(item.text)!.memberOf!.component!;
-        const label = getChildLabel(child.text, parentName);
-        parent.items = [...(parent.items ?? []), { ...child, text: label }];
+        const label = getChildLabel(item.text, parent.text);
+        parent.items = [...(parent.items ?? []), { ...item, text: label }];
         parent.collapsed = true;
       } else {
-        topLevel.push(item.text);
+        topLevel.push(item);
       }
     }
 
-    return topLevel.map((text) => byText.get(text)!);
+    return topLevel;
   };
 
   const nestSection = (item: SidebarItem): SidebarItem =>
@@ -660,12 +704,16 @@ export const build = (): void => {
   indexLocalVars([css, readCss("base.css"), ...pluginPaths.map((p) => readFileSync(p, "utf8"))]);
   rebuildResolver();
 
-  // Load the repo's shared cssdoc.json (root) — the single declarative config that also drives the lint
-  // plugins and the per-record test guard. `configFile` feeds `emitCssApi` (parse config + `render`
-  // order/heading); `configuration` is its parse view, reused locally for `parseCssDocs`.
+  // The docs project extends the shared config and selects generated sheets as distinct sources.
   const componentsRoot = join(generatedCssDir, "..");
-  const configFile = CssDocConfigFile.loadForFolder(repoRoot);
+  const configFile = CssDocConfigFile.loadFile(join(repoRoot, "cssdoc.docs.jsonc"));
   const configuration = configFile.toConfiguration();
+  const project = loadProject(configFile);
+  const discoveredSources = new Set(project.workspace.sources.map((source) => source.sourceKey));
+  for (const path of [...cssPaths, ...pluginPaths]) {
+    const sourceKey = relative(repoRoot, path).replaceAll("\\", "/");
+    if (!discoveredSources.has(sourceKey)) throw new Error(`Missing CSS API source: ${sourceKey}`);
+  }
 
   const resolveSource = makeSourceResolver(componentsRoot, PLUGIN_RECORDS);
   const importSnippet = makeImportSnippet(sheets, PLUGIN_RECORDS, pluginSheet, configuration);
@@ -674,7 +722,7 @@ export const build = (): void => {
   const cssSectionLabel = "CSS";
   const { entries, pages, sidebarMerged } = emitCssApi({
     outputDirectory: join(docsRoot, "api"),
-    css: [...cssPaths, ...pluginPaths],
+    project,
     outSubdir,
     label: cssSectionLabel,
     baseHref: "/api/css/",
@@ -699,8 +747,25 @@ export const build = (): void => {
   }
 
   writeCssIndexBlurb(outSubdir);
-  annotateJsRequirement(entries, pages);
-  annotateAccessibility(entries, pages, loadAccessibilitySnapshot(accessibilitySnapshot));
+  const coreNames = new Set(
+    entries
+      .filter((entry) => entry.source?.file?.startsWith("formats/components/generated/"))
+      .map((entry) => entry.name),
+  );
+  const evidencePages = entries.flatMap((entry, index) =>
+    entry.source?.file?.startsWith("formats/components/generated/") || !coreNames.has(entry.name)
+      ? [{ entry, page: pages[index] }]
+      : [],
+  );
+  annotateJsRequirement(
+    evidencePages.map(({ entry }) => entry),
+    evidencePages.map(({ page }) => page),
+  );
+  annotateAccessibility(
+    evidencePages.map(({ entry }) => entry),
+    evidencePages.map(({ page }) => page),
+    loadAccessibilitySnapshot(accessibilitySnapshot),
+  );
 
   // `@cssdoc/markdown` keeps `@example` as a plain code fence (generic — it can't assume the host loads
   // the component CSS). Our docs do, so `demoMarkdownIt` seams a live preview onto each fence at compile

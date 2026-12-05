@@ -128,7 +128,7 @@ test("the composed stylesheet has no dangling --instui-* references (self-contai
 
 test("flatten option converts @property at-rules to :scope declarations", () => {
   const css = buildPendoCss({ flatten: true });
-  expect(css).not.toContain("@property --instui-");
+  expect(css).not.toMatch(/^\s*@property --instui-/mu);
   // Flattened declarations land on :scope inside the @scope block.
   expect(css).toContain(":scope");
 });

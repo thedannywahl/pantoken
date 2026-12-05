@@ -27,7 +27,8 @@ const writes = (): Array<{ dir: string; file: string; css: string }> =>
 
 test("writes raw cssdoc layouts for docs and model generation", () => {
   const raw = writes().find((write) => write.dir === "generated" && write.file === "layouts.css");
-  expect(raw?.css).toContain("@layout wrapper");
+  expect(raw?.css).toContain("@component wrapper");
+  expect(raw?.css.match(/@group Layouts/gu)).toHaveLength(7);
   expect(raw?.css).toContain("@component side-nav-bar");
   expect(raw?.css).toContain(":optional");
 });
@@ -48,4 +49,9 @@ test("writes per-layout runtime-safe css", () => {
     (write) => write.dir === "runtime" && write.file === "rubric-note.css",
   );
   expect(rubricNote?.css).not.toContain(":one-or-more");
+
+  const callout = writes().find((write) => write.dir === "runtime" && write.file === "callout.css");
+  expect(callout?.css).not.toContain("/**");
+  expect(callout?.css).toContain('div[class~="instui-callout"] {');
+  expect(callout?.css).toContain("display: flex;");
 });
