@@ -37,3 +37,14 @@ test("strips block comments from runtime css", () => {
     "\n.wrapper { display: flex; }",
   );
 });
+
+test("preserves rules following beta component comments with inline metadata", () => {
+  const css = "/** @component callout - Note. {@link alert} */\n.callout { display: flex; }";
+  expect(runtimeCss(css)).toBe("\n.callout { display: flex; }");
+});
+
+test("strips documented placeholders containing quoted braces without removing following rules", () => {
+  const css =
+    '/** @component shell - Example. */\n.shell { @component child { content: "}"; } display: flex; }';
+  expect(runtimeCss(css)).toBe("\n.shell {  display: flex; }");
+});

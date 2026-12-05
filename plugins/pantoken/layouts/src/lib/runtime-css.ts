@@ -51,7 +51,8 @@ function stripCssdocPlaceholderAtRules(css: string): string {
 
 /** Remove CSSDoc-only syntax from layout CSS before it ships to browsers or CSS minifiers. */
 export function runtimeCss(css: string): string {
-  return stripCssdocPlaceholderAtRules(css)
-    .replace(/\/\*[\s\S]*?\*\//gu, "")
-    .replace(CARDINALITY_PSEUDO, "");
+  return stripCssdocPlaceholderAtRules(css.replace(/\/\*[\s\S]*?\*\//gu, "")).replace(
+    CARDINALITY_PSEUDO,
+    "",
+  );
 }
