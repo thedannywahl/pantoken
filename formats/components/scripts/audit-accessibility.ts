@@ -7,6 +7,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { CssDocConfigFile } from "@cssdoc/config";
 import { parseCssDocs, type CssDocEntry } from "@cssdoc/core";
 import { resolveExampleTargets, stripExampleMetadata } from "@pantoken/utils/example-targets";
 import { Window } from "happy-dom";
@@ -21,6 +22,7 @@ import {
 
 const packageRoot = resolve(import.meta.dirname, "..");
 const repositoryRoot = resolve(packageRoot, "../..");
+const configuration = CssDocConfigFile.loadForFolder(repositoryRoot).toConfiguration();
 const cli = join(
   dirname(fileURLToPath(import.meta.resolve("automatica11y/package.json"))),
   "bin/automatica11y.js",
@@ -567,7 +569,9 @@ export async function runNpmAudits(
   workspace?: WorkspacePackages,
 ): Promise<void> {
   const definitions = [...COMPONENTS, focus];
-  const entries = definitions.flatMap((definition) => parseCssDocs(definition.rules("instui-")));
+  const entries = definitions.flatMap((definition) =>
+    parseCssDocs(definition.rules("instui-"), { configuration }),
+  );
   const examples = collectExamples(
     entries,
     Object.values(ARCHETYPES).filter((name) => isSelected(record, name)),
@@ -672,7 +676,9 @@ export async function runPageAudits(
   for (const name of [record ?? []].flat())
     if (!definitions.some((entry) => entry.name === name))
       throw new Error(`Unknown record: ${name}`);
-  const entries = definitions.flatMap((definition) => parseCssDocs(definition.rules("instui-")));
+  const entries = definitions.flatMap((definition) =>
+    parseCssDocs(definition.rules("instui-"), { configuration }),
+  );
   const examples = collectExamples(
     entries,
     definitions.filter((entry) => isSelected(record, entry.name)).map((entry) => entry.name),

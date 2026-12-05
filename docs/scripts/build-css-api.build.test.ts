@@ -73,7 +73,7 @@ test("build wires the sheets into emitCssApi and writes the index blurb", async 
   expect(opts.groups).toEqual([
     "Components",
     "Utilities",
-    "Rules",
+    "Boilerplates",
     "Declarations",
     "Layouts",
     "Plugins",

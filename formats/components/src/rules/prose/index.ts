@@ -14,7 +14,8 @@ import { headingLevelRules } from "../../lib/headings.ts";
 
 const PROSE_DOC = css`
   /**
- * @component prose
+ * @boilerplate prose
+ * @group Boilerplates
  * @selector :where(body)
  * @summary Typographic defaults for raw HTML — headings, paragraphs, lists, links, and code — applied automatically wherever it's imported (default \`:where(body)\`); pass \`options.scope\` to target a different content root instead (e.g. \`.vp-doc\`).
  * @a11y The defaults keep headings in a logical order and links underlined with an interactive colour, so they don't rely on colour alone. Don't skip heading levels for visual size, and don't remove the link underline without another cue.

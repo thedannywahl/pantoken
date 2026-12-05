@@ -108,6 +108,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   { id: "componentsHeading", kind: "heading", term: "Components" },
   { id: "utilitiesHeading", kind: "heading", term: "Utilities" },
   { id: "rulesHeading", kind: "heading", term: "Rules" },
+  { id: "boilerplatesHeading", kind: "heading", term: "Boilerplates" },
   { id: "declarationsHeading", kind: "heading", term: "Declarations" },
 
   // Badge/doc-tag terms (`pantoken-doc-tag">Term<`) — the stability-tier pill.
@@ -137,5 +138,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   { id: "componentsLine", kind: "line", term: "Components" },
   { id: "utilitiesLine", kind: "line", term: "Utilities" },
   { id: "rulesLine", kind: "line", term: "Rules" },
+  { id: "boilerplatesLine", kind: "line", term: "Boilerplates" },
   { id: "declarationsLine", kind: "line", term: "Declarations" },
 ];

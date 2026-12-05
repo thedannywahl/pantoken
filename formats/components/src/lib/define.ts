@@ -93,7 +93,7 @@ function make(kind: CssRecordKind, input: DefineInput): Definition {
 export const defineComponent = (input: DefineInput): Definition => make("component", input);
 /** Build a utility record from its name and CSS builder. */
 export const defineUtility = (input: DefineInput): Definition => make("utility", input);
-/** Build a rule record from its name and CSS builder. */
+/** Build a boilerplate rule record; cssdoc's custom `@boilerplate` tag retains the component kind. */
 export const defineRule = (input: DefineInput): Definition => make("component", input);
 /** Build a declaration record from its name and CSS builder. */
 export const defineDeclaration = (input: DefineInput): Definition => make("declaration", input);

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-11-21 19:47+0000\n"
+"PO-Revision-Date: 2026-11-22 14:38+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -6973,12 +6973,6 @@ msgstr ""
 #: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "The opt-in global reset: `box-sizing`, the page surface, base text colour and font, `color-scheme`, and link defaults."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "A large empty-state or call-to-action block: a hero icon or image, a heading, and a message."
 msgstr ""
 
@@ -7246,12 +7240,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A circular progress ring driven by `--value` and `--value-max` custom properties."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Typographic defaults for raw HTML — headings, paragraphs, lists, links, and code — applied automatically wherever it's imported (default `:where(body)`); pass `options.scope` to target a different content root instead (e.g. `.vp-doc`)."
 msgstr ""
 
 #: css/index.md
@@ -7535,6 +7523,18 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A layout-debugging outline: compound `.-with-visual-debug` onto any element to outline the box and its immediate children, so a layout's structure is visible at a glance."
+msgstr ""
+
+#: css/index.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The opt-in global reset: `box-sizing`, the page surface, base text colour and font, `color-scheme`, and link defaults."
+msgstr ""
+
+#: css/index.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Typographic defaults for raw HTML — headings, paragraphs, lists, links, and code — applied automatically wherever it's imported (default `:where(body)`); pass `options.scope` to target a different content root instead (e.g. `.vp-doc`)."
 msgstr ""
 
 #: css/index.md

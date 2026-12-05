@@ -16,6 +16,10 @@ Compatibility Markdown is formatted through `vite-plus/fmt` before it is written
 `sync:compatibility` or rendering translated compatibility pages doesn't need a later table-format
 repair commit.
 
+CSS API metadata with a known glossary group translates the `Group` label and group name through
+the glossary, separately from its source link. Adding `Boilerplates` therefore retains the existing
+`**Source:** …` translation keys instead of invalidating reviewed source-link translations.
+
 Generated package compatibility paragraphs opt in with `<!-- pantoken-generated-values -->`.
 Their code spans and link destinations become stable `{{ptk_code_N}}` placeholders during
 extraction and lookup. Generated JS callouts use the same contract; authored descriptions,

@@ -273,7 +273,7 @@ const SOURCE_URL_BASE = "https://github.com/thedannywahl/pantoken/blob/main";
 
 /** Map each record name → its authoring source file (repo-relative), by scanning for the record tag. */
 export function sourceMap(files: string[]): Map<string, string> {
-  const RECORD = /@(?:component|utility|rule|declaration)\s+([a-z][\w-]*)/u;
+  const RECORD = /@(?:component|utility|rule|boilerplate|declaration)\s+([a-z][\w-]*)/u;
   const map = new Map<string, string>();
   for (const file of files) {
     const m = readFileSync(file, "utf8").match(RECORD);
@@ -438,7 +438,7 @@ function generateImportSnippet(
   recordSheet: Map<string, string>,
 ): string | undefined {
   const sheet = recordSheet.get(entry.name);
-  if (sheet && entry.kind === "component") {
+  if (sheet && entry.kind === "component" && entry.group !== "Boilerplates") {
     return [
       `@import "@pantoken/components/${sheet}";`,
       `@import "@pantoken/components/${entry.name}.css";`,
@@ -453,7 +453,8 @@ function generateImportSnippet(
 
 /**
  * The `## Usage` import-snippet hook: a record's plugin `@import`, else the record's sheet import
- * `@pantoken/components/<sheet>` (plus the per-component `<name>.css` subpath for components).
+ * `@pantoken/components/<sheet>` (plus the per-component `<name>.css` subpath for components,
+ * excluding boilerplates).
  */
 export function makeImportSnippet(
   sheets: string[],
@@ -646,7 +647,7 @@ export function nestCssSidebarMembers(
 /** Generate the CSS API reference: index sheet-local vars, then emit every record via `emitCssApi`. */
 export const build = (): void => {
   // The component sheet is the primary source; base/utilities/prose carry the non-component records
-  // (@component/@utility/@declaration). All four feed the emitter so every record is picked up in one pass.
+  // (@boilerplate/@utility/@declaration). All four feed the emitter so every record is picked up in one pass.
   const sheets = ["components.css", "utilities.css", "prose.css", "base.css"];
   const cssPaths = sheets.map(cssPath);
   const css = sheets.map(readCss).join("\n");
@@ -677,8 +678,8 @@ export const build = (): void => {
     outSubdir,
     label: cssSectionLabel,
     baseHref: "/api/css/",
-    // The four record kinds first, then the plugins' `@group Plugins` subsection last.
-    groups: ["Components", "Utilities", "Rules", "Declarations", "Layouts", "Plugins"],
+    // Core groups first, then the plugins' `@group Plugins` subsection last.
+    groups: ["Components", "Utilities", "Boilerplates", "Declarations", "Layouts", "Plugins"],
     configFile,
     classNames,
     resolveToken,

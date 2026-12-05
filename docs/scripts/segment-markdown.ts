@@ -34,6 +34,7 @@ import {
   restoreGeneratedMarkdown,
   scopeGeneratedMarkdown,
 } from "../../tools/translation-adapters/src/generated-values.ts";
+import { GLOSSARY_TERMS } from "./glossary.ts";
 
 /** How a translatable segment is handled: cheap `glossary` substitution or real `prose` translation. */
 export type TranslationKind = "glossary" | "prose";
@@ -53,6 +54,7 @@ export type Segment =
   /** The generated accessibility-audit table: visible text translates, markup and `<code>` stay. */
   | { kind: "audit"; body: DemoSegment[] }
   | { kind: "glossary"; text: string }
+  | { kind: "groupMetadata"; group: string; source: string }
   | { kind: "prose"; text: string; generatedValues?: boolean; scope?: string }
   | {
       kind: "table";
@@ -210,6 +212,17 @@ const classifyBlock = (lines: string[]): Segment => {
   const callout = classifyJsCallout(lines);
   if (callout) return callout;
 
+  const groupMetadata =
+    lines.length === 1
+      ? /^\*\*Group:\*\* (.+) · (\*\*Source:\*\* \[[^\]]+\]\([^)]+\))$/u.exec(text)
+      : null;
+  if (
+    groupMetadata &&
+    GLOSSARY_TERMS.some(({ kind, term }) => kind === "line" && term === groupMetadata[1])
+  ) {
+    return { kind: "groupMetadata", group: groupMetadata[1], source: groupMetadata[2] };
+  }
+
   if (text.includes('class="pantoken-a11y-table"'))
     return { kind: "audit", body: segmentDemoHtml(text) };
 
@@ -355,6 +368,14 @@ const collectTableUnits = (segment: Extract<Segment, { kind: "table" }>): Transl
 export function collectUnits(segments: readonly Segment[]): TranslatableUnit[] {
   const units: TranslatableUnit[] = [];
   for (const segment of segments) {
+    if (segment.kind === "groupMetadata") {
+      units.push(
+        { text: "Group", kind: "glossary" },
+        { text: segment.group, kind: "glossary" },
+        { text: segment.source, kind: "prose" },
+      );
+      continue;
+    }
     if (segment.kind === "glossary" || segment.kind === "prose") {
       units.push({
         text:
@@ -428,6 +449,8 @@ const renderSegment = (segment: Segment, resolve: Resolve): string => {
       return reassembleDemoHtml(segment.body, (text) => resolve(text, "prose"));
     case "glossary":
       return resolve(segment.text, segment.kind);
+    case "groupMetadata":
+      return `**${resolve("Group", "glossary")}:** ${resolve(segment.group, "glossary")} · ${resolve(segment.source, "prose")}`;
     case "prose":
       return segment.generatedValues
         ? `${GENERATED_VALUES_MARKER}\n${resolveGenerated(segment.text, resolve, segment.scope)}`

@@ -8,6 +8,36 @@ import {
   segmentMarkdown,
 } from "./segment-markdown.ts";
 
+test("known group metadata uses glossary labels without changing the source-link translation key", () => {
+  const source = "**Source:** [base.css](https://example.com/base.css)";
+  const input = `**Group:** Boilerplates · ${source}`;
+  const segments = segmentMarkdown(input);
+  expect(collectUnits(segments)).toEqual([
+    { text: "Group", kind: "glossary" },
+    { text: "Boilerplates", kind: "glossary" },
+    { text: source, kind: "prose" },
+  ]);
+  expect(reassemble(segments, (text) => text)).toBe(input);
+  expect(
+    reassemble(segments, (text, kind) => {
+      if (kind === "prose") {
+        expect(text).toBe(source);
+        return "**Forrás:** [base.css](https://example.com/base.css)";
+      }
+      return text === "Group" ? "Csoport" : "Alapstílusok";
+    }),
+  ).toBe("**Csoport:** Alapstílusok · **Forrás:** [base.css](https://example.com/base.css)");
+});
+
+test("unknown group metadata and accompanying prose remain prose translation units", () => {
+  const input =
+    "**Group:** Bespoke patterns · **Source:** [base.css](https://example.com/base.css)";
+  expect(collectUnits(segmentMarkdown(input))).toEqual([{ text: input, kind: "prose" }]);
+  const withProse =
+    "**Group:** Boilerplates · **Source:** [base.css](https://example.com/base.css)\nAn authored explanation.";
+  expect(collectUnits(segmentMarkdown(withProse))).toEqual([{ text: withProse, kind: "prose" }]);
+});
+
 /** A cssdoc component page (mirrors `docs/api/css/button.md`, incl. an escaped `\|` token value). */
 const CSSDOC_PAGE = [
   "# CSS: button",
@@ -89,15 +119,7 @@ test("preserves standalone generated metadata without creating a prose unit", ()
 
 /** Find the single segment whose text contains `needle`. */
 const find = (segments: Segment[], needle: string): Segment => {
-  const match = segments.filter(
-    (s) =>
-      s.kind !== "table" &&
-      s.kind !== "callout" &&
-      s.kind !== "prompt" &&
-      s.kind !== "html" &&
-      s.kind !== "audit" &&
-      s.text.includes(needle),
-  );
+  const match = segments.filter((s) => "text" in s && s.text.includes(needle));
   expect(match.length, `exactly one segment contains ${JSON.stringify(needle)}`).toBe(1);
   return match[0];
 };

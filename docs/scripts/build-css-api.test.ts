@@ -6,6 +6,8 @@ import { CssDocConfigFile } from "@cssdoc/config";
 import type { CssDocEntry, CssModifier } from "@cssdoc/core";
 import { emitCssApi } from "@cssdoc/typedoc";
 import type { Token } from "@pantoken/tokens";
+import { base } from "../../formats/components/src/rules/base/index.ts";
+import { prose } from "../../formats/components/src/rules/prose/index.ts";
 import { collectUnits, segmentMarkdown } from "./segment-markdown.ts";
 import {
   annotateJsRequirement,
@@ -307,6 +309,70 @@ describe("sourceMap", () => {
     expect(map.get("view")?.endsWith("b.css")).toBe(true);
     expect(map.has("no-record")).toBe(false);
   });
+});
+
+test("authored boilerplates emit separately from components with source links and one sheet import", () => {
+  const dir = mkdtempSync(join(tmp, "boilerplates-"));
+  const sheets: Record<string, string> = {
+    "base.css": base.rules("instui-"),
+    "prose.css": prose.rules("instui-"),
+    "components.css": "/**\n * @component button\n */\n.instui-button {}\n",
+  };
+  const sheetNames = Object.keys(sheets);
+  const paths = sheetNames.map((sheet) => {
+    const path = join(dir, sheet);
+    writeFileSync(path, sheets[sheet]);
+    return path;
+  });
+  writeFileSync(join(dir, "typedoc-sidebar.json"), "[]");
+  const sources = sourceMap([
+    join(repoRoot, "formats/components/src/rules/base/base.css"),
+    join(repoRoot, "formats/components/src/rules/prose/index.ts"),
+  ]);
+  const result = emitCssApi({
+    css: paths,
+    outputDirectory: dir,
+    configFile: CssDocConfigFile.loadForFolder(repoRoot),
+    groups: ["Components", "Boilerplates"],
+    resolveSource: makeResolveSource(sources),
+    importSnippet: makeImportSnippet(
+      sheetNames,
+      [],
+      (record) => record.sheet,
+      configuration,
+      (sheet) => readFileSync(join(dir, sheet), "utf8"),
+    ),
+  });
+
+  const sidebar = JSON.parse(readFileSync(join(dir, "typedoc-sidebar.json"), "utf8"));
+  expect(sidebar[0].items.map((group: { text: string }) => group.text)).toEqual([
+    "Overview",
+    "Components",
+    "Boilerplates",
+  ]);
+  expect(sidebar[0].items[1].items.map((entry: { text: string }) => entry.text)).toEqual([
+    "button",
+  ]);
+  expect(sidebar[0].items[2].items.map((entry: { text: string }) => entry.text)).toEqual([
+    "base",
+    "prose",
+  ]);
+  expect(readFileSync(join(dir, "css/index.md"), "utf8")).toContain("## Boilerplates");
+  for (const name of ["base", "prose"]) {
+    const index = result.entries.findIndex((entry) => entry.name === name);
+    expect(index).toBeGreaterThanOrEqual(0);
+    expect(result.entries[index]).toMatchObject({ kind: "component", group: "Boilerplates" });
+    expect(result.entries[index].accessibility?.trim()).toBeTruthy();
+    const page = readFileSync(result.pages[index], "utf8");
+    expect(page.match(/@import /gu)).toHaveLength(1);
+    expect(page).toContain(`@import "@pantoken/components/${name}.css";`);
+    expect(page).toContain(`formats/components/src/rules/${name}/`);
+    const units = collectUnits(segmentMarkdown(page));
+    expect(units).toContainEqual({ kind: "glossary", text: "Boilerplates" });
+    expect(units.some((unit) => unit.kind === "prose" && unit.text.includes("Boilerplates"))).toBe(
+      false,
+    );
+  }
 });
 
 describe("componentSources", () => {

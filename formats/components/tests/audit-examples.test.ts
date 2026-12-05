@@ -1,4 +1,5 @@
 import { expect, test } from "vite-plus/test";
+import { CssDocConfigFile } from "@cssdoc/config";
 import { parseCssDocs } from "@cssdoc/core";
 import { resolveExampleTargets } from "@pantoken/utils/example-targets";
 import { Window } from "happy-dom";
@@ -8,9 +9,10 @@ import { CORE_AUDIT_EXTRAS, PLUGIN_AUDIT_RECORDS } from "../scripts/audit-plugin
 import { ARCHETYPES, exampleHtml } from "../scripts/audit-accessibility.ts";
 
 const records = [...COMPONENTS, focus, ...CORE_AUDIT_EXTRAS];
+const configuration = CssDocConfigFile.loadForFolder(import.meta.dirname).toConfiguration();
 
 test.each(PLUGIN_AUDIT_RECORDS)("documents and audits the plugin component $name", (record) => {
-  const entry = parseCssDocs(record.rules("instui-")).find(
+  const entry = parseCssDocs(record.rules("instui-"), { configuration }).find(
     (candidate) => candidate.name === record.name,
   );
   expect(entry?.accessibility?.trim(), record.name).toBeTruthy();
@@ -18,7 +20,7 @@ test.each(PLUGIN_AUDIT_RECORDS)("documents and audits the plugin component $name
 });
 
 test.each(records)("documents accessibility guidance for $name", (record) => {
-  const entry = parseCssDocs(record.rules("instui-")).find(
+  const entry = parseCssDocs(record.rules("instui-"), { configuration }).find(
     (candidate) => candidate.name === record.name,
   );
   expect(entry?.accessibility?.trim(), record.name).toBeTruthy();
@@ -27,7 +29,7 @@ test.each(records)("documents accessibility guidance for $name", (record) => {
 test.each([...records, ...PLUGIN_AUDIT_RECORDS])(
   "authors an explicit audit example for $name",
   (record) => {
-    const entries = parseCssDocs(record.rules("instui-"));
+    const entries = parseCssDocs(record.rules("instui-"), { configuration });
     const entry = entries.find((candidate) => candidate.name === record.name);
     expect(entry, record.name).toBeDefined();
     const examples = entry!.examples;
@@ -112,7 +114,9 @@ test.each([...records, ...PLUGIN_AUDIT_RECORDS])(
 test.each([...records, ...PLUGIN_AUDIT_RECORDS])(
   "covers canonical color, size, and state modifiers for $name",
   (record) => {
-    const entry = parseCssDocs(record.rules("instui-")).find((item) => item.name === record.name)!;
+    const entry = parseCssDocs(record.rules("instui-"), { configuration }).find(
+      (item) => item.name === record.name,
+    )!;
     const markup = resolveExampleTargets(entry)
       .automatica11y.map((index) => exampleHtml(entry.examples[index]!))
       .join("\n");
@@ -144,7 +148,9 @@ test.each([...records, ...PLUGIN_AUDIT_RECORDS])(
 test.each(COMPONENTS.filter((record) => record.kind === "component" && !record.name.includes(".")))(
   "keeps documentation and Canvas examples available for $name",
   (record) => {
-    const entry = parseCssDocs(record.rules("instui-")).find((item) => item.name === record.name)!;
+    const entry = parseCssDocs(record.rules("instui-"), { configuration }).find(
+      (item) => item.name === record.name,
+    )!;
     const targets = resolveExampleTargets(entry);
     expect(targets.docs.length, record.name).toBeGreaterThan(0);
     expect(

@@ -60,6 +60,12 @@ native range semantics, and live preference changes, including RTL.
   (`withSizeAliases`/`withAliases`), `css.ts` (the identity `css` tag), `headings.ts`,
   `field-controls.ts`.
 
+Base and prose are boilerplates, not UI components. Open their cssdoc records with
+`@boilerplate <name>` and `@group Boilerplates`. The repository's `cssdoc.jsonc` registers the custom
+record tag using cssdoc's `component` kind; the group separates them in the CSS API index and sidebar.
+Keep their existing exports, `RULES` registry, and accessibility examples. Build scripts and tests
+that parse these records must use the shared configuration from `CssDocConfigFile.loadForFolder()`.
+
 ## Sub-components (`@memberOf`)
 
 When a component maps to a real, separately-named instui sub-component export (`Tabs.Panel`,
