@@ -15,7 +15,7 @@ const repoRoot = resolve(root, "../..");
 const templatesRoot = join(root, "templates");
 // Read the shared cssdoc template from scaffold-base (JSONC with comments)
 const scaffoldBaseTemplates = resolve(root, "../scaffold-base/templates");
-const cssdocJsonc = readFileSync(join(scaffoldBaseTemplates, "cssdoc.jsonc"), "utf8");
+const cssdocJsonc = readFileSync(join(scaffoldBaseTemplates, "cssdoc.jsonc.tmpl"), "utf8");
 // Parse JSONC: strip line comments outside of string literals (block comments are not used in
 // this repo's templates). Matching whole strings first keeps a `//` inside a string untouched.
 const stripJsoncComments = (input: string): string =>

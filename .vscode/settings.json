@@ -32,6 +32,8 @@
   "files.associations": {
     "*.ts.tmpl": "typescript",
     "*.tsx.tmpl": "typescriptreact",
+    "*.json.tmpl": "json",
+    "*.jsonc.tmpl": "jsonc",
     "*.vue.tmpl": "vue",
     "*.svelte.tmpl": "svelte"
   },

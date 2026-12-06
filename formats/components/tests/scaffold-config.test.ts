@@ -1,4 +1,12 @@
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { CssDocConfigFile, loadProject } from "@cssdoc/config";
@@ -8,9 +16,10 @@ import { expect, test } from "vite-plus/test";
 test("scaffold cssdoc configs load the published Pantoken files", () => {
   const root = resolve(import.meta.dirname, "../../..");
   for (const template of [
-    "packages/scaffold/templates/cssdoc.json",
-    "packages/scaffold-base/templates/cssdoc.jsonc",
+    "packages/scaffold/templates/cssdoc.json.tmpl",
+    "packages/scaffold-base/templates/cssdoc.jsonc.tmpl",
   ]) {
+    expect(existsSync(join(root, template.slice(0, -".tmpl".length)))).toBe(false);
     const dir = mkdtempSync(join(tmpdir(), "pantoken-cssdoc-scaffold-"));
     try {
       const dist = join(dir, "node_modules/@pantoken/pantoken/dist");
