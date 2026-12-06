@@ -19,6 +19,9 @@ test("html is accepted as an alias for components", async () => {
   const written = await scaffoldProject("html", target);
   expect(written.length).toBeGreaterThan(0);
   expect(existsSync(join(target, "package.json"))).toBe(true);
+  expect(readFileSync(join(target, "cssdoc.json"), "utf8")).toContain(
+    "./node_modules/@pantoken/pantoken/dist/cssdoc-base.json",
+  );
 });
 
 test("canvas-theme-editor is a known, template-only platform (no preset)", async () => {
@@ -32,6 +35,9 @@ test("canvas-theme-editor is a known, template-only platform (no preset)", async
   expect(existsSync(join(target, "theme.js"))).toBe(true);
   expect(existsSync(join(target, "index.html"))).toBe(true);
   expect(existsSync(join(target, "src/main.ts"))).toBe(true);
+  expect(readFileSync(join(target, "cssdoc.json"), "utf8")).toContain(
+    "./node_modules/@pantoken/pantoken/dist/cssdoc-base.json",
+  );
   const manifest = JSON.parse(readFileSync(join(target, "package.json"), "utf8")) as {
     devDependencies: Record<string, string>;
   };
