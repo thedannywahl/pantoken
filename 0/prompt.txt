@@ -1,0 +1,33 @@
+[[PLAN]] I have configured the newly available trusted publishers for both vscode marketplace and the open-vsx market, we need to update the release workflows for the plugins.
+- https://code.visualstudio.com/api/working-with-extensions/publishing-extension#secure-automated-publishing-to-visual-studio-marketplace
+- https://github.com/eclipse-openvsx/openvsx/wiki/Trusted-Publishing
+
+---
+
+[[PLAN]] I have configured the newly available trusted publishers for both vscode marketplace and the open-vsx market, we need to update the release workflows for the plugins.
+- https://code.visualstudio.com/api/working-with-extensions/publishing-extension#secure-automated-publishing-to-visual-studio-marketplace
+- https://github.com/eclipse-openvsx/openvsx/wiki/Trusted-Publishing
+
+---
+
+[[PLAN]] the plan should include stripping the previous custom scripts etc that may exist in the workspace related to publishing. we need to keep the github release attachments. work should be done in incremental conventional commits on the current branch.
+
+---
+
+[[PLAN]] the plan should include stripping the previous custom scripts etc that may exist in the workspace related to publishing. we need to keep the github release attachments. work should be done in incremental conventional commits on the current branch.
+
+---
+
+are there any fallow configs or lint/fmt that need to be updated?
+
+---
+
+are there any fallow configs or lint/fmt that need to be updated?
+
+---
+
+fix that.
+
+---
+
+fix that.
