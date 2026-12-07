@@ -19,15 +19,15 @@ packages:
 catalogMode: prefer
 
 catalog:
-  "@a2ui/web_core": ^0.15.0
+  "@a2ui/web_core": ^0.17.0
   lit: ^3.3.3
   acorn: ^8.19.0
   yaml: ^2.9.1
   "@types/node": ^26.6.6
-  typescript: 7.1.0-dev.20261119.1
+  typescript: 7.1.0-dev.20261202.1
   arkregex: ^0.0.15
-  vite: npm:@voidzero-dev/vite-plus-core@8.3.8000
-  vite-plus: 1.7.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vite-plus: 1.8.0
   # Upstream Instructure sources. The design-tokens repo is GitHub-only and versioned independently of
   # the 11.7.x line, so it's pinned to a release tag (its package.json version is unreliable — stuck at
   # 1.0.0 across tags — so the tag + resolved commit are the provenance the upgrade pipeline records).
@@ -49,7 +49,7 @@ catalog:
   # Brand icons (plugin)
   simple-icons: ^16.38.0
   # Lucide Lab icons (plugin)
-  "@lucide/lab": ^0.14.0
+  "@lucide/lab": ^0.22.0
   # React markdown integration
   react: ^19.3.1
   react-dom: ^19.3.1
@@ -90,7 +90,7 @@ catalog:
   "@commitlint/cli": ^21.2.4
   "@commitlint/config-conventional": ^21.2.4
   "@changesets/cli": ^3.0.3
-  "@vitest/coverage-v8": 5.1.0
+  "@vitest/coverage-v8": 5.1.2
   markdownlint-cli2: ^0.24.1
   "@manypkg/cli": ^0.25.1
   fallow: ^3.43.2
@@ -109,7 +109,7 @@ catalog:
   vue: ^3.5.45
   "@vue/server-renderer": ^3.5.45
   vitepress: 2.0.0-alpha.21
-  oxc-minify: ^0.159.0
+  oxc-minify: ^0.161.0
   typedoc: ^0.28.20
   typedoc-plugin-markdown: ^4.14.1
   typedoc-vitepress-theme: ^1.1.4
@@ -121,10 +121,10 @@ catalog:
   "@bomb.sh/tab": ^0.0.23
   # @cssdoc/* toolchain — @cssdoc/markdown arrives transitively
   # via @cssdoc/typedoc; the entries below are pantoken's direct dependencies.
-  "@cssdoc/cli": ^0.16.2
-  "@cssdoc/core": ^0.16.2
-  "@cssdoc/config": ^0.16.2
-  "@cssdoc/typedoc": ^0.16.2
+  "@cssdoc/cli": ^0.20.0
+  "@cssdoc/core": ^0.20.0
+  "@cssdoc/config": ^0.20.0
+  "@cssdoc/typedoc": ^0.20.0
   # Transitive deps that pantoken also uses directly (the stylelint config); the rest were mirrored
   # only for the linked cssdoc source and are now unused, kept harmless under `catalogMode: prefer`.
   ajv: ^8.20.0
@@ -141,10 +141,10 @@ catalog:
   changelogen: ^0.6.2
   "@vscode/vsce": ^4.1.1
   ovsx: ^1.4.0
-  vscode-languageclient: ^11.0.0
+  vscode-languageclient: ^12.0.0
   vscode-languageserver: ^11.0.0
   vscode-languageserver-textdocument: ^1.0.16
-  bingo-stratum: ^0.11.1
+  bingo-stratum: ^0.12.0
   zod: ^4.6.7
   # @pantoken/tinymce + canvas-theme-editor scaffold — tracks the current tinymce major, not
   # instructure/canvas-lms's own (older) production RCE version. v8's stricter DOMPurify
@@ -163,7 +163,7 @@ catalog:
   "@codemirror/state": ^6.7.6
   "@codemirror/view": ^6.43.15
   "@lezer/highlight": ^1.2.5
-  vitest: 5.1.0
+  vitest: 5.1.2
   # Continuous performance testing through Vitest's native benchmark provider.
   "@codspeed/vitest-plugin": ^6.1.1
   tinybench: ^6.2.4
@@ -175,14 +175,14 @@ catalog:
   sass: ^1.108.2
 catalogs:
   a2ui-conformance:
-    "@a2ui/angular": 0.14.0
-    "@a2ui/react": 0.15.0
-    "@a2ui/web_core": 0.15.0
-    "@angular/common": 22.2.6
-    "@angular/compiler": 22.2.6
-    "@angular/core": 22.2.6
-    "@angular/platform-browser": 22.2.6
-    "@playwright/test": 1.65.1
+    "@a2ui/angular": 0.17.0
+    "@a2ui/react": 0.17.0
+    "@a2ui/web_core": 0.17.0
+    "@angular/common": 22.3.2
+    "@angular/compiler": 22.3.2
+    "@angular/core": 22.3.2
+    "@angular/platform-browser": 22.3.2
+    "@playwright/test": 1.65.2
     rxjs: 7.8.2
     zod: 4.6.7
 overrides:
