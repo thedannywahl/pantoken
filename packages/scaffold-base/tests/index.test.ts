@@ -5,7 +5,7 @@ test("blockCssdoc produces the shared cssdoc.json file", () => {
   const production = blockCssdoc.produce({ options: { name: "test-app", preset: "test" } });
 
   expect(production.files?.["cssdoc.json"]).toContain(
-    '"$schema": "https://cssdoc.dev/schemas/1.0.0-beta.2/cssdoc.schema.json"',
+    '"$schema": "https://cssdoc.dev/schemas/1.0.0-rc.2/cssdoc.schema.json"',
   );
   expect(production.files?.["cssdoc.json"]).toContain('"configVersion": 1');
   expect(production.files?.["cssdoc.json"]).toContain(

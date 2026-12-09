@@ -87,7 +87,7 @@ test("emitCustomData writes html/css custom-data artifacts", () => {
     expect(
       cssData.properties?.some((property) => property.name === "--instui-color-background-brand"),
     ).toBe(true);
-    expect(model.modelSchemaVersion).toBe("1.0.0-preview.16");
+    expect(model.modelSchemaVersion).toBe("1.0.0-preview.17");
     expect(model.entries.some((entry) => entry.name === "button")).toBe(true);
     expect(model.entries.some((entry) => entry.className === ".instui-button")).toBe(true);
   } finally {

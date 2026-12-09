@@ -4,7 +4,7 @@
   // (tag definitions, render options, structureIgnore, rule severities) but adds a `providers` entry so
   // per-file linting of a single record's `.css` can still resolve SIBLING records referenced in
   // `@structure` (e.g. tree-browser's structure names `.pfx-icon`).
-  "$schema": "https://cssdoc.dev/schemas/1.0.0-beta.2/cssdoc.schema.json",
+  "$schema": "https://cssdoc.dev/schemas/1.0.0-rc.2/cssdoc.schema.json",
   "extends": ["../../cssdoc.jsonc"],
   "sources": [
     "src/components/**/*.css",
