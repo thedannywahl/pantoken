@@ -3,7 +3,7 @@
   // Scoped cssdoc config for @pantoken/plugin-layouts CSS linting.
   // Extends the repo-root config and adds providers so @component references
   // in @layout @structure resolve against documented component records.
-  "$schema": "https://cssdoc.dev/schemas/1.0.0-beta.2/cssdoc.schema.json",
+  "$schema": "https://cssdoc.dev/schemas/1.0.0-rc.2/cssdoc.schema.json",
   "extends": ["../../../cssdoc.jsonc"],
   "sources": ["src/layouts/**/*.css"],
   // pfx-* covers sentinel selectors in source CSS.
