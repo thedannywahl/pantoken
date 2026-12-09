@@ -1,0 +1,61 @@
+{
+  "cli_version": "0.13.6",
+  "checkpoint_id": "01M9ECXAAMKEBAM8DQBGC6PRMN",
+  "strategy": "manual-commit",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "docs/conventions/build-and-docs.md",
+    "docs/scripts/api-translation.test.ts",
+    "docs/scripts/api-translation.ts",
+    "docs/scripts/api-verbatim.ts",
+    "docs/scripts/build-api-locales.ts",
+    "docs/scripts/check-locale-drift.test.ts",
+    "docs/scripts/check-locale-drift.ts",
+    "docs/scripts/refresh-api-pot.test.ts",
+    "docs/scripts/refresh-api-pot.ts",
+    "docs/scripts/translate-api-po.test.ts",
+    "docs/scripts/translate-api-po.ts",
+    "docs/scripts/translation-memory.test.ts",
+    "docs/scripts/translation-memory.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 132,
+    "cache_creation_tokens": 135056,
+    "cache_read_tokens": 4344235,
+    "output_tokens": 21189,
+    "api_call_count": 44
+  },
+  "redaction": {
+    "replacements": 3248,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 6132,
+      "goredact": 0,
+      "key_context": 0,
+      "pii": 2,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 2,
+      "IP": 0,
+      "PHONE": 0
+    }
+  }
+}
