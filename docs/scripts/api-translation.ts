@@ -430,16 +430,18 @@ export class AiTranslationAdapter implements TranslationAdapter {
     await mapPool(chunks, CONCURRENCY, async (group) => {
       // A failed chunk must not sink the whole run or poison the cache: log it and skip. Its items go
       // uncached (the caller leaves them as source), so they're retried on the next run.
+      let partial: Record<string, string>;
       try {
-        const partial = await this.runBatch(group);
-        Object.assign(out, partial);
-        // Surface each chunk as it lands so the caller can persist + report progress.
-        onChunk?.(partial);
+        partial = await this.runBatch(group);
       } catch (error) {
         console.warn(
           `  ! skipped a batch of ${group.length} strings: ${error instanceof Error ? error.message : String(error)}`,
         );
+        return;
       }
+      Object.assign(out, partial);
+      // Persistence failures must not be mistaken for failed provider requests.
+      onChunk?.(partial);
     });
     return out;
   }

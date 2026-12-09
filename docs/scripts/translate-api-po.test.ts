@@ -75,9 +75,18 @@ test("passes only requested API units to the provider", async () => {
     { msgctxt: "docs.api:prose", msgid: "One block" },
   ]);
 
-  await import("./translate-api-po.ts");
+  await expect(import("./translate-api-po.ts")).rejects.toThrow("still need review or translation");
 
   expect(translateBatch).toHaveBeenCalledTimes(1);
+});
+
+test("reports requested API units absent from the refreshed catalog", async () => {
+  process.env.DOCS_TRANSLATION_UNITS = JSON.stringify([
+    { msgctxt: "docs.api:prose", msgid: "Missing unit" },
+  ]);
+  await expect(import("./translate-api-po.ts")).rejects.toThrow(
+    "1 selected unit(s) absent from the current API catalog",
+  );
 });
 
 test("marks POT-flagged identity entries translated without sending them to the provider", async () => {
@@ -98,6 +107,23 @@ test("marks POT-flagged identity entries translated without sending them to the 
   expect(mocks.translateBatch).not.toHaveBeenCalled();
   expect(mocks.writeCatalog).toHaveBeenCalled();
   expect(mocks.refreshCoverageReports).toHaveBeenCalled();
+});
+
+test("repairs a fuzzy verbatim declaration without calling the provider", async () => {
+  const entry: PoEntry = {
+    msgctxt: "docs.api:prose",
+    msgid: "readonly `LogoMeta`",
+    msgstr: "outdated type",
+    obsolete: false,
+    fuzzy: true,
+    flags: ["fuzzy", "pantoken-verbatim"],
+    references: [],
+  };
+  mocks.parsePo.mockReturnValue([entry]);
+  await import("./translate-api-po.ts");
+  expect(entry.msgstr).toBe(entry.msgid);
+  expect(entry.fuzzy).toBe(false);
+  expect(mocks.translateBatch).not.toHaveBeenCalled();
 });
 
 test.each(["", "WCAG 2.2 1.4.11, 2.4.7"])(
@@ -221,7 +247,7 @@ test("does not approve a provider echo of a fuzzy Checkbox label", async () => {
     onChunk({ [items[0].id]: "Checkbox\n" });
   });
 
-  await import("./translate-api-po.ts");
+  await expect(import("./translate-api-po.ts")).rejects.toThrow("still need review or translation");
 
   expect(entry.msgstr).toBe("checkbox");
   expect(entry.fuzzy).toBe(true);
