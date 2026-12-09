@@ -278,6 +278,16 @@ test("translateBatch streams each chunk through onChunk", async () => {
   expect(seen[0].a).toBe("HU Home");
 });
 
+test("translateBatch surfaces persistence errors", async () => {
+  useSpawn(echoResponder);
+  const adapter = new AiTranslationAdapter();
+  await expect(
+    adapter.translateBatch([{ id: "a", text: "Home" }], () => {
+      throw new Error("Cannot write catalog");
+    }),
+  ).rejects.toThrow("Cannot write catalog");
+});
+
 test("translateBatch splits items across budget-limited chunks (chunkByBudget)", async () => {
   process.env.DOCS_TRANSLATION_BATCH_BUDGET = "5"; // tiny budget forces one item per chunk
   const batchPrompts: string[] = [];

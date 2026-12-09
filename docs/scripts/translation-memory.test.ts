@@ -155,6 +155,25 @@ test.each(["Ordinary prose", "Use {{ptk_code_0}}."])(
   },
 );
 
+test.each(["prose", "text"])(
+  "reactivates an obsolete %s entry when storing its new translation",
+  (kind) => {
+    existsSync.mockReturnValue(true);
+    readFileSync.mockReturnValue(
+      `#~ msgctxt "docs.api:${kind}"\n#~ msgid "Archived source"\n#~ msgstr "Old translation"\n`,
+    );
+    const memory = TranslationMemory.load("hu", "api");
+    expect(memory.get(kind, "Archived source")).toBeUndefined();
+    memory.set(kind, "Archived source", "New translation");
+    existsSync.mockReturnValue(false);
+    memory.save();
+    const catalog = writeFileSync.mock.calls[0][1];
+    expect(catalog.match(/msgid "Archived source"/g)).toHaveLength(1);
+    expect(catalog).toContain('msgstr "New translation"');
+    expect(catalog).not.toContain("#~ msgid");
+  },
+);
+
 test("retranslates fuzzy prose instead of retaining stale machine values", async () => {
   existsSync.mockReturnValue(true);
   readFileSync.mockReturnValue(

@@ -80,6 +80,7 @@ export class TranslationMemory {
   private readonly _mem?: SharedTranslationMemory;
   private readonly _poEntries?: PoEntry[];
   private readonly _poByKey?: Map<string, PoEntry>;
+  private readonly _obsoletePoByKey?: Map<string, PoEntry>;
   private readonly _poPath?: string;
   private _poHits = 0;
   get path(): string {
@@ -98,6 +99,13 @@ export class TranslationMemory {
     this._mem = mem;
     this._poPath = poPath;
     this._poEntries = poEntries;
+    this._obsoletePoByKey = poEntries
+      ? new Map(
+          poEntries
+            .filter((entry) => entry.obsolete)
+            .map((entry) => [`${entry.msgctxt ?? ""}\0${entry.msgid}`, entry]),
+        )
+      : undefined;
     this._poByKey = poEntries
       ? new Map(
           poEntries
@@ -161,7 +169,7 @@ export class TranslationMemory {
     verbatim: boolean,
   ): void {
     const key = `docs.api:${kind}\0${source}`;
-    let entry = this._poByKey!.get(key);
+    let entry = this._poByKey!.get(key) ?? this._obsoletePoByKey!.get(key);
     if (!entry) {
       entry = {
         msgid: source,
@@ -173,8 +181,10 @@ export class TranslationMemory {
         obsolete: false,
       };
       this._poEntries!.push(entry);
-      this._poByKey!.set(key, entry);
     }
+    entry.obsolete = false;
+    this._poByKey!.set(key, entry);
+    this._obsoletePoByKey!.delete(key);
     entry.msgstr = alignTrailingNewline(source, translation);
     entry.fuzzy = false;
     const flags = new Set(entry.flags);

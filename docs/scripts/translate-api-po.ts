@@ -42,7 +42,9 @@ for (const entry of entries) {
   if (
     !entry.obsolete &&
     requiredVerbatim &&
-    (entry.msgstr === "" || entry.msgstr.trim().toLowerCase() === entry.msgid.trim().toLowerCase())
+    (entry.msgstr === "" ||
+      entry.fuzzy ||
+      entry.msgstr.trim().toLowerCase() === entry.msgid.trim().toLowerCase())
   ) {
     entry.msgstr = entry.msgid;
     entry.fuzzy = false;
@@ -111,3 +113,19 @@ if (missing.length > 0) {
 console.log(
   `${locale}: filled ${translatedIds.size}; remaining ${entries.filter(needsTranslation).length}`,
 );
+const remainingSelected = entries.filter(
+  (entry) =>
+    needsTranslation(entry) &&
+    (selected === undefined || selected.has(`${entry.msgctxt ?? ""}\u0000${entry.msgid}`)),
+);
+const available = new Set(
+  entries
+    .filter((entry) => !entry.obsolete)
+    .map((entry) => `${entry.msgctxt ?? ""}\u0000${entry.msgid}`),
+);
+const unavailable = selected ? [...selected].filter((key) => !available.has(key)) : [];
+if (remainingSelected.length > 0 || unavailable.length > 0) {
+  throw new Error(
+    `${locale}: ${remainingSelected.length} selected API translation(s) still need review or translation; ${unavailable.length} selected unit(s) absent from the current API catalog`,
+  );
+}

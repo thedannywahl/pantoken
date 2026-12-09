@@ -67,12 +67,14 @@ const loadPoTranslatedSet = (
   keyFn: (entry: { msgctxt?: string; msgid: string; msgstr: string }) => string | undefined = (
     entry,
   ) => entry.msgid,
+  requireReviewed = false,
 ): Set<string | undefined> => {
   return new Set(
     parsePo(readFileSync(poPath, "utf8"))
       .filter(
         (entry) =>
           entry.msgstr !== "" &&
+          (!requireReviewed || (!entry.obsolete && !entry.fuzzy)) &&
           (!entry.msgid.includes("{{ptk_code_") || (!entry.obsolete && !entry.fuzzy)),
       )
       .map((entry) => {
@@ -182,6 +184,7 @@ export const apiDrift = (locale: string): Missing[] => {
     const translated = loadPoTranslatedSet(
       poPath,
       (entry) => `${entry.msgctxt ?? ""}\0${entry.msgid}`,
+      true,
     );
     const missing: Missing[] = [];
     for (const file of walkMarkdown(apiDir)) {

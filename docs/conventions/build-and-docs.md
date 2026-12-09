@@ -659,6 +659,11 @@ Homepage synchronization honors `DOCS_TRANSLATION_LOCALE`, `DOCS_TRANSLATION_UNI
 `DOCS_TRANSLATION_FORCE`, reports each locale's translation counts, and fails if entries remain
 untranslated rather than silently rendering English fallback.
 
+API drift requires active, reviewed catalog entries; obsolete and fuzzy translations don't count.
+The API fixer reports incomplete or unavailable selected units as an error so they can be retried.
+It preserves code-shaped declarations marked verbatim in the generated template instead of sending
+them to a translation provider.
+
 `translate` re-extracts a space's `l10n/<space>.pot` from its source before merging, so a newly added
 key reaches the PO catalogs without a separate step, and `check` reports a stale template as drift in
 its own right. Run `vp run i18n:extract` when you want to refresh a template without spending
