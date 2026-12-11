@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-11-22 14:38+0000\n"
+"PO-Revision-Date: 2026-12-09 21:56+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -281,7 +281,7 @@ msgstr ""
 #: renderers/css-in-js/src/functions/toStyledTheme.md
 #: renderers/mintlify/src/functions/toMintlifyConfig.md
 #: renderers/mui/src/functions/toMuiTheme.md
-#, no-c-format
+#, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "readonly [`Token`](../../../../packages/core/src/interfaces/Token.md)[]"
 msgstr ""
@@ -645,9 +645,16 @@ msgid "The emitted asset filename (default `\"pantoken.css\"`)."
 msgstr ""
 
 #: css/agent-shell.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-agent-shell` — A surface container for AI agents."
+msgid "A surface container for AI agents."
+msgstr ""
+
+#: css/agent-shell.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "**Source:** [agent-shell.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/custom-components/src/components/agent-shell/agent-shell.css)"
 msgstr ""
 
 #: css/agent-shell.md
@@ -2765,6 +2772,7 @@ msgstr ""
 #: css/byline.md
 #: css/calendar.day.md
 #: css/calendar.md
+#: css/callout.md
 #: css/card.md
 #: css/checkbox.md
 #: css/close-button.md
@@ -2781,6 +2789,7 @@ msgstr ""
 #: css/global-nav-bar.item.md
 #: css/global-nav-bar.md
 #: css/heading.md
+#: css/hero.md
 #: css/icon.md
 #: css/img.md
 #: css/in-place-edit.md
@@ -2803,6 +2812,7 @@ msgstr ""
 #: css/modal.md
 #: css/number-input.md
 #: css/overflow.md
+#: css/page-layout.md
 #: css/pagination.md
 #: css/pagination.page.md
 #: css/pill.md
@@ -2816,6 +2826,7 @@ msgstr ""
 #: css/range-input.md
 #: css/rating.md
 #: css/responsive.md
+#: css/rubric-note.md
 #: css/screen-reader-content.md
 #: css/segmented-control.md
 #: css/segmented-control.segment.md
@@ -2837,6 +2848,7 @@ msgstr ""
 #: css/tabs.panel.md
 #: css/tabs.tab.md
 #: css/tag.md
+#: css/testimonial.md
 #: css/text-area.md
 #: css/text-input.md
 #: css/text.md
@@ -2847,8 +2859,10 @@ msgstr ""
 #: css/tray.md
 #: css/tree-browser.md
 #: css/truncate.md
+#: css/two-column.md
 #: css/view.md
 #: css/visual-debug.md
+#: css/wrapper.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "These automated results do not establish that the page meets WCAG; manual review is still needed."
@@ -2857,19 +2871,20 @@ msgstr ""
 #: css/agent-shell.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- https://www.figma.com/design/EmUrCpRWxboBTWEokGiBKP/Agent-Platform?node-id=1045-60738"
+msgid "https://www.figma.com/design/EmUrCpRWxboBTWEokGiBKP/Agent-Platform?node-id=1045-60738"
+msgstr ""
+
+#: css/ai-gradient.md
+#: css/index.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "AI-accent gradient helpers intended for custom surfaces, not the shared InstUI contract."
 msgstr ""
 
 #: css/ai-gradient.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.--background-ai-horizontal` — AI-accent gradient helpers intended for custom surfaces, not the shared InstUI contract."
-msgstr ""
-
-#: css/ai-gradient.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "**Source:** [index.ts](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/utilities/ai-gradient/index.ts)"
+msgid "**Source:** [ai-gradient.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/custom-components/src/components/ai-gradient/ai-gradient.css)"
 msgstr ""
 
 #: css/ai-gradient.md
@@ -2987,16 +3002,19 @@ msgstr ""
 #: css/alert.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-alert` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span> — A status message with floating and inline surface treatments and a masked status glyph from the shared icon set."
+msgid "`.instui-alert` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
 msgstr ""
 
 #: css/alert.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Floating is the default, with an elevated coloured surface and on-colour actions. `-inline` uses a pastel surface, no shadow, status-coloured glyph, standard close button, primary action, and tertiary secondary action. A single direct action button forms a row after unwrapped text; wrap two actions in `.button-group`, where they become secondary then primary. Any button modifier opts out of this automatic variant assignment. A direct close button defaults to small; add a size modifier to override it."
+msgid "A status message with floating and inline surface treatments and a masked status glyph from the shared icon set."
 msgstr ""
 
 #: css/alert.md
+#: css/button.md
+#: css/close-button.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "**Source:** [alert.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/alert/alert.css)"
@@ -3005,7 +3023,7 @@ msgstr ""
 #: css/alert.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "<!-- pantoken-value-scope:css%2Falert.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. Its {{ptk_code_1}} modifier is driven by that behavior. See the [modifier table below]({{ptk_code_2}})."
+msgid "<!-- pantoken-value-scope:css%2Falert.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. Its {{ptk_code_1}}, {{ptk_code_2}}, {{ptk_code_3}}, {{ptk_code_4}}, and {{ptk_code_5}} modifiers are driven by that behavior. See the [modifier table below]({{ptk_code_6}})."
 msgstr ""
 
 #: css/alert.md
@@ -3033,9 +3051,9 @@ msgid "\n  Oops! You're using the \"error\" color.\n  "
 msgstr ""
 
 #: css/alert.md
-#: css/banner.md
 #: css/button-set.md
 #: css/button.md
+#: css/plugins/custom-components/banner.md
 #: renderers/web-components/src/variables/modal.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -3099,12 +3117,6 @@ msgstr ""
 #: css/alert.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Swap the status glyph for a custom icon (e.g. `-icon-megaphone`)."
-msgstr ""
-
-#: css/alert.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "Render inline icon using the status color (for inline alerts)."
 msgstr ""
 
@@ -3135,36 +3147,6 @@ msgstr ""
 #: css/alert.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "One second before automatic dismissal."
-msgstr ""
-
-#: css/alert.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Two seconds before automatic dismissal."
-msgstr ""
-
-#: css/alert.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Three seconds before automatic dismissal."
-msgstr ""
-
-#: css/alert.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Four seconds before automatic dismissal."
-msgstr ""
-
-#: css/alert.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Five seconds before automatic dismissal."
-msgstr ""
-
-#: css/alert.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "The row container for two action buttons."
 msgstr ""
 
@@ -3172,6 +3154,12 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "The status glyph, masked and padded independently from the content."
+msgstr ""
+
+#: css/alert.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Suppresses the generic icon painter when a custom status glyph is selected."
 msgstr ""
 
 #: css/alert.md
@@ -3658,19 +3646,20 @@ msgstr ""
 #: css/alert.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [close-button](/api/css/close-button.md) — The dismiss control an alert may include."
+msgid "- [close&#45;button](/api/css/close-button.md) — The dismiss control an alert may include."
 msgstr ""
 
 #: css/avatar.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-avatar` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span> — A user avatar showing initials or an image, circular by default."
+msgid "`.instui-avatar` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
 msgstr ""
 
 #: css/avatar.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "By default the palette colour tints the initials on a transparent surface; `-has-inverse-color` fills the surface with the colour and puts the initials on-colour. The `-color-ai` variant always fills with the violet→sea gradient. For a full display name, put it in the content (so it stays in the accessibility tree) and add `data-initials=\"XX\"` for the compact visual — the real text is what a screen reader announces. Without `data-initials`, overflowing content just hard-clips (no ellipsis); wrap it in `.name` for a precise single-leading-letter clip instead, or split it into `.first-name`/`.last-name` for two clipped letters (either half can be omitted and the other stays centred)."
+msgid "A user avatar showing initials or an image, circular by default."
 msgstr ""
 
 #: css/avatar.md
@@ -3724,7 +3713,7 @@ msgstr ""
 #: css/avatar.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "The avatar shows one of: an <img>, bare/data-initials text, a .name wrap, or a .first-name/.last-name pair."
+msgid "The avatar shows one of: an &lt;img>, bare/data-initials text, a .name wrap, or a .first-name/.last-name pair."
 msgstr ""
 
 #: css/avatar.md
@@ -3800,12 +3789,14 @@ msgid "Two sizes smaller."
 msgstr ""
 
 #: css/avatar.md
+#: css/breadcrumb.md
 #: css/button.md
 #: css/byline.md
 #: css/checkbox.md
 #: css/close-button.md
 #: css/input-group.md
 #: css/link.md
+#: css/list.md
 #: css/number-input.md
 #: css/progress-circle.md
 #: css/progress.md
@@ -3890,12 +3881,14 @@ msgid "Small."
 msgstr ""
 
 #: css/avatar.md
+#: css/breadcrumb.md
 #: css/button.md
 #: css/byline.md
 #: css/checkbox.md
 #: css/close-button.md
 #: css/input-group.md
 #: css/link.md
+#: css/list.md
 #: css/number-input.md
 #: css/progress-circle.md
 #: css/progress.md
@@ -3984,6 +3977,18 @@ msgstr ""
 #: css/avatar.md
 #, no-c-format
 msgctxt "docs.api:prose"
+msgid "Displays the compact initials from `data-initials`."
+msgstr ""
+
+#: css/avatar.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Give an image avatar a meaningful `alt` (the person's name), not a generic \"avatar\"; for initials-only avatars, prefer real name content (bare text, data-initials, .name, or .first-name/.last-name) over pre-abbreviated letters, so assistive tech announces the real name."
+msgstr ""
+
+#: css/avatar.md
+#, no-c-format
+msgctxt "docs.api:prose"
 msgid "The name parts intentionally clip full names to leading letters. Keep the full text in the markup; when identifying text must also be visible, show the full name alongside the avatar."
 msgstr ""
 
@@ -4024,15 +4029,10 @@ msgid "- [byline](/api/css/byline.md) — Can host an avatar as its leading hero
 msgstr ""
 
 #: css/badge.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-badge` — A small count or status dot placed over a target's corner."
-msgstr ""
-
-#: css/badge.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "To place a badge over a target, wrap both in a `.instui-badge-wrapper` (the position anchor) and pin the badge with a `-placement-*` modifier."
+msgid "A small count or status dot placed over a target's corner."
 msgstr ""
 
 #: css/badge.md
@@ -4164,15 +4164,10 @@ msgid "- [pill](/api/css/pill.md) — The inline label-chip counterpart."
 msgstr ""
 
 #: css/banner.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-banner` · `alpha` — A dismissible, iconed message surface for page-level or in-context announcements."
-msgstr ""
-
-#: css/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "**Size** controls padding and gap: `relaxed` (default) is roomier; `compact` tightens both. **Color** sets the fill: bare (no modifier) is unfilled — border and icon only; `-color-violet` and `-color-sea` add a tinted background plus a matching icon swatch."
+msgid "A styled container for display of important information with two size variants and color themes."
 msgstr ""
 
 #: css/banner.md
@@ -4182,82 +4177,100 @@ msgid "**Source:** [banner.css](https://github.com/thedannywahl/pantoken/blob/ma
 msgstr ""
 
 #: css/banner.md
-#: css/breakpoints.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "@import \"@pantoken/plugin-custom-components/custom-components.css\";"
+msgid "Important Information"
 msgstr ""
 
 #: css/banner.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "New feature"
+msgid "This is an important message that needs your attention."
 msgstr ""
 
 #: css/banner.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "This is a violet banner with a custom icon."
+msgid "Compact Banner"
 msgstr ""
 
 #: css/banner.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "OK"
+msgid "This banner uses compact sizing."
 msgstr ""
 
 #: css/banner.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Sea-tinted background and icon swatch."
+msgid "Relaxed Banner"
 msgstr ""
 
 #: css/banner.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Violet-tinted background and icon swatch."
+msgid "This banner uses relaxed sizing."
 msgstr ""
 
 #: css/banner.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Swap the default `info` glyph for an icon from the shared icon set (for example, `-icon-megaphone`)."
+msgid "Compact sizing with smaller heading, content font size, and tighter spacing."
 msgstr ""
 
 #: css/banner.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Tighter padding and gap."
+msgid "Relaxed sizing (default) with larger heading, content font size, and expanded spacing."
 msgstr ""
 
 #: css/banner.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Roomier padding and gap (default)."
+msgid "Sea/teal color theme."
 msgstr ""
 
 #: css/banner.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "The row container for banner action buttons."
+msgid "Violet color theme."
 msgstr ""
 
 #: css/banner.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Add `role=\"status\"` (or `role=\"alert\"` for urgent messages) so assistive tech announces the\n  banner; mark a decorative icon `aria-hidden=\"true\"` and give the close button an `aria-label`."
+msgid "Optional close/dismiss button."
 msgstr ""
 
 #: css/banner.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [alert](/api/css/alert.md) — A non-dismissible, status-coloured counterpart for inline messages.\n- [close-button](/api/css/close-button.md) — The dismiss control a banner may include."
+msgid "The banner content area."
+msgstr ""
+
+#: css/banner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The banner heading."
+msgstr ""
+
+#: css/banner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Optional leading icon or image container."
+msgstr ""
+
+#: css/banner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Use semantically appropriate heading elements (h1-h6) for `.heading`. Ensure sufficient color contrast between text and background. For dismissible banners, provide an accessible close button with `aria-label`."
 msgstr ""
 
 #: css/base.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`*` — The opt-in global reset: `box-sizing`, the page surface, base text colour and font, `color-scheme`, and link defaults."
+msgid "The opt-in global reset: `box-sizing`, the page surface, base text colour and font, `color-scheme`, and link defaults."
 msgstr ""
 
 #: css/base.md
@@ -4282,19 +4295,20 @@ msgstr ""
 #: css/base.md
 #, no-c-format
 msgctxt "docs.api:prose"
+msgid "Sets the document's native control colour scheme."
+msgstr ""
+
+#: css/base.md
+#, no-c-format
+msgctxt "docs.api:prose"
 msgid "It sets the page surface, text color, and `color-scheme` so native controls follow the active light or dark scheme; keep links distinguishable from surrounding text by more than color alone."
 msgstr ""
 
 #: css/billboard.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-billboard` — A large empty-state or call-to-action block: a hero icon or image, a heading, and a message."
-msgstr ""
-
-#: css/billboard.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The `.hero`/`.heading`/`.message` parts are composed by the consumer's markup, not enforced structure; `-clickable` only adds hover styling, so a real click target still needs `tabindex` and a keyboard handler."
+msgid "A large empty-state or call-to-action block: a hero icon or image, a heading, and a message."
 msgstr ""
 
 #: css/billboard.md
@@ -4324,13 +4338,7 @@ msgstr ""
 #: css/billboard.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Render a leading icon glyph on `.hero` (e.g. `<span class=\"hero -icon-inbox\"></span>`)."
-msgstr ""
-
-#: css/billboard.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Long-form alias of {@link -size-lg}."
+msgid "Long-form alias of &#45;size&#45;lg."
 msgstr ""
 
 #: css/billboard.md
@@ -4348,7 +4356,7 @@ msgstr ""
 #: css/billboard.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Long-form alias of {@link -size-md}."
+msgid "Long-form alias of &#45;size&#45;md."
 msgstr ""
 
 #: css/billboard.md
@@ -4360,7 +4368,7 @@ msgstr ""
 #: css/billboard.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Long-form alias of {@link -size-sm}."
+msgid "Long-form alias of &#45;size&#45;sm."
 msgstr ""
 
 #: css/billboard.md
@@ -4410,19 +4418,26 @@ msgstr ""
 #: css/form-field.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- Contains its element styles with the CSS `@scope` at-rule; needs a recent Chromium, Firefox, or Safari."
+msgid "Contains its element styles with the CSS `@scope` at-rule; needs a recent Chromium, Firefox, or Safari."
 msgstr ""
 
 #: css/breadcrumb.link.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`li` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span> — A crumb (InstUI `Breadcrumb.Link`), an `<li>` in the parent's `<ol>`; the last one is the current page."
+msgid "`li` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
+msgstr ""
+
+#: css/breadcrumb.link.md
+#: css/index.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "A crumb (InstUI `Breadcrumb.Link`), an `<li>` in the parent's `<ol>`; the last one is the current page."
 msgstr ""
 
 #: css/breadcrumb.link.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "The parent `breadcrumb`'s `-size-sm`/`-size-lg` modifiers adjust this member's separator spacing — see `breadcrumb`'s own doc for those modifiers."
+msgid "**Source:** [link.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/breadcrumb/members/link/link.css)"
 msgstr ""
 
 #: css/breadcrumb.link.md
@@ -4463,25 +4478,20 @@ msgstr ""
 #: css/breadcrumb.link.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Collapses the trail, showing only the previous crumb and a back arrow."
-msgstr ""
-
-#: css/breadcrumb.link.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Mark the current page's crumb with `aria-current=\"page\"` — on its `<a>` if it's a link, otherwise on the `<li>` itself."
+msgid "on its `<a>` if it's a link, otherwise on the `<li>` itself."
 msgstr ""
 
 #: css/breadcrumb.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-breadcrumb` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span> — A breadcrumb trail with separators; the last crumb is the current page."
+msgid "`.instui-breadcrumb` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
 msgstr ""
 
 #: css/breadcrumb.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Automatically collapses to a back arrow on small screens. Use `breadcrumb.link` for each crumb."
+msgid "A breadcrumb trail with separators; the last crumb is the current page."
 msgstr ""
 
 #: css/breadcrumb.md
@@ -4519,37 +4529,28 @@ msgstr ""
 #: css/breadcrumb.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Large. @affects breadcrumb.link — Scales the crumb separator's spacing to match. Long-form alias of `-size-lg`."
+msgid "Large. _Affects_: `component:breadcrumb.link` — Scales the crumb separator's spacing to match."
 msgstr ""
 
 #: css/breadcrumb.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Large. @affects breadcrumb.link — Scales the crumb separator's spacing to match."
+msgid "Medium (default). _Affects_: `component:breadcrumb.link` — Scales the crumb separator's spacing to match."
+msgstr ""
+
+#: css/breadcrumb.md
+#: css/list.md
+#: css/progress-circle.md
+#: css/progress.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Medium (default). Long-form alias of `-size-md`."
 msgstr ""
 
 #: css/breadcrumb.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Medium (default). @affects breadcrumb.link — Scales the crumb separator's spacing to match."
-msgstr ""
-
-#: css/breadcrumb.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Medium (default). @affects breadcrumb.link — Scales the crumb separator's spacing to match. Long-form alias of `-size-md`."
-msgstr ""
-
-#: css/breadcrumb.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Small. @affects breadcrumb.link — Scales the crumb separator's spacing to match."
-msgstr ""
-
-#: css/breadcrumb.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Small. @affects breadcrumb.link — Scales the crumb separator's spacing to match. Long-form alias of `-size-sm`."
+msgid "Small. _Affects_: `component:breadcrumb.link` — Scales the crumb separator's spacing to match."
 msgstr ""
 
 #: css/breadcrumb.md
@@ -4561,25 +4562,20 @@ msgstr ""
 #: css/breakpoints.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.breakpoints` — Extra-small viewport width for phone-sized previews."
+msgid "**Source:** [index.ts](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/custom-components/src/declarations/breakpoints/index.ts)"
 msgstr ""
 
-#: css/breakpoints.md
+#: css/button-set.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Extra-small viewport width (20em / 320px)."
+msgid "A non-wrapping, flush row of buttons joined by 1px seams, with only its outer two corners rounded."
 msgstr ""
 
 #: css/button-set.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-button-set` — A non-wrapping, flush row of buttons joined by 1px seams, with only its outer two corners rounded."
-msgstr ""
-
-#: css/button-set.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Its own chained modifiers (`-color-*`, `-size-*`, `-shape-*`, `-toggle`, `-condensed`, `-without-background`, `-without-border`, `-display-block`) set a default for every child `.instui-button` that doesn't carry its own modifier in that same category — a button's own modifier class always wins over the group's default. `-icon-*` is always per-button; it's never read from the group. Deprecated button aliases (`-ghost`, `-color-primary-inverse`) aren't supported as group-level modifiers — use their canonical replacements (`-color-tertiary`, `-on-color`) instead. Each join shows a single 1px seam in the buttons' own border color (solid fills, whose border matches the fill, tint it with the label color). `-without-seam` is group-only: it hides that seam so the buttons read as one continuous control. Put `-width-half` on an individual icon-only child button for a split-action trigger with half the standard square width and the full button height."
+msgid "**Source:** [button-set.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/custom-components/src/components/button-set/button-set.css)"
 msgstr ""
 
 #: css/button-set.md
@@ -4842,21 +4838,10 @@ msgid "- [button](/api/css/button.md) — The child control this wraps."
 msgstr ""
 
 #: css/button.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-button` — An accessible action control, styled from the token palette; primary by default."
-msgstr ""
-
-#: css/button.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The AI variants layer two gradients — a padding-box fill and a border-box stroke — for their frame, and `-color-ai-secondary` can't paint gradient text and a fill at once, so its centre stays transparent at rest and fills on hover or active. `-without-background` reads the resolved ghost-state tokens. Buttons with an icon and no visible label become square automatically. Also sets its own icon/label `gap` and horizontal `padding`; chaining a `-gap-*`/`-p-*`/`-padding-*` spacing utility modifier overrides those built-in values. The optional `.instui-button-group` wrapper maps Figma's `.buttonGroup` and owns adjacent button spacing."
-msgstr ""
-
-#: css/button.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "**Source:** [button.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/button/button.css)"
+msgid "An accessible action control, styled from the token palette; primary by default."
 msgstr ""
 
 #: css/button.md
@@ -4930,12 +4915,6 @@ msgstr ""
 #: css/button.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Render a glyph from the icon set before the label (e.g. `-icon-arrow-right`), painted in the button's text colour; pair with `-shape-square`/`-shape-circle` for an icon-only button."
-msgstr ""
-
-#: css/button.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "For a button placed on a coloured (non-neutral) surface. Composed with `-color-primary` (default) fills white with dark text; composed with `-color-secondary` stays transparent with a white border and text."
 msgstr ""
 
@@ -4987,6 +4966,24 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "The AI glyph, added automatically to AI buttons and masked in the variant's own colour."
+msgstr ""
+
+#: css/button.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Styles a button marked as unavailable with ARIA."
+msgstr ""
+
+#: css/button.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Styles the pressed `-toggle` variant."
+msgstr ""
+
+#: css/button.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Styles a natively disabled button."
 msgstr ""
 
 #: css/button.md
@@ -5096,19 +5093,14 @@ msgstr ""
 #: css/button.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [close-button](/api/css/close-button.md) — The icon-only dismiss button."
+msgid "- [close&#45;button](/api/css/close-button.md) — The icon-only dismiss button."
 msgstr ""
 
 #: css/byline.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-byline` — A media object: a hero figure beside a title and description."
-msgstr ""
-
-#: css/byline.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Sets its own `gap` between the figure and the text block; chaining a `-gap-*` spacing utility modifier overrides that built-in value."
+msgid "A media object: a hero figure beside a title and description."
 msgstr ""
 
 #: css/byline.md
@@ -5139,12 +5131,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Align the text to the top of the hero."
-msgstr ""
-
-#: css/byline.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Render a leading glyph icon before the text block."
 msgstr ""
 
 #: css/byline.md
@@ -5180,9 +5166,16 @@ msgid "Give an informative hero image alt text and mark a decorative one with an
 msgstr ""
 
 #: css/calendar.day.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.day` — A day cell (InstUI `Calendar.Day`); `-today`, `-selected`, and `-outside-month` mark its state."
+msgid "A day cell (InstUI `Calendar.Day`); `-today`, `-selected`, and `-outside-month` mark its state."
+msgstr ""
+
+#: css/calendar.day.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "**Source:** [day.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/calendar/members/day/day.css)"
 msgstr ""
 
 #: css/calendar.day.md
@@ -5210,15 +5203,10 @@ msgid "Mirror `-selected` with `aria-selected` and mark today with `aria-current
 msgstr ""
 
 #: css/calendar.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-calendar` — A static month grid with navigation, weekday headers, and day cells."
-msgstr ""
-
-#: css/calendar.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "See the `calendar.day` member for the individual day cells."
+msgid "A static month grid with navigation, weekday headers, and day cells."
 msgstr ""
 
 #: css/calendar.md
@@ -5300,27 +5288,16 @@ msgid "Expose the grid with `role=\"table\"` and a descriptive `aria-label`, and
 msgstr ""
 
 #: css/callout.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`div[class~=\"instui-callout\"]` — Inline information alert for a short reminder or note."
+msgid "Inline information alert for a short reminder or note."
 msgstr ""
 
 #: css/callout.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "✅ Use Callout when:"
-msgstr ""
-
-#: css/callout.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "- You need to highlight important information or reminders inline\n- The message is relatively brief (a sentence to a short paragraph)\n- The alert should draw attention without interrupting the main flow\n🚫 Don't use Callout when:"
-msgstr ""
-
-#: css/callout.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "- The message requires interaction or multiple actions — use a Modal or Alert Dialog\n- The content is the main focus of the page — use a Card or Hero layout instead"
+msgid "**Group:** Layouts · **Source:** [callout.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/layouts/src/layouts/callout/callout.css)"
 msgstr ""
 
 #: css/callout.md
@@ -5348,75 +5325,82 @@ msgid "- Ensure the alert role is properly applied (role=\"alert\" or role=\"sta
 msgstr ""
 
 #: css/card.md
+#: css/plugins/custom-components/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-card` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span> — A surface container that accepts arbitrary content."
+msgid "`.instui-card` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
 msgstr ""
 
 #: css/card.md
+#: css/index.md
+#: css/index.md
+#: css/plugins/custom-components/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`base` is the default elevated surface. Use `nested` for a bordered card inside a base card. Padding and corner radii scale with the Card's own width; legacy markup without a `.content` wrapper uses viewport breakpoints."
+msgid "A surface container that accepts arbitrary content."
 msgstr ""
 
 #: css/card.md
+#: css/plugins/custom-components/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "**Source:** [card.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/card/card.css)"
 msgstr ""
 
 #: css/card.md
+#: css/plugins/custom-components/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "@import \"@pantoken/components/components.css\";"
 msgstr ""
 
 #: css/card.md
+#: css/plugins/custom-components/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Container card -nocard"
 msgstr ""
 
 #: css/card.md
+#: css/plugins/custom-components/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "First section"
 msgstr ""
 
 #: css/card.md
+#: css/plugins/custom-components/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Second section"
 msgstr ""
 
 #: css/card.md
+#: css/plugins/custom-components/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Standard content card; children are unstyled. Default when no variant is set."
 msgstr ""
 
 #: css/card.md
+#: css/plugins/custom-components/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Border-only surface for a card inside a base card."
 msgstr ""
 
 #: css/card.md
+#: css/plugins/custom-components/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Use `<article>` as the card element when the card is a self-contained unit of content;\n  use `<section>` when grouped within a larger landmark. In `-variant-container`, prefer\n  `<section>` elements as direct children so each bordered region carries semantic meaning."
 msgstr ""
 
 #: css/checkbox.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-checkbox` — A native checkbox and its label, or a switch via `-variant-toggle`."
-msgstr ""
-
-#: css/checkbox.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Set `el.indeterminate = true` in JavaScript to show the mixed-state dash; the checked tick auto-contrasts against the fill — white on a dark fill, near-black on a light one. Also sets its own `gap` between the control and its label; chaining a `-gap-*` spacing utility modifier overrides that built-in value."
+msgid "A native checkbox and its label, or a switch via `-variant-toggle`."
 msgstr ""
 
 #: css/checkbox.md
@@ -5501,18 +5485,6 @@ msgstr ""
 #: css/checkbox.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "On `-variant-toggle`, the state glyph riding the handle: an X when off, a check when on."
-msgstr ""
-
-#: css/checkbox.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The masked tick or dash glyph centered in the box; on `-variant-toggle` it becomes the sliding handle instead."
-msgstr ""
-
-#: css/checkbox.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "The box's mask glyph: a tick when checked, a dash when indeterminate."
 msgstr ""
 
@@ -5577,21 +5549,10 @@ msgid "- [radio](/api/css/radio.md) — The single-select counterpart."
 msgstr ""
 
 #: css/close-button.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-close-button` — A transparent icon button that draws its own × glyph, in three sizes plus an on-color variant."
-msgstr ""
-
-#: css/close-button.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Always renders as an icon-only control with no visible label, so an `aria-label` is required, not optional; compare to `button`'s `-without-background` ghost variant, which keeps a text label."
-msgstr ""
-
-#: css/close-button.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "**Source:** [close-button.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/close-button/close-button.css)"
+msgid "A transparent icon button that draws its own × glyph, in three sizes plus an on-color variant."
 msgstr ""
 
 #: css/close-button.md
@@ -5615,6 +5576,18 @@ msgstr ""
 #: css/close-button.md
 #, no-c-format
 msgctxt "docs.api:prose"
+msgid "Styles a close button marked as unavailable with ARIA."
+msgstr ""
+
+#: css/close-button.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Styles a natively disabled close button."
+msgstr ""
+
+#: css/close-button.md
+#, no-c-format
+msgctxt "docs.api:prose"
 msgid "Give the icon-only button an `aria-label` (e.g. \"Close\"), and mark a disabled button with `aria-disabled` (or the native `disabled`)."
 msgstr ""
 
@@ -5627,19 +5600,7 @@ msgstr ""
 #: css/color.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.--text-danger` — Semantic colour utilities: `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` for the curated semantic palette. Every one of these also has a component-attached alias modifier (for example `-bg-danger` on any `.instui-<component>`)."
-msgstr ""
-
-#: css/color.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "**Source:** [generate.ts](https://github.com/thedannywahl/pantoken/blob/main/formats/components/scripts/generate.ts)"
-msgstr ""
-
-#: css/color.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Something went wrong."
 msgstr ""
 
 #: css/color.md
@@ -5648,40 +5609,11 @@ msgctxt "docs.api:prose"
 msgid "Applies the semantic danger text colour."
 msgstr ""
 
-#: css/color.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Background colour utilities for semantic and component-aligned names."
-msgstr ""
-
-#: css/color.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Border colour utilities for semantic and component-aligned names."
-msgstr ""
-
-#: css/color.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Alias of `--text-*` for text colour utilities."
-msgstr ""
-
-#: css/color.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Text colour utilities for semantic and component-aligned names."
-msgstr ""
-
 #: css/context-view.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-context-view` — An elevated callout with a caret, positionable on any side; works as a native `[popover]`."
-msgstr ""
-
-#: css/context-view.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The caret is two stacked `::before`/`::after` triangles (border then fill) so it reads correctly against a matching surface; as a `[popover]` it needs the same open/`popovertarget` wiring as `popover`, but unlike `tooltip`, it dismisses on outside click or Escape."
+msgid "An elevated callout with a caret, positionable on any side; works as a native `[popover]`."
 msgstr ""
 
 #: css/context-view.md
@@ -5751,7 +5683,7 @@ msgstr ""
 #: css/context-view.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- Uses CSS anchor positioning (`position-anchor`, `position-area`, `position-try-fallbacks`) and the native `[popover]` API behind an `@supports` guard; needs a recent Chromium or Safari, and falls back to a UA-centred popover elsewhere."
+msgid "Uses CSS anchor positioning (`position-anchor`, `position-area`, `position-try-fallbacks`) and the native `[popover]` API behind an `@supports` guard; needs a recent Chromium or Safari, and falls back to a UA-centred popover elsewhere."
 msgstr ""
 
 #: css/context-view.md
@@ -5761,9 +5693,10 @@ msgid "- [popover](/api/css/popover.md) — The generic top-layer popover.\n- [t
 msgstr ""
 
 #: css/cursor.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.--cursor-pointer` — `cursor` as a composable, global class — `.--cursor-<value>` — usable bare or chained onto any component (`.instui-button.--cursor-pointer`)."
+msgid "`cursor` as a composable, global class — `.--cursor-<value>` — usable bare or chained onto any component (`.instui-button.--cursor-pointer`)."
 msgstr ""
 
 #: css/cursor.md
@@ -5835,15 +5768,16 @@ msgid "The cursor only affects pointer users; a pointer cursor doesn't make an e
 msgstr ""
 
 #: css/drawer-layout.content.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.content` — The primary content pane that fills remaining space beside the tray."
+msgid "The primary content pane that fills remaining space beside the tray."
 msgstr ""
 
 #: css/drawer-layout.content.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Once the parent's inline-size drops below `64em` (`16em` tray width + `48em` breakpoint), a `@container` query on the parent's `pantoken-drawer-layout` container drops this member's `min-inline-size` to `0` automatically, matching the manual `[should-overlay-tray]` override. This also applies when the tray is closed or absent."
+msgid "**Source:** [content.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/drawer-layout/members/content/content.css)"
 msgstr ""
 
 #: css/drawer-layout.content.md
@@ -5861,19 +5795,14 @@ msgstr ""
 #: css/drawer-layout.content.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [drawer-layout.tray](/api/css/drawer-layout.tray.md) — The adjacent panel in the same flex row."
+msgid "- [drawer&#45;layout&#46;tray](/api/css/drawer-layout.tray.md) — The adjacent panel in the same flex row."
 msgstr ""
 
 #: css/drawer-layout.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-drawer-layout` — A split layout with a collapsible side tray and a primary scrollable content pane."
-msgstr ""
-
-#: css/drawer-layout.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`-placement-end` and the default (start) both use `flex-direction`/`inset-inline-*` logical properties, not `left`/`right`, so the tray's side follows `direction`/`dir=\"rtl\"` automatically — no separate RTL rules are needed."
+msgid "A split layout with a collapsible side tray and a primary scrollable content pane."
 msgstr ""
 
 #: css/drawer-layout.md
@@ -5899,12 +5828,6 @@ msgstr ""
 #: css/drawer-layout.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Show the tray even when the `open` attribute is absent."
-msgstr ""
-
-#: css/drawer-layout.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "Dock the tray on the inline-end side."
 msgstr ""
 
@@ -5912,12 +5835,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Dock the tray on the inline-start side (the default; sets it explicitly)."
-msgstr ""
-
-#: css/drawer-layout.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The main pane."
 msgstr ""
 
 #: css/drawer-layout.md
@@ -5948,25 +5865,26 @@ msgstr ""
 #: css/drawer-layout.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- The `drawer-layout.tray`/`drawer-layout.content` members switch to overlay mode automatically via a `@container` query once this element's inline-size drops below tray-width + `--pantoken-bp-md`. The `@pantoken/interactions` behavior additionally toggles `[should-overlay-tray]`/`.-should-overlay-tray` (a manual override) and emits `overlaytraychange` for apps that need the change as an event."
+msgid "The `drawer-layout.tray`/`drawer-layout.content` members switch to overlay mode automatically via a `@container` query once this element's inline-size drops below tray-width + `--pantoken-bp-md`. The `@pantoken/interactions` behavior additionally toggles `[should-overlay-tray]`/`.-should-overlay-tray` (a manual override) and emits `overlaytraychange` for apps that need the change as an event."
 msgstr ""
 
 #: css/drawer-layout.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [tray](/api/css/tray.md) — A standalone edge overlay; this layout keeps tray and content in the same flow.\n- [context-view](/api/css/context-view.md) — A smaller anchored surface for contextual actions and detail."
+msgid "- [tray](/api/css/tray.md) — A standalone edge overlay; this layout keeps tray and content in the same flow.\n- [context&#45;view](/api/css/context-view.md) — A smaller anchored surface for contextual actions and detail."
+msgstr ""
+
+#: css/drawer-layout.tray.md
+#: css/index.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The side panel beside main content, with optional overlay and tray-like surface modifiers."
 msgstr ""
 
 #: css/drawer-layout.tray.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.tray` — The side panel beside main content, with optional overlay and tray-like surface modifiers."
-msgstr ""
-
-#: css/drawer-layout.tray.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Positioning uses `inset-inline-start`/`inset-inline` (never `left`/`right`), so `-placement-end` docks to the true trailing edge in both LTR and RTL."
+msgid "**Source:** [tray.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/drawer-layout/members/tray/tray.css)"
 msgstr ""
 
 #: css/drawer-layout.tray.md
@@ -6002,19 +5920,14 @@ msgstr ""
 #: css/drawer-layout.tray.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [drawer-layout.content](/api/css/drawer-layout.content.md) — The primary pane that flexes alongside this member."
+msgid "- [drawer&#45;layout&#46;content](/api/css/drawer-layout.content.md) — The primary pane that flexes alongside this member."
 msgstr ""
 
 #: css/file-drop.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-file-drop` — A file dropzone with hover, accepted, and rejected states."
-msgstr ""
-
-#: css/file-drop.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The `-hover`/`-accepted`/`-rejected` classes are purely visual — actual drag-and-drop detection and file validation are the consumer's JS to wire up around the wrapped native input."
+msgid "A file dropzone with hover, accepted, and rejected states."
 msgstr ""
 
 #: css/file-drop.md
@@ -6056,12 +5969,6 @@ msgstr ""
 #: css/file-drop.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Render the leading dropzone glyph icon."
-msgstr ""
-
-#: css/file-drop.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "Drag state for a rejected file."
 msgstr ""
 
@@ -6072,15 +5979,10 @@ msgid "Wrap a native `<input type=\"file\">` in the `<label>` drop zone so it st
 msgstr ""
 
 #: css/form-field-group.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-form-field-group` — A `<fieldset>` group with a legend, a column or inline layout, and configurable spacing."
-msgstr ""
-
-#: css/form-field-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Sets its own `gap` between fields, tunable with the `-col-spacing-*`/`-row-spacing-*` modifiers below — prefer those over chaining a generic `-gap-*` spacing utility modifier, which overrides the built-in value outright."
+msgid "A `<fieldset>` group with a legend, a column or inline layout, and configurable spacing."
 msgstr ""
 
 #: css/form-field-group.md
@@ -6235,13 +6137,6 @@ msgid "Top-align the fields."
 msgstr ""
 
 #: css/form-field-group.md
-#: css/radio-input-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Renders the decorative required-field asterisk after the legend text when the group is required."
-msgstr ""
-
-#: css/form-field-group.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Renders a native `<fieldset>` with a `<legend>`, so the legend text names the whole group for assistive tech."
@@ -6250,25 +6145,20 @@ msgstr ""
 #: css/form-field-group.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- The `-layout-aligned` mode uses CSS subgrid behind an `@supports` guard; where subgrid is unsupported, the fields fall back to their own stacked layout."
+msgid "The `-layout-aligned` mode uses CSS subgrid behind an `@supports` guard; where subgrid is unsupported, the fields fall back to their own stacked layout."
 msgstr ""
 
 #: css/form-field-group.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [form-field](/api/css/form-field.md) — The single field this group repeats.\n- [radio-input-group](/api/css/radio-input-group.md) — Groups radio inputs under a legend."
+msgid "- [form&#45;field](/api/css/form-field.md) — The single field this group repeats.\n- [radio&#45;input&#45;group](/api/css/radio-input-group.md) — Groups radio inputs under a legend."
 msgstr ""
 
 #: css/form-field-messages.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-form-field-messages` — Field help and validation messages — hint, error, success, and screen-reader-only — with a glyph on error and success."
-msgstr ""
-
-#: css/form-field-messages.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Sets its own `gap` between stacked messages; chaining a `-gap-*` spacing utility modifier overrides that built-in value."
+msgid "Field help and validation messages — hint, error, success, and screen-reader-only — with a glyph on error and success."
 msgstr ""
 
 #: css/form-field-messages.md
@@ -6292,37 +6182,20 @@ msgstr ""
 #: css/form-field-messages.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "An individual message; its `-type-*` picks the hint, error, success, or screen-reader-only variant."
-msgstr ""
-
-#: css/form-field-messages.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Renders the leading status glyph on error and success messages: an alert circle for errors and a check circle for success."
-msgstr ""
-
-#: css/form-field-messages.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "A `-type-screenreader-only` message is visually hidden but stays in the accessibility tree, so it's still announced; pair error and success messages with the field via aria-describedby so assistive tech reads them with the control."
 msgstr ""
 
 #: css/form-field-messages.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [form-field](/api/css/form-field.md) — Wraps a label, controls, and these messages."
+msgid "- [form&#45;field](/api/css/form-field.md) — Wraps a label, controls, and these messages."
 msgstr ""
 
 #: css/form-field.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-form-field` — A form-field wrapper: a label, its controls, and inline, required, or readonly layouts."
-msgstr ""
-
-#: css/form-field.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Native validation is opt-in: add `data-native-validation` and load `@pantoken/interactions/form-field.iife.js`, or call `initFormField(host, control, error)`. Supply exactly one native control and one error message with a stable, unique ID. The behavior associates the error after blur or a native validation attempt and removes it when corrected; CSS alone doesn't synchronize ARIA."
+msgid "A form-field wrapper: a label, its controls, and inline, required, or readonly layouts."
 msgstr ""
 
 #: css/form-field.md
@@ -6400,12 +6273,6 @@ msgstr ""
 #: css/form-field.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Renders the decorative required-field asterisk after the label text when the field is required."
-msgstr ""
-
-#: css/form-field.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "A wrapping `<label>` names the control. When it also contains messages, use `aria-labelledby` to identify just the visible label text and `aria-describedby` for hints. Associate visible validation errors and synchronize `aria-invalid` in application code or with the opt-in native validation behavior; the decorative required asterisk isn't an accessible-name substitute."
 msgstr ""
 
@@ -6436,13 +6303,14 @@ msgstr ""
 #: css/form-field.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [form-field-messages](/api/css/form-field-messages.md) — Renders the field's hint, error, and success messages.\n- [form-field-group](/api/css/form-field-group.md) — Groups related fields under a shared legend."
+msgid "- [form&#45;field&#45;messages](/api/css/form-field-messages.md) — Renders the field's hint, error, and success messages.\n- [form&#45;field&#45;group](/api/css/form-field-group.md) — Groups related fields under a shared legend."
 msgstr ""
 
 #: css/gap.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.--gap-md` — Flex/grid `gap` utilities on the spacing scale, short (`--gap-sm`) or long (`--gap-small`) spelling. Usable bare or chained onto any component (`.instui-view.--gap-sm`) — components that already set their own `gap` from a component-specific token may have it overridden."
+msgid "Flex/grid `gap` utilities on the spacing scale, short (`--gap-sm`) or long (`--gap-small`) spelling. Usable bare or chained onto any component (`.instui-view.--gap-sm`) — components that already set their own `gap` from a component-specific token may have it overridden."
 msgstr ""
 
 #: css/gap.md
@@ -6460,25 +6328,20 @@ msgstr ""
 #: css/gap.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Gap utilities across short and long spacing-step spellings."
-msgstr ""
-
-#: css/gap.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "A gap changes spacing only; reading and focus order still follow the DOM. Keep gaps between interactive controls large enough to meet WCAG 2.5.8 target spacing."
 msgstr ""
 
 #: css/global-nav-bar.item.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.item` — A navigation entry (InstUI `GlobalNavBar.Item`); `-selected` marks the active one."
+msgid "A navigation entry (InstUI `GlobalNavBar.Item`); `-selected` marks the active one."
 msgstr ""
 
 #: css/global-nav-bar.item.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "The parent `global-nav-bar`'s `-minimized` modifier hides this member's `.label` — see `global-nav-bar`'s own doc for that modifier."
+msgid "**Source:** [item.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/global-nav-bar/members/item/item.css)"
 msgstr ""
 
 #: css/global-nav-bar.item.md
@@ -6492,26 +6355,16 @@ msgstr ""
 #: css/side-nav-bar.item.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "The item's text label; hidden when the rail is minimized."
-msgstr ""
-
-#: css/global-nav-bar.item.md
-#: css/side-nav-bar.item.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "Mark the active entry with `aria-current=\"page\"` as well as `-selected`, and keep an accessible name, such as `aria-label`, when the parent's `-minimized` modifier hides the `.label`."
 msgstr ""
 
 #: css/global-nav-bar.md
+#: css/index.md
+#: css/index.md
+#: css/side-nav-bar.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-global-nav-bar` — A vertical navigation rail of icon-over-label items, with a minimized icons-only mode."
-msgstr ""
-
-#: css/global-nav-bar.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Sets its own `gap` between nav items and its own `padding`; chaining a `-gap-*`/`-p-*`/`-padding-*` spacing utility modifier overrides those built-in values. See the `global-nav-bar.item` member for the individual nav entries."
+msgid "A vertical navigation rail of icon-over-label items, with a minimized icons-only mode."
 msgstr ""
 
 #: css/global-nav-bar.md
@@ -6536,16 +6389,9 @@ msgid "Settings"
 msgstr ""
 
 #: css/global-nav-bar.md
-#: css/side-nav-bar.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Render a glyph icon in each nav item."
-msgstr ""
-
-#: css/global-nav-bar.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Collapse to icons only (labels hidden). @affects global-nav-bar.item — Hides the item's label."
+msgid "Collapse to icons only (labels hidden). _Affects_: `component:global-nav-bar.item` — Hides the item's label."
 msgstr ""
 
 #: css/global-nav-bar.md
@@ -6563,15 +6409,10 @@ msgid "Label the `<nav>` with aria-label so it's announced as a named navigation
 msgstr ""
 
 #: css/heading.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-heading` — Heading typography from `-level-h1` to `-level-h6`."
-msgstr ""
-
-#: css/heading.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The `-variant-*` presets override a `-level-*`'s font-size and font-weight, so combine only one of each family per element."
+msgid "Heading typography from `-level-h1` to `-level-h6`."
 msgstr ""
 
 #: css/heading.md
@@ -6713,27 +6554,16 @@ msgid "- [text](/api/css/text.md) — Body typography for non-heading text."
 msgstr ""
 
 #: css/hero.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`div[class~=\"instui-hero\"]` — Full-width header section with title, subtitle, and optional background image."
+msgid "Full-width header section with title, subtitle, and optional background image."
 msgstr ""
 
 #: css/hero.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "✅ Use Hero when:"
-msgstr ""
-
-#: css/hero.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "- You need a prominent page header with visual hierarchy\n- The page benefits from a large, eye-catching opening section\n- You want to include background imagery or gradient accents\n🚫 Don't use Hero when:"
-msgstr ""
-
-#: css/hero.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "- Building a simple page header — use Page-Layout instead\n- The hero competes with critical content — prioritize readability"
+msgid "**Group:** Layouts · **Source:** [hero.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/layouts/src/layouts/hero/hero.css)"
 msgstr ""
 
 #: css/hero.md
@@ -6790,10 +6620,19 @@ msgctxt "docs.api:prose"
 msgid "- Ensure the title is in an `<h1>` tag for semantic structure\n- If using background images, provide sufficient color contrast for text\n- Avoid autoplay on video or animation that could distract from content"
 msgstr ""
 
-#: css/icon.md
+#: css/hero.md
+#: css/rubric-note.md
+#: css/testimonial.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-icon` — The icon system: `.instui-icon` sizing plus the shared `-icon-<name>` painter that masks a glyph (in `currentColor`) before any element."
+msgid "- card"
+msgstr ""
+
+#: css/icon.md
+#: css/index.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The icon system: `.instui-icon` sizing plus the shared `-icon-<name>` painter that masks a glyph (in `currentColor`) before any element."
 msgstr ""
 
 #: css/icon.md
@@ -6805,31 +6644,14 @@ msgstr ""
 #: css/icon.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Set the glyph token (`--pantoken-glyph`) and render it via the shared painter (for example `-icon-search`)."
-msgstr ""
-
-#: css/icon.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The glyph itself: a 1em box masked from `--pantoken-glyph` and filled with `currentColor`."
-msgstr ""
-
-#: css/icon.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "The glyph is decorative, so mark it `aria-hidden=\"true\"`; give it a `role` or label only when the icon conveys meaning on its own."
 msgstr ""
 
 #: css/img.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-img` — A styled `<img>` with display, crop, and effect modifiers that stack."
-msgstr ""
-
-#: css/img.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Effects compose through the shared `--pantoken-img-filter` custom property, so `-with-grayscale` and `-with-blur` can apply together; the `-constrain-*` crop modifiers require the consumer to size the box explicitly."
+msgid "A styled `<img>` with display, crop, and effect modifiers that stack."
 msgstr ""
 
 #: css/img.md
@@ -6871,7 +6693,7 @@ msgstr ""
 #: css/img.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "filter &lt;filter-value-list&gt; \\| none — The composed CSS filter on the image; the effect modifiers set it, and you can override it for a custom filter."
+msgid "The composed CSS filter on the image; the effect modifiers set it, and you can override it with `none` or a custom filter list."
 msgstr ""
 
 #: css/img.md
@@ -6881,15 +6703,10 @@ msgid "Provide meaningful `alt` text that describes the image, and use an empty 
 msgstr ""
 
 #: css/in-place-edit.md
+#: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-in-place-edit` — A [contenteditable] that reads as text until focused, then shows input chrome."
-msgstr ""
-
-#: css/in-place-edit.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The input chrome only appears while focused; `-readonly` suppresses both the hover and focus affordances so the element always reads as plain inline text."
+msgid "A [contenteditable] that reads as text until focused, then shows input chrome."
 msgstr ""
 
 #: css/in-place-edit.md
@@ -6925,7 +6742,7 @@ msgstr ""
 #: css/in-place-edit.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [text-input](/api/css/text-input.md) — On focus it shows the same input chrome as a text input."
+msgid "- [text&#45;input](/api/css/text-input.md) — On focus it shows the same input chrome as a text input."
 msgstr ""
 
 #: css/index.md
@@ -6935,678 +6752,493 @@ msgid "The CSS API reference covers pantoken's class-based component layer: comp
 msgstr ""
 
 #: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A surface container for AI agents."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A status message with floating and inline surface treatments and a masked status glyph from the shared icon set."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A user avatar showing initials or an image, circular by default."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A small count or status dot placed over a target's corner."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A styled container for display of important information with two size variants and color themes."
-msgstr ""
-
-#: css/index.md
+#: css/plugins/custom-components/banner.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A dismissible, iconed message surface for page-level or in-context announcements."
 msgstr ""
 
 #: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A large empty-state or call-to-action block: a hero icon or image, a heading, and a message."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A breadcrumb trail with separators; the last crumb is the current page."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A crumb (InstUI `Breadcrumb.Link`), an `<li>` in the parent's `<ol>`; the last one is the current page."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "An accessible action control, styled from the token palette; primary by default."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A non-wrapping, flush row of buttons joined by 1px seams, with only its outer two corners rounded."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A media object: a hero figure beside a title and description."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A static month grid with navigation, weekday headers, and day cells."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A day cell (InstUI `Calendar.Day`); `-today`, `-selected`, and `-outside-month` mark its state."
-msgstr ""
-
-#: css/index.md
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A surface container that accepts arbitrary content."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A native checkbox and its label, or a switch via `-variant-toggle`."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A transparent icon button that draws its own × glyph, in three sizes plus an on-color variant."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "An elevated callout with a caret, positionable on any side; works as a native `[popover]`."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A split layout with a collapsible side tray and a primary scrollable content pane."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The primary content pane that fills remaining space beside the tray."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The side panel beside main content, with optional overlay and tray-like surface modifiers."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A file dropzone with hover, accepted, and rejected states."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A form-field wrapper: a label, its controls, and inline, required, or readonly layouts."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A `<fieldset>` group with a legend, a column or inline layout, and configurable spacing."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Field help and validation messages — hint, error, success, and screen-reader-only — with a glyph on error and success."
-msgstr ""
-
-#: css/index.md
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A vertical navigation rail of icon-over-label items, with a minimized icons-only mode."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A navigation entry (InstUI `GlobalNavBar.Item`); `-selected` marks the active one."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Heading typography from `-level-h1` to `-level-h6`."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A styled `<img>` with display, crop, and effect modifiers that stack."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A [contenteditable] that reads as text until focused, then shows input chrome."
-msgstr ""
-
-#: css/index.md
+#: css/input-group.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A facade around a text input with leading and trailing icon slots."
 msgstr ""
 
 #: css/index.md
+#: css/link.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A styled hyperlink with sizes, an inverse variant for dark backgrounds, and inline or unstyled forms."
 msgstr ""
 
 #: css/index.md
+#: css/list.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A list with token-driven item spacing."
 msgstr ""
 
 #: css/index.md
+#: css/list.item.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A list item (InstUI `List.Item`)."
 msgstr ""
 
 #: css/index.md
+#: css/mask.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "An in-flow overlay that fills its positioned parent and centres its content — e.g. a spinner over a card. For a modal, prefer a native `<dialog>` (its `::backdrop` is the mask). Every one of these modifiers is also available globally (bare, or chained onto any other component) — see the `mask` global utility."
 msgstr ""
 
 #: css/index.md
+#: css/menu.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A dropdown surface of items, groups, and separators."
 msgstr ""
 
 #: css/index.md
+#: css/menu.group.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A labelled group heading (InstUI `Menu.Group`/`Menu.ItemGroup`)."
 msgstr ""
 
 #: css/index.md
+#: css/menu.item.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A menu entry (InstUI `Menu.Item`); add -disabled, -highlighted, or -active/[aria-checked]."
 msgstr ""
 
 #: css/index.md
+#: css/menu.separator.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A divider rule between items (InstUI `Menu.Separator`)."
 msgstr ""
 
 #: css/index.md
+#: css/metric.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A labelled statistic — a large value over a caption."
 msgstr ""
 
 #: css/index.md
+#: css/modal.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "A dialog surface (works on a native &lt;dialog&gt;); header/body/footer parts."
+msgid "A dialog surface (works on a native &lt;dialog>); header/body/footer parts."
 msgstr ""
 
 #: css/index.md
+#: css/modal.body.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "The content region (InstUI `Modal.Body`); a lone `<img>` goes full-bleed."
 msgstr ""
 
 #: css/index.md
+#: css/modal.footer.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "The actions row (InstUI `Modal.Footer`)."
 msgstr ""
 
 #: css/index.md
+#: css/modal.header.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "The title row (InstUI `Modal.Header`)."
 msgstr ""
 
 #: css/index.md
+#: css/number-input.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A number-input facade with a +/- spinner column."
 msgstr ""
 
 #: css/index.md
+#: css/pagination.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Page navigation: numbered pages, first, previous, next, and last arrows, and an ellipsis for gaps."
 msgstr ""
 
 #: css/index.md
+#: css/pagination.page.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A page link or button (InstUI `Pagination.Page`); the current page carries `[aria-current]`."
 msgstr ""
 
 #: css/index.md
+#: css/pill.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A compact status label; add a leading glyph with the shared `-icon-<name>` form."
 msgstr ""
 
 #: css/index.md
+#: css/popover.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "An elevated surface for a native `[popover]`, positioned with CSS anchor positioning."
 msgstr ""
 
 #: css/index.md
+#: css/progress.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A determinate progress bar with a coloured meter, sizes, and an optional value label."
 msgstr ""
 
 #: css/index.md
+#: css/progress-circle.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A circular progress ring driven by `--value` and `--value-max` custom properties."
 msgstr ""
 
 #: css/index.md
+#: css/radio.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A native radio button and its label."
 msgstr ""
 
 #: css/index.md
+#: css/radio-input-group.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A single-select radio `<fieldset>`, plain or as a connected segmented toggle."
 msgstr ""
 
 #: css/index.md
+#: css/range-input.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A styled range slider with an inverse value bubble."
 msgstr ""
 
 #: css/index.md
+#: css/rating.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A star rating with filled and empty glyphs and an optional numeric label."
 msgstr ""
 
 #: css/index.md
+#: css/segmented-control.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A single-select row of compact view or filter options."
 msgstr ""
 
 #: css/index.md
+#: css/segmented-control.segment.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A selectable segmented-control label and its native radio input."
 msgstr ""
 
 #: css/index.md
+#: css/side-nav-bar.item.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A navigation entry (InstUI `SideNavBar.Item`); `-selected` marks the active one."
 msgstr ""
 
 #: css/index.md
+#: css/simple-select.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A styled native `<select>` with a caret, matching the text-input states and sizes."
 msgstr ""
 
 #: css/index.md
+#: css/skeleton-loader.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Decorative placeholder for content that has not loaded yet."
 msgstr ""
 
 #: css/index.md
+#: css/spinner.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "An animated loading ring or AI spinner; give it role=\"status\" and an aria-label."
 msgstr ""
 
 #: css/index.md
+#: css/table.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A styled data table for `th` and `td` plus an optional caption, with hover, fixed, and stacked-card layouts."
 msgstr ""
 
 #: css/index.md
+#: css/table.body.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "The table's data row group (InstUI `Table.Body`)."
 msgstr ""
 
 #: css/index.md
+#: css/table.cell.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A data cell (InstUI `Table.Cell`)."
 msgstr ""
 
 #: css/index.md
+#: css/table.col-header.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A column-header cell (InstUI `Table.ColHeader`); the default `th` styling, overridden by `table.row-header` for `th[scope=\"row\"]`."
 msgstr ""
 
 #: css/index.md
+#: css/table.head.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "The table's header row group (InstUI `Table.Head`)."
 msgstr ""
 
 #: css/index.md
+#: css/table.row.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A table row (InstUI `Table.Row`)."
 msgstr ""
 
 #: css/index.md
+#: css/table.row-header.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A row-header cell (InstUI `Table.RowHeader`); styled from the row-header tokens, not the column-header ones."
 msgstr ""
 
 #: css/index.md
+#: css/tabs.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A tabbed panel set: a tab list, selectable tabs, and their panels."
 msgstr ""
 
 #: css/index.md
+#: css/tabs.panel.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "The content panel for a tab (InstUI `Tabs.Panel`)."
 msgstr ""
 
 #: css/index.md
+#: css/tabs.tab.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A single tab button (InstUI `Tabs.Tab`, configured via the parent `Tabs`'s tab list); `-selected` marks the active one."
 msgstr ""
 
 #: css/index.md
+#: css/tag.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "An inline chip for a keyword or filter."
 msgstr ""
 
 #: css/index.md
+#: css/text.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Body-text typography with size, weight, colour, and style modifiers."
 msgstr ""
 
 #: css/index.md
+#: css/text-area.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A styled, resizable native `<textarea>` with the same states and sizes as the text input."
 msgstr ""
 
 #: css/index.md
+#: css/text-input.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A styled native `<input>` — including `date`, `time`, and `datetime-local`, where the browser supplies the picker — with validation states and sizes."
 msgstr ""
 
 #: css/index.md
+#: css/toggle-details.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A styled native `<details>` disclosure with a rotating chevron."
 msgstr ""
 
 #: css/index.md
+#: css/toggle-group.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A bordered disclosure built on `<details>`: a chevron summary row and collapsible content."
 msgstr ""
 
 #: css/index.md
+#: css/tooltip.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A hover and focus tooltip bubble, positionable on any side."
 msgstr ""
 
 #: css/index.md
+#: css/tray.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "An edge-pinned panel that slides in from any side; a native `[popover]` or `<dialog>`."
 msgstr ""
 
 #: css/index.md
+#: css/tree-browser.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A tree of nested collections and leaf items, with rotating chevrons."
 msgstr ""
 
 #: css/index.md
+#: css/view.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "The View primitive: a neutral box with key-value modifiers for background, border, radius, shadow, display, position, overflow, and cursor. Every one of these modifiers is also available globally (bare, or chained onto any other component) — see the `background`/`border`/`shadow`/`display`/`position`/`overflow`/`cursor` utilities."
 msgstr ""
 
 #: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "AI-accent gradient helpers intended for custom surfaces, not the shared InstUI contract."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Semantic colour utilities: `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` for the curated semantic palette. Every one of these also has a component-attached alias modifier (for example `-bg-danger` on any `.instui-<component>`)."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`cursor` as a composable, global class — `.--cursor-<value>` — usable bare or chained onto any component (`.instui-button.--cursor-pointer`)."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Flex/grid `gap` utilities on the spacing scale, short (`--gap-sm`) or long (`--gap-small`) spelling. Usable bare or chained onto any component (`.instui-view.--gap-sm`) — components that already set their own `gap` from a component-specific token may have it overridden."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The icon system: `.instui-icon` sizing plus the shared `-icon-<name>` painter that masks a glyph (in `currentColor`) before any element."
-msgstr ""
-
-#: css/index.md
+#: css/layout.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Display and text-align utilities — `.--display-<value>` and `.--text-align-<value>` — as composable, global classes, usable bare or chained onto any component."
 msgstr ""
 
 #: css/index.md
+#: css/logo.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "The logo system preserves each product logo's colors and aspect ratio. Explicit current-color variants inherit the text color."
 msgstr ""
 
 #: css/index.md
+#: css/maskglobal.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A global, dual copy of the `mask` component's overlay modifiers — `--mask-overlay`, `--mask-fullscreen`, `--mask-blur` — usable bare or chained onto any component, without wrapping in a `.instui-mask` element."
 msgstr ""
 
 #: css/index.md
+#: css/overflow.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "`overflow-x`/`overflow-y` as composable, global classes — `.--overflow-x-<value>` / `.--overflow-y-<value>` — usable bare or chained onto any component."
 msgstr ""
 
 #: css/index.md
+#: css/position.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "`position` as a composable, global class — `.--position-<value>` — usable bare or chained onto any component (`.instui-button.--position-relative`)."
 msgstr ""
 
 #: css/index.md
+#: css/responsive.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Viewport- or container-width show/hide classes across a themed breakpoint scale."
 msgstr ""
 
 #: css/index.md
+#: css/screen-reader-content.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Visually hides content while keeping it available to assistive tech (the standard clip pattern)."
 msgstr ""
 
 #: css/index.md
+#: css/spacing.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Margin and padding utilities — `.--m<side>-<step>` / `.--margin-<side>-<step>` and `.--p<side>-<step>` / `.--padding-<side>-<step>` on the spacing scale (sides `t`/`b`/`s`/`e`/`x`/`y` or none, spelled short or fully long — for example `--mb-sm` and `--margin-bottom-small` are the same rule; margin also takes `auto`). Usable bare or chained onto any component (for example `class=\"instui-view --mb-sm\"`)."
 msgstr ""
 
 #: css/index.md
+#: css/stacking.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "z-index depth utilities — `.--stack-<level>` (`deepest`, `below`, `above`, `topmost`) — usable bare or chained onto any component, so layers stack predictably instead of by hand-tuned numbers."
 msgstr ""
 
 #: css/index.md
+#: css/transition.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Animation state classes for the `Transition` component — `.instui-transition` and state classes (`-transition-fade-entering`, `-transition-scale-exited`, etc.) — usable bare or chained onto any component."
 msgstr ""
 
 #: css/index.md
+#: css/truncate.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Ellipsis truncation with line clamping controlled by `--lines` — usable bare or chained onto any component (`.instui-button.--truncate`)."
 msgstr ""
 
 #: css/index.md
-#: css/index.md
+#: css/visual-debug.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A layout-debugging outline: compound `.-with-visual-debug` onto any element to outline the box and its immediate children, so a layout's structure is visible at a glance."
 msgstr ""
 
 #: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The opt-in global reset: `box-sizing`, the page surface, base text colour and font, `color-scheme`, and link defaults."
-msgstr ""
-
-#: css/index.md
+#: css/prose.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Typographic defaults for raw HTML — headings, paragraphs, lists, links, and code — applied automatically wherever it's imported (default `:where(body)`); pass `options.scope` to target a different content root instead (e.g. `.vp-doc`)."
 msgstr ""
 
 #: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Extra-small viewport width for phone-sized previews."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Instructure product logos as CSS image tokens: `--instui-logo-<product>-<layout>-<mode>` holds a data-URI SVG, so a logo paints via e.g. `background-image: var(--instui-logo-canvas-horizontal-color)`."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Inline information alert for a short reminder or note."
-msgstr ""
-
-#: css/index.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Full-width header section with title, subtitle, and optional background image."
-msgstr ""
-
-#: css/index.md
+#: css/page-layout.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Standard three-column page layout with header, sidebar, and main content."
 msgstr ""
 
 #: css/index.md
+#: css/rubric-note.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Structured note with rubric categories and scoring indicators."
 msgstr ""
 
 #: css/index.md
+#: css/testimonial.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Quote or testimonial display with attribution and optional imagery."
 msgstr ""
 
 #: css/index.md
+#: css/two-column.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Two-column layout with left and right content regions."
 msgstr ""
 
 #: css/index.md
+#: css/wrapper.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "App-shell row: side nav, container with header, and optional panel."
-msgstr ""
-
-#: css/input-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-input-group` — A facade around a text input with leading and trailing icon slots."
-msgstr ""
-
-#: css/input-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Wraps the same field chrome as `text-input` with icon slots either side of it; `-should-not-wrap` is only needed when the group's contents would otherwise overflow onto a second line."
 msgstr ""
 
 #: css/input-group.md
@@ -7654,13 +7286,6 @@ msgid "The leading content slot."
 msgstr ""
 
 #: css/input-group.md
-#: css/number-input.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The placeholder text of the inner input, in a muted color."
-msgstr ""
-
-#: css/input-group.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Label the inner input with a real `<label>`. Mark purely visual icons in `.before` and `.after` with `aria-hidden=\"true\"`, and convey `-invalid` and `-success` states in text, not color alone."
@@ -7669,13 +7294,7 @@ msgstr ""
 #: css/input-group.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [text-input](/api/css/text-input.md) — Wraps a text input, adding leading and trailing icon slots."
-msgstr ""
-
-#: css/layout.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.--display-flex` — Display and text-align utilities — `.--display-<value>` and `.--text-align-<value>` — as composable, global classes, usable bare or chained onto any component."
+msgid "- [text&#45;input](/api/css/text-input.md) — Wraps a text input, adding leading and trailing icon slots."
 msgstr ""
 
 #: css/layout.md
@@ -7693,31 +7312,7 @@ msgstr ""
 #: css/layout.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Display utilities: `block`, `inline-block`, `inline`, `flex`, `inline-flex`, and `none`."
-msgstr ""
-
-#: css/layout.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Text-alignment utilities: `start`, `center`, `end`, and `justify`."
-msgstr ""
-
-#: css/layout.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "`--display-none` removes an element from the accessibility tree as well as the screen, so use it only for content nobody needs. Flex and grid layout can't reorder content for assistive tech; keep the DOM order meaningful, and don't center or justify long passages of text."
-msgstr ""
-
-#: css/link.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-link` — A styled hyperlink with sizes, an inverse variant for dark backgrounds, and inline or unstyled forms."
-msgstr ""
-
-#: css/link.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Sets its own responsive `gap` between an icon and its text (`-size-sm`/`-size-lg` scale it); chaining a `-gap-*` spacing utility modifier overrides that built-in value."
 msgstr ""
 
 #: css/link.md
@@ -7772,6 +7367,18 @@ msgstr ""
 #: css/link.md
 #, no-c-format
 msgctxt "docs.api:prose"
+msgid "Draws the optional icon in the link's current colour."
+msgstr ""
+
+#: css/link.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Styles a link marked as unavailable with ARIA."
+msgstr ""
+
+#: css/link.md
+#, no-c-format
+msgctxt "docs.api:prose"
 msgid "Mark a disabled link with `aria-disabled=\"true\"`."
 msgstr ""
 
@@ -7808,31 +7415,25 @@ msgstr ""
 #: css/list.item.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-list` — A list item (InstUI `List.Item`)."
+msgid "**Source:** [item.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/list/members/item/item.css)"
 msgstr ""
 
 #: css/list.item.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "The parent `list`'s `-size-sm`/`-size-lg`, `-ordered`, and `-delimiter-solid`/`-delimiter-dashed` modifiers restyle this member — see `list`'s own doc for those modifiers."
+msgid "Separate items with a dashed rule. _Affects_: `component:list.item` — Adds the delimiter rule between items."
 msgstr ""
 
 #: css/list.item.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Separate items with a dashed rule. @affects list.item — Adds the delimiter rule between items."
+msgid "Separate items with a solid rule. _Affects_: `component:list.item` — Adds the delimiter rule between items."
 msgstr ""
 
 #: css/list.item.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Separate items with a solid rule. @affects list.item — Adds the delimiter rule between items."
-msgstr ""
-
-#: css/list.item.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Ordered-list numbering. @affects list.item — Adds marker weight and indentation."
+msgid "Ordered-list numbering. _Affects_: `component:list.item` — Adds marker weight and indentation."
 msgstr ""
 
 #: css/list.item.md
@@ -7845,18 +7446,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Keep each item a direct `<li>` child of the list so it stays in the list's accessibility tree; delimiters and markers are visual only."
-msgstr ""
-
-#: css/list.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-list` — A list with token-driven item spacing."
-msgstr ""
-
-#: css/list.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Sets its own `padding-inline-start` for list indentation; chaining a `-p*`/`-padding*` spacing utility modifier overrides that built-in value. See the `list.item` member for the individual items."
 msgstr ""
 
 #: css/list.md
@@ -7892,37 +7481,19 @@ msgstr ""
 #: css/list.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Large. @affects list.item — Scales the item spacing to match. Long-form alias of `-size-lg`."
+msgid "Large. _Affects_: `component:list.item` — Scales the item spacing to match."
 msgstr ""
 
 #: css/list.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Large. @affects list.item — Scales the item spacing to match."
+msgid "Medium (default). _Affects_: `component:list.item` — Scales the item spacing to match."
 msgstr ""
 
 #: css/list.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Medium (default). @affects list.item — Scales the item spacing to match."
-msgstr ""
-
-#: css/list.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Medium (default). @affects list.item — Scales the item spacing to match. Long-form alias of `-size-md`."
-msgstr ""
-
-#: css/list.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Small. @affects list.item — Scales the item spacing to match."
-msgstr ""
-
-#: css/list.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Small. @affects list.item — Scales the item spacing to match. Long-form alias of `-size-sm`."
+msgid "Small. _Affects_: `component:list.item` — Scales the item spacing to match."
 msgstr ""
 
 #: css/list.md
@@ -7940,499 +7511,19 @@ msgstr ""
 #: css/logo.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-logo` — The logo system preserves each product logo's colors and aspect ratio. Explicit current-color variants inherit the text color."
+msgid "**Source:** [logo.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/custom-components/src/components/logo/logo.css)"
 msgstr ""
 
 #: css/logo.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Set the glyph token (`--pantoken-glyph`) and its aspect ratio (`--pantoken-logo-aspect`), then render both via the shared painter (for example `-logo-canvas-horizontal-color`, from `@pantoken/plugin-logos`)."
-msgstr ""
-
-#: css/logo.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A logo is meaningful, not decorative — give the host element `role=\"img\"` and an `aria-label` naming the product; never mark it `aria-hidden`."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.logos` — Instructure product logos as CSS image tokens: `--instui-logo-<product>-<layout>-<mode>` holds a data-URI SVG, so a logo paints via e.g. `background-image: var(--instui-logo-canvas-horizontal-color)`."
+msgid "give the host element `role=\"img\"` and an `aria-label` naming the product; never mark it `aria-hidden`."
 msgstr ""
 
 #: css/logos.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "**Group:** Plugins · **Source:** [generate.ts](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/logos/scripts/generate.ts)"
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "canvas horizontal logo (color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "canvas horizontal logo (dark)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "canvas horizontal logo (full-color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "canvas horizontal logo (reversed)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "canvas icon logo (color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "canvas icon logo (current-color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "canvas icon logo (dark)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "canvas icon logo (reversed)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "canvas stacked logo (color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "canvas stacked logo (dark)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "canvas stacked logo (full-color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "canvas stacked logo (reversed)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "igniteai horizontal logo (dark)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "igniteai horizontal logo (full-color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "igniteai horizontal logo (reversed)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "igniteai icon logo (color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "igniteai icon logo (current-color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "igniteai icon logo (dark)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "igniteai icon logo (reversed)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "instructure horizontal logo (dark)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "instructure horizontal logo (full-color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "instructure horizontal logo (full-color-reversed)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "instructure horizontal logo (reversed)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "instructure icon-single-dot logo (current-color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "instructure icon-single-dot logo (dark)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "instructure icon-single-dot logo (full-color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "instructure icon-single-dot logo (full-color-bg)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "instructure icon-single-dot logo (reversed)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "instructure icon-single-dot logo (reversed-bg)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "instructure icon-three-dot logo (current-color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "instructure icon-three-dot logo (dark)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "instructure icon-three-dot logo (full-color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "instructure icon-three-dot logo (full-color-bg)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "instructure icon-three-dot logo (reversed)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "instructure icon-three-dot logo (reversed-bg)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "learnplatform horizontal logo (dark)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "learnplatform horizontal logo (full-color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "learnplatform horizontal logo (light)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "learnplatform horizontal logo (reversed)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "learnplatform icon logo (color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "learnplatform icon logo (current-color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "learnplatform icon logo (dark)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "learnplatform icon logo (reversed)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "mastery horizontal logo (color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "mastery horizontal logo (dark)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "mastery horizontal logo (full-color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "mastery horizontal logo (reversed)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "mastery icon logo (color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "mastery icon logo (current-color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "mastery icon logo (dark)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "mastery icon logo (reversed)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "mastery stacked logo (color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "mastery stacked logo (dark)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "mastery stacked logo (full-color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "mastery stacked logo (reversed)."
-msgstr ""
-
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "pantoken horizontal logo (full-color)."
-msgstr ""
-
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "pantoken horizontal logo (reversed)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "pantoken icon logo (color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "pantoken icon logo (current-color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "pantoken icon logo (dark)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "pantoken icon logo (reversed)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "parchment horizontal logo (color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "parchment horizontal logo (dark)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "parchment horizontal logo (full-color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "parchment horizontal logo (reversed)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "parchment icon logo (color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "parchment icon logo (current-color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "parchment icon logo (dark)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "parchment icon logo (reversed)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "parchment stacked logo (color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "parchment stacked logo (dark)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "parchment stacked logo (full-color)."
-msgstr ""
-
-#: css/logos.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "parchment stacked logo (reversed)."
-msgstr ""
-
-#: css/mask.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-mask` — An in-flow overlay that fills its positioned parent and centres its content — e.g. a spinner over a card. For a modal, prefer a native `<dialog>` (its `::backdrop` is the mask). Every one of these modifiers is also available globally (bare, or chained onto any other component) — see the `mask` global utility."
 msgstr ""
 
 #: css/mask.md
@@ -8464,12 +7555,6 @@ msgstr ""
 #: css/maskglobal.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.--mask-overlay` — A global, dual copy of the `mask` component's overlay modifiers — `--mask-overlay`, `--mask-fullscreen`, `--mask-blur` — usable bare or chained onto any component, without wrapping in a `.instui-mask` element."
-msgstr ""
-
-#: css/maskglobal.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "**Source:** [index.ts](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/utilities/mask/index.ts)"
 msgstr ""
 
@@ -8486,9 +7571,10 @@ msgid "A mask covers content visually but doesn't block assistive tech or the ke
 msgstr ""
 
 #: css/menu.group.md
+#: css/menu.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.group` — A labelled group heading (InstUI `Menu.Group`/`Menu.ItemGroup`)."
+msgid "**Source:** [group.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/menu/members/group/group.css)"
 msgstr ""
 
 #: css/menu.group.md
@@ -8510,7 +7596,7 @@ msgstr ""
 #: css/menu.item.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.item` — A menu entry (InstUI `Menu.Item`); add -disabled, -highlighted, or -active/[aria-checked]."
+msgid "**Source:** [item.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/menu/members/item/item.css)"
 msgstr ""
 
 #: css/menu.item.md
@@ -8540,6 +7626,24 @@ msgstr ""
 #: css/menu.item.md
 #, no-c-format
 msgctxt "docs.api:prose"
+msgid "Highlights a checked menu item."
+msgstr ""
+
+#: css/menu.item.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Styles a menu item marked as unavailable with ARIA."
+msgstr ""
+
+#: css/menu.item.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Styles a natively disabled menu item."
+msgstr ""
+
+#: css/menu.item.md
+#, no-c-format
+msgctxt "docs.api:prose"
 msgid "Checked actions use `menuitemcheckbox` or `menuitemradio` with `aria-checked`; applications update that state on activation. Pair `-disabled` with `aria-disabled=\"true\"` or native `disabled`, not the CSS class alone. Opt-in menu navigation keeps ARIA-disabled items reachable but prevents their activation."
 msgstr ""
 
@@ -8559,24 +7663,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "All five measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Archive\" can't be measured because an element behind it is partly transparent."
-msgstr ""
-
-#: css/menu.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-menu` — A dropdown surface of items, groups, and separators."
-msgstr ""
-
-#: css/menu.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Keyboard navigation is opt-in: add `data-menu-navigation` to a vertical native popover with `role=\"menu\"` and load `@pantoken/interactions/menu.iife.js`, or call `initMenu(menu, button)`. Use one native `button[popovertarget]`. The behavior handles focus, arrows, Home/End, initial-character search, Escape, and activation; applications own actions and checked state. Submenus and menubars aren't supported."
-msgstr ""
-
-#: css/menu.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "**Source:** [group.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/menu/members/group/group.css)"
 msgstr ""
 
 #: css/menu.md
@@ -8630,31 +7716,19 @@ msgstr ""
 #: css/menu.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [tree-browser](/api/css/tree-browser.md) — Both present nested, selectable entries.\n- [simple-select](/api/css/simple-select.md) — A select's dropdown reuses this menu surface."
+msgid "- [tree&#45;browser](/api/css/tree-browser.md) — Both present nested, selectable entries.\n- [simple&#45;select](/api/css/simple-select.md) — A select's dropdown reuses this menu surface."
 msgstr ""
 
 #: css/menu.separator.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.separator` — A divider rule between items (InstUI `Menu.Separator`)."
+msgid "**Source:** [separator.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/menu/members/separator/separator.css)"
 msgstr ""
 
 #: css/menu.separator.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Give the divider `role=\"separator\"` so assistive technology can announce the break between items; without it the rule is purely decorative."
-msgstr ""
-
-#: css/metric.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-metric` — A labelled statistic — a large value over a caption."
-msgstr ""
-
-#: css/metric.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Sets its own `gap` between the value and label, and its own horizontal `padding`; chaining a `-gap-*`/`-p-*`/`-padding-*` spacing utility modifier overrides those built-in values."
 msgstr ""
 
 #: css/metric.md
@@ -8706,15 +7780,10 @@ msgid "The `.value` and `.label` are separate elements, so keep them adjacent in
 msgstr ""
 
 #: css/modal.body.md
+#: css/modal.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.body` — The content region (InstUI `Modal.Body`); a lone `<img>` goes full-bleed."
-msgstr ""
-
-#: css/modal.body.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The parent `modal`'s `-overflow-fit`, `-density-compact`, and `-color-inverse` modifiers restyle this member — see `modal`'s own doc for those modifiers."
+msgid "**Source:** [body.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/modal/members/body/body.css)"
 msgstr ""
 
 #: css/modal.body.md
@@ -8726,14 +7795,7 @@ msgstr ""
 #: css/modal.footer.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.footer` — The actions row (InstUI `Modal.Footer`)."
-msgstr ""
-
-#: css/modal.footer.md
-#: css/modal.header.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The parent `modal`'s `-density-compact` and `-color-inverse` modifiers restyle this member — see `modal`'s own doc for those modifiers."
+msgid "**Source:** [footer.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/modal/members/footer/footer.css)"
 msgstr ""
 
 #: css/modal.footer.md
@@ -8745,7 +7807,7 @@ msgstr ""
 #: css/modal.header.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.header` — The title row (InstUI `Modal.Header`)."
+msgid "**Source:** [header.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/modal/members/header/header.css)"
 msgstr ""
 
 #: css/modal.header.md
@@ -8757,37 +7819,13 @@ msgstr ""
 #: css/modal.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-modal` — A dialog surface (works on a native &lt;dialog&gt;); header/body/footer parts."
-msgstr ""
-
-#: css/modal.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "See the `modal.header`, `modal.body`, and `modal.footer` members for the individual parts."
-msgstr ""
-
-#: css/modal.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "**Source:** [body.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/modal/members/body/body.css)"
-msgstr ""
-
-#: css/modal.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "<!-- pantoken-value-scope:css%2Fmodal.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
 msgstr ""
 
 #: css/modal.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "More information"
-msgstr ""
-
-#: css/modal.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "This example shows the large modal surface."
+msgid "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;div class=\"header\" id=\"details-title\">&lt;strong>More information&lt;/strong>&lt;/div>\n  &lt;div class=\"body\">This example shows the large modal surface.&lt;/div>\n&lt;/dialog>"
 msgstr ""
 
 #: css/modal.md
@@ -8799,19 +7837,13 @@ msgstr ""
 #: css/modal.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "On-dark chrome (pairs with a media body). @affects modal.header @affects modal.body @affects modal.footer — Recolours each part for the on-dark look."
+msgid "On-dark chrome (pairs with a media body). _Affects_: `component:modal.header` — Recolours each part for the on-dark look.; `component:modal.body` — Recolours each part for the on-dark look.; `component:modal.footer` — Recolours each part for the on-dark look."
 msgstr ""
 
 #: css/modal.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Tighter part padding. @affects modal.header @affects modal.body @affects modal.footer — Tightens each part's padding."
-msgstr ""
-
-#: css/modal.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Constrain to the viewport and scroll the body. @affects modal.body — Scrolls the body when the modal is capped to the viewport."
+msgid "Constrain to the viewport and scroll the body. _Affects_: `component:modal.body` — Scrolls the body when the modal is capped to the viewport."
 msgstr ""
 
 #: css/modal.md
@@ -8895,25 +7927,13 @@ msgstr ""
 #: css/modal.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- Styles a native &lt;dialog&gt; and its `::backdrop`; the top-layer rendering and backdrop styling need a browser that supports the dialog element."
+msgid "Styles a native &lt;dialog> and its `::backdrop`; the top-layer rendering and backdrop styling need a browser that supports the dialog element."
 msgstr ""
 
 #: css/modal.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "- [tray](/api/css/tray.md) — A tray is the same dismissible overlay pattern, anchored to a screen edge."
-msgstr ""
-
-#: css/number-input.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-number-input` — A number-input facade with a +/- spinner column."
-msgstr ""
-
-#: css/number-input.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The `.arrows` buttons are redundant pointer controls, hidden from assistive technology and excluded from sequential keyboard focus. Consumers wire pointer activation and keep focus on the input; the native number input provides keyboard increment/decrement."
 msgstr ""
 
 #: css/number-input.md
@@ -8957,25 +7977,13 @@ msgstr ""
 #: css/number-input.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "The masked chevron glyph on each spinner button: up to increment, down on `.down`."
-msgstr ""
-
-#: css/number-input.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "Name the native `<input type=\"number\">` so it owns the value and keyboard controls. Mark redundant arrow buttons with both `aria-hidden=\"true\"` and `tabindex=\"-1\"`; never leave an assistive-technology-hidden button in the tab order."
 msgstr ""
 
 #: css/number-input.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [text-input](/api/css/text-input.md) — Shares the same input facade chrome.\n- [range-input](/api/css/range-input.md) — Another numeric input control."
-msgstr ""
-
-#: css/overflow.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.--overflow-x-hidden` — `overflow-x`/`overflow-y` as composable, global classes — `.--overflow-x-<value>` / `.--overflow-y-<value>` — usable bare or chained onto any component."
+msgid "- [text&#45;input](/api/css/text-input.md) — Shares the same input facade chrome.\n- [range&#45;input](/api/css/range-input.md) — Another numeric input control."
 msgstr ""
 
 #: css/overflow.md
@@ -9063,25 +8071,7 @@ msgstr ""
 #: css/page-layout.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`div[class~=\"instui-page-layout\"]` — Standard three-column page layout with header, sidebar, and main content."
-msgstr ""
-
-#: css/page-layout.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "✅ Use Page-Layout when:"
-msgstr ""
-
-#: css/page-layout.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "- You need a classic page structure with navigation and content areas\n- The page has a clear main content area flanked by complementary regions\n- You want consistent spacing and alignment across the layout\n🚫 Don't use Page-Layout when:"
-msgstr ""
-
-#: css/page-layout.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "- Building a single-column page — use a simpler layout instead\n- The sidebar competes with main content for importance"
+msgid "**Group:** Layouts · **Source:** [page-layout.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/layouts/src/layouts/page-layout/page-layout.css)"
 msgstr ""
 
 #: css/page-layout.md
@@ -9121,27 +8111,10 @@ msgid "- Map the main content area to a `<main>` landmark\n- Give the sidebar `r
 msgstr ""
 
 #: css/pagination.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-pagination` — Page navigation: numbered pages, first, previous, next, and last arrows, and an ellipsis for gaps."
-msgstr ""
-
-#: css/pagination.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "See the `pagination.page` member for the individual page controls."
-msgstr ""
-
-#: css/pagination.md
+#: css/pagination.page.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "**Source:** [page.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/pagination/members/page/page.css)"
-msgstr ""
-
-#: css/pagination.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Render arrow glyph icons inside the first/prev/next/last controls."
 msgstr ""
 
 #: css/pagination.md
@@ -9177,12 +8150,6 @@ msgstr ""
 #: css/pagination.page.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.page` — A page link or button (InstUI `Pagination.Page`); the current page carries `[aria-current]`."
-msgstr ""
-
-#: css/pagination.page.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "The current page; same styling as `[aria-current]`."
 msgstr ""
 
@@ -9190,18 +8157,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Mark the current page with `aria-current=\"page\"`, give each page an accessible name that includes the page number, and wrap the set in a `<nav>` with an `aria-label`."
-msgstr ""
-
-#: css/pill.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-pill` — A compact status label; add a leading glyph with the shared `-icon-<name>` form."
-msgstr ""
-
-#: css/pill.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Unlike `badge`, which shows a count, or `tag`, which is removable, the pill is a static status label; its leading glyph is a masked `::before`, not an `<img>`. Let groups wrap with `flex-wrap: wrap` on their container so compact labels reflow on narrow screens."
 msgstr ""
 
 #: css/pill.md
@@ -9321,12 +8276,6 @@ msgstr ""
 #: css/pill.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "A leading glyph from the icon set (e.g. `-icon-check`), painted before the label."
-msgstr ""
-
-#: css/pill.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "The largest pill size."
 msgstr ""
 
@@ -9360,16 +8309,94 @@ msgctxt "docs.api:prose"
 msgid "- [badge](/api/css/badge.md) — A badge is the count or notification counterpart.\n- [tag](/api/css/tag.md) — A tag is the removable, form-oriented counterpart."
 msgstr ""
 
-#: css/popover.md
+#: css/plugins/custom-components/banner.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-popover` — An elevated surface for a native `[popover]`, positioned with CSS anchor positioning."
+msgid "**Source:** [banner.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/custom-components/src/components/banner/banner.css)"
 msgstr ""
 
-#: css/popover.md
+#: css/plugins/custom-components/banner.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Anchor positioning is Chromium-only; the `@supports` guard means `-placement-*` is silently inert elsewhere and the UA centers the popover in the top layer instead of failing."
+msgid "@import \"@pantoken/plugin-custom-components/custom-components.css\";"
+msgstr ""
+
+#: css/plugins/custom-components/banner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "New feature"
+msgstr ""
+
+#: css/plugins/custom-components/banner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "This is a violet banner with a custom icon."
+msgstr ""
+
+#: css/plugins/custom-components/banner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "OK"
+msgstr ""
+
+#: css/plugins/custom-components/banner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Sea-tinted background and icon swatch."
+msgstr ""
+
+#: css/plugins/custom-components/banner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Violet-tinted background and icon swatch."
+msgstr ""
+
+#: css/plugins/custom-components/banner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Tighter padding and gap."
+msgstr ""
+
+#: css/plugins/custom-components/banner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Roomier padding and gap (default)."
+msgstr ""
+
+#: css/plugins/custom-components/banner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The row container for banner action buttons."
+msgstr ""
+
+#: css/plugins/custom-components/banner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Draws the banner's status glyph over the swatch."
+msgstr ""
+
+#: css/plugins/custom-components/banner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Draws the icon's background swatch."
+msgstr ""
+
+#: css/plugins/custom-components/banner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Add `role=\"status\"` (or `role=\"alert\"` for urgent messages) so assistive tech announces the\n  banner; mark a decorative icon `aria-hidden=\"true\"` and give the close button an `aria-label`."
+msgstr ""
+
+#: css/plugins/custom-components/banner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "- [alert](/api/css/alert.md) — A non-dismissible, status-coloured counterpart for inline messages.\n- [close&#45;button](/api/css/close-button.md) — The dismiss control a banner may include."
+msgstr ""
+
+#: css/plugins/visual-debug.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "**Group:** Plugins · **Source:** [generate.ts](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/visual-debug/scripts/generate.ts)"
 msgstr ""
 
 #: css/popover.md
@@ -9405,19 +8432,13 @@ msgstr ""
 #: css/popover.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- Uses CSS anchor positioning (`position-anchor`/`position-area`) and the native `[popover]` API, both Chromium-only today; an `@supports` guard keeps the placement inert elsewhere, where the UA centres the popover in the top layer."
+msgid "Uses CSS anchor positioning (`position-anchor`/`position-area`) and the native `[popover]` API, both Chromium-only today; an `@supports` guard keeps the placement inert elsewhere, where the UA centres the popover in the top layer."
 msgstr ""
 
 #: css/popover.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [tooltip](/api/css/tooltip.md) — A tooltip is a smaller, hover- or focus-triggered anchored surface.\n- [context-view](/api/css/context-view.md) — Context view is a related anchored surface with a pointer."
-msgstr ""
-
-#: css/position.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.--position-relative` — `position` as a composable, global class — `.--position-<value>` — usable bare or chained onto any component (`.instui-button.--position-relative`)."
+msgid "- [tooltip](/api/css/tooltip.md) — A tooltip is a smaller, hover- or focus-triggered anchored surface.\n- [context&#45;view](/api/css/context-view.md) — Context view is a related anchored surface with a pointer."
 msgstr ""
 
 #: css/position.md
@@ -9470,31 +8491,13 @@ msgstr ""
 #: css/primitives.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-bg-primitive-color-white` — Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
-msgstr ""
-
-#: css/primitives.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "**Group:** Plugins · **Source:** [generate.ts](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/primitives/scripts/generate.ts)"
 msgstr ""
 
-#: css/primitives.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Primitive-painted box."
-msgstr ""
-
 #: css/progress-circle.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-progress-circle` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span> — A circular progress ring driven by `--value` and `--value-max` custom properties."
-msgstr ""
-
-#: css/progress-circle.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The ring is a `conic-gradient` donut painted on `::before` and clipped with a radial-gradient mask; `--value` divided by `--value-max` drives the arc. Add `-should-animate` and load the interactions entry point to animate it from zero on mount. InstUI has no indeterminate state; `:indeterminate` is a pantoken-only best guess (native `<progress>` without a `value` attribute), spinning the ring at a fixed arc and hiding `.value` since there's no meaningful number to show. `<meter>` has no indeterminate state, so it's unaffected."
+msgid "`.instui-progress-circle` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
 msgstr ""
 
 #: css/progress-circle.md
@@ -9566,13 +8569,6 @@ msgid "Medium (default)."
 msgstr ""
 
 #: css/progress-circle.md
-#: css/progress.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Medium (default). Long-form alias of `-size-md`."
-msgstr ""
-
-#: css/progress-circle.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "The value text centred in the ring's hole."
@@ -9581,13 +8577,13 @@ msgstr ""
 #: css/progress-circle.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Custom, not part of InstUI. Applies only to a native `<progress>` missing its `value` attribute; spins `::before` at a fixed arc and hides `.value`."
+msgid "Draws the ring itself: a conic-gradient donut clipped with a radial mask, whose arc tracks the `--value` custom property."
 msgstr ""
 
 #: css/progress-circle.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Draws the ring itself: a conic-gradient donut clipped with a radial mask, whose arc tracks the `--value` custom property."
+msgid "Custom, not part of InstUI. Applies only to a native `<progress>` missing its `value` attribute; spins `::before` at a fixed arc and hides `.value`."
 msgstr ""
 
 #: css/progress-circle.md
@@ -9638,7 +8634,7 @@ msgstr ""
 #: css/progress.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "@alias {@link --max} The maximum progress value (default `100`)."
+msgid "@alias &#45;&#45;max The maximum progress value (default `100`)."
 msgstr ""
 
 #: css/progress-circle.md
@@ -9646,6 +8642,12 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "@alias Alias for `--value`."
+msgstr ""
+
+#: css/progress-circle.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Rotates the indeterminate progress ring."
 msgstr ""
 
 #: css/progress-circle.md
@@ -9658,7 +8660,7 @@ msgstr ""
 #: css/progress-circle.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- Registers the numeric progress properties with `@property` and paints with CSS `mask` and `conic-gradient`; where custom-property transitions are unsupported the ring still renders but won't animate."
+msgid "Registers the numeric progress properties with `@property` and paints with CSS `mask` and `conic-gradient`; where custom-property transitions are unsupported the ring still renders but won't animate."
 msgstr ""
 
 #: css/progress-circle.md
@@ -9670,13 +8672,7 @@ msgstr ""
 #: css/progress.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-progress` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span> — A determinate progress bar with a coloured meter, sizes, and an optional value label."
-msgstr ""
-
-#: css/progress.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.value` is a sibling of `.bar`, both children of the root — mirroring how progress-circle nests its own `.value` part. Native `<progress>` and `<meter>` use vendor value parts with the same semantic fill. InstUI has no indeterminate state; `:indeterminate` is a pantoken-only best guess (native `<progress>` without a `value` attribute), using a CSS-owned sliding segment and hiding `.value` since there's no meaningful number to show. Reduced motion keeps a static segment; `<meter>` has no indeterminate state."
+msgid "`.instui-progress` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
 msgstr ""
 
 #: css/progress.md
@@ -9706,12 +8702,6 @@ msgstr ""
 #: css/progress.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Custom, not part of InstUI. Applies only to a native `<progress>` missing its `value` attribute; draws a sliding segment on `::before` and hides `.value`."
-msgstr ""
-
-#: css/progress.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "Draws the track's bottom rule as its own layer over the meter, so the full border and the bottom border stay independent across themes."
 msgstr ""
 
@@ -9724,6 +8714,12 @@ msgstr ""
 #: css/progress.md
 #, no-c-format
 msgctxt "docs.api:prose"
+msgid "Custom, not part of InstUI. Applies only to a native `<progress>` missing its `value` attribute; draws a sliding segment on `::before` and hides `.value`."
+msgstr ""
+
+#: css/progress.md
+#, no-c-format
+msgctxt "docs.api:prose"
 msgid "The native value part and `.bar` fill; the -color-* modifiers set it."
 msgstr ""
 
@@ -9731,6 +8727,12 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "The current progress value."
+msgstr ""
+
+#: css/progress.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Slides the indeterminate segment across the track."
 msgstr ""
 
 #: css/progress.md
@@ -9755,19 +8757,13 @@ msgstr ""
 #: css/progress.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- Scopes the meter part rules with the `@scope` at-rule; browsers without `@scope` support ignore those scoped rules."
+msgid "Scopes the meter part rules with the `@scope` at-rule; browsers without `@scope` support ignore those scoped rules."
 msgstr ""
 
 #: css/progress.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [progress-circle](/api/css/progress-circle.md) — The circular form of the same determinate progress."
-msgstr ""
-
-#: css/prose.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`:where(body)` — Typographic defaults for raw HTML — headings, paragraphs, lists, links, and code — applied automatically wherever it's imported (default `:where(body)`); pass `options.scope` to target a different content root instead (e.g. `.vp-doc`)."
+msgid "- [progress&#45;circle](/api/css/progress-circle.md) — The circular form of the same determinate progress."
 msgstr ""
 
 #: css/prose.md
@@ -9780,18 +8776,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "The defaults keep headings in a logical order and links underlined with an interactive colour, so they don't rely on colour alone. Don't skip heading levels for visual size, and don't remove the link underline without another cue."
-msgstr ""
-
-#: css/radio-input-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-radio-input-group` — A single-select radio `<fieldset>`, plain or as a connected segmented toggle."
-msgstr ""
-
-#: css/radio-input-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Sets its own `gap` between radios; chaining a `-gap-*` spacing utility modifier overrides that built-in value."
 msgstr ""
 
 #: css/radio-input-group.md
@@ -9899,19 +8883,7 @@ msgstr ""
 #: css/radio-input-group.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [radio](/api/css/radio.md) — The individual control this group collects.\n- [form-field-group](/api/css/form-field-group.md) — The general wrapper for grouping and laying out fields."
-msgstr ""
-
-#: css/radio.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-radio` — A native radio button and its label."
-msgstr ""
-
-#: css/radio.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Sets its own `gap` between the control and its label; chaining a `-gap-*` spacing utility modifier overrides that built-in value."
+msgid "- [radio](/api/css/radio.md) — The individual control this group collects.\n- [form&#45;field&#45;group](/api/css/form-field-group.md) — The general wrapper for grouping and laying out fields."
 msgstr ""
 
 #: css/radio.md
@@ -10025,19 +8997,7 @@ msgstr ""
 #: css/radio.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [checkbox](/api/css/checkbox.md) — The multi-select counterpart to a single-select radio.\n- [radio-input-group](/api/css/radio-input-group.md) — Collects radios into one single-select fieldset."
-msgstr ""
-
-#: css/range-input.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-range-input` — A styled range slider with an inverse value bubble."
-msgstr ""
-
-#: css/range-input.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Each vendor thumb/track pseudo-element needs its own separate rule — grouping them in one selector list would invalidate the whole rule in browsers that don't recognize the other vendor's pseudo."
+msgid "- [checkbox](/api/css/checkbox.md) — The multi-select counterpart to a single-select radio.\n- [radio&#45;input&#45;group](/api/css/radio-input-group.md) — Collects radios into one single-select fieldset."
 msgstr ""
 
 #: css/range-input.md
@@ -10049,43 +9009,19 @@ msgstr ""
 #: css/range-input.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Draws the value bubble's caret, a small triangle pointing back toward the track."
-msgstr ""
-
-#: css/range-input.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "The control is a native `<input type=\"range\">`; give it an accessible name with `aria-label` or an associated `<label>`. Forced colors use a system-color outline because the thumb's box-shadow focus ring doesn't survive that mode."
 msgstr ""
 
 #: css/range-input.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [number-input](/api/css/number-input.md) — The typed numeric-entry counterpart."
-msgstr ""
-
-#: css/rating.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-rating` — A star rating with filled and empty glyphs and an optional numeric label."
-msgstr ""
-
-#: css/rating.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Sets its own `gap` between star glyphs; chaining a `-gap-*` spacing utility modifier overrides that built-in value."
+msgid "- [number&#45;input](/api/css/number-input.md) — The typed numeric-entry counterpart."
 msgstr ""
 
 #: css/rating.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "**Source:** [rating.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/rating/rating.css)"
-msgstr ""
-
-#: css/rating.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Render star glyphs with icon classes (for example, `-icon-star-solid`)."
 msgstr ""
 
 #: css/rating.md
@@ -10098,18 +9034,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Give it role=\"img\" and an aria-label stating the rating, since the stars are icon glyphs."
-msgstr ""
-
-#: css/responsive.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`[class*=\"-hidden-\"],[class*=\"-show-\"]` — Viewport- or container-width show/hide classes across a themed breakpoint scale."
-msgstr ""
-
-#: css/responsive.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-hidden-max-<bp>`/`-hidden-min-<bp>` hide by viewport width; `.instui-show-max-<bp>`/`-show-min-<bp>` are the inverse (hidden by default, shown only inside the range via `display: revert`); the `-cq-` variants react to a `.instui-container` ancestor's width instead, not the viewport's. Scale tiers `sm`/`md`/`lg`/`xl` mirror the IR's canonical breakpoint tokens, with a Pantoken-defined `xs` extension at `20em`; each is aliased to a long-form spelling (`x-small`–`x-large`) and a device name (`mobile`/`phablet`/`tablet`/`laptop`/`desktop`) — both deprecated in favor of the short name — plus the unscaled, themed `content`/`content-full-width` tiers (the main content area's max-width)."
 msgstr ""
 
 #: css/responsive.md
@@ -10673,25 +9597,7 @@ msgstr ""
 #: css/rubric-note.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`div[class~=\"instui-rubric-note\"]` — Structured note with rubric categories and scoring indicators."
-msgstr ""
-
-#: css/rubric-note.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "✅ Use Rubric-Note when:"
-msgstr ""
-
-#: css/rubric-note.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "- Displaying grading rubric or assessment criteria\n- You need to structure content by category with scores or indicators\n- The layout should emphasize structure and hierarchy\n🚫 Don't use Rubric-Note when:"
-msgstr ""
-
-#: css/rubric-note.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "- Displaying simple notes or comments — use Callout instead\n- Complex grading logic is needed — consider a custom component"
+msgid "**Group:** Layouts · **Source:** [rubric-note.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/layouts/src/layouts/rubric-note/rubric-note.css)"
 msgstr ""
 
 #: css/rubric-note.md
@@ -10739,12 +9645,6 @@ msgstr ""
 #: css/screen-reader-content.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-screen-reader-content` — Visually hides content while keeping it available to assistive tech (the standard clip pattern)."
-msgstr ""
-
-#: css/screen-reader-content.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "**Source:** [screen-reader-content.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/utilities/screen-reader-content/screen-reader-content.css)"
 msgstr ""
 
@@ -10761,15 +9661,10 @@ msgid "Keeps text in the accessibility tree for screen readers while removing it
 msgstr ""
 
 #: css/segmented-control.md
+#: css/segmented-control.segment.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-segmented-control` — A single-select row of compact view or filter options."
-msgstr ""
-
-#: css/segmented-control.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The selected segment uses a distinct active-item shadow; it does not match an existing --instui-elevation-* composite. Overflow buttons use the upstream elevation3 component tokens."
+msgid "**Source:** [segment.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/custom-components/src/components/segmented-control/members/segment/segment.css)"
 msgstr ""
 
 #: css/segmented-control.md
@@ -10829,6 +9724,12 @@ msgstr ""
 #: css/segmented-control.md
 #, no-c-format
 msgctxt "docs.api:prose"
+msgid "Styles the track when the fieldset is disabled."
+msgstr ""
+
+#: css/segmented-control.md
+#, no-c-format
+msgctxt "docs.api:prose"
 msgid "Use a labelled fieldset and one shared radio name with a checked default. Native radios\n  announce their checked state; overflow buttons need labels describing their scroll direction."
 msgstr ""
 
@@ -10854,45 +9755,10 @@ msgstr ""
 #: css/segmented-control.segment.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-segmented-control` — A selectable segmented-control label and its native radio input."
-msgstr ""
-
-#: css/segmented-control.segment.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A `-icon-*` class may live on the label or its native input; the interaction helper promotes input classes to the label so the shared glyph painter can render it."
-msgstr ""
-
-#: css/segmented-control.segment.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "Keep the native radio in the label so checked, focus, disabled, and keyboard semantics remain available."
 msgstr ""
 
 #: css/side-nav-bar.item.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.item` — A navigation entry (InstUI `SideNavBar.Item`); `-selected` marks the active one."
-msgstr ""
-
-#: css/side-nav-bar.item.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The parent `side-nav-bar`'s `-minimized` modifier hides this member's `.label` — see `side-nav-bar`'s own doc for that modifier."
-msgstr ""
-
-#: css/side-nav-bar.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-side-nav-bar` — A vertical navigation rail of icon-over-label items, with a minimized icons-only mode."
-msgstr ""
-
-#: css/side-nav-bar.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Sets its own `gap` between nav items and its own `padding`; chaining a `-gap-*`/`-p-*`/`-padding-*` spacing utility modifier overrides those built-in values. See the `side-nav-bar.item` member for the individual nav entries."
-msgstr ""
-
 #: css/side-nav-bar.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -10902,19 +9768,7 @@ msgstr ""
 #: css/side-nav-bar.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Collapse to icons only (labels hidden). @affects side-nav-bar.item — Hides the item's label."
-msgstr ""
-
-#: css/simple-select.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-simple-select` — A styled native `<select>` with a caret, matching the text-input states and sizes."
-msgstr ""
-
-#: css/simple-select.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Wraps a plain native `<select>` with no custom dropdown/menu markup, so browser-native option rendering and keyboard behavior apply as-is; it shares its field chrome with `text-input`."
+msgid "Collapse to icons only (labels hidden). _Affects_: `component:side-nav-bar.item` — Hides the item's label."
 msgstr ""
 
 #: css/simple-select.md
@@ -10958,19 +9812,25 @@ msgstr ""
 #: css/simple-select.md
 #, no-c-format
 msgctxt "docs.api:prose"
+msgid "Styles the natively disabled select."
+msgstr ""
+
+#: css/simple-select.md
+#, no-c-format
+msgctxt "docs.api:prose"
 msgid "It's a native `<select>`, so role, keyboard support, and option announcement come from the browser; associate it with a visible `<label>` and convey errors in text, not color alone."
 msgstr ""
 
 #: css/simple-select.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [text-input](/api/css/text-input.md) — Shares the same field chrome, states, and sizes.\n- [menu](/api/css/menu.md) — The dropdown surface a richer select reuses."
+msgid "- [text&#45;input](/api/css/text-input.md) — Shares the same field chrome, states, and sizes.\n- [menu](/api/css/menu.md) — The dropdown surface a richer select reuses."
 msgstr ""
 
 #: css/skeleton-loader.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-skeleton-loader` — Decorative placeholder for content that has not loaded yet."
+msgid "**Source:** [skeleton-loader.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/custom-components/src/components/skeleton-loader/skeleton-loader.css)"
 msgstr ""
 
 #: css/skeleton-loader.md
@@ -11054,13 +9914,19 @@ msgstr ""
 #: css/skeleton-loader.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Mark the decorative loader aria-hidden=\"true\". Put aria-busy on the parent content region,\n  with an initially empty status and alert outside that region. Use initSkeletonLoading from the\n  interactions package to announce the parent's loading state. Shapes must not receive focus."
+msgid "Controls the shimmer's position across each shape."
 msgstr ""
 
-#: css/spacing.md
+#: css/skeleton-loader.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.--p-md` — Margin and padding utilities — `.--m<side>-<step>` / `.--margin-<side>-<step>` and `.--p<side>-<step>` / `.--padding-<side>-<step>` on the spacing scale (sides `t`/`b`/`s`/`e`/`x`/`y` or none, spelled short or fully long — for example `--mb-sm` and `--margin-bottom-small` are the same rule; margin also takes `auto`). Usable bare or chained onto any component (for example `class=\"instui-view --mb-sm\"`)."
+msgid "Moves the shimmer across the placeholder shapes."
+msgstr ""
+
+#: css/skeleton-loader.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Mark the decorative loader aria-hidden=\"true\". Put aria-busy on the parent content region,\n  with an initially empty status and alert outside that region. Use initSkeletonLoading from the\n  interactions package to announce the parent's loading state. Shapes must not receive focus."
 msgstr ""
 
 #: css/spacing.md
@@ -11078,31 +9944,7 @@ msgstr ""
 #: css/spacing.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Margin utilities across short, legacy-long, and fully long spellings."
-msgstr ""
-
-#: css/spacing.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Padding utilities across short, legacy-long, and fully long spellings."
-msgstr ""
-
-#: css/spacing.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "Spacing is visual only: use it to keep text and controls from crowding, not to convey structure — use headings, lists, and landmarks for that. Leave enough space around interactive targets for WCAG 2.5.8, and don't rely on fixed spacing that breaks when users increase text spacing."
-msgstr ""
-
-#: css/spinner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-spinner` — An animated loading ring or AI spinner; give it role=\"status\" and an aria-label."
-msgstr ""
-
-#: css/spinner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`-color-inverse` only repaints the animated top border segment, not the whole track, so it still reads correctly on a dark card without needing a separate track color. The AI variants replace the ring with the centred `ai-spinner` glyph while keeping the same size scale."
 msgstr ""
 
 #: css/spinner.md
@@ -11150,13 +9992,13 @@ msgstr ""
 #: css/spinner.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "With reduced motion enabled, the ring or AI glyph remains visible without rotation; keep the loading status and label while work is pending."
+msgid "Give the spinner role=\"status\" and an aria-label so screen readers announce it as a live loading status."
 msgstr ""
 
-#: css/stacking.md
+#: css/spinner.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.--stack-topmost` — z-index depth utilities — `.--stack-<level>` (`deepest`, `below`, `above`, `topmost`) — usable bare or chained onto any component, so layers stack predictably instead of by hand-tuned numbers."
+msgid "With reduced motion enabled, the ring or AI glyph remains visible without rotation; keep the loading status and label while work is pending."
 msgstr ""
 
 #: css/stacking.md
@@ -11196,15 +10038,10 @@ msgid "Stacking order is visual only: a layered surface that covers focusable co
 msgstr ""
 
 #: css/table.body.md
+#: css/table.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`tbody` — The table's data row group (InstUI `Table.Body`)."
-msgstr ""
-
-#: css/table.body.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The parent `table`'s `-layout-stacked` modifier restyles this member — see `table`'s own doc for that modifier."
+msgid "**Source:** [body.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/table/members/body/body.css)"
 msgstr ""
 
 #: css/table.body.md
@@ -11216,14 +10053,13 @@ msgstr ""
 #: css/table.cell.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`td` — A data cell (InstUI `Table.Cell`)."
+msgid "**Source:** [cell.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/table/members/cell/cell.css)"
 msgstr ""
 
 #: css/table.cell.md
-#: css/table.row-header.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "The parent `table`'s `-layout-stacked` modifier stacks this member as a block and labels it via `::before` — see `table`'s own doc for that modifier."
+msgid "Displays the cell's `data-label` in the stacked layout."
 msgstr ""
 
 #: css/table.cell.md
@@ -11235,7 +10071,7 @@ msgstr ""
 #: css/table.col-header.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`th` — A column-header cell (InstUI `Table.ColHeader`); the default `th` styling, overridden by `table.row-header` for `th[scope=\"row\"]`."
+msgid "**Source:** [col-header.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/table/members/col-header/col-header.css)"
 msgstr ""
 
 #: css/table.col-header.md
@@ -11247,37 +10083,13 @@ msgstr ""
 #: css/table.head.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`thead` — The table's header row group (InstUI `Table.Head`)."
-msgstr ""
-
-#: css/table.head.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The parent `table`'s `-layout-stacked` modifier visually hides this member (its column titles surface per-cell instead) — see `table`'s own doc for that modifier."
+msgid "**Source:** [head.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/table/members/head/head.css)"
 msgstr ""
 
 #: css/table.head.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Use a native `<thead>`. `-layout-stacked` hides it visually, so keep it in the DOM, not `display: none`, to preserve column names for assistive technology."
-msgstr ""
-
-#: css/table.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-table` — A styled data table for `th` and `td` plus an optional caption, with hover, fixed, and stacked-card layouts."
-msgstr ""
-
-#: css/table.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "For tables that must retain their columns, use a named, keyboard-focusable `--overflow-x-auto` container instead. Use `-without-focus-animation` for an immediately visible focus outline and the caption to name the region."
-msgstr ""
-
-#: css/table.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "**Source:** [body.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/table/members/body/body.css)"
 msgstr ""
 
 #: css/table.md
@@ -11337,25 +10149,19 @@ msgstr ""
 #: css/table.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Highlight rows on hover. @affects table.row — Reserves and colours the row's hover border."
-msgstr ""
-
-#: css/table.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "Fixed table layout (equal-width columns)."
 msgstr ""
 
 #: css/table.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Use stacked cards below the canonical `md` container breakpoint; preserve columns at and above it. Requires per-cell `data-label` values and a size-container ancestor. @affects table.head @affects table.body @affects table.row @affects table.cell @affects table.col-header @affects table.row-header — Applies the existing stacked presentation only in a narrow container."
+msgid "Use stacked cards below the canonical `md` container breakpoint; preserve columns at and above it. Requires per-cell `data-label` values and a size-container ancestor. Applies the stacked presentation to `table.head`, `table.body`, `table.row`, `table.cell`, `table.col-header`, and `table.row-header` only in a narrow container."
 msgstr ""
 
 #: css/table.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Stack each row as a card, via a per-cell `data-label`. @affects table.head @affects table.body @affects table.row @affects table.cell @affects table.col-header @affects table.row-header — Stacks each part as a block and hides/labels the header accordingly."
+msgid "Stack each row as a card, via a per-cell `data-label`. _Affects_: `component:table.head` — Stacks each part as a block and hides/labels the header accordingly.; `component:table.body` — Stacks each part as a block and hides/labels the header accordingly.; `component:table.row` — Stacks each part as a block and hides/labels the header accordingly.; `component:table.cell` — Stacks each part as a block and hides/labels the header accordingly.; `component:table.col-header` — Stacks each part as a block and hides/labels the header accordingly.; `component:table.row-header` — Stacks each part as a block and hides/labels the header accordingly."
 msgstr ""
 
 #: css/table.md
@@ -11373,7 +10179,7 @@ msgstr ""
 #: css/table.row-header.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`th[scope=\"row\"]` — A row-header cell (InstUI `Table.RowHeader`); styled from the row-header tokens, not the column-header ones."
+msgid "**Source:** [row-header.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/table/members/row-header/row-header.css)"
 msgstr ""
 
 #: css/table.row-header.md
@@ -11385,13 +10191,7 @@ msgstr ""
 #: css/table.row.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`tr` — A table row (InstUI `Table.Row`)."
-msgstr ""
-
-#: css/table.row.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The parent `table`'s `-hover` and `-layout-stacked` modifiers restyle this member — see `table`'s own doc for those modifiers."
+msgid "**Source:** [row.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/table/members/row/row.css)"
 msgstr ""
 
 #: css/table.row.md
@@ -11401,18 +10201,7 @@ msgid "Use a native `<tr>`. The `-hover` styling is visual only, so give a click
 msgstr ""
 
 #: css/tabs.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-tabs` — A tabbed panel set: a tab list, selectable tabs, and their panels."
-msgstr ""
-
-#: css/tabs.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "See the `tabs.tab` and `tabs.panel` members for the individual tab buttons and their content panels."
-msgstr ""
-
-#: css/tabs.md
+#: css/tabs.panel.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "**Source:** [panel.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/tabs/members/panel/panel.css)"
@@ -11446,12 +10235,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Keep the tab list on one line and let it scroll horizontally instead of wrapping, hiding the scrollbar."
-msgstr ""
-
-#: css/tabs.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Rounded \"folder\" tabs with a selected tab that visually connects into the panel below. @affects tabs.tab — Restyles the tab buttons into the rounded \"folder\" look."
 msgstr ""
 
 #: css/tabs.md
@@ -11512,25 +10295,13 @@ msgstr ""
 #: css/tabs.panel.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.panel` — The content panel for a tab (InstUI `Tabs.Panel`)."
-msgstr ""
-
-#: css/tabs.panel.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "Give each panel `role=\"tabpanel\"` and an `aria-labelledby` that references its tab, and keep inactive panels `hidden`."
 msgstr ""
 
 #: css/tabs.tab.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.tab` — A single tab button (InstUI `Tabs.Tab`, configured via the parent `Tabs`'s tab list); `-selected` marks the active one."
-msgstr ""
-
-#: css/tabs.tab.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The parent `tabs`'s `-variant-secondary` modifier restyles this member into a rounded \"folder\" tab — see `tabs`'s own doc for that modifier."
+msgid "**Source:** [tab.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/tabs/members/tab/tab.css)"
 msgstr ""
 
 #: css/tabs.tab.md
@@ -11548,6 +10319,24 @@ msgstr ""
 #: css/tabs.tab.md
 #, no-c-format
 msgctxt "docs.api:prose"
+msgid "Styles a tab marked as unavailable with ARIA."
+msgstr ""
+
+#: css/tabs.tab.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Marks the active tab."
+msgstr ""
+
+#: css/tabs.tab.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Styles a natively disabled tab."
+msgstr ""
+
+#: css/tabs.tab.md
+#, no-c-format
+msgctxt "docs.api:prose"
 msgid "Use `role=\"tab\"` inside a `role=\"tablist\"`, mirror `-selected` with `aria-selected`, point `aria-controls` at the panel, and mark a disabled tab with `aria-disabled` or the native `disabled`."
 msgstr ""
 
@@ -11555,18 +10344,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "All four measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
-msgstr ""
-
-#: css/tag.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-tag` — An inline chip for a keyword or filter."
-msgstr ""
-
-#: css/tag.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Sets its own horizontal `padding` (`-size-sm`/`-size-lg` scale it); chaining a `-p-*`/`-padding-*` spacing utility modifier overrides that built-in value."
 msgstr ""
 
 #: css/tag.md
@@ -11638,25 +10415,7 @@ msgstr ""
 #: css/testimonial.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`div[class~=\"instui-testimonial\"]` — Quote or testimonial display with attribution and optional imagery."
-msgstr ""
-
-#: css/testimonial.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "✅ Use Testimonial when:"
-msgstr ""
-
-#: css/testimonial.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "- Displaying customer or user testimonials and quotes\n- You want to highlight a statement with visual emphasis\n- Attribution and context (name, title, image) are important\n🚫 Don't use Testimonial when:"
-msgstr ""
-
-#: css/testimonial.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "- Displaying inline quotes in body text — use a blockquote element instead\n- The statement is the main focus — use Hero or Card instead"
+msgid "**Group:** Layouts · **Source:** [testimonial.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/layouts/src/layouts/testimonial/testimonial.css)"
 msgstr ""
 
 #: css/testimonial.md
@@ -11698,19 +10457,13 @@ msgstr ""
 #: css/text-area.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-text-area` — A styled, resizable native `<textarea>` with the same states and sizes as the text input."
-msgstr ""
-
-#: css/text-area.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Shares its border, background, and focus states with `text-input` and `simple-select`; only `resize: vertical` and the taller minimum height are unique to it."
-msgstr ""
-
-#: css/text-area.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "**Source:** [text-area.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/text-area/text-area.css)"
+msgstr ""
+
+#: css/text-area.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Styles the natively disabled textarea."
 msgstr ""
 
 #: css/text-area.md
@@ -11746,19 +10499,7 @@ msgstr ""
 #: css/text-area.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [text-input](/api/css/text-input.md) — The single-line counterpart with the same states and sizes."
-msgstr ""
-
-#: css/text-input.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-text-input` — A styled native `<input>` — including `date`, `time`, and `datetime-local`, where the browser supplies the picker — with validation states and sizes."
-msgstr ""
-
-#: css/text-input.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Shares its border, background, and state chrome with `text-area`, `simple-select`, `number-input`, and `input-group`; for `date`/`time`/`datetime-local` types the browser supplies its own picker UI, which this stylesheet doesn't style."
+msgid "- [text&#45;input](/api/css/text-input.md) — The single-line counterpart with the same states and sizes."
 msgstr ""
 
 #: css/text-input.md
@@ -11770,25 +10511,25 @@ msgstr ""
 #: css/text-input.md
 #, no-c-format
 msgctxt "docs.api:prose"
+msgid "Styles the natively disabled input."
+msgstr ""
+
+#: css/text-input.md
+#, no-c-format
+msgctxt "docs.api:prose"
 msgid "Associate the field with a visible `<label>`, use `aria-invalid` and `disabled` for state, and explain errors in text, not border color alone. Date and time types use the browser's own picker and keyboard support."
 msgstr ""
 
 #: css/text-input.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [text-area](/api/css/text-area.md) — The multi-line counterpart with the same states and sizes.\n- [number-input](/api/css/number-input.md) — The numeric-entry input sharing this chrome.\n- [simple-select](/api/css/simple-select.md) — The native select sharing this field chrome.\n- [input-group](/api/css/input-group.md) — Wraps this input with leading and trailing slots."
+msgid "- [text&#45;area](/api/css/text-area.md) — The multi-line counterpart with the same states and sizes.\n- [number&#45;input](/api/css/number-input.md) — The numeric-entry input sharing this chrome.\n- [simple&#45;select](/api/css/simple-select.md) — The native select sharing this field chrome.\n- [input&#45;group](/api/css/input-group.md) — Wraps this input with leading and trailing slots."
 msgstr ""
 
 #: css/text.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-text` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span> — Body-text typography with size, weight, colour, and style modifiers."
-msgstr ""
-
-#: css/text.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The `-variant-*` presets and the `-color-*`/`-size-*`/`-weight-*` modifiers all compose on the same element; unlike `heading`, it renders no implicit semantic level."
+msgid "`.instui-text` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
 msgstr ""
 
 #: css/text.md
@@ -11974,31 +10715,13 @@ msgstr ""
 #: css/toggle-details.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-toggle-details` — A styled native `<details>` disclosure with a rotating chevron."
-msgstr ""
-
-#: css/toggle-details.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Built on the native `<details>` element, so the browser drives open and close plus keyboard support; the CSS only hides the default marker and supplies the rotating chevron."
-msgstr ""
-
-#: css/toggle-details.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "**Source:** [toggle-details.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/toggle-details/toggle-details.css)"
 msgstr ""
 
 #: css/toggle-details.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Keyboard support"
-msgstr ""
-
-#: css/toggle-details.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "\n  The native disclosure control supports keyboard interaction.\n"
+msgid "&lt;details class=\"instui-toggle-details -variant-filled\">\n  &lt;summary>Keyboard support&lt;/summary>\n  The native disclosure control supports keyboard interaction.\n&lt;/details>"
 msgstr ""
 
 #: css/toggle-details.md
@@ -12011,12 +10734,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Filled (surface) variant."
-msgstr ""
-
-#: css/toggle-details.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Draws the summary's disclosure chevron, a masked glyph that rotates to point down when the disclosure is open."
 msgstr ""
 
 #: css/toggle-details.md
@@ -12052,19 +10769,7 @@ msgstr ""
 #: css/toggle-details.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [toggle-group](/api/css/toggle-group.md) — The bordered, grouped form of the same disclosure."
-msgstr ""
-
-#: css/toggle-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-toggle-group` — A bordered disclosure built on `<details>`: a chevron summary row and collapsible content."
-msgstr ""
-
-#: css/toggle-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Built on the same native `<details>` foundation as toggle-details; put the `<summary>` first so it becomes the clickable header row and the rest is the collapsible content."
+msgid "- [toggle&#45;group](/api/css/toggle-group.md) — The bordered, grouped form of the same disclosure."
 msgstr ""
 
 #: css/toggle-group.md
@@ -12089,31 +10794,13 @@ msgstr ""
 #: css/toggle-group.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Draws the summary row's disclosure chevron, a masked glyph that rotates to point down when the group is open."
-msgstr ""
-
-#: css/toggle-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "Built on native `<details>`, which exposes the expanded state and toggles with Enter and Space; keep the `<summary>` first and give it descriptive text."
 msgstr ""
 
 #: css/toggle-group.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [toggle-details](/api/css/toggle-details.md) — The single, unbordered form of the same disclosure."
-msgstr ""
-
-#: css/tooltip.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-tooltip` — A hover and focus tooltip bubble, positionable on any side."
-msgstr ""
-
-#: css/tooltip.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Load `@pantoken/interactions/tooltip.iife.js` for managed delays, Escape dismissal, and combined pointer/focus state. Without JavaScript, hover/focus remains a fallback without Escape or delay guarantees. Use a popover for interactive content."
+msgid "- [toggle&#45;details](/api/css/toggle-details.md) — The single, unbordered form of the same disclosure."
 msgstr ""
 
 #: css/tooltip.md
@@ -12138,12 +10825,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "This tooltip appears below."
-msgstr ""
-
-#: css/tooltip.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Render a trigger glyph icon next to the tooltip bubble."
 msgstr ""
 
 #: css/tooltip.md
@@ -12185,13 +10866,7 @@ msgstr ""
 #: css/tooltip.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- [popover](/api/css/popover.md) — The larger, click-triggered anchored surface.\n- [context-view](/api/css/context-view.md) — A related anchored surface with a pointer."
-msgstr ""
-
-#: css/transition.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-transition.-transition-fade-entering` — Animation state classes for the `Transition` component — `.instui-transition` and state classes (`-transition-fade-entering`, `-transition-scale-exited`, etc.) — usable bare or chained onto any component."
+msgid "- [popover](/api/css/popover.md) — The larger, click-triggered anchored surface.\n- [context&#45;view](/api/css/context-view.md) — A related anchored surface with a pointer."
 msgstr ""
 
 #: css/transition.md
@@ -12203,7 +10878,145 @@ msgstr ""
 #: css/transition.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Transition type/state class toggled by runtime (`fade\\|scale\\|slide-*` + `entering\\|entered\\|exiting\\|exited`)."
+msgid "Keep full opacity after entering."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Fade to full opacity while entering."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Keep near-transparent opacity after exiting."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Fade toward transparent while exiting."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Keep full size and opacity after entering."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Scale to full size and opacity while entering."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Keep the shrunken, near-transparent state after exiting."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Shrink and fade while exiting."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Keep the original position after entering from below."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Slide to the original position while entering from below."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Remain below the original position and near-transparent after exiting."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Slide down while exiting."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Keep the original position after entering from the left."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Slide to the original position while entering from the left."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Remain left of the original position and near-transparent after exiting."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Slide left while exiting."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Keep the original position after entering from the right."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Slide to the original position while entering from the right."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Remain right of the original position and near-transparent after exiting."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Slide right while exiting."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Keep the original position after entering from above."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Slide to the original position while entering from above."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Remain above the original position and near-transparent after exiting."
+msgstr ""
+
+#: css/transition.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Slide up while exiting."
 msgstr ""
 
 #: css/transition.md
@@ -12222,18 +11035,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "The classes only animate, so provide a `prefers-reduced-motion` alternative for large movement and don't convey essential state through the transition alone."
-msgstr ""
-
-#: css/tray.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-tray` — An edge-pinned panel that slides in from any side; a native `[popover]` or `<dialog>`."
-msgstr ""
-
-#: css/tray.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Start/end placements resolve against `inset-inline` (logical, direction-aware); the slide-in transform mirrors automatically under an ancestor `[dir=\"rtl\"]`, so no extra markup is needed for right-to-left layouts."
 msgstr ""
 
 #: css/tray.md
@@ -12293,25 +11094,13 @@ msgstr ""
 #: css/tray.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- Opens with the native `[popover]` API and `@starting-style`; the slide-in sits behind an `@supports (transition-behavior: allow-discrete)` guard, so browsers without it still open the tray, just without the slide."
+msgid "Opens with the native `[popover]` API and `@starting-style`; the slide-in sits behind an `@supports (transition-behavior: allow-discrete)` guard, so browsers without it still open the tray, just without the slide."
 msgstr ""
 
 #: css/tray.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "- [modal](/api/css/modal.md) — The same dismissible overlay pattern, centred instead of edge-pinned.\n- [popover](/api/css/popover.md) — The generic top-layer surface this builds on."
-msgstr ""
-
-#: css/tree-browser.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-tree-browser` — A tree of nested collections and leaf items, with rotating chevrons."
-msgstr ""
-
-#: css/tree-browser.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Load the tree-browser interaction bundle for ARIA-tree keyboard navigation and expansion. Native `<details>` markup remains a CSS-only disclosure fallback; don't give that fallback ARIA-tree roles."
 msgstr ""
 
 #: css/tree-browser.md
@@ -12366,19 +11155,7 @@ msgstr ""
 #: css/tree-browser.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Render folder/file glyph icons in summaries and leaf items."
-msgstr ""
-
-#: css/tree-browser.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "A leaf entry in the tree."
-msgstr ""
-
-#: css/tree-browser.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Draws each collection's disclosure chevron, a masked glyph that rotates to point down when the branch is open."
 msgstr ""
 
 #: css/tree-browser.md
@@ -12396,25 +11173,13 @@ msgstr ""
 #: css/truncate.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.--truncate` — Ellipsis truncation with line clamping controlled by `--lines` — usable bare or chained onto any component (`.instui-button.--truncate`)."
-msgstr ""
-
-#: css/truncate.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The base class uses `display: -webkit-box` and reads the `--lines` custom property to clamp text to a fixed number of lines before it ends in an ellipsis."
-msgstr ""
-
-#: css/truncate.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "**Source:** [index.ts](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/utilities/truncate/index.ts)"
 msgstr ""
 
 #: css/truncate.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "<!-- pantoken-value-scope:css%2Ftruncate.md -->\nThis component ships no CSS of its own — its markup and behavior come entirely from {{ptk_code_0}}. Its {{ptk_code_1}} modifier is driven by that behavior. See the [modifier table below]({{ptk_code_2}})."
+msgid "<!-- pantoken-value-scope:css%2Ftruncate.md -->\nThis component ships no CSS of its own — its markup and behavior come entirely from {{ptk_code_0}}. See the [modifier table below]({{ptk_code_1}})."
 msgstr ""
 
 #: css/truncate.md
@@ -12510,37 +11275,13 @@ msgstr ""
 #: css/truncate.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- Clamping relies on `-webkit-line-clamp` with `display: -webkit-box`, paired with the standard `line-clamp`."
-msgstr ""
-
-#: css/truncate.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "- [text](/api/css/text.md) — Body typography that this truncates."
 msgstr ""
 
 #: css/two-column.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`div[class~=\"instui-two-column\"]` — Two-column layout with left and right content regions."
-msgstr ""
-
-#: css/two-column.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "✅ Use Two-Column when:"
-msgstr ""
-
-#: css/two-column.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "- You have two content areas of roughly equal importance\n- Comparing or contrasting two sets of content side-by-side\n- Building a responsive layout that stacks on mobile\n🚫 Don't use Two-Column when:"
-msgstr ""
-
-#: css/two-column.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "- One column dominates the page — use asymmetric layout instead\n- Content doesn't benefit from side-by-side presentation"
+msgid "**Group:** Layouts · **Source:** [two-column.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/layouts/src/layouts/two-column/two-column.css)"
 msgstr ""
 
 #: css/two-column.md
@@ -12565,12 +11306,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "- Ensure both columns are perceivable and usable on narrow viewports\n- Use semantic landmarks (e.g., `<section>`) to wrap column content\n- Maintain sufficient space and contrast between columns"
-msgstr ""
-
-#: css/view.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-view` — The View primitive: a neutral box with key-value modifiers for background, border, radius, shadow, display, position, overflow, and cursor. Every one of these modifiers is also available globally (bare, or chained onto any other component) — see the `background`/`border`/`shadow`/`display`/`position`/`overflow`/`cursor` utilities."
 msgstr ""
 
 #: css/view.md
@@ -12822,19 +11557,13 @@ msgstr ""
 #: css/visual-debug.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.-with-visual-debug` — A layout-debugging outline: compound `.-with-visual-debug` onto any element to outline the box and its immediate children, so a layout's structure is visible at a glance."
+msgid "**Source:** [visual-debug.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/utilities/visual-debug/visual-debug.css)"
 msgstr ""
 
 #: css/visual-debug.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "**Group:** Plugins · **Source:** [visual-debug.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/utilities/visual-debug/visual-debug.css)"
-msgstr ""
-
-#: css/visual-debug.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Outlined child."
+msgid "Outline the element and its immediate children."
 msgstr ""
 
 #: css/visual-debug.md
@@ -12843,28 +11572,16 @@ msgctxt "docs.api:prose"
 msgid "The outline colour (default a bright magenta); retint it to change every debug outline."
 msgstr ""
 
-#: css/wrapper.md
+#: css/visual-debug.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`body[class~=\"instui-display-flex\"]` — App-shell row: side nav, container with header, and optional panel."
+msgid "It's a development aid; remove it from production, since the outlines can obscure content and aren't part of the accessible interface."
 msgstr ""
 
 #: css/wrapper.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "✅ Use Wrapper when:"
-msgstr ""
-
-#: css/wrapper.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "- Building a full Canvas product page that needs a consistent layout shell\n- The page uses GlobalNav as the primary navigation anchor\n- The page needs side panels: ContentTabList, TrailingContentArea, or a UtilityPanel\n- You need consistent container padding and content max-width across the full page\n🚫 Don't use Wrapper when:"
-msgstr ""
-
-#: css/wrapper.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "- Building a Modal, Tray, or Drawer — those have their own layout containers\n- Wrapping a sub-section of a page — Wrapper contains the full page, not a region"
+msgid "**Group:** Layouts · **Source:** [wrapper.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/layouts/src/layouts/wrapper/wrapper.css)"
 msgstr ""
 
 #: css/wrapper.md
@@ -12990,7 +11707,13 @@ msgstr ""
 #: css/wrapper.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "- Map the main content area to a &lt;main&gt; landmark with a skip-nav link so keyboard users can bypass GlobalNav\n- Give ContentTabList role=\"navigation\" with a distinct aria-label such as \"Page navigation\" — separate from GlobalNav's landmark\n- Give TrailingContentArea role=\"complementary\" with a descriptive aria-label that reflects its content, such as \"Student details\"\n- Give each UtilityPanel a distinct aria-label: \"AI assistant\", \"Notifications\", or \"Filters\"\n- When a UtilityPanel opens, move focus into the panel; when it closes, return focus to the trigger that opened it"
+msgid "- Map the main content area to a &lt;main> landmark with a skip-nav link so keyboard users can bypass GlobalNav\n- Give ContentTabList role=\"navigation\" with a distinct aria-label such as \"Page navigation\" — separate from GlobalNav's landmark\n- Give TrailingContentArea role=\"complementary\" with a descriptive aria-label that reflects its content, such as \"Student details\"\n- Give each UtilityPanel a distinct aria-label: \"AI assistant\", \"Notifications\", or \"Filters\"\n- When a UtilityPanel opens, move focus into the panel; when it closes, return focus to the trigger that opened it"
+msgstr ""
+
+#: css/wrapper.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "- card\n- [agent&#45;shell](/api/css/agent-shell.md)\n- [breadcrumb](/api/css/breadcrumb.md)\n- [tabs](/api/css/tabs.md)\n- [button](/api/css/button.md)\n- [heading](/api/css/heading.md)"
 msgstr ""
 
 #: design/figma/src/functions/toFigmaColor.md
@@ -13093,7 +11816,7 @@ msgstr ""
 #: design/swatches/src/functions/toGpl.md
 #: design/swatches/src/functions/toSketchPalette.md
 #: design/swatches/src/functions/toSvg.md
-#, no-c-format
+#, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "readonly [`Swatch`](../interfaces/Swatch.md)[]"
 msgstr ""
@@ -13419,7 +12142,7 @@ msgstr ""
 #: renderers/web-components/src/functions/formatList.md
 #: renderers/web-components/src/functions/registerLocalized.md
 #: renderers/web-components/src/interfaces/LocaleSet.md
-#, no-c-format
+#, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "readonly `string`[]"
 msgstr ""
@@ -16328,7 +15051,7 @@ msgstr ""
 #: packages/core/src/functions/getIconSvgs.md
 #: packages/core/src/functions/resolveReferences.md
 #: packages/core/src/functions/toStyleDictionary.md
-#, no-c-format
+#, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "readonly [`Token`](../interfaces/Token.md)[]"
 msgstr ""
@@ -16421,7 +15144,7 @@ msgstr ""
 
 #: packages/core/src/functions/runIconPlugins.md
 #: packages/core/src/functions/runTokenPlugins.md
-#, no-c-format
+#, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "readonly [`PantokenPlugin`](../interfaces/PantokenPlugin.md)[]"
 msgstr ""
@@ -17045,7 +15768,7 @@ msgid "Filter a plugin list to those that participate in `stage`, warning about 
 msgstr ""
 
 #: packages/plugin-kit/src/functions/checkPlugins.md
-#, no-c-format
+#, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "readonly [`PantokenPlugin`](../../../core/src/interfaces/PantokenPlugin.md)[]"
 msgstr ""
@@ -17147,7 +15870,7 @@ msgstr ""
 #: packages/utils/src/functions/resolveTokens.md
 #: packages/utils/src/functions/tokenNames.md
 #: packages/utils/src/functions/unknownReferences.md
-#, no-c-format
+#, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "readonly [`Token`](../../../core/src/interfaces/Token.md)[]"
 msgstr ""
@@ -17385,7 +16108,7 @@ msgid "Build token-driven utility classes: one class per token, applying it to i
 msgstr ""
 
 #: packages/utils/src/functions/tokenUtilitiesCss.md
-#, no-c-format
+#, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "readonly [`TokenUtilityGroup`](../interfaces/TokenUtilityGroup.md)[]"
 msgstr ""
@@ -22175,7 +20898,7 @@ msgid "Narrow `icons` to those matching `query` and, when given, a single `sourc
 msgstr ""
 
 #: renderers/tinymce/src/functions/filterIcons.md
-#, no-c-format
+#, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "readonly [`TaggedIcon`](../interfaces/TaggedIcon.md)[]"
 msgstr ""
@@ -22229,7 +20952,7 @@ msgid "Resolve the icon stylesheets used by `-icon-*` classes below `root`.\nExi
 msgstr ""
 
 #: renderers/tinymce/src/functions/getUsedIconCdnFiles.md
-#, no-c-format
+#, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "readonly [`CdnFile`](../../../../platforms/canvas-theme-editor/src/interfaces/CdnFile.md)[] = `[]`"
 msgstr ""
@@ -22241,7 +20964,7 @@ msgid "Resolve the logo stylesheets used by `-logo-*` classes below `root`."
 msgstr ""
 
 #: renderers/tinymce/src/functions/getUsedLogoCdnFiles.md
-#, no-c-format
+#, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "readonly [`LogoMeta`](../interfaces/LogoMeta.md)[] = `logos`"
 msgstr ""
@@ -22307,7 +21030,7 @@ msgid "Resolves a set of [CdnFile](../../../../platforms/canvas-theme-editor/src
 msgstr ""
 
 #: renderers/tinymce/src/functions/pantokenContentCssUrls.md
-#, no-c-format
+#, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "readonly [`CdnFile`](../../../../platforms/canvas-theme-editor/src/interfaces/CdnFile.md)[]"
 msgstr ""
@@ -22387,6 +21110,66 @@ msgstr ""
 #: renderers/tinymce/src/interfaces/CssDocEntry.md
 #, no-c-format
 msgctxt "docs.api:prose"
+msgid "Record name whose documentation this record extends."
+msgstr ""
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Outcome of project-wide documentation inheritance resolution."
+msgstr ""
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Resolution outcome, including incomplete and cyclic chains."
+msgstr ""
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Original record when this entry's documentation was inherited."
+msgstr ""
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Canonical name of the source record."
+msgstr ""
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Optional source file of the source record."
+msgstr ""
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Provider containing the source record, when it isn't in the workspace."
+msgstr ""
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Original source of each inherited single-value prose field."
+msgstr ""
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Single-value prose fields that contain private authoring content."
+msgstr ""
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Source-preserving prose and its effective full-core interpretation."
+msgstr ""
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
 msgid "Which kind of CSS surface this documents (defaults to `component`)."
 msgstr ""
 
@@ -22399,19 +21182,13 @@ msgstr ""
 #: renderers/tinymce/src/interfaces/CssDocEntry.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "One-line summary from `@summary`."
+msgid "Summary from record-header prose."
 msgstr ""
 
 #: renderers/tinymce/src/interfaces/CssDocEntry.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Extended prose from `@remarks`."
-msgstr ""
-
-#: renderers/tinymce/src/interfaces/CssDocEntry.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Internal-only prose from `@privateRemarks` (emitters may choose to omit it from public output)."
 msgstr ""
 
 #: renderers/tinymce/src/interfaces/CssDocEntry.md
@@ -22435,13 +21212,7 @@ msgstr ""
 #: renderers/tinymce/src/interfaces/CssDocEntry.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "A documentation group/category, from `@group`/`@category`."
-msgstr ""
-
-#: renderers/tinymce/src/interfaces/CssDocEntry.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Accessibility guidance, from `@a11y`/`@accessibility`."
+msgid "A documentation group from `@group`."
 msgstr ""
 
 #: renderers/tinymce/src/interfaces/CssDocEntry.md
@@ -22495,19 +21266,25 @@ msgstr ""
 #: renderers/tinymce/src/interfaces/CssDocEntry.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Internal to-do notes, from `@todo` tags and `/* @todo … */` inline comments. Development notes,\nnot public API — emitters may omit them (like [CssDocEntry.privateRemarks](#privateremarks))."
+msgid "Internal to-do notes from `/* @todo … */` inline comments. Development notes,\nnot public API — emitters may omit them."
 msgstr ""
 
 #: renderers/tinymce/src/interfaces/CssDocEntry.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Design tokens this component consumes: every `--*` custom property referenced via `var(...)` inside\nits rules, each annotated with `@tokens` prose where authored (and including any `@tokens`-declared\ntoken not literally found via `var()`)."
+msgid "General prose from unqualified `@token` tags, separate from named consumed tokens."
 msgstr ""
 
 #: renderers/tinymce/src/interfaces/CssDocEntry.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Custom properties this component declares (`@property`) or documents (`@cssproperty`)."
+msgid "Design tokens this component consumes: every `--*` custom property referenced via `var(...)` inside\nits rules, each annotated with `@token` prose where authored. Authored tags don't add consumed\ntokens that aren't present in the CSS."
+msgstr ""
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Custom properties declared by an at-rule or documented with `@property`."
 msgstr ""
 
 #: renderers/tinymce/src/interfaces/CssDocEntry.md
@@ -22537,13 +21314,13 @@ msgstr ""
 #: renderers/tinymce/src/interfaces/CssDocEntry.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`@example` blocks, verbatim."
+msgid "CSS `@scope` occurrences that enclose this record's rules."
 msgstr ""
 
 #: renderers/tinymce/src/interfaces/CssDocEntry.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Private `@example` labels, keyed by zero-based index into [examples](#examples)."
+msgid "`@example` blocks and their own labels and privacy."
 msgstr ""
 
 #: renderers/tinymce/src/interfaces/CssDocEntry.md
@@ -22567,31 +21344,19 @@ msgstr ""
 #: renderers/tinymce/src/interfaces/CssDocEntry.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`@demo <spec>` (e.g. `self:button`), when authored."
+msgid "Component-level deprecation guidance, or the replacement when no guidance is authored."
 msgstr ""
 
 #: renderers/tinymce/src/interfaces/CssDocEntry.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Component-level deprecation replacement text, when authored (the argument to a `@deprecated` tag)."
+msgid "Replacement reference authored before a `@deprecated` prose divider."
 msgstr ""
 
 #: renderers/tinymce/src/interfaces/CssDocEntry.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`@see <ref>` cross-references."
-msgstr ""
-
-#: renderers/tinymce/src/interfaces/CssDocEntry.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Usage prose from `@usage` — how to include the stylesheet / use the component."
-msgstr ""
-
-#: renderers/tinymce/src/interfaces/CssDocEntry.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Local annotation legend rows from `@annotations`, in author order."
+msgid "Local annotation definitions, in author order."
 msgstr ""
 
 #: renderers/tinymce/src/interfaces/CssDocEntry.md
@@ -22609,12 +21374,6 @@ msgstr ""
 #: renderers/tinymce/src/interfaces/CssDocEntry.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Browser-support / feature-compatibility notes from `@compat`."
-msgstr ""
-
-#: renderers/tinymce/src/interfaces/CssDocEntry.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "Related components from `@related`."
 msgstr ""
 
@@ -22627,13 +21386,31 @@ msgstr ""
 #: renderers/tinymce/src/interfaces/CssDocEntry.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Member record names from `@members` — the inverse direction, declared on the parent."
+msgid "Valid child-side membership declarations in source order, including conflicting claims."
 msgstr ""
 
 #: renderers/tinymce/src/interfaces/CssDocEntry.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Structured parent-side member declarations from repeated `@member` tags."
+msgid "At least one authored child-side membership header was malformed."
+msgstr ""
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Resolved membership, when a project or snapshot has been reconciled."
+msgstr ""
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Names from the parent's `@member` declarations."
+msgstr ""
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Structured parent-side member declarations from `@member` tags."
 msgstr ""
 
 #: renderers/tinymce/src/interfaces/CssDocEntry.md
