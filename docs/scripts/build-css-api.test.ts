@@ -2,9 +2,17 @@ import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { CssDocConfigFile } from "@cssdoc/config";
-import type { CssDocEntry, CssModifier } from "@cssdoc/core";
+import { CssDocConfigFile, loadProject } from "@cssdoc/config";
+import { parseCssDocs, type CssDocEntry, type CssModifier } from "@cssdoc/core";
+import { emitCssApi } from "@cssdoc/typedoc";
 import type { Token } from "@pantoken/tokens";
+import { elevation } from "../../formats/components/src/declarations/elevation/index.ts";
+import { focus } from "../../formats/components/src/declarations/focus/index.ts";
+import { base } from "../../formats/components/src/rules/base/index.ts";
+import { prose } from "../../formats/components/src/rules/prose/index.ts";
+import { gap } from "../../formats/components/src/utilities/gap/index.ts";
+import { spacing } from "../../formats/components/src/utilities/spacing/index.ts";
+import { collectUnits, segmentMarkdown } from "./segment-markdown.ts";
 import {
   annotateJsRequirement,
   assertNoUnknownReferences,
@@ -46,6 +54,379 @@ beforeAll(() => {
 });
 afterAll(() => {
   rmSync(tmp, { recursive: true, force: true });
+});
+
+test("filters whole cssdoc examples before extracting page translations", () => {
+  const css = join(tmp, "example-audiences.css");
+  writeFileSync(
+    css,
+    [
+      "/**",
+      " * @component audience-test",
+      " * @example automatica11y -",
+      " * ### Audit caption",
+      " * ```html",
+      " * <button>Audit fixture</button>",
+      " * ```",
+      " * @example canvas-rce -",
+      " * ```html",
+      " * <button>Canvas only</button>",
+      " * ```",
+      " * @example canvas-rce,docs -",
+      " * ```html",
+      " * <button>Shared example</button>",
+      " * ```",
+      " * @example -",
+      " * ```html",
+      " * <button>Unlabeled example</button>",
+      " * ```",
+      " */",
+      ".pfx-audience-test { color: red; }",
+    ].join("\n"),
+  );
+  const result = emitCssApi({
+    css: readFileSync(css, "utf8"),
+    sourceKey: "example-audiences.css",
+    outputDirectory: tmp,
+    configFile: CssDocConfigFile.loadForFolder(repoRoot),
+  });
+
+  const page = readFileSync(result.pages[0]!, "utf8");
+  expect(page).not.toMatch(/Audit caption|Audit fixture|Canvas only|labels=\[/u);
+  expect(collectUnits(segmentMarkdown(page)).map(({ text }) => text)).toEqual(
+    expect.arrayContaining(["Shared example", "Unlabeled example"]),
+  );
+});
+
+test("preserves self-hosted demo fences in CSS examples", () => {
+  const css = [
+    "/**",
+    " * @component demo-test - Test.",
+    " * @example docs -",
+    " * ```demo",
+    " * self:button",
+    " * ```",
+    " */",
+    ".demo-test {}",
+  ].join("\n");
+  const result = emitCssApi({
+    css,
+    sourceKey: "demo-test.css",
+    outputDirectory: tmp,
+    configFile: CssDocConfigFile.loadForFolder(repoRoot),
+  });
+  expect(readFileSync(result.pages[0]!, "utf8")).toContain("```demo\nself:button\n```");
+});
+
+test.each([prose, gap, spacing])("emits the $name generated CSS demo", (record) => {
+  const result = emitCssApi({
+    css: record.rules("instui-"),
+    sourceKey: `${record.name}.css`,
+    outputDirectory: tmp,
+    configFile: CssDocConfigFile.loadForFolder(repoRoot),
+  });
+  expect(readFileSync(result.pages[0]!, "utf8")).toContain(
+    `\`\`\`demo\nself:${record.name}\n\`\`\``,
+  );
+});
+
+test.each([
+  [focus, "--instui-focus-outline-color", "self:focus-outline"],
+  [elevation, "--instui-elevation-resting", "self:elevation"],
+])("preserves $name declaration prose in generated CSS", (record, property, demo) => {
+  const entry = parseCssDocs(record.rules("instui-"), { configuration })[0];
+  expect(entry?.summary).toBeTruthy();
+  expect(entry?.cssPropertiesDeclared).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ name: property, description: expect.any(String) }),
+    ]),
+  );
+  expect(entry?.examples.some(({ text }) => text.includes(demo))).toBe(true);
+});
+
+test("preserves Pendo's actual substring-selector variants in the beta model", () => {
+  const css = readFileSync(join(repoRoot, "renderers/pendo/src/css/container.css"), "utf8");
+  const entry = parseCssDocs(css).find(({ name }) => name === "pendo-container");
+  expect(entry?.modifiers).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({
+        name: "survey",
+        selector: "._pendo-guide-walkthrough_",
+        description: expect.stringContaining("Survey guide"),
+      }),
+      expect.objectContaining({
+        name: "info",
+        selector: '[class*="-info"]',
+        description: expect.stringContaining("Informational"),
+      }),
+      expect.objectContaining({
+        name: "banner-popover-survey",
+        selector: '[class*="instui-banner"]',
+        description: expect.stringContaining("popover or survey"),
+      }),
+    ]),
+  );
+});
+
+test("preserves Pendo picker compatibility guidance without claiming root pseudo-elements", () => {
+  const css = readFileSync(join(repoRoot, "renderers/pendo/src/css/inputs.css"), "utf8");
+  const entry = parseCssDocs(css, { configuration })[0];
+  const result = emitCssApi({
+    css,
+    sourceKey: "pendo-inputs.css",
+    outputDirectory: tmp,
+    configFile: CssDocConfigFile.loadForFolder(repoRoot),
+  });
+  const page = readFileSync(result.pages[0]!, "utf8");
+  expect(page).toContain("`::picker-icon`");
+  expect(page).toContain("`::checkmark`");
+  expect(
+    entry?.pseudoElements.some(({ name }) => ["picker-icon", "checkmark"].includes(name)),
+  ).toBe(false);
+  expect(entry?.parts).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({
+        name: "poll-label",
+        description: "Form-field label container above a poll group.",
+      }),
+      expect.objectContaining({ selector: '[class$="-description"]' }),
+    ]),
+  );
+});
+
+test("component authoring sources resolve membership without generated duplicates", () => {
+  const project = loadProject(
+    CssDocConfigFile.loadFile(join(repoRoot, "formats/components/cssdoc.jsonc")),
+  );
+  const entries = project.workspace.sources.flatMap(({ index }) => index.entries);
+  expect(entries.filter(({ name }) => name === "tabs")).toHaveLength(1);
+  expect(entries.find(({ name }) => name === "tabs.tab")?.membership).toMatchObject({
+    status: "resolved",
+    parent: { name: "tabs", sourceKey: "src/components/tabs/tabs.css" },
+  });
+  expect(
+    project.workspace.sources.some(({ sourceKey }) => sourceKey?.startsWith("generated/")),
+  ).toBe(false);
+});
+
+test("transition state modifiers retain their descriptions in the beta model", () => {
+  const css = readFileSync(
+    join(repoRoot, "formats/components/src/utilities/transition/transition.css"),
+    "utf8",
+  );
+  const entry = parseCssDocs(css, { configuration }).find(({ name }) => name === "transition");
+  expect(entry?.modifiers).toHaveLength(24);
+  expect(entry?.modifiers.every(({ description }) => Boolean(description))).toBe(true);
+});
+
+test("alert timeout examples and interaction metadata use real CSS-backed variants", () => {
+  const css = readFileSync(
+    join(repoRoot, "formats/components/src/components/alert/alert.css"),
+    "utf8",
+  );
+  const entry = parseCssDocs(css, { configuration })[0];
+  for (const seconds of [1, 2, 3, 4, 5]) {
+    expect(entry?.modifiers).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ name: `-timeout-${seconds}`, interaction: true }),
+      ]),
+    );
+    expect(css).toContain(`--timeout: ${seconds * 1000};`);
+  }
+  expect(entry?.modifiers.some(({ name }) => name === "-timeout")).toBe(false);
+  expect(entry?.examples.some(({ text }) => text.includes('pfx-alert -timeout-5"'))).toBe(true);
+});
+
+test.each([
+  [
+    "formats/components/src/components/button/button.css",
+    ["disabled", "aria-disabled=true", "aria-pressed=true"],
+    "pressed",
+  ],
+  [
+    "formats/components/src/components/tabs/members/tab/tab.css",
+    ["disabled", "aria-disabled=true", "aria-selected=true"],
+    "selected",
+  ],
+])("retains actual state descriptions for %s", (path, names, obsoleteName) => {
+  const entry = parseCssDocs(readFileSync(join(repoRoot, path), "utf8"), { configuration })[0];
+  for (const name of names) {
+    expect(entry?.states).toEqual(
+      expect.arrayContaining([expect.objectContaining({ name, description: expect.any(String) })]),
+    );
+  }
+  expect(entry?.states?.some(({ name }) => name === obsoleteName)).toBe(false);
+});
+
+test.each([
+  ["drawer-layout", "Set the host's `open` attribute", ["open", "should-overlay-tray"]],
+  ["pages", "Set `hidden` on a slotted `[data-page]`", ["hidden"]],
+  ["tooltip", "The `.tip` is revealed", ["show"]],
+])("retains %s guidance without publishing unsupported root states", (name, guidance, states) => {
+  const css = readFileSync(
+    join(repoRoot, `renderers/web-components/src/elements/${name}.css`),
+    "utf8",
+  );
+  const entry = parseCssDocs(css, { configuration })[0];
+  expect(entry?.remarks).toContain(guidance);
+  expect(entry?.states?.some(({ name: state }) => states.includes(state))).toBe(false);
+});
+
+test.each(["global-nav-bar", "side-nav-bar"])(
+  "retains child icon guidance for %s without claiming a root modifier",
+  (name) => {
+    const css = readFileSync(
+      join(repoRoot, `formats/components/src/components/${name}/${name}.css`),
+      "utf8",
+    );
+    const entry = parseCssDocs(css, { configuration })[0];
+    expect(entry?.remarks).toContain(
+      "Use a `pfx-icon` with an `-icon-*` class to render a glyph in each nav item.",
+    );
+    expect(entry?.modifiers.some(({ name: modifier }) => modifier.startsWith("-icon-"))).toBe(
+      false,
+    );
+  },
+);
+
+test.each([
+  ["modal", "-density-compact", "modal.header"],
+  ["table", "-hover", "table.row"],
+  ["tabs", "-variant-secondary", "tabs.tab"],
+])("retains %s cross-record modifier guidance as prose", (name, modifier, member) => {
+  const css = readFileSync(
+    join(repoRoot, `formats/components/src/components/${name}/${name}.css`),
+    "utf8",
+  );
+  const entry = parseCssDocs(css, { configuration })[0];
+  expect(entry?.remarks).toContain(modifier);
+  expect(entry?.remarks).toContain(member);
+  expect(entry?.modifiers.some((item) => item.name === modifier)).toBe(false);
+});
+
+test.each([
+  ["checkbox", "The input's `::before`"],
+  ["form-field-group", "The legend's `::after`"],
+  ["form-field-messages", "Each error or success message's `::before`"],
+  ["form-field", "The label's `::after`"],
+  ["input-group", "The inner input's `::placeholder`"],
+  ["number-input", "Each spinner button's `::before`"],
+  ["radio-input-group", "The legend's `::after`"],
+  ["range-input", "The value bubble's `::before`"],
+  ["toggle-details", "The summary's `::before`"],
+  ["toggle-group", "The summary row's `::before`"],
+  ["tree-browser", "Each collection's `::before`"],
+])("retains %s child pseudo-element guidance as prose", (name, guidance) => {
+  const css = readFileSync(
+    join(repoRoot, `formats/components/src/components/${name}/${name}.css`),
+    "utf8",
+  );
+  const entry = parseCssDocs(css, { configuration })[0];
+  expect(entry?.remarks).toContain(guidance);
+  expect(entry?.pseudoElements).toEqual([]);
+});
+
+test("table structure describes the base shape without a hover variant", () => {
+  const css = readFileSync(
+    join(repoRoot, "formats/components/src/components/table/table.css"),
+    "utf8",
+  );
+  const entry = parseCssDocs(css, { configuration })[0];
+  expect(entry?.structure?.[0]).toMatchObject({
+    selector: ".pfx-table",
+    children: expect.arrayContaining([expect.objectContaining({ selector: "tbody" })]),
+  });
+});
+
+test.each([
+  ["calendar", "day", "`.grid`"],
+  ["tabs", "tab", "`.list`"],
+])("%s member guidance points to the parent's complete structure", (parent, member, container) => {
+  const root = `formats/components/src/components/${parent}`;
+  const parentEntry = parseCssDocs(readFileSync(join(repoRoot, root, `${parent}.css`), "utf8"), {
+    configuration,
+  })[0];
+  const memberEntry = parseCssDocs(
+    readFileSync(join(repoRoot, root, "members", member, `${member}.css`), "utf8"),
+    { configuration },
+  )[0];
+  expect(parentEntry?.structure?.length).toBeGreaterThan(0);
+  expect(memberEntry?.remarks).toContain(container);
+  expect(memberEntry?.remarks).toContain("parent");
+});
+
+test("row-header guidance describes the shared stacked label selector", () => {
+  const css = readFileSync(
+    join(repoRoot, "formats/components/src/components/table/members/row-header/row-header.css"),
+    "utf8",
+  );
+  const entry = parseCssDocs(css, { configuration })[0];
+  expect(entry?.remarks).toContain("`data-label` via `::before`");
+  expect(entry?.pseudoElements).toEqual([]);
+});
+
+test.each([
+  [
+    "breadcrumb/breadcrumb.css",
+    ["-size-sm", "-size-md", "-size-lg"],
+    ["component:breadcrumb.link"],
+  ],
+  ["global-nav-bar/global-nav-bar.css", ["-minimized"], ["component:global-nav-bar.item"]],
+  ["side-nav-bar/side-nav-bar.css", ["-minimized"], ["component:side-nav-bar.item"]],
+  ["list/list.css", ["-size-sm", "-size-md", "-size-lg"], ["component:list.item"]],
+  [
+    "list/members/item/item.css",
+    ["-delimiter-solid", "-delimiter-dashed", "-ordered"],
+    ["component:list.item"],
+  ],
+  [
+    "modal/modal.css",
+    ["-color-inverse"],
+    ["component:modal.header", "component:modal.body", "component:modal.footer"],
+  ],
+  ["modal/modal.css", ["-overflow-fit"], ["component:modal.body"]],
+  [
+    "table/table.css",
+    ["-layout-stacked"],
+    [
+      "component:table.head",
+      "component:table.body",
+      "component:table.row",
+      "component:table.cell",
+      "component:table.col-header",
+      "component:table.row-header",
+    ],
+  ],
+])("retains structured modifier effects from %s", (path, names, targets) => {
+  const css = readFileSync(join(repoRoot, "formats/components/src/components", path), "utf8");
+  const entry = parseCssDocs(css, { configuration })[0];
+  for (const name of names) {
+    const modifier = entry?.modifiers.find((item) => item.name === name);
+    expect(modifier?.description).not.toContain("@affects");
+    expect(modifier?.affects?.map(({ target }) => target)).toEqual(targets);
+    expect(modifier?.affects?.every(({ description }) => Boolean(description))).toBe(true);
+  }
+});
+
+test.each([
+  ["formats/components/src/components/alert/alert.css", "button-group", "two action buttons"],
+  [
+    "plugins/pantoken/custom-components/src/components/banner/banner.css",
+    "button-group",
+    "banner action buttons",
+  ],
+  [
+    "plugins/pantoken/custom-components/src/components/segmented-control/segmented-control.css",
+    "viewport",
+    "Clips the segment row",
+  ],
+])("attaches CSS-backed part prose from %s", (path, name, description) => {
+  const entry = parseCssDocs(readFileSync(join(repoRoot, path), "utf8"), { configuration })[0];
+  expect(entry?.parts).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ name, description: expect.stringContaining(description) }),
+    ]),
+  );
 });
 
 describe("inferSyntax", () => {
@@ -256,15 +637,93 @@ describe("sourceMap", () => {
     const c = join(dir, "c.css");
     const dup = join(dir, "dup.css");
     writeFileSync(a, "/**\n * @component button\n */\n.button {}\n");
-    writeFileSync(b, "/**\n * @utility view\n */\n.view {}\n");
+    writeFileSync(
+      b,
+      "/**\n * @utility view\n */\n.view {}\n/** @component breadcrumb.link */\n.link {}\n",
+    );
     writeFileSync(c, ".no-record {}\n");
     writeFileSync(dup, "/**\n * @component button\n */\n.button {}\n");
 
     const map = sourceMap([a, b, c, dup]);
     expect(map.get("button")?.endsWith("a.css")).toBe(true); // first wins over dup
     expect(map.get("view")?.endsWith("b.css")).toBe(true);
+    expect(map.get("breadcrumb.link")?.endsWith("b.css")).toBe(true);
     expect(map.has("no-record")).toBe(false);
   });
+});
+
+test("authored boilerplates emit separately from components with source links and one sheet import", () => {
+  const dir = mkdtempSync(join(tmp, "boilerplates-"));
+  const sheets: Record<string, string> = {
+    "base.css": base.rules("instui-"),
+    "prose.css": prose.rules("instui-"),
+    "components.css": "/**\n * @component button\n */\n.instui-button {}\n",
+  };
+  const sheetNames = Object.keys(sheets);
+  for (const sheet of sheetNames) {
+    const path = join(dir, sheet);
+    writeFileSync(path, sheets[sheet]);
+  }
+  writeFileSync(join(dir, "typedoc-sidebar.json"), "[]");
+  const projectConfig = join(dir, "cssdoc.json");
+  writeFileSync(
+    projectConfig,
+    JSON.stringify({
+      configVersion: 1,
+      sources: sheetNames,
+      tagDefinitions: [{ tagName: "boilerplate", syntaxKind: "record", recordKind: "component" }],
+    }),
+  );
+  const sources = sourceMap([
+    join(repoRoot, "formats/components/src/rules/base/base.css"),
+    join(repoRoot, "formats/components/src/rules/prose/index.ts"),
+  ]);
+  const result = emitCssApi({
+    project: loadProject(CssDocConfigFile.loadFile(projectConfig)),
+    outputDirectory: dir,
+    configFile: CssDocConfigFile.loadForFolder(repoRoot),
+    groups: ["Components", "Boilerplates"],
+    resolveSource: makeResolveSource(sources),
+    importSnippet: makeImportSnippet(
+      sheetNames,
+      [],
+      (record) => record.sheet,
+      configuration,
+      (sheet) => readFileSync(join(dir, sheet), "utf8"),
+    ),
+  });
+
+  const sidebar = JSON.parse(readFileSync(join(dir, "typedoc-sidebar.json"), "utf8"));
+  expect(sidebar[0].items.map((group: { text: string }) => group.text)).toEqual([
+    "Overview",
+    "Components",
+    "Boilerplates",
+  ]);
+  expect(sidebar[0].items[1].items.map((entry: { text: string }) => entry.text)).toEqual([
+    "button",
+  ]);
+  expect(sidebar[0].items[2].items.map((entry: { text: string }) => entry.text)).toEqual([
+    "base",
+    "prose",
+  ]);
+  expect(readFileSync(join(dir, "css/index.md"), "utf8")).toContain("## Boilerplates");
+  for (const name of ["base", "prose"]) {
+    const index = result.entries.findIndex((entry) => entry.name === name);
+    expect(index).toBeGreaterThanOrEqual(0);
+    expect(result.entries[index]).toMatchObject({ kind: "component", group: "Boilerplates" });
+    expect(
+      result.entries[index].prose?.some((item) => item.remarkKind === "a11y" && item.text.trim()),
+    ).toBe(true);
+    const page = readFileSync(result.pages[index], "utf8");
+    expect(page.match(/@import /gu)).toHaveLength(1);
+    expect(page).toContain(`@import "@pantoken/components/${name}.css";`);
+    expect(page).toContain(`formats/components/src/rules/${name}/`);
+    const units = collectUnits(segmentMarkdown(page));
+    expect(units).toContainEqual({ kind: "glossary", text: "Boilerplates" });
+    expect(units.some((unit) => unit.kind === "prose" && unit.text.includes("Boilerplates"))).toBe(
+      false,
+    );
+  }
 });
 
 describe("componentSources", () => {
@@ -335,7 +794,7 @@ describe("makeImportSnippet", () => {
     "/**\n * @component button\n */\n.button { color: red; }\n/**\n * @component card\n */\n.card {}\n";
   const UTILITIES_CSS = "/**\n * @utility view\n */\n.view { display: block; }\n";
   const PLUGIN_CSS =
-    "/**\n * @rule zstack\n */\n.zstack { z-index: 1; }\n/**\n * @component card\n */\n.card {}\n";
+    "/**\n * @component zstack\n */\n.zstack { z-index: 1; }\n/**\n * @component card\n */\n.card {}\n";
   const pluginDefs = [
     {
       pkg: "plugins/pantoken/stacking",
@@ -355,7 +814,7 @@ describe("makeImportSnippet", () => {
     );
 
   test("a plugin record's import wins", () => {
-    expect(build()(asEntry("zstack", "rule"))).toBe(
+    expect(build()(asEntry("zstack", "utility"))).toBe(
       '@import "@pantoken/plugin-stacking/stacking.css";',
     );
   });
@@ -366,6 +825,27 @@ describe("makeImportSnippet", () => {
         '@import "@pantoken/components/card.css";',
       ].join("\n"),
     );
+  });
+  test("uses each source's import when a core and plugin record share a name", () => {
+    const resolve = build();
+    expect(
+      resolve({
+        ...asEntry("card", "component"),
+        source: { file: "plugins/pantoken/stacking/generated/stacking.css" },
+      }),
+    ).toBe('@import "@pantoken/plugin-stacking/stacking.css";');
+    expect(
+      resolve({
+        ...asEntry("card", "component"),
+        source: { file: "formats/components/generated/components.css" },
+      }),
+    ).toContain("@pantoken/components/card.css");
+    expect(
+      resolve({
+        ...asEntry("view", "utility"),
+        source: { file: "formats/components/generated/utilities.css" },
+      }),
+    ).toBe('@import "@pantoken/components/utilities.css";');
   });
   test("a component gets both the sheet import and its per-component subpath", () => {
     expect(build()(asEntry("button", "component"))).toBe(

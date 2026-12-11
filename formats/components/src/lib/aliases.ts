@@ -3,9 +3,8 @@
  * its OWN component's page, not whichever record happens to be last in the bundle):
  * - {@link withSizeAliases} appends a long-spelled twin (`.-size-small`) for every short size class.
  * - {@link withAliases} appends alias twins discovered from the record's own doc comment
- *   ({@link deprecatedAliasPairs}) — each modifier whose note carries `@alias {@link -canonical}` (a
- *   pure rename) or `@deprecated {@link -canonical}` (a true deprecation that still works) gets a rule
- *   cloned from that canonical modifier.
+ *   ({@link deprecatedAliasPairs}) — each modifier declaring an alias or deprecated replacement gets
+ *   a rule cloned from that canonical modifier.
  *
  * NOTE: this module stays free of `@cssdoc/core` (the postcss-based parser) ON PURPOSE — it runs at
  * record-definition time, so importing it would bake postcss (and its `node:module`/`createRequire`
@@ -24,14 +23,35 @@ export interface AliasPair {
 /** `@modifier -alias — @alias|@deprecated {@link -canonical}` (em-dash/hyphen separator; optional leading dot). */
 const DEPRECATED_ALIAS =
   /@modifier\s+(-[\w-]+)\s+[—-]\s+@(?:alias|deprecated)\s+\{@link\s+\.?(-[\w-]+)\s*\}/gu;
+const MODIFIER_METADATA = /@modifier\s+(-[\w-]+)((?:[ \t]+\{@[^}\r\n]*\})+)/gu;
+const ALIAS_TARGET = /\{@alias\s+\.?(-[\w-]+)\s*\}/u;
+const DEPRECATED = /\{@deprecated(?:\s+[^}]*)?\}/u;
+const REPLACEMENT_TARGET = /\{@replacement\s+\.?(-[\w-]+)\s*\}/u;
 
 /**
  * The alias pairs in a record, read from its own doc comment (in authored order): every `@modifier`
- * whose note is `@alias {@link -canonical}` or `@deprecated {@link -canonical}`. Returns `[]` for
- * records with none.
+ * whose note is legacy alias prose or cssdoc 1.0 alias/replacement metadata. Returns `[]` for
+ * records with none. Pantoken treats a deprecated replacement as an operational alias.
  */
 export function deprecatedAliasPairs(rawRecord: string): AliasPair[] {
-  return [...rawRecord.matchAll(DEPRECATED_ALIAS)].map((m) => ({ alias: m[1], canonical: m[2] }));
+  const pairs = [...rawRecord.matchAll(DEPRECATED_ALIAS)].map((m) => ({
+    index: m.index,
+    alias: m[1],
+    canonical: m[2],
+  }));
+  for (const match of rawRecord.matchAll(MODIFIER_METADATA)) {
+    const metadata = match[2];
+    const target =
+      ALIAS_TARGET.exec(metadata)?.[1] ??
+      (DEPRECATED.test(metadata) ? REPLACEMENT_TARGET.exec(metadata)?.[1] : undefined);
+    if (target) pairs.push({ index: match.index, alias: match[1], canonical: target });
+  }
+  return pairs
+    .toSorted((a, b) => a.index - b.index)
+    .map(({ alias, canonical }) => ({
+      alias,
+      canonical,
+    }));
 }
 
 /**

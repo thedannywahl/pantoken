@@ -1,0 +1,22 @@
+{
+  "configVersion": 1,
+  "extends": ["./cssdoc.jsonc"],
+  "render": {
+    "destinations": {
+      "source(\"plugins/pantoken/custom-components/generated/custom-components.css\")::component:card": "plugins/custom-components/card",
+      "source(\"plugins/pantoken/custom-components/generated/custom-components.css\")::component:banner": "plugins/custom-components/banner",
+      "source(\"plugins/pantoken/visual-debug/generated/visual-debug.css\")::utility:visual-debug": "plugins/visual-debug"
+    }
+  },
+  "sources": [
+    "formats/components/generated/components.css",
+    "formats/components/generated/utilities.css",
+    "formats/components/generated/prose.css",
+    "formats/components/generated/base.css",
+    "plugins/pantoken/visual-debug/generated/visual-debug.css",
+    "plugins/pantoken/logos/generated/logos.css",
+    "plugins/pantoken/primitives/generated/primitives.css",
+    "plugins/pantoken/custom-components/generated/custom-components.css",
+    "plugins/pantoken/layouts/generated/layouts.css"
+  ]
+}

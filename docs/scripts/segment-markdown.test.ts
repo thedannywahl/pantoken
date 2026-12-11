@@ -8,6 +8,36 @@ import {
   segmentMarkdown,
 } from "./segment-markdown.ts";
 
+test("known group metadata uses glossary labels without changing the source-link translation key", () => {
+  const source = "**Source:** [base.css](https://example.com/base.css)";
+  const input = `**Group:** Boilerplates · ${source}`;
+  const segments = segmentMarkdown(input);
+  expect(collectUnits(segments)).toEqual([
+    { text: "Group", kind: "glossary" },
+    { text: "Boilerplates", kind: "glossary" },
+    { text: source, kind: "prose" },
+  ]);
+  expect(reassemble(segments, (text) => text)).toBe(input);
+  expect(
+    reassemble(segments, (text, kind) => {
+      if (kind === "prose") {
+        expect(text).toBe(source);
+        return "**Forrás:** [base.css](https://example.com/base.css)";
+      }
+      return text === "Group" ? "Csoport" : "Alapstílusok";
+    }),
+  ).toBe("**Csoport:** Alapstílusok · **Forrás:** [base.css](https://example.com/base.css)");
+});
+
+test("unknown group metadata and accompanying prose remain prose translation units", () => {
+  const input =
+    "**Group:** Bespoke patterns · **Source:** [base.css](https://example.com/base.css)";
+  expect(collectUnits(segmentMarkdown(input))).toEqual([{ text: input, kind: "prose" }]);
+  const withProse =
+    "**Group:** Boilerplates · **Source:** [base.css](https://example.com/base.css)\nAn authored explanation.";
+  expect(collectUnits(segmentMarkdown(withProse))).toEqual([{ text: withProse, kind: "prose" }]);
+});
+
 /** A cssdoc component page (mirrors `docs/api/css/button.md`, incl. an escaped `\|` token value). */
 const CSSDOC_PAGE = [
   "# CSS: button",
@@ -80,17 +110,16 @@ const TYPEDOC_PAGE = [
 
 const identity = (text: string): string => text;
 
+test("preserves standalone generated metadata without creating a prose unit", () => {
+  const markdown = "<!-- pantoken-generated-values -->\n\n<!-- unrelated metadata -->";
+  const segments = segmentMarkdown(markdown);
+  expect(collectUnits(segments)).toEqual([]);
+  expect(reassemble(segments, identity)).toBe(markdown);
+});
+
 /** Find the single segment whose text contains `needle`. */
 const find = (segments: Segment[], needle: string): Segment => {
-  const match = segments.filter(
-    (s) =>
-      s.kind !== "table" &&
-      s.kind !== "callout" &&
-      s.kind !== "prompt" &&
-      s.kind !== "html" &&
-      s.kind !== "audit" &&
-      s.text.includes(needle),
-  );
+  const match = segments.filter((s) => "text" in s && s.text.includes(needle));
   expect(match.length, `exactly one segment contains ${JSON.stringify(needle)}`).toBe(1);
   return match[0];
 };
@@ -227,24 +256,14 @@ describe("classification", () => {
     expect(find(segmentMarkdown("-nocard -noshow\n"), "-nocard -noshow").kind).toBe("preserve");
   });
 
-  test.each(["-automatica11y", "-automatica11y -canvas-rce"])(
-    "keeps %s fixture text outside the translation catalog",
-    (flags) => {
-      const page = `${flags}\n\`\`\`html\n<label>Audit-only label<input></label>\n\`\`\`\n`;
-      const segments = segmentMarkdown(page);
-      expect(collectUnits(segments)).toEqual([]);
-      expect(reassemble(segments, identity)).toBe(page);
-    },
-  );
-
-  test("still translates examples shared with docs and separates flags from captions", () => {
+  test("translates rendered example text without translating preview flags", () => {
     const page =
-      "-automatica11y -docs\n```html\n<button>Visible label</button>\n```\n\n-canvas-rce -docs\n### Nested label\n```html\n<label>Another label</label>\n```\n";
+      "-nocard\n```html\n<button>Visible label</button>\n```\n\n### Nested label\n```html\n<label>Another label</label>\n```\n";
     const segments = segmentMarkdown(page);
     const units = collectUnits(segments);
     expect(units.map((unit) => unit.text)).toContain("Visible label");
     expect(units.map((unit) => unit.text)).toContain("Another label");
-    expect(units.some((unit) => unit.text.includes("-canvas-rce"))).toBe(false);
+    expect(units.some((unit) => unit.text.includes("-nocard"))).toBe(false);
     expect(reassemble(segments, identity)).toBe(page);
   });
 });

@@ -1,15 +1,22 @@
 {
-  "$schema": "https://cssdoc.dev/cssdoc.schema.json",
+  "configVersion": 1,
+  "$schema": "https://cssdoc.dev/schemas/1.0.0-rc.2/cssdoc.schema.json",
   "modifierConvention": "rscss",
   "inlineComments": "ignore",
+  "tagDefinitions": [
+    {
+      "tagName": "boilerplate",
+      "syntaxKind": "record",
+      "recordKind": "component"
+    }
+  ],
   // Unminified, comment-intact source for @global utilities (spacing/gap/layout/etc.), authored in
   // .ts and otherwise invisible to cssdoc — without this, any file resolving to this root config (e.g.
   // docs/) flags global utility modifiers chained onto a component as "unknown-modifier".
-  "providers": [{ "path": "./formats/components/generated/utilities.css" }],
+  "providers": [{ "id": "utilities", "path": "./formats/components/generated/utilities.css" }],
   "render": {
     "sectionOrder": [
-      "usage",
-      "demo",
+      "remarks:usage",
       "examples",
       "structure",
       "slots",
@@ -23,14 +30,20 @@
       "animations",
       "layers",
       "conditions",
-      "accessibility",
+      "remarks:a11y",
       "tokensConsumed",
-      "compat",
+      "remarks:compat",
       "subcomponents",
       "related",
-      "see"
+      "remarks:see"
     ],
     "headingPrefix": "CSS:",
-    "structureView": "both"
+    "structureView": "both",
+    "exampleFilters": {
+      "markdown": {
+        "labels": ["docs"],
+        "includeUnlabeled": true
+      }
+    }
   }
 }

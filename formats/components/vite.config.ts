@@ -69,6 +69,7 @@ export default extendBase({
         dependsOn: ["pantoken-root#build:all"],
       },
       build: {
+        dependsOn: ["@pantoken/cssdoc-model#build"],
         command: [
           "vp run @pantoken/plugin-theme-custom-media#build",
           "node scripts/component-styles.ts",

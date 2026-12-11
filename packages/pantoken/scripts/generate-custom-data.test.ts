@@ -52,7 +52,7 @@ test("buildCssDocModel includes @global utility entries (spacing, gap, layout, e
   const spacing = model.find((entry) => entry.name === "spacing");
   expect(spacing).toBeDefined();
   expect(spacing?.global).toBe(true);
-  expect(spacing?.modifiers.some((m) => m.name === "--m*")).toBe(true);
+  expect(spacing?.modifiers.some((m) => m.name === "--mb-sm")).toBe(true);
 });
 
 test("emitCustomData writes html/css custom-data artifacts", () => {
@@ -74,10 +74,10 @@ test("emitCustomData writes html/css custom-data artifacts", () => {
       version: number;
       properties?: Array<{ name: string }>;
     };
-    const model = JSON.parse(readFileSync(modelPath, "utf8")) as Array<{
-      name?: string;
-      className?: string;
-    }>;
+    const model = JSON.parse(readFileSync(modelPath, "utf8")) as {
+      modelSchemaVersion: string;
+      entries: Array<{ name?: string; className?: string }>;
+    };
 
     expect(htmlData.version).toBe(1.1);
     expect(htmlData.$schema).toContain("vscode-html-languageservice");
@@ -87,8 +87,9 @@ test("emitCustomData writes html/css custom-data artifacts", () => {
     expect(
       cssData.properties?.some((property) => property.name === "--instui-color-background-brand"),
     ).toBe(true);
-    expect(model.some((entry) => entry.name === "button")).toBe(true);
-    expect(model.some((entry) => entry.className === ".instui-button")).toBe(true);
+    expect(model.modelSchemaVersion).toBe("1.0.0-preview.17");
+    expect(model.entries.some((entry) => entry.name === "button")).toBe(true);
+    expect(model.entries.some((entry) => entry.className === ".instui-button")).toBe(true);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

@@ -85,12 +85,12 @@ test("table docs preserve named scroll regions while audits isolate native table
   ]) {
     const [record] = parseCssDocs(render({ prefix: "instui" }));
     expect(record.examples.length).toBeGreaterThan(0);
-    const auditTargets = resolveExampleTargets(record.examples).automatica11y;
+    const auditTargets = resolveExampleTargets(record).automatica11y;
     for (const [index, example] of record.examples.entries()) {
       const window = new Window();
       try {
         const { document } = window;
-        document.body.innerHTML = exampleHtml(example);
+        document.body.innerHTML = exampleHtml(example.text);
         const audit = auditTargets.includes(index);
         const region = document.querySelector('[role="region"][tabindex="0"]');
         if (audit) {

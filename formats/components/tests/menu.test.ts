@@ -55,7 +55,7 @@ test("the localized menu demo uses the same opt-in production contract", () => {
   expect(html).toContain('aria-labelledby="demo-menu-button"');
   expect(html).toContain('popovertarget="demo-menu"');
   expect(html.match(/role="menuitem"/gu)).toHaveLength(3);
-  expect(menu.rules("instui-")).toContain("@demo self:menu");
+  expect(menu.rules("instui-")).toContain("@example docs -\n * ```demo\n * self:menu\n * ```");
 });
 
 test("native and grouped menu items use token backgrounds instead of platform button paint", () => {

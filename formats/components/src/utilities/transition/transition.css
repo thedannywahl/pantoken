@@ -1,17 +1,40 @@
 /**
- * @utility transition
+ * @utility transition - Animation state classes for the `Transition` component — `.instui-transition` and state classes (`-transition-fade-entering`, `-transition-scale-exited`, etc.) — usable bare or chained onto any component.
  * @selector .pfx-transition.-transition-fade-entering
- * @modifier -transition-* — Transition type/state class toggled by runtime (`fade|scale|slide-*` + `entering|entered|exiting|exited`).
+ * @remarks - The runtime toggles transition type and state classes as content enters and exits.
+ * @modifier -transition-fade-entering — Fade to full opacity while entering.
+ * @modifier -transition-fade-entered — Keep full opacity after entering.
+ * @modifier -transition-fade-exiting — Fade toward transparent while exiting.
+ * @modifier -transition-fade-exited — Keep near-transparent opacity after exiting.
+ * @modifier -transition-scale-entering — Scale to full size and opacity while entering.
+ * @modifier -transition-scale-entered — Keep full size and opacity after entering.
+ * @modifier -transition-scale-exiting — Shrink and fade while exiting.
+ * @modifier -transition-scale-exited — Keep the shrunken, near-transparent state after exiting.
+ * @modifier -transition-slide-right-entering — Slide to the original position while entering from the right.
+ * @modifier -transition-slide-right-entered — Keep the original position after entering from the right.
+ * @modifier -transition-slide-right-exiting — Slide right while exiting.
+ * @modifier -transition-slide-right-exited — Remain right of the original position and near-transparent after exiting.
+ * @modifier -transition-slide-left-entering — Slide to the original position while entering from the left.
+ * @modifier -transition-slide-left-entered — Keep the original position after entering from the left.
+ * @modifier -transition-slide-left-exiting — Slide left while exiting.
+ * @modifier -transition-slide-left-exited — Remain left of the original position and near-transparent after exiting.
+ * @modifier -transition-slide-up-entering — Slide to the original position while entering from above.
+ * @modifier -transition-slide-up-entered — Keep the original position after entering from above.
+ * @modifier -transition-slide-up-exiting — Slide up while exiting.
+ * @modifier -transition-slide-up-exited — Remain above the original position and near-transparent after exiting.
+ * @modifier -transition-slide-down-entering — Slide to the original position while entering from below.
+ * @modifier -transition-slide-down-entered — Keep the original position after entering from below.
+ * @modifier -transition-slide-down-exiting — Slide down while exiting.
+ * @modifier -transition-slide-down-exited — Remain below the original position and near-transparent after exiting.
  * @global
- * @a11y The classes only animate, so provide a `prefers-reduced-motion` alternative for large movement and don't convey essential state through the transition alone.
- * @summary Animation state classes for the `Transition` component — `.instui-transition` and state classes (`-transition-fade-entering`, `-transition-scale-exited`, etc.) — usable bare or chained onto any component.
- * @cssproperty --duration — Animation duration (default `300ms`); override to speed up or slow down every transition state.
- * @cssproperty --timing — Animation timing function (default `ease-in-out`).
- * @example -automatica11y
+ * @remarks a11y - The classes only animate, so provide a `prefers-reduced-motion` alternative for large movement and don't convey essential state through the transition alone.
+ * @property --duration — Animation duration (default `300ms`); override to speed up or slow down every transition state.
+ * @property --timing — Animation timing function (default `ease-in-out`).
+ * @example automatica11y -
  * ```html
  * <div class="instui-transition -transition-fade-entered">Animated content</div>
  * ```
- * @example
+ * @example canvas-rce -
  * <div class="instui-transition -transition-fade-entering">Animated content</div>
  */
 @property --duration {

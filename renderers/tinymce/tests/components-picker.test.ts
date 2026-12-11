@@ -44,7 +44,7 @@ const mockModel = [
     className: ".instui-button",
     kind: "component",
     description: "A clickable button",
-    examples: ['<button class="instui-button">Click me</button>'],
+    examples: [{ text: '<button class="instui-button">Click me</button>' }],
     modifiers: [],
   },
   {
@@ -52,7 +52,7 @@ const mockModel = [
     className: ".instui-badge",
     kind: "utility",
     description: "A small badge",
-    examples: ['<span class="instui-badge">New</span>'],
+    examples: [{ text: '<span class="instui-badge">New</span>' }],
     modifiers: [],
   },
 ];
@@ -272,7 +272,7 @@ test.each(["component", "custom-component"])(
           name: "banner",
           className: ".instui-banner",
           kind,
-          examples: ['<div class="instui-banner">Announcement</div>'],
+          examples: [{ text: '<div class="instui-banner">Announcement</div>' }],
           modifiers: [],
         },
       ] as any,
@@ -328,9 +328,18 @@ test("component insertion uses the first example and ignores later accessibility
         kind: "custom-component",
         description: "A surface container for editor content.",
         examples: [
-          '-canvas-rce\n```html\n<div class="instui-editor-card --p-md">\n  <p>Content here.</p>\n</div>\n```',
-          '-automatica11y\n```html\n<div class="instui-editor-card" data-a11y-root>Audit fixture.</div>\n```',
-          '-docs\n```html\n<div class="instui-editor-card">Documentation example.</div>\n```',
+          {
+            text: '```html\n<div class="instui-editor-card --p-md">\n  <p>Content here.</p>\n</div>\n```',
+            labels: ["canvas-rce", "docs"],
+          },
+          {
+            text: '```html\n<div class="instui-editor-card" data-a11y-root>Audit fixture.</div>\n```',
+            labels: ["automatica11y"],
+          },
+          {
+            text: '```html\n<div class="instui-editor-card">Documentation example.</div>\n```',
+            labels: ["docs"],
+          },
         ],
         modifiers: [],
       },
@@ -362,7 +371,7 @@ test("component insertion strips audience flags from an unfenced example", () =>
         name: "editor-link",
         className: ".instui-editor-link",
         kind: "custom-component",
-        examples: ['-canvas-rce\n<a class="instui-link" href="#">Read more</a>'],
+        examples: [{ text: '-canvas-rce\n<a class="instui-link" href="#">Read more</a>' }],
         modifiers: [],
       },
     ] as any,
@@ -400,7 +409,7 @@ test.each([
     expect(button).toBeDefined();
     if (!button) throw new Error("Missing button fixture");
     createComponentsPlugin({
-      model: [{ ...button, examples: [example] }],
+      model: [{ ...button, examples: [{ text: example }] }],
       currentAssets: [],
     })(editor);
     (editor.ui.registry.addButton as any).mock.calls[0][1].onAction();
@@ -423,8 +432,14 @@ test("insertion reads the current interactions option and selects the matching e
         kind: "component",
         modifiers: [],
         examples: [
-          '-canvas-rce\n```html\n<div class="instui-banner">News<button class="instui-close-button" aria-label="Close"></button></div>\n```',
-          '```html -canvas-rce-no-interactions\n<div class="instui-banner">News</div>\n```',
+          {
+            text: '```html\n<div class="instui-banner">News<button class="instui-close-button" aria-label="Close"></button></div>\n```',
+            labels: ["canvas-rce"],
+          },
+          {
+            text: '```html\n<div class="instui-banner">News</div>\n```',
+            labels: ["canvas-rce-no-interactions"],
+          },
         ],
       },
     ] as any,
@@ -448,7 +463,9 @@ test.each(["banner", "alert"])(
   "authored %s examples omit dismissal when interactions are disabled",
   (name) => {
     const editor = createMockEditor();
-    const entry = [...coreModel, ...customModel].find((component) => component.name === name)!;
+    const entry = [...coreModel.entries, ...customModel.entries].find(
+      (component) => component.name === name,
+    )!;
     let interactions = true;
     createComponentsPlugin({
       model: [entry] as any,

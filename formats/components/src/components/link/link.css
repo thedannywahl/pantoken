@@ -1,8 +1,7 @@
 /**
- * @component link
+ * @component link - A styled hyperlink with sizes, an inverse variant for dark backgrounds, and inline or unstyled forms.
  * @selector .pfx-link
- * @summary A styled hyperlink with sizes, an inverse variant for dark backgrounds, and inline or unstyled forms.
- * @remarks Sets its own responsive `gap` between an icon and its text (`-size-sm`/`-size-lg` scale it); chaining a `-gap-*` spacing utility modifier overrides that built-in value.
+ * @remarks - Sets its own responsive `gap` between an icon and its text (`-size-sm`/`-size-lg` scale it); chaining a `-gap-*` spacing utility modifier overrides that built-in value.
  * @modifier -color-inverse — For dark backgrounds.
  * @modifier -inline — Inline link, underlined within flowing text.
  * @modifier -sm — Small inline link (used with `-inline`).
@@ -10,11 +9,12 @@
  * @modifier -unstyled — Strip link styling: inherit colour, no underline.
  * @modifier -size-sm — Small.
  * @modifier -size-lg — Large.
- * @cssstate disabled
- * @a11y Mark a disabled link with `aria-disabled="true"`.
- * @example -canvas-rce
+ * @cssstate [aria-disabled="true"] — Styles a link marked as unavailable with ARIA.
+ * @pseudo ::before — Draws the optional icon in the link's current colour.
+ * @remarks a11y - Mark a disabled link with `aria-disabled="true"`.
+ * @example canvas-rce -
  * <a class="pfx-link" href="#">A styled link</a>
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <div>
  *   <p><a class="pfx-link" href="#audit-link-settings" data-a11y-trigger data-a11y-root>Account settings</a></p>
@@ -33,7 +33,7 @@
  *   <p id="audit-link-settings">Manage your account preferences here.</p>
  * </div>
  * ```
- * @example -docs
+ * @example docs -
  * ```html
  * <p>Read the <a class="pfx-link -inline" href="#accessibility">accessibility guide</a>.</p>
  * ```

@@ -1,7 +1,7 @@
 /**
- * @layout wrapper
- * @summary App-shell row: side nav, container with header, and optional panel.
- * @remarks
+ * @component wrapper - App-shell row: side nav, container with header, and optional panel.
+ * @group Layouts
+ * @remarks -
  * ✅ Use Wrapper when:
  * - Building a full Canvas product page that needs a consistent layout shell
  * - The page uses GlobalNav as the primary navigation anchor
@@ -10,13 +10,14 @@
  * 🚫 Don't use Wrapper when:
  * - Building a Modal, Tray, or Drawer — those have their own layout containers
  * - Wrapping a sub-section of a page — Wrapper contains the full page, not a region
- * @accessibility
+ * @remarks a11y -
  * - Map the main content area to a <main> landmark with a skip-nav link so keyboard users can bypass GlobalNav
  * - Give ContentTabList role="navigation" with a distinct aria-label such as "Page navigation" — separate from GlobalNav's landmark
  * - Give TrailingContentArea role="complementary" with a descriptive aria-label that reflects its content, such as "Student details"
  * - Give each UtilityPanel a distinct aria-label: "AI assistant", "Notifications", or "Filters"
  * - When a UtilityPanel opens, move focus into the panel; when it closes, return focus to the trigger that opened it
- * @example -automatica11y -nocard
+ * @example automatica11y -
+ * -nocard
  * ```html
  * <body class="pfx-display-flex" data-a11y-root>
  *   <nav class="pfx-side-nav-bar" aria-label="Global navigation"><a href="#overview">Canvas</a></nav>

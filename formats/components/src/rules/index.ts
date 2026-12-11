@@ -1,5 +1,5 @@
 /**
- * The `RULES` registry — the documented `@rule` records (`base`, `prose`), for the parity test.
+ * The `RULES` registry — the documented `@boilerplate` records (`base`, `prose`), for the parity test.
  *
  * @module
  */

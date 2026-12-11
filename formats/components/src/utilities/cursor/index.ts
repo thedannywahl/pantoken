@@ -38,10 +38,9 @@ export const cursor: Definition = defineUtility({
 
     return css`
       /**
- * @utility cursor
+ * @utility cursor - \`cursor\` as a composable, global class — \`.--cursor-<value>\` — usable bare or chained onto any component (\`.instui-button.--cursor-pointer\`).
  * @selector .--cursor-pointer
  * @global
- * @summary \`cursor\` as a composable, global class — \`.--cursor-<value>\` — usable bare or chained onto any component (\`.instui-button.--cursor-pointer\`).
  * @modifier --cursor-auto — cursor: auto.
  * @modifier --cursor-default — cursor: default.
  * @modifier --cursor-pointer — cursor: pointer.
@@ -50,12 +49,12 @@ export const cursor: Definition = defineUtility({
  * @modifier --cursor-move — cursor: move.
  * @modifier --cursor-grab — cursor: grab.
  * @modifier --cursor-wait — cursor: wait.
- * @a11y The cursor only affects pointer users; a pointer cursor doesn't make an element operable. Put it on native controls (\`button\`, \`a\`), and never use \`--cursor-not-allowed\` or \`--cursor-wait\` as the only sign that something is disabled or busy.
- * @example -automatica11y
+ * @remarks a11y - The cursor only affects pointer users; a pointer cursor doesn't make an element operable. Put it on native controls (\`button\`, \`a\`), and never use \`--cursor-not-allowed\` or \`--cursor-wait\` as the only sign that something is disabled or busy.
+ * @example automatica11y -
  * \`\`\`html
  * <button class="instui-button --cursor-pointer">Open details</button>
  * \`\`\`
- * @example
+ * @example canvas-rce -
  * <div class="--cursor-pointer">…</div>
  */
       ${rules.join("\n")}

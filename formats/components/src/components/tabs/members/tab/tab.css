@@ -1,21 +1,16 @@
 /**
- * @component tabs.tab
+ * @component tabs.tab - A single tab button (InstUI `Tabs.Tab`, configured via the parent `Tabs`'s tab list); `-selected` marks the active one.
  * @memberOf tabs
  * @selector .tab
- * @a11y Use `role="tab"` inside a `role="tablist"`, mirror `-selected` with `aria-selected`, point `aria-controls` at the panel, and mark a disabled tab with `aria-disabled` or the native `disabled`.
- * @summary A single tab button (InstUI `Tabs.Tab`, configured via the parent `Tabs`'s tab list); `-selected` marks the active one.
+ * @remarks a11y - Use `role="tab"` inside a `role="tablist"`, mirror `-selected` with `aria-selected`, point `aria-controls` at the panel, and mark a disabled tab with `aria-disabled` or the native `disabled`.
  * @modifier -selected — The active tab; same styling as `[aria-selected="true"]`.
  * @modifier -disabled — Non-interactive; same styling as `[aria-disabled="true"]`/`:disabled`.
- * @cssstate selected
- * @cssstate disabled
- * @remarks The parent `tabs`'s `-variant-secondary` modifier restyles this member into a rounded "folder" tab — see `tabs`'s own doc for that modifier.
- * @structure
- * @component tabs {
- *   .list {
- *     .tab {}
- *   }
- * }
- * @example -automatica11y
+ * @cssstate [aria-selected="true"] — Marks the active tab.
+ * @cssstate [aria-disabled="true"] — Styles a tab marked as unavailable with ARIA.
+ * @cssstate :disabled — Styles a natively disabled tab.
+ * @remarks - The parent `tabs`'s `-variant-secondary` modifier restyles this member into a rounded "folder" tab — see `tabs`'s own doc for that modifier.
+ * @remarks - Place tabs inside the parent's `.list`; see the parent tabs' structure for the full layout.
+ * @example automatica11y -
  * ```html
  * <div class="pfx-tabs" data-a11y-root>
  *   <div class="list" role="tablist" aria-label="Account settings">

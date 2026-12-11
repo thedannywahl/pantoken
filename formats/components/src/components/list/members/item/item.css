@@ -1,19 +1,21 @@
 /**
- * @component list.item
+ * @component list.item - A list item (InstUI `List.Item`).
  * @memberOf list
  * @selector .pfx-list > li
- * @a11y Keep each item a direct `<li>` child of the list so it stays in the list's accessibility tree; delimiters and markers are visual only.
- * @summary A list item (InstUI `List.Item`).
- * @remarks The parent `list`'s `-size-sm`/`-size-lg`, `-ordered`, and `-delimiter-solid`/`-delimiter-dashed` modifiers restyle this member — see `list`'s own doc for those modifiers.
+ * @remarks a11y - Keep each item a direct `<li>` child of the list so it stays in the list's accessibility tree; delimiters and markers are visual only.
+ * @remarks - The parent `list`'s `-size-sm`/`-size-lg`, `-ordered`, and `-delimiter-solid`/`-delimiter-dashed` modifiers restyle this member — see `list`'s own doc for those modifiers.
  * @pseudo ::marker — Renders the list bullet or ordered-list number.
- * @modifier -delimiter-solid — Separate items with a solid rule. @affects list.item — Adds the delimiter rule between items.
- * @modifier -delimiter-dashed — Separate items with a dashed rule. @affects list.item — Adds the delimiter rule between items.
- * @modifier -ordered — Ordered-list numbering. @affects list.item — Adds marker weight and indentation.
+ * @modifier -delimiter-solid — Separate items with a solid rule.
+ * @modifier -delimiter-dashed — Separate items with a dashed rule.
+ * @modifier -ordered — Ordered-list numbering.
+ * @affects modifier(.-delimiter-solid) -> component:list.item — Adds the delimiter rule between items.
+ * @affects modifier(.-delimiter-dashed) -> component:list.item — Adds the delimiter rule between items.
+ * @affects modifier(.-ordered) -> component:list.item — Adds marker weight and indentation.
  * @structure
  * @component list {
  *   li {}
  * }
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <ul class="pfx-list -size-sm"><li>Small first item</li><li>Small second item</li></ul>
  * <ul class="pfx-list -size-md"><li>Medium first item</li><li>Medium second item</li></ul>

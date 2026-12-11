@@ -1,10 +1,9 @@
 /**
- * @component avatar
+ * @component avatar - A user avatar showing initials or an image, circular by default.
  * @selector .pfx-avatar
- * @summary A user avatar showing initials or an image, circular by default.
- * @remarks By default the palette colour tints the initials on a transparent surface; `-has-inverse-color` fills the surface with the colour and puts the initials on-colour. The `-color-ai` variant always fills with the violet→sea gradient. For a full display name, put it in the content (so it stays in the accessibility tree) and add `data-initials="XX"` for the compact visual — the real text is what a screen reader announces. Without `data-initials`, overflowing content just hard-clips (no ellipsis); wrap it in `.name` for a precise single-leading-letter clip instead, or split it into `.first-name`/`.last-name` for two clipped letters (either half can be omitted and the other stays centred).
+ * @remarks - By default the palette colour tints the initials on a transparent surface; `-has-inverse-color` fills the surface with the colour and puts the initials on-colour. The `-color-ai` variant always fills with the violet→sea gradient. For a full display name, put it in the content (so it stays in the accessibility tree) and add `data-initials="XX"` for the compact visual — the real text is what a screen reader announces. Without `data-initials`, overflowing content just hard-clips (no ellipsis); wrap it in `.name` for a precise single-leading-letter clip instead, or split it into `.first-name`/`.last-name` for two clipped letters (either half can be omitted and the other stays centred).
  * @modifier -color-ai — AI-accent palette colour.
- * @modifier -color-ash — @deprecated {@link -color-grey}
+ * @modifier -color-ash {@deprecated} {@replacement -color-grey}
  * @modifier -color-blue — Blue palette colour.
  * @modifier -color-green — Green palette colour.
  * @modifier -color-grey — Grey palette colour.
@@ -21,19 +20,20 @@
  * @modifier -size-lg — Large.
  * @modifier -size-xl — Extra large.
  * @modifier -size-2xl — Two sizes larger.
- * @modifier -color-accent1 — @deprecated {@link -color-blue}
- * @modifier -color-accent2 — @deprecated {@link -color-green}
- * @modifier -color-accent3 — @deprecated {@link -color-red}
- * @modifier -color-accent4 — @deprecated {@link -color-orange}
- * @modifier -color-accent5 — @deprecated {@link -color-ash}
- * @modifier -color-accent6 — @deprecated {@link -color-grey}
- * @modifier -show-border — @alias {@link -show-border-always}
+ * @modifier -color-accent1 {@deprecated} {@replacement -color-blue}
+ * @modifier -color-accent2 {@deprecated} {@replacement -color-green}
+ * @modifier -color-accent3 {@deprecated} {@replacement -color-red}
+ * @modifier -color-accent4 {@deprecated} {@replacement -color-orange}
+ * @modifier -color-accent5 {@deprecated} {@replacement -color-ash}
+ * @modifier -color-accent6 {@deprecated} {@replacement -color-grey}
+ * @modifier -show-border {@alias -show-border-always}
  * @part .name — Optional: wrap the full name to clip it to a single leading letter without data-initials or JS.
  * @part .first-name — Optional (pairs with .last-name): wraps the given name, clipped to its leading letter.
  * @part .last-name — Optional (pairs with .first-name): wraps the family name, clipped to its leading letter.
- * @a11y Give an image avatar a meaningful `alt` (the person's name), not a generic "avatar"; for initials-only avatars, prefer real name content (bare text, data-initials, .name, or .first-name/.last-name) over pre-abbreviated letters, so assistive tech announces the real name.
- * @a11y The name parts intentionally clip full names to leading letters. Keep the full text in the markup; when identifying text must also be visible, show the full name alongside the avatar.
- * @example -canvas-rce -docs
+ * @pseudo ::before — Displays the compact initials from `data-initials`.
+ * @remarks a11y - Give an image avatar a meaningful `alt` (the person's name), not a generic "avatar"; for initials-only avatars, prefer real name content (bare text, data-initials, .name, or .first-name/.last-name) over pre-abbreviated letters, so assistive tech announces the real name.
+ * @remarks a11y - The name parts intentionally clip full names to leading letters. Keep the full text in the markup; when identifying text must also be visible, show the full name alongside the avatar.
+ * @example canvas-rce,docs -
  * ```html
  * <span class="pfx-avatar --me-sm">LH</span>
  * <span class="pfx-avatar -color-ai --me-sm">AI</span>
@@ -51,8 +51,8 @@
  * }
  * @related byline — Can host an avatar as its leading hero figure.
  * @sealed
- * @stable
- * @example -automatica11y
+ * @stage stable
+ * @example automatica11y -
  * ```html
  * <div><span class="pfx-avatar -color-blue -size-2xs" data-initials="LH">Lee Harper</span></div>
  * <div><span class="pfx-avatar -color-green -size-xs" data-initials="MS">Miguel Sanchez</span></div>

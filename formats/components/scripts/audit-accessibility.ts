@@ -7,6 +7,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { CssDocConfigFile } from "@cssdoc/config";
 import { parseCssDocs, type CssDocEntry } from "@cssdoc/core";
 import { resolveExampleTargets, stripExampleMetadata } from "@pantoken/utils/example-targets";
 import { Window } from "happy-dom";
@@ -21,6 +22,7 @@ import {
 
 const packageRoot = resolve(import.meta.dirname, "..");
 const repositoryRoot = resolve(packageRoot, "../..");
+const configuration = CssDocConfigFile.loadForFolder(repositoryRoot).toConfiguration();
 const cli = join(
   dirname(fileURLToPath(import.meta.resolve("automatica11y/package.json"))),
   "bin/automatica11y.js",
@@ -123,10 +125,10 @@ export function collectExamples(
     if (records.length !== 1)
       throw new Error(`Expected one model record for ${name}; found ${records.length}`);
     const entry = records[0]!;
-    const selected = resolveExampleTargets(entry.examples).automatica11y;
-    if (!selected.length) throw new Error(`Missing -automatica11y example: ${name}`);
+    const selected = resolveExampleTargets(entry).automatica11y;
+    if (!selected.length) throw new Error(`Missing automatica11y-labeled example: ${name}`);
     for (const index of selected)
-      examples.push({ record: name, index, html: exampleHtml(entry.examples[index]!) });
+      examples.push({ record: name, index, html: exampleHtml(entry.examples[index]!.text) });
   }
   return examples;
 }
@@ -567,7 +569,9 @@ export async function runNpmAudits(
   workspace?: WorkspacePackages,
 ): Promise<void> {
   const definitions = [...COMPONENTS, focus];
-  const entries = definitions.flatMap((definition) => parseCssDocs(definition.rules("instui-")));
+  const entries = definitions.flatMap((definition) =>
+    parseCssDocs(definition.rules("instui-"), { configuration }),
+  );
   const examples = collectExamples(
     entries,
     Object.values(ARCHETYPES).filter((name) => isSelected(record, name)),
@@ -672,7 +676,9 @@ export async function runPageAudits(
   for (const name of [record ?? []].flat())
     if (!definitions.some((entry) => entry.name === name))
       throw new Error(`Unknown record: ${name}`);
-  const entries = definitions.flatMap((definition) => parseCssDocs(definition.rules("instui-")));
+  const entries = definitions.flatMap((definition) =>
+    parseCssDocs(definition.rules("instui-"), { configuration }),
+  );
   const examples = collectExamples(
     entries,
     definitions.filter((entry) => isSelected(record, entry.name)).map((entry) => entry.name),

@@ -1,8 +1,7 @@
 /**
- * @component input-group
- * @a11y Label the inner input with a real `<label>`. Mark purely visual icons in `.before` and `.after` with `aria-hidden="true"`, and convey `-invalid` and `-success` states in text, not color alone.
- * @summary A facade around a text input with leading and trailing icon slots.
- * @remarks Wraps the same field chrome as `text-input` with icon slots either side of it; `-should-not-wrap` is only needed when the group's contents would otherwise overflow onto a second line.
+ * @component input-group - A facade around a text input with leading and trailing icon slots.
+ * @remarks a11y - Label the inner input with a real `<label>`. Mark purely visual icons in `.before` and `.after` with `aria-hidden="true"`, and convey `-invalid` and `-success` states in text, not color alone.
+ * @remarks - Wraps the same field chrome as `text-input` with icon slots either side of it; `-should-not-wrap` is only needed when the group's contents would otherwise overflow onto a second line.
  * @selector .pfx-input-group
  * @modifier -disabled — Disabled state.
  * @modifier -invalid — Invalid (error) state.
@@ -14,9 +13,9 @@
  * @modifier -should-not-wrap — Keep the group on one line (no wrapping).
  * @part .before — The leading content slot.
  * @part .after — The trailing content slot.
- * @pseudo ::placeholder — The placeholder text of the inner input, in a muted color.
+ * @remarks - The inner input's `::placeholder` displays placeholder text in a muted color.
  * @cssstate disabled
- * @example -canvas-rce -docs
+ * @example canvas-rce,docs -
  * ```html
  * <span class="pfx-input-group">
  *   <span class="before">@</span>
@@ -24,7 +23,7 @@
  * </span>
  * ```
  * @related text-input — Wraps a text input, adding leading and trailing icon slots.
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <p><label for="audit-group-small">Small username</label><span class="pfx-input-group -size-sm"><span class="before" aria-hidden="true">@</span><input id="audit-group-small" type="text" autocomplete="username" placeholder="username"></span></p>
  * <p><label for="audit-group-medium">Medium username</label><span class="pfx-input-group -size-md"><input id="audit-group-medium" type="text" value="alex" autocomplete="username"><span class="after" aria-hidden="true">@</span></span></p>

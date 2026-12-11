@@ -1,7 +1,6 @@
 /**
- * @component checkbox
- * @summary A native checkbox and its label, or a switch via `-variant-toggle`.
- * @remarks Set `el.indeterminate = true` in JavaScript to show the mixed-state dash; the checked tick auto-contrasts against the fill — white on a dark fill, near-black on a light one. Also sets its own `gap` between the control and its label; chaining a `-gap-*` spacing utility modifier overrides that built-in value.
+ * @component checkbox - A native checkbox and its label, or a switch via `-variant-toggle`.
+ * @remarks - Set `el.indeterminate = true` in JavaScript to show the mixed-state dash; the checked tick auto-contrasts against the fill — white on a dark fill, near-black on a light one. Also sets its own `gap` between the control and its label; chaining a `-gap-*` spacing utility modifier overrides that built-in value.
  * @modifier -invalid — Invalid (error) state.
  * @modifier -label-placement-end — Place the label after the control.
  * @modifier -label-placement-start — Place the label before the control.
@@ -12,19 +11,18 @@
  * @modifier -size-sm — Small.
  * @modifier -size-lg — Large.
  * @part .asterisk — The required-field asterisk.
- * @pseudo ::before — The masked tick or dash glyph centered in the box; on `-variant-toggle` it becomes the sliding handle instead.
- * @pseudo ::after — On `-variant-toggle`, the state glyph riding the handle: an X when off, a check when on.
- * @cssproperty --pantoken-cb-glyph <url> — The box's mask glyph: a tick when checked, a dash when indeterminate.
- * @cssproperty --pantoken-toggle-h <length> — The toggle switch height.
- * @cssproperty --pantoken-toggle-w <length> — The toggle track width.
- * @cssproperty --pantoken-toggle-bw <length> — The toggle border width.
- * @cssproperty --pantoken-toggle-inset <length> — The handle inset from each track edge.
- * @cssproperty --pantoken-toggle-handle <length> — The computed handle diameter.
+ * @remarks - The input's `::before` is the masked tick or dash glyph centered in the box; on `-variant-toggle` it becomes the sliding handle instead. The input's `::after` supplies the state glyph riding the toggle handle: an X when off, a check when on.
+ * @property --pantoken-cb-glyph {@syntax "<url>"} — The box's mask glyph: a tick when checked, a dash when indeterminate.
+ * @property --pantoken-toggle-h {@syntax "<length>"} — The toggle switch height.
+ * @property --pantoken-toggle-w {@syntax "<length>"} — The toggle track width.
+ * @property --pantoken-toggle-bw {@syntax "<length>"} — The toggle border width.
+ * @property --pantoken-toggle-inset {@syntax "<length>"} — The handle inset from each track edge.
+ * @property --pantoken-toggle-handle {@syntax "<length>"} — The computed handle diameter.
  * @cssstate checked
  * @cssstate indeterminate
  * @cssstate disabled
- * @accessibility Wrap the native `<input type="checkbox">` and its visible text in a `<label>` to supply its accessible name. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for the mixed state. `-readonly` is styling only since checkboxes have no native readonly attribute.
- * @example -canvas-rce -docs
+ * @remarks a11y - Wrap the native `<input type="checkbox">` and its visible text in a `<label>` to supply its accessible name. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for the mixed state. `-readonly` is styling only since checkboxes have no native readonly attribute.
+ * @example canvas-rce,docs -
  * ```html
  * <label class="pfx-checkbox --display-block --mb-sm">
  *   <input type="checkbox" checked>Checkbox
@@ -34,7 +32,7 @@
  * </label>
  * ```
  * @related radio — The single-select counterpart.
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <p><label class="pfx-checkbox"><input type="checkbox">Unchecked checkbox</label></p>
  * <p><label class="pfx-checkbox -label-placement-end"><input type="checkbox" checked>Checked checkbox, label after</label></p>

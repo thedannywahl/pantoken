@@ -22,7 +22,10 @@ export interface ApplicableModifier {
 }
 
 // Merged model: core components + utilities + custom-components (card, agent-shell, banner).
-const MERGED_MODEL = [...componentsModel, ...customComponentsModel] as CssDocEntry[];
+const MERGED_MODEL = [
+  ...componentsModel.entries,
+  ...customComponentsModel.entries,
+] as CssDocEntry[];
 
 // Index by name for O(1) lookups.
 const INDEX_BY_NAME = new Map<string, CssDocEntry>(

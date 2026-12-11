@@ -104,10 +104,10 @@ export const responsive: Definition = defineUtility({
     const conditionDocs = bp
       .map(
         ([names, w]) =>
-          ` * @media (max-width: ${w}) — Upper bound of the \`${names[0]}\` breakpoint.\n` +
-          ` * @media (min-width: ${w}) — Lower bound of the \`${names[0]}\` breakpoint.\n` +
-          ` * @container (max-width: ${w}) — Upper bound of the \`${names[0]}\` breakpoint, evaluated against a marked container.\n` +
-          ` * @container (min-width: ${w}) — Lower bound of the \`${names[0]}\` breakpoint, evaluated against a marked container.`,
+          ` * @media (max-width: ${w}) - Upper bound of the \`${names[0]}\` breakpoint.\n` +
+          ` * @media (min-width: ${w}) - Lower bound of the \`${names[0]}\` breakpoint.\n` +
+          ` * @container (max-width: ${w}) - Upper bound of the \`${names[0]}\` breakpoint, evaluated against a marked container.\n` +
+          ` * @container (min-width: ${w}) - Lower bound of the \`${names[0]}\` breakpoint, evaluated against a marked container.`,
       )
       .join("\n");
     // Every hide class, documented; long-form/device-name twins are `@alias` aliases of the short
@@ -122,10 +122,10 @@ export const responsive: Definition = defineUtility({
           ` * @modifier -cq-hidden-min-${short} — Hide when the marked container is at or above the \`${short}\` breakpoint (\`${w}\`).`,
         ];
         const aliasDocs = aliases.flatMap((alias) => [
-          ` * @modifier -hidden-max-${alias} — @alias {@link -hidden-max-${short}}`,
-          ` * @modifier -hidden-min-${alias} — @alias {@link -hidden-min-${short}}`,
-          ` * @modifier -cq-hidden-max-${alias} — @alias {@link -cq-hidden-max-${short}}`,
-          ` * @modifier -cq-hidden-min-${alias} — @alias {@link -cq-hidden-min-${short}}`,
+          ` * @modifier -hidden-max-${alias} {@alias -hidden-max-${short}}`,
+          ` * @modifier -hidden-min-${alias} {@alias -hidden-min-${short}}`,
+          ` * @modifier -cq-hidden-max-${alias} {@alias -cq-hidden-max-${short}}`,
+          ` * @modifier -cq-hidden-min-${alias} {@alias -cq-hidden-min-${short}}`,
         ]);
         const showCanonical = [
           ` * @modifier -show-max-${short} — Show (inverse of \`-hidden-min-${short}\`) when the viewport is at or below the \`${short}\` breakpoint (\`${w}\`); hidden otherwise.`,
@@ -134,10 +134,10 @@ export const responsive: Definition = defineUtility({
           ` * @modifier -cq-show-min-${short} — Show when the marked container is at or above the \`${short}\` breakpoint (\`${w}\`); hidden otherwise.`,
         ];
         const showAliasDocs = aliases.flatMap((alias) => [
-          ` * @modifier -show-max-${alias} — @alias {@link -show-max-${short}}`,
-          ` * @modifier -show-min-${alias} — @alias {@link -show-min-${short}}`,
-          ` * @modifier -cq-show-max-${alias} — @alias {@link -cq-show-max-${short}}`,
-          ` * @modifier -cq-show-min-${alias} — @alias {@link -cq-show-min-${short}}`,
+          ` * @modifier -show-max-${alias} {@alias -show-max-${short}}`,
+          ` * @modifier -show-min-${alias} {@alias -show-min-${short}}`,
+          ` * @modifier -cq-show-max-${alias} {@alias -cq-show-max-${short}}`,
+          ` * @modifier -cq-show-min-${alias} {@alias -cq-show-min-${short}}`,
         ]);
         return [...canonical, ...aliasDocs, ...showCanonical, ...showAliasDocs].join("\n");
       })
@@ -169,24 +169,23 @@ export const responsive: Definition = defineUtility({
           : short === "xs"
             ? "hand-authored Pantoken extension (not in the token IR)"
             : "hand-authored, themed (not in the token IR)";
-        return ` * @cssproperty --pantoken-bp-${short} <length> — The \`${short}\` breakpoint's value (\`${w}\`, ${source}). Overriding it does not move the compiled \`@media\`/\`@container\` thresholds above.`;
+        return ` * @property --pantoken-bp-${short} {@syntax "<length>"} - The \`${short}\` breakpoint's value (\`${w}\`, ${source}). Overriding it does not move the compiled \`@media\`/\`@container\` thresholds above.`;
       })
       .join("\n");
 
     return css`
       /**
- * @utility responsive
+ * @utility responsive - Viewport- or container-width show/hide classes across a themed breakpoint scale.
  * @selector [class*="-hidden-"],[class*="-show-"]
  * @global
- * @summary Viewport- or container-width show/hide classes across a themed breakpoint scale.
- * @remarks \`.instui-hidden-max-<bp>\`/\`-hidden-min-<bp>\` hide by viewport width; \`.instui-show-max-<bp>\`/\`-show-min-<bp>\` are the inverse (hidden by default, shown only inside the range via \`display: revert\`); the \`-cq-\` variants react to a \`.instui-container\` ancestor's width instead, not the viewport's. Scale tiers \`sm\`/\`md\`/\`lg\`/\`xl\` mirror the IR's canonical breakpoint tokens, with a Pantoken-defined \`xs\` extension at \`20em\`; each is aliased to a long-form spelling (\`x-small\`\u2013\`x-large\`) and a device name (\`mobile\`/\`phablet\`/\`tablet\`/\`laptop\`/\`desktop\`) \u2014 both deprecated in favor of the short name \u2014 plus the unscaled, themed \`content\`/\`content-full-width\` tiers (the main content area's max-width).
- * @a11y Hiding content at a breakpoint also hides it from assistive tech, so don't hide the only way to complete a task, and keep the shown and hidden versions equivalent in meaning.
- * @example -automatica11y
+ * @remarks - \`.instui-hidden-max-<bp>\`/\`-hidden-min-<bp>\` hide by viewport width; \`.instui-show-max-<bp>\`/\`-show-min-<bp>\` are the inverse (hidden by default, shown only inside the range via \`display: revert\`); the \`-cq-\` variants react to a \`.instui-container\` ancestor's width instead, not the viewport's. Scale tiers \`sm\`/\`md\`/\`lg\`/\`xl\` mirror the IR's canonical breakpoint tokens, with a Pantoken-defined \`xs\` extension at \`20em\`; each is aliased to a long-form spelling (\`x-small\`\u2013\`x-large\`) and a device name (\`mobile\`/\`phablet\`/\`tablet\`/\`laptop\`/\`desktop\`) \u2014 both deprecated in favor of the short name \u2014 plus the unscaled, themed \`content\`/\`content-full-width\` tiers (the main content area's max-width).
+ * @remarks a11y - Hiding content at a breakpoint also hides it from assistive tech, so don't hide the only way to complete a task, and keep the shown and hidden versions equivalent in meaning.
+ * @example automatica11y -
  * \`\`\`html
  * <p class="instui-hidden-max-sm">The full course description appears on larger screens.</p>
  * <p class="instui-show-min-sm">The full course description appears on larger screens.</p>
  * \`\`\`
- * @example
+ * @example canvas-rce -
  * <div class="instui-hidden-max-sm">Hidden at or below the small breakpoint.</div>
  * <div class="instui-show-min-sm">Shown only at or above the small breakpoint.</div>
 ${modifierDocs}

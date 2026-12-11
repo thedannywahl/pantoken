@@ -43,7 +43,7 @@ interface ComponentRecord {
   className: string;
   kind: "component" | "utility" | "custom-component";
   description?: string;
-  examples: string[];
+  examples: CssDocEntry["examples"];
 }
 
 const COMPONENT_PICKER_EXCLUDED_COMPONENTS = new Set([
@@ -65,7 +65,7 @@ const COMPONENT_PICKER_EXCLUDED_COMPONENTS = new Set([
   "tray",
 ]);
 
-const customComponentNames = new Set(customComponentsModel.map((entry) => entry.name));
+const customComponentNames = new Set(customComponentsModel.entries.map((entry) => entry.name));
 
 function normalizeExample(example: string): string {
   const flag = /-[a-z][a-z0-9-]*/iuy;
@@ -156,7 +156,7 @@ function buildComponentList(model: CssDocEntry[]): ComponentRecord[] {
       className: entry.className,
       kind: entry.kind as any,
       description: (entry as any).description || "",
-      examples: (entry as any).examples || [],
+      examples: entry.examples ?? [],
     });
   }
 
@@ -208,14 +208,14 @@ function openComponentsDialog(
       const component = components.find((c) => c.name === selectedName);
 
       if (component) {
-        const exampleIndex = resolveExampleTargets(component.examples, {
+        const exampleIndex = resolveExampleTargets(component, {
           interactions: options.includeInteractions?.() ?? true,
         }).canvasRce[0];
         if (exampleIndex === undefined) {
           api.close();
           return;
         }
-        const html = normalizeExample(component.examples[exampleIndex]);
+        const html = normalizeExample(component.examples[exampleIndex]!.text);
         insertHtml(editor, html);
 
         // If this component has a CSS file, inject it into the content area.

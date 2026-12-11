@@ -60,12 +60,14 @@ import "@pantoken/plugin-layouts/hero.css";
 
 ## cssdoc
 
-`./model.json` publishes all documented layout records as a `CssDocEntry[]` model. Add it to
+`./model.json` publishes all documented layout records in a cssdoc 1.0 versioned model. Add it to
 your `cssdoc.json` `providers` so a consumer project resolves these classes/modifiers:
 
 ```jsonc
 {
-  "providers": [{ "path": "./node_modules/@pantoken/plugin-layouts/model.json" }],
+  "providers": [
+    { "id": "layouts", "path": "./node_modules/@pantoken/plugin-layouts/dist/model.json" },
+  ],
   // Built with a different prefix than the default "instui-" (or none)? Rewrite it — `to` is used
   // verbatim, no separator assumed:
   //   "prefix": { "from": "instui-", "to": "acme-" }

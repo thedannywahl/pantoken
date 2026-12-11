@@ -1,8 +1,10 @@
 import { expect, test } from "vite-plus/test";
+import { parseCssDocs } from "@cssdoc/core";
 import { tokens } from "@pantoken/tokens";
 import { unknownReferences } from "@pantoken/utils";
 import {
   avatarCss,
+  bannerCss,
   baseCss,
   billboardCss,
   breadcrumbCss,
@@ -24,6 +26,7 @@ import {
   popoverCss,
   progressCircleCss,
   proseCss,
+  radioCss,
   rangeInputCss,
   ratingCss,
   screenReaderContentCss,
@@ -140,6 +143,18 @@ test("modifiers are key-value: sizes alias short/long, deviations keep a depreca
   // Old bare shorthands are gone as canonical.
   expect(css).not.toContain(".instui-button.-secondary {");
   expect(css).not.toContain(".instui-button.-circle {");
+});
+
+test("banner has size and theme variants with typography tokens", () => {
+  const banner = bannerCss({ prefix: "instui" });
+  expect(banner).toContain("&.-size-compact");
+  expect(banner).toContain("&.-size-relaxed");
+  expect(banner).toContain("&.-theme-sea");
+  expect(banner).toContain("&.-theme-violet");
+  expect(banner).toContain("var(--instui-component-banner-heading-font-weight)");
+  expect(banner).toContain("var(--instui-component-banner-content-font-weight)");
+  expect(banner).toContain("var(--instui-component-banner-compact-heading-font-size)");
+  expect(banner).toContain("var(--instui-component-banner-relaxed-heading-font-size)");
 });
 
 test("pill has status variants + status weight; tag has sizes and a dismissible inline variant", () => {
@@ -325,7 +340,16 @@ test("popover + tray are top-layer surfaces; tray docks to an edge with sizes", 
   expect(tray).toContain("position: fixed;");
   expect(tray).toMatch(/(&\.-placement-end|\.instui-tray\.-placement-end)/u);
   expect(tray).toContain("var(--instui-component-tray-width-sm)");
+  expect(tray).toContain("&:is(.-size-md,.-size-regular)");
   expect(tray).toMatch(/(&\[popover\]|\[popover\]\.instui-tray)\s*\{\s*margin:\s*0;/u);
+  expect(parseCssDocs(trayCss({ prefix: "instui" }))[0]?.modifiers).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({
+        name: "-size-regular",
+        deprecated: expect.objectContaining({ canonical: "-size-md" }),
+      }),
+    ]),
+  );
 });
 
 test("floating surfaces adopt CSS anchor positioning + open animations under @supports", () => {
@@ -477,17 +501,18 @@ test("mask overlays from the mask token; screen-reader-content is visually hidde
 });
 
 test("the deprecated -toggle alias mirrors radio's -variant-toggle in componentsCss", () => {
-  const css = componentsCss({ prefix: "instui" });
-  expect(css).toContain("-variant-toggle");
-  expect(css).toContain("-toggle");
-  // The generated twin carries a plain "alias of" note (not cssdoc's `@deprecated → use` marker, which
-  // would wrongly deprecate other modifiers in a compound clone); the deprecation is authored in metadata.
-  expect(css).toContain("alias of");
+  const css = radioCss({ prefix: "instui" });
+  expect(css).toContain("@modifier -toggle {@alias -variant-toggle}");
+  expect(css).toContain("&:is(.-variant-toggle, .-toggle):has(input:checked)");
+  expect(css).toContain("&:is(.-variant-toggle, .-toggle).-context-success");
+  expect(css).toContain("&:is(.-variant-toggle, .-toggle).-size-sm");
 });
 
-test("the deprecated -type-new-error alias mirrors -type-error in componentsCss", () => {
+test("the legacy -type-new-error alias mirrors -type-error on individual messages", () => {
   const css = componentsCss({ prefix: "instui" });
-  expect(css).toContain(".instui-form-field-message.-type-new-error");
+  expect(css).toContain("@scope (.instui-form-field-message)");
+  expect(css).toContain("&:is(.-type-error, .-type-new-error)::before");
+  expect(css).toContain("the legacy `-type-new-error` class is an alias for `-type-error`");
 });
 
 test("text-input and text-area style a native control with states and sizes", () => {

@@ -1,6 +1,5 @@
 /**
- * @component skeleton-loader
- * @summary Decorative placeholder for content that has not loaded yet.
+ * @component skeleton-loader - Decorative placeholder for content that has not loaded yet.
  * @selector .pfx-skeleton-loader
  * @modifier -type-text — A text bar (default).
  * @modifier -type-avatar — A round avatar placeholder, medium size only.
@@ -14,6 +13,8 @@
  * @modifier -size-xxl — Largest text row.
  * @part .shape — The clipped placeholder surface sized for the selected loader type.
  * @part .skeleton-row — A repeated text-row wrapper that applies vertical spacing.
+ * @property --pantoken-skeleton-sweep {@syntax "<percentage>"} — Controls the shimmer's position across each shape.
+ * @keyframes pantoken-skeleton-sweep — Moves the shimmer across the placeholder shapes.
  * @structure
  * .pfx-skeleton-loader {
  *   .shape {}
@@ -21,10 +22,10 @@
  *     .shape {}
  *   }
  * }
- * @a11y Mark the decorative loader aria-hidden="true". Put aria-busy on the parent content region,
+ * @remarks a11y - Mark the decorative loader aria-hidden="true". Put aria-busy on the parent content region,
  *   with an initially empty status and alert outside that region. Use initSkeletonLoading from the
  *   interactions package to announce the parent's loading state. Shapes must not receive focus.
- * @example
+ * @example canvas-rce -
  * ```html
  * <div style="display: flex; align-items: center; gap: 1rem; max-inline-size: 24rem">
  *   <div class="pfx-skeleton-loader -type-avatar" aria-hidden="true">
@@ -38,7 +39,8 @@
  *   </div>
  * </div>
  * ```
- * @example -automatica11y -nocard
+ * @example automatica11y -
+ * -nocard
  * ```html
  * <div class="pfx-skeleton-loading">
  * <section aria-label="Profile details" aria-busy="true" data-skeleton-region data-a11y-root>

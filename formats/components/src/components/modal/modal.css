@@ -1,23 +1,24 @@
 /**
- * @component modal
+ * @component modal - A dialog surface (works on a native <dialog>); header/body/footer parts.
  * @selector .pfx-modal
- * @summary A dialog surface (works on a native <dialog>); header/body/footer parts.
- * @remarks On a native <dialog>, `showModal()` puts the modal in the top layer and its `::backdrop` becomes the mask, so no z-index is needed. An `<img>` alone in `.body` goes full-bleed.
- * @remarks Load `@pantoken/interactions/modal.iife.js` to wire `--show`, `--close`, and `--toggle` commands. It synchronizes `open` through native modal methods, including initially open dialogs; CSS alone doesn't provide modal activation.
+ * @remarks - On a native <dialog>, `showModal()` puts the modal in the top layer and its `::backdrop` becomes the mask, so no z-index is needed. An `<img>` alone in `.body` goes full-bleed.
+ * @remarks - Load `@pantoken/interactions/modal.iife.js` to wire `--show`, `--close`, and `--toggle` commands. It synchronizes `open` through native modal methods, including initially open dialogs; CSS alone doesn't provide modal activation.
  * @element dialog
  * @modifier -size-sm — A narrow modal.
  * @modifier -size-lg — A wide modal.
  * @modifier -size-auto — Sized to content.
  * @modifier -size-fullscreen — Edge-to-edge.
- * @modifier -density-compact — Tighter part padding. @affects modal.header @affects modal.body @affects modal.footer — Tightens each part's padding.
- * @modifier -color-inverse — On-dark chrome (pairs with a media body). @affects modal.header @affects modal.body @affects modal.footer — Recolours each part for the on-dark look.
+ * @remarks - Apply `-density-compact` to the modal to tighten the padding of its `modal.header`, `modal.body`, and `modal.footer` members. Those members supply the styling.
+ * @modifier -color-inverse — On-dark chrome (pairs with a media body).
+ * @affects modifier(.-color-inverse) -> component:modal.header, component:modal.body, component:modal.footer — Recolours each part for the on-dark look.
  * @modifier -blur — Blur the backdrop behind the modal.
- * @modifier -overflow-fit — Constrain to the viewport and scroll the body. @affects modal.body — Scrolls the body when the modal is capped to the viewport.
- * @remarks See the `modal.header`, `modal.body`, and `modal.footer` members for the individual parts.
+ * @modifier -overflow-fit — Constrain to the viewport and scroll the body.
+ * @affects modifier(.-overflow-fit) -> component:modal.body — Scrolls the body when the modal is capped to the viewport.
+ * @remarks - See the `modal.header`, `modal.body`, and `modal.footer` members for the individual parts.
  * @pseudo ::backdrop — Dims the page behind the dialog as its mask, and frosts it under `-blur`.
- * @accessibility Open the native `<dialog>` with `showModal()` for modal semantics and Esc-to-close, and name it with `aria-labelledby` pointing at the `.header`.
- * @compat Styles a native <dialog> and its `::backdrop`; the top-layer rendering and backdrop styling need a browser that supports the dialog element.
- * @example -canvas-rce
+ * @remarks a11y - Open the native `<dialog>` with `showModal()` for modal semantics and Esc-to-close, and name it with `aria-labelledby` pointing at the `.header`.
+ * @remarks compat - Styles a native <dialog> and its `::backdrop`; the top-layer rendering and backdrop styling need a browser that supports the dialog element.
+ * @example canvas-rce -
  * <dialog class="pfx-modal -size-sm" id="modal-sm">
  *   <div class="header"><strong>Small</strong></div>
  *   <div class="body"><code>-size-sm</code> — a narrow modal.</div>
@@ -25,7 +26,7 @@
  *     <button class="pfx-button">Close</button>
  *   </div>
  * </dialog>
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <button type="button" command="--show" commandfor="account-dialog" data-a11y-trigger>Open account details</button>
  * <dialog class="pfx-modal -size-sm" id="account-dialog" aria-labelledby="account-dialog-title" data-a11y-root>
@@ -34,47 +35,47 @@
  *   <div class="footer"><button type="button" command="--close" commandfor="account-dialog">Close</button></div>
  * </dialog>
  * ```
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <button type="button" command="--show" commandfor="modal-default" data-a11y-trigger>Open default dialog</button>
  * <dialog class="pfx-modal" id="modal-default" aria-label="Default dialog" data-a11y-root><div class="header">Default dialog</div><div class="body"></div><div class="footer"><button type="button" command="--close" commandfor="modal-default">Close</button></div></dialog>
  * ```
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <button type="button" command="--show" commandfor="modal-large" data-a11y-trigger>Open large dialog</button>
  * <dialog class="pfx-modal -size-lg" id="modal-large" aria-label="Large dialog" data-a11y-root><div class="header">Large dialog</div><div class="body"></div><div class="footer"><button type="button" command="--close" commandfor="modal-large">Close</button></div></dialog>
  * ```
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <button type="button" command="--show" commandfor="modal-auto" data-a11y-trigger>Open auto-sized dialog</button>
  * <dialog class="pfx-modal -size-auto" id="modal-auto" aria-label="Auto-sized dialog" data-a11y-root><div class="header">Auto-sized dialog</div><div class="body"></div><div class="footer"><button type="button" command="--close" commandfor="modal-auto">Close</button></div></dialog>
  * ```
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <button type="button" command="--show" commandfor="modal-fullscreen" data-a11y-trigger>Open fullscreen dialog</button>
  * <dialog class="pfx-modal -size-fullscreen" id="modal-fullscreen" aria-label="Fullscreen dialog" data-a11y-root><div class="header">Fullscreen dialog</div><div class="body"></div><div class="footer"><button type="button" command="--close" commandfor="modal-fullscreen">Close</button></div></dialog>
  * ```
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <button type="button" command="--show" commandfor="modal-compact" data-a11y-trigger>Open compact dialog</button>
  * <dialog class="pfx-modal -density-compact" id="modal-compact" aria-label="Compact dialog" data-a11y-root><div class="header">Compact dialog</div><div class="body"></div><div class="footer"><button type="button" command="--close" commandfor="modal-compact">Close</button></div></dialog>
  * ```
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <button type="button" command="--show" commandfor="modal-inverse" data-a11y-trigger>Open inverse dialog</button>
  * <dialog class="pfx-modal -color-inverse" id="modal-inverse" aria-label="Inverse dialog" data-a11y-root><div class="header">Inverse dialog</div><div class="body"></div><div class="footer"><button type="button" command="--close" commandfor="modal-inverse">Close</button></div></dialog>
  * ```
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <button type="button" command="--show" commandfor="modal-fit" data-a11y-trigger>Open viewport-fit dialog</button>
  * <dialog class="pfx-modal -overflow-fit" id="modal-fit" aria-label="Viewport-fit dialog" data-a11y-root><div class="header">Viewport-fit dialog</div><div class="body"></div><div class="footer"><button type="button" command="--close" commandfor="modal-fit">Close</button></div></dialog>
  * ```
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <button type="button" command="--show" commandfor="modal-blur" data-a11y-trigger>Open blurred-backdrop dialog</button>
  * <dialog class="pfx-modal -blur" id="modal-blur" aria-label="Blurred-backdrop dialog" data-a11y-root><div class="header">Blurred-backdrop dialog</div><div class="body"></div><div class="footer"><button type="button" command="--close" commandfor="modal-blur">Close</button></div></dialog>
  * ```
- * @example -docs
+ * @example docs -
  * <dialog class="pfx-modal -size-lg" aria-labelledby="details-title">
  *   <div class="header" id="details-title"><strong>More information</strong></div>
  *   <div class="body">This example shows the large modal surface.</div>
@@ -86,7 +87,10 @@
  *   .footer {}
  * }
  * @related tray — A tray is the same dismissible overlay pattern, anchored to a screen edge.
- * @demo self:modal
+ * @example docs -
+ * ```demo
+ * self:modal
+ * ```
  */
 @scope (.pfx-modal) {
   & {

@@ -4,6 +4,7 @@ export default extendBase({
   run: {
     tasks: {
       build: {
+        dependsOn: ["@pantoken/cssdoc-model#build"],
         command: [
           "node scripts/component-styles.ts",
           "vp run generate",

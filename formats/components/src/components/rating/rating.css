@@ -1,13 +1,12 @@
 /**
- * @component rating
- * @summary A star rating with filled and empty glyphs and an optional numeric label.
- * @remarks Sets its own `gap` between star glyphs; chaining a `-gap-*` spacing utility modifier overrides that built-in value.
+ * @component rating - A star rating with filled and empty glyphs and an optional numeric label.
+ * @remarks - Sets its own `gap` between star glyphs; chaining a `-gap-*` spacing utility modifier overrides that built-in value.
  * @modifier -icon-* — Render star glyphs with icon classes (for example, `-icon-star-solid`).
  * @modifier -size-sm — Small.
  * @modifier -size-lg — Large.
  * @part .label — The numeric label, e.g. "3/5".
- * @a11y Give it role="img" and an aria-label stating the rating, since the stars are icon glyphs.
- * @example -canvas-rce -docs
+ * @remarks a11y - Give it role="img" and an aria-label stating the rating, since the stars are icon glyphs.
+ * @example canvas-rce,docs -
  * ```html
  * <span class="pfx-rating -size-sm" role="img" aria-label="2 out of 3 stars">
  *   <span class="pfx-icon -icon-star-solid"></span> <span class="pfx-icon -icon-star-solid"></span> <span class="pfx-icon -icon-star"></span>
@@ -19,7 +18,7 @@
  *   [class*="-icon-"] {}
  *   .label {}
  * }
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <span class="pfx-rating" role="img" aria-label="2 out of 3 stars">
  *   <span class="-icon-star-solid" aria-hidden="true"></span> <span class="-icon-star-solid" aria-hidden="true"></span> <span class="-icon-star" aria-hidden="true"></span>

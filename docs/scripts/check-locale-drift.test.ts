@@ -340,6 +340,19 @@ describe("apiDrift", () => {
     expect(missing.every((item) => item.kind === "prose")).toBe(true);
   });
 
+  test.each(["obsolete", "fuzzy"])("reports %s API translations as drift", async (state) => {
+    const { apiDrift } = await import("./check-locale-drift.ts");
+    fixtures.apiFiles = ["page.md"];
+    fixtures.apiPo = apiProseSources
+      .map((source, index) => {
+        const prefix = index === 0 && state === "obsolete" ? "#~ " : "";
+        const flags = index === 0 && state === "fuzzy" ? "#, fuzzy\n" : "";
+        return `${flags}${prefix}msgctxt "docs.api:prose"\n${prefix}msgid "${source}"\n${prefix}msgstr "translated"\n`;
+      })
+      .join("\n");
+    expect(apiDrift("hu")).toHaveLength(1);
+  });
+
   test("flags every prose block missing from the cache (skipping the glossary heading)", async () => {
     const { apiDrift } = await import("./check-locale-drift.ts");
     fixtures.apiFiles = ["page.md"];
@@ -367,12 +380,16 @@ describe("apiDrift", () => {
 });
 
 describe("top-level drift check", () => {
-  test("reports an untranslated compatibility page as guide drift", async () => {
+  test("reports compatibility.md drift alongside guide drift", async () => {
     fixtures.compatibilityMd = "# Compatibility\n\nTarget support matrix";
+    fixtures.guideFiles = ["intro.md"];
+    fixtures.guidesCache = {}; // guide drifts
+    fixtures.apiCache = {}; // all 4 api prose blocks drift
 
     await import("./check-locale-drift.ts");
 
     expect(errText()).toContain("docs/compatibility.md");
+    expect(errText()).toContain("intro.md");
     expect(errText()).toContain("[docs.guides]");
     expect(process.exitCode).toBe(1);
   });

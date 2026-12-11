@@ -1,16 +1,17 @@
 /**
- * @component segmented-control
- * @summary A single-select row of compact view or filter options.
+ * @component segmented-control - A single-select row of compact view or filter options.
  * @selector .pfx-segmented-control
- * @remarks The selected segment uses a distinct active-item shadow; it does not match an existing
+ * @remarks - The selected segment uses a distinct active-item shadow; it does not match an existing
  *   --instui-elevation-* composite. Overflow buttons use the upstream elevation3 component tokens.
  * @modifier -size-lg — Large segments.
  * @modifier -size-md — Medium segments (default).
  * @modifier -size-sm — Small segments.
- * @part viewport — Clips the segment row and anchors the overflow controls.
- * @part track — Scrollable row containing the selectable segments.
- * @part overflow-start — Scroll to the preceding hidden segment.
- * @part overflow-end — Scroll to the following hidden segment.
+ * @modifier -arrow-padding-lg — Large padding around arrow icons in overflow buttons.
+ * @cssstate :disabled — Styles the track when the fieldset is disabled.
+ * @part .viewport — Clips the segment row and anchors the overflow controls.
+ * @part .track — Scrollable row containing the selectable segments.
+ * @part .overflow-start — Scroll to the preceding hidden segment.
+ * @part .overflow-end — Scroll to the following hidden segment.
  * @structure
  * fieldset.pfx-segmented-control {
  *   .viewport {
@@ -21,9 +22,9 @@
  *     button.overflow-end:optional {}
  *   }
  * }
- * @a11y Use a labelled fieldset and one shared radio name with a checked default. Native radios
+ * @remarks a11y - Use a labelled fieldset and one shared radio name with a checked default. Native radios
  *   announce their checked state; overflow buttons need labels describing their scroll direction.
- * @example
+ * @example canvas-rce -
  * ```html
  * <fieldset class="pfx-segmented-control" aria-label="Course view">
  *   <div class="viewport">
@@ -40,7 +41,8 @@
  *   </div>
  * </fieldset>
  * ```
- * @example -automatica11y -nocard
+ * @example automatica11y -
+ * -nocard
  * ```html
  * <fieldset class="pfx-segmented-control" aria-label="Course view" data-a11y-root>
  *   <div class="viewport">
@@ -246,5 +248,9 @@
 
   & > .viewport > :is(.overflow-start, .overflow-end)[hidden] {
     display: none;
+  }
+
+  &.-arrow-padding-lg > .viewport > :is(.overflow-start, .overflow-end)::before {
+    padding: var(--instui-component-segmented-control-arrow-padding-lg);
   }
 }

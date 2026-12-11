@@ -13,6 +13,7 @@ import { globSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { refreshCoverageReports, serializePot, writeCatalog } from "@pantoken/i18n-engine";
 import { collectUnits, isCatalogedApiUnit, segmentMarkdown } from "./segment-markdown.ts";
+import { isVerbatimApiDeclaration, isWcagReference } from "./api-verbatim.ts";
 
 const docsRoot = join(import.meta.dirname, "..");
 const repoRoot = join(docsRoot, "..");
@@ -28,22 +29,6 @@ const VERBATIM_API_PROSE = new Set([
   "AI",
   "JS",
   "AB",
-  "-canvas-rce\n",
-  "-docs\n",
-  "WCAG 2.2 1.3.1, 3.3.2, 4.1.2",
-  "WCAG 2.2 1.4.11",
-  "WCAG 2.2 1.4.11, 2.4.13",
-  "WCAG 2.2 1.4.13",
-  "WCAG 2.2 2.1.1",
-  "WCAG 2.2 2.1.1, 2.4.3",
-  "WCAG 2.2 2.1.1, 4.1.2",
-  "WCAG 2.2 2.1.2",
-  "WCAG 2.2 2.4.3",
-  "WCAG 2.2 2.4.7",
-  "WCAG 2.2 2.5.3",
-  "WCAG 2.2 3.3.1, 4.1.3",
-  "WCAG 2.2 4.1.2",
-  "WCAG 2.2 4.1.3",
   "readonly [`LogoMeta`](../interfaces/LogoMeta.md)[]",
 ]);
 
@@ -214,21 +199,30 @@ export const LOCALE_VERBATIM_API_PROSE: ReadonlyMap<string, readonly string[]> =
 
 /** Rebuild `l10n/docs.api.pot` from the current `docs/api` tree and refresh its coverage reports. */
 export const refreshApiPot = ({ force = false }: { force?: boolean } = {}): void => {
-  const units = globSync("**/*.md", { cwd: enApiDir })
+  const extracted = globSync("**/*.md", { cwd: enApiDir })
     .sort()
     .flatMap((file) =>
       collectUnits(segmentMarkdown(readFileSync(join(enApiDir, file), "utf8"), { scope: file }))
         // Glossary units are deterministically substituted and never written to the PO catalog
         // (see segment-markdown.ts) — including them here would make 100% coverage unreachable.
         .filter(isCatalogedApiUnit)
-        .map((unit) => ({
-          msgid: unit.text,
-          msgctxt: `docs.api:${unit.kind}`,
-          reference: relative(enApiDir, join(enApiDir, file)),
-          flags: VERBATIM_API_PROSE.has(unit.text) ? [PANTOKEN_VERBATIM_FLAG] : [],
-          translate: "always" as const,
-        })),
+        .map((unit) => ({ unit, file })),
     );
+  const translatableLabels = new Set(
+    extracted.filter(({ unit }) => unit.translateCodeShaped).map(({ unit }) => unit.text),
+  );
+  const units = extracted.map(({ unit, file }) => ({
+    msgid: unit.text,
+    msgctxt: `docs.api:${unit.kind}`,
+    reference: relative(enApiDir, join(enApiDir, file)),
+    flags:
+      VERBATIM_API_PROSE.has(unit.text) ||
+      isWcagReference(unit.text) ||
+      (!translatableLabels.has(unit.text) && isVerbatimApiDeclaration(unit.text))
+        ? [PANTOKEN_VERBATIM_FLAG]
+        : [],
+    translate: "always" as const,
+  }));
   const catalogPath = join(repoRoot, "l10n", "docs.api.pot");
   const catalog = serializePot(units, ["no-c-format"]);
   if (force) writeFileSync(catalogPath, catalog);

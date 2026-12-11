@@ -24,10 +24,9 @@ export const overflow: Definition = defineUtility({
 
     return css`
       /**
- * @utility overflow
+ * @utility overflow - \`overflow-x\`/\`overflow-y\` as composable, global classes — \`.--overflow-x-<value>\` / \`.--overflow-y-<value>\` — usable bare or chained onto any component.
  * @selector .--overflow-x-hidden
  * @global
- * @summary \`overflow-x\`/\`overflow-y\` as composable, global classes — \`.--overflow-x-<value>\` / \`.--overflow-y-<value>\` — usable bare or chained onto any component.
  * @modifier --overflow-x-visible — overflow-x: visible.
  * @modifier --overflow-x-hidden — overflow-x: hidden.
  * @modifier --overflow-x-auto — overflow-x: auto.
@@ -38,8 +37,8 @@ export const overflow: Definition = defineUtility({
  * @modifier --overflow-y-auto — overflow-y: auto.
  * @modifier --overflow-y-scroll — overflow-y: scroll.
  * @modifier --overflow-y-clip — overflow-y: clip.
- * @a11y A scrollable region must work from the keyboard: give it \`tabindex="0"\`, a role, and an accessible name (or make sure it contains a focusable control). Don't use \`hidden\` or \`clip\` to cut off content people need to read.
- * @example -automatica11y
+ * @remarks a11y - A scrollable region must work from the keyboard: give it \`tabindex="0"\`, a role, and an accessible name (or make sure it contains a focusable control). Don't use \`hidden\` or \`clip\` to cut off content people need to read.
+ * @example automatica11y -
  * \`\`\`html
  * <div class="--overflow-y-auto" tabindex="0" role="region" aria-label="Release notes" style="block-size: 5rem">
  *   <p>Version 2.4 adds keyboard shortcuts for the gradebook.</p>
@@ -48,7 +47,7 @@ export const overflow: Definition = defineUtility({
  *   <p>Version 2.1 updates the file upload messages.</p>
  * </div>
  * \`\`\`
- * @example
+ * @example canvas-rce -
  * <div class="--overflow-y-auto">…</div>
  */
       ${rules.join("\n")}

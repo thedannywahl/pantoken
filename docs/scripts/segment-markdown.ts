@@ -28,13 +28,13 @@ import {
   reassembleDemoHtml,
   segmentDemoHtml,
 } from "./segment-demo-html.ts";
-import { resolveExampleTargets } from "@pantoken/utils/example-targets";
 import {
   GENERATED_VALUES_MARKER,
   generatedMarkdown,
   restoreGeneratedMarkdown,
   scopeGeneratedMarkdown,
 } from "../../tools/translation-adapters/src/generated-values.ts";
+import { GLOSSARY_TERMS } from "./glossary.ts";
 
 /** How a translatable segment is handled: cheap `glossary` substitution or real `prose` translation. */
 export type TranslationKind = "glossary" | "prose";
@@ -54,6 +54,7 @@ export type Segment =
   /** The generated accessibility-audit table: visible text translates, markup and `<code>` stay. */
   | { kind: "audit"; body: DemoSegment[] }
   | { kind: "glossary"; text: string }
+  | { kind: "groupMetadata"; group: string; source: string }
   | { kind: "prose"; text: string; generatedValues?: boolean; scope?: string }
   | {
       kind: "table";
@@ -191,6 +192,7 @@ const classifyJsCallout = (lines: string[]): Segment | undefined => {
 const classifyBlock = (lines: string[]): Segment => {
   const text = lines.join("\n");
   const first = lines[0];
+  if (first === GENERATED_VALUES_MARKER && lines.length === 1) return { kind: "preserve", text };
   if (first === GENERATED_VALUES_MARKER)
     return { kind: "prose", text: lines.slice(1).join("\n"), generatedValues: true };
 
@@ -209,6 +211,17 @@ const classifyBlock = (lines: string[]): Segment => {
 
   const callout = classifyJsCallout(lines);
   if (callout) return callout;
+
+  const groupMetadata =
+    lines.length === 1
+      ? /^\*\*Group:\*\* (.+) · (\*\*Source:\*\* \[[^\]]+\]\([^)]+\))$/u.exec(text)
+      : null;
+  if (
+    groupMetadata &&
+    GLOSSARY_TERMS.some(({ kind, term }) => kind === "line" && term === groupMetadata[1])
+  ) {
+    return { kind: "groupMetadata", group: groupMetadata[1], source: groupMetadata[2] };
+  }
 
   if (text.includes('class="pantoken-a11y-table"'))
     return { kind: "audit", body: segmentDemoHtml(text) };
@@ -290,13 +303,7 @@ export function segmentMarkdown(md: string, options: { scope?: string } = {}): S
       const start = index;
       index = scanFence(lines, start);
       const hasClosingFence = index > start + 1 && FENCE.test(lines[index - 1]);
-      let previous = start - 1;
-      while (previous >= 0 && lines[previous].trim() === "") previous -= 1;
-      const metadata =
-        previous >= 0 && isFlagOnly(lines[previous].trim()) ? `${lines[previous]}\n` : "";
-      const audience = resolveExampleTargets([metadata + lines.slice(start, index).join("\n")]);
-      const auditOnly = audience.automatica11y.length > 0 && audience.docs.length === 0;
-      if (HTML_FENCE.test(line) && hasClosingFence && !auditOnly) {
+      if (HTML_FENCE.test(line) && hasClosingFence) {
         segments.push({
           kind: "html",
           opening: lines[start],
@@ -361,6 +368,14 @@ const collectTableUnits = (segment: Extract<Segment, { kind: "table" }>): Transl
 export function collectUnits(segments: readonly Segment[]): TranslatableUnit[] {
   const units: TranslatableUnit[] = [];
   for (const segment of segments) {
+    if (segment.kind === "groupMetadata") {
+      units.push(
+        { text: "Group", kind: "glossary" },
+        { text: segment.group, kind: "glossary" },
+        { text: segment.source, kind: "prose" },
+      );
+      continue;
+    }
     if (segment.kind === "glossary" || segment.kind === "prose") {
       units.push({
         text:
@@ -434,6 +449,8 @@ const renderSegment = (segment: Segment, resolve: Resolve): string => {
       return reassembleDemoHtml(segment.body, (text) => resolve(text, "prose"));
     case "glossary":
       return resolve(segment.text, segment.kind);
+    case "groupMetadata":
+      return `**${resolve("Group", "glossary")}:** ${resolve(segment.group, "glossary")} · ${resolve(segment.source, "prose")}`;
     case "prose":
       return segment.generatedValues
         ? `${GENERATED_VALUES_MARKER}\n${resolveGenerated(segment.text, resolve, segment.scope)}`
