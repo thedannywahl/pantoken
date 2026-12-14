@@ -7,6 +7,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { applyMinify } from "@pantoken/plugin-props-minify";
+import { lucideLicenseComment } from "@pantoken/tokens/license";
 import { foundationPlugin } from "../src/foundation.ts";
 import { themedTokens } from "../src/theme-variants.ts";
 import { multiScopeCss, propertiesCss, schemesCss } from "../src/scoped.ts";
@@ -25,8 +26,10 @@ mkdirSync(dir, { recursive: true });
 
 const write = (name: string, contents: string): void => {
   const out = resolve(dir, name);
-  writeFileSync(out, contents);
-  console.log(`✓ wrote ${out} (${contents.length} bytes)`);
+  const notice = lucideLicenseComment();
+  const sheet = contents.includes(notice) ? notice + contents.replaceAll(notice, "") : contents;
+  writeFileSync(out, sheet);
+  console.log(`✓ wrote ${out} (${sheet.length} bytes)`);
 };
 
 write("style.css", applyMinify(css, { flatten: true }));

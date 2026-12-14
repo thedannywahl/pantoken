@@ -131,12 +131,18 @@ function checkManifest(pkg: PackageRef, m: PackageManifest): string[] {
 async function main() {
   const { packages } = await loadWorkspacePackages();
   const publishable = packages.filter((pkg) => isPublishablePackage(pkg));
+  const lucideNotice = await fs.readFile(path.resolve("formats/tokens/LUCIDE-LICENSE"), "utf8");
 
   const violations: string[] = [];
   for (const pkg of publishable) {
     const manifestPath = path.resolve(pkg.path, "package.json");
     const m = JSON.parse(await fs.readFile(manifestPath, "utf8")) as PackageManifest;
     violations.push(...checkManifest(pkg, m));
+    if (LUCIDE_PACKAGES.has(pkg.name)) {
+      const notice = await fs.readFile(path.resolve(pkg.path, "LUCIDE-LICENSE"), "utf8");
+      if (notice !== lucideNotice)
+        violations.push(`${pkg.name} (${pkg.path}/LUCIDE-LICENSE): notice differs from tokens`);
+    }
   }
 
   if (violations.length > 0) {

@@ -44,8 +44,8 @@ light and dark into `light-dark()` where they differ; `canvas` variants are sing
 - **`./raw`** — the raw Tokens Studio JSON tree, plus `provenance` (the upstream sources it was
   vendored from: the design-tokens ref + commit, the ui-icons version, and the Lucide version).
 - **`./meta`** — `provenance` on its own (the upgrade pipeline reads this to know the vendored source).
-- **`./license`** — the Lucide and Feather notice text, Lucide icon-name discovery, and an
-  XML-comment helper for icon outputs.
+- **`./license`** — the Lucide and Feather notice text, Lucide icon-name discovery, and
+  XML/CSS/JavaScript comment helpers for icon outputs.
 
 ## Related
 

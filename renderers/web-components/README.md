@@ -106,3 +106,4 @@ support. See the [published catalog](https://pantoken.app/a2ui/) and the
 ## License
 
 MIT AND ISC. See `LUCIDE-LICENSE` for the Lucide and Feather notices.
+Standalone IIFE bundles include those notices as preserved comments.

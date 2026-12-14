@@ -20,6 +20,7 @@ import { join, resolve } from "node:path";
 import { applyMinify } from "@pantoken/plugin-props-minify";
 import { icons } from "@pantoken/icons";
 import { tokens } from "@pantoken/tokens";
+import { lucideIconNames, lucideLicenseComment } from "@pantoken/tokens/license";
 import {
   colorUtilitiesCss,
   globalModifierSelector,
@@ -226,6 +227,12 @@ const usedIcons = [
   ...new Set([...componentsSheet.matchAll(/var\((--instui-icon-[a-z0-9-]+)\)/g)].map((m) => m[1])),
 ].sort();
 const iconValues = new Map(tokens.map((t) => [t.name, t.value]));
+const lucideNames = lucideIconNames(tokens);
+const componentIconNotice = usedIcons.some((name) =>
+  lucideNames.has(name.replace(/^--instui-icon-/, "")),
+)
+  ? lucideLicenseComment()
+  : "";
 const componentIconsBody = usedIcons
   .map((name) => {
     const value = iconValues.get(name);
@@ -236,7 +243,7 @@ const componentIconsBody = usedIcons
   .join("\n");
 writeFileSync(
   join(outDir, "component-icons.css"),
-  `/* Icon glyph tokens referenced by @pantoken/components (${usedIcons.length} of the full icon set) */\n:root {\n${componentIconsBody}\n}\n`,
+  `${componentIconNotice}/* Icon glyph tokens referenced by @pantoken/components (${usedIcons.length} of the full icon set) */\n:root {\n${componentIconsBody}\n}\n`,
 );
 // Internal (NOT shipped): every record in the `pfx-` authoring prefix — the cssdoc `providers` target
 // (see formats/components/cssdoc.jsonc) that lets the per-file source-`.css` lint resolve sibling records
@@ -254,13 +261,14 @@ writeFileSync(join(outDir, "prose.css"), applyMinify(proseCss(), { flatten: true
 writeFileSync(join(outDir, "select.css"), applyMinify(selectCss(opts), { flatten: true }));
 writeFileSync(
   join(outDir, "icons.css"),
-  iconGlyphsCss(
-    icons.map((icon) => icon.name),
-    {
-      ...opts,
-      values: Object.fromEntries(icons.map((icon) => [icon.name, icon.dataUri])),
-    },
-  ),
+  (icons.some((icon) => icon.source === "lucide") ? lucideLicenseComment() : "") +
+    iconGlyphsCss(
+      icons.map((icon) => icon.name),
+      {
+        ...opts,
+        values: Object.fromEntries(icons.map((icon) => [icon.name, icon.dataUri])),
+      },
+    ),
 );
 // `colorUtilitiesCss` is a generic emitter (in @pantoken/utils), so its CSS-API doc comment is authored
 // here, where the InstUI-semantic palette is fed in.

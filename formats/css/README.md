@@ -67,3 +67,4 @@ toCss(tokens, {
 ## License
 
 MIT AND ISC. See `LUCIDE-LICENSE` for the Lucide and Feather notices.
+Stylesheets containing Lucide glyphs include those notices as preserved comments.

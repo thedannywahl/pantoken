@@ -14,6 +14,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { tokens } from "@pantoken/tokens";
+import { lucideIconNames } from "@pantoken/tokens/license";
 import { danglingReferences, unknownReferences } from "@pantoken/utils";
 import { matchWildcardFiles } from "./match-wildcard.ts";
 
@@ -250,6 +251,42 @@ for (const [pkg, file] of BRIDGES) {
     } else ok(`${pkg}/${file} (${stage}): all token references resolve`);
   }
 }
+
+// Icon-bearing standalone artifacts must retain the notices when distributed without their package.
+const lucideNotice = readFileSync(join(root, "formats/tokens/LUCIDE-LICENSE"), "utf8");
+const lucideNames = lucideIconNames(tokens);
+const iconArtifacts = [
+  "formats/css/dist/style.css",
+  "formats/css/dist/style.rebrand.light.css",
+  "formats/css/dist/style.canvas.css",
+  "formats/css/dist/style.canvas-high-contrast.css",
+  "formats/css/dist/properties.css",
+  "formats/css/dist/scope.css",
+  "formats/components/dist/icons.css",
+  ...[...lucideNames].map((name) => `formats/components/dist/icons/${name}.css`),
+];
+const webBundles = listFiles(join(root, "renderers/web-components/dist")).filter((file) =>
+  file.endsWith(".iife.js"),
+);
+if (!webBundles.includes("web-components.iife.js")) {
+  fail("renderers/web-components: standalone IIFE bundle is missing");
+}
+iconArtifacts.push(...webBundles.map((file) => `renderers/web-components/dist/${file}`));
+const componentIcons = "formats/components/dist/component-icons.css";
+if (existsSync(join(root, componentIcons))) {
+  const contents = readFileSync(join(root, componentIcons), "utf8");
+  if ([...lucideNames].some((name) => contents.includes(`--instui-icon-${name}:`)))
+    iconArtifacts.push(componentIcons);
+} else fail(`${componentIcons}: missing`);
+const missingNotices = iconArtifacts.filter((file) => {
+  const path = join(root, file);
+  return !existsSync(path) || !readFileSync(path, "utf8").includes(lucideNotice);
+});
+if (missingNotices.length) {
+  fail(
+    `standalone icon notices missing: ${missingNotices.slice(0, 10).join(", ")} (${missingNotices.length} total)`,
+  );
+} else ok(`standalone icon notices: ${iconArtifacts.length} artifacts verified`);
 
 if (failures.length) {
   console.error(`\n✗ validate-generated: ${failures.length} failure(s)`);

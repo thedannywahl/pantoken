@@ -116,3 +116,4 @@ covers the styleable, static ones.
 ## License
 
 MIT AND ISC. See `LUCIDE-LICENSE` for the Lucide and Feather notices.
+Standalone icon stylesheets containing Lucide glyphs include those notices as preserved comments.

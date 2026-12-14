@@ -5,6 +5,16 @@ import type { Token } from "@pantoken/model";
 export const lucideLicense: string = license;
 
 /**
+ * Format the icon notices as a preserved CSS or JavaScript comment.
+ *
+ * @returns A license comment for a standalone artifact.
+ */
+export function lucideLicenseComment(): string {
+  if (license.includes("*/")) throw new Error("Lucide notice cannot be represented in a comment");
+  return `/*!\n${license}*/\n`;
+}
+
+/**
  * Find the names of Lucide icons in an IR.
  *
  * @param tokens - The token IR.
