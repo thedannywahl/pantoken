@@ -276,6 +276,9 @@ catalogs:
     '@instructure/instructure-design-tokens':
       specifier: github:instructure/instructure-design-tokens#v2.6.0
       version: https://codeload.github.com/instructure/instructure-design-tokens/tar.gz/6d9cdb99e36c9421b87693f170cf5ec61e5d4480
+    '@instructure/ui':
+      specifier: 11.7.11
+      version: 11.7.11
     '@instructure/ui-alerts':
       specifier: ^11.7.10
       version: 11.7.11
@@ -584,6 +587,9 @@ importers:
       '@cssdoc/cli':
         specifier: 'catalog:'
         version: 1.0.0(cac@7.1.1)(supports-color@8.1.1)
+      '@instructure/ui':
+        specifier: 'catalog:'
+        version: 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
       '@manypkg/cli':
         specifier: 'catalog:'
         version: 0.25.1
@@ -4256,8 +4262,17 @@ packages:
   '@codemirror/lang-javascript@6.2.5':
     resolution: {integrity: sha512-zD4e5mS+50htS7F+TYjBPsiIFGanfVqg4HyUz6WNFikgOPf2BgKlx+TQedI1w6n/IqRBVBbBWmGFdLB/7uxO4A==}
 
+  '@codemirror/lang-json@6.0.2':
+    resolution: {integrity: sha512-x2OtO+AvwEHrEwR0FyyPtfDUiloG3rnVTSZV1W8UteaLL8/MajQd8DpvUb2YVzC+/T18aSDv0H9mu+xw0EStoQ==}
+
+  '@codemirror/lang-markdown@6.5.3':
+    resolution: {integrity: sha512-gNfFYi5jS6JkWD5kLW3cXB3g2uMYec9wzjYurMLDHeB0P2Ppc/Qe8UtDv7EBR5BzPQbkaW3/50+7qLtS//1Pqw==}
+
   '@codemirror/language@6.13.1':
     resolution: {integrity: sha512-zfvU2r3TyylQLMj/te+5CnQ0rSqZi8B1oTCBbQkagcLW4Xc6imab6qN+pEJhsuNOLaJqiRyBXp9UhWA1DhVvDw==}
+
+  '@codemirror/legacy-modes@6.5.5':
+    resolution: {integrity: sha512-9ltT214oMb3Y1w5eAZMSigzrjzZnMI2Wa3Feq73rU/i4C56MkwrpfswfQYOr28C5pXr6dWwspNTMyeHXlzWMxg==}
 
   '@codemirror/lint@6.9.8':
     resolution: {integrity: sha512-qNvtcE73xUto/D1RvtgSRI4A1Hg8ekxlvtZpjHpdpisLBnhyu82EUEJMEgaxkjuQCA8vqnrylENWKOsEDCOHcw==}
@@ -5221,13 +5236,68 @@ packages:
       react: '>=18 <=19'
       react-dom: '>=18 <=19'
 
+  '@instructure/ui-avatar@11.7.11':
+    resolution: {integrity: sha512-jShxX6CfJjdJcrO+vNsP+c4dBAFp0rPPuvKNhOTxtbZyJOpLuy4vyPNz8wmEOmoRCO8XoKZGmTor72IAlinN7A==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-badge@11.7.11':
+    resolution: {integrity: sha512-EQR6qd0ZQOa9ThXmAe2CPKBh4dQ9N93qknl/WtBf4V51IXfSzBdX4mYYUBfa2zL1BaucxH92ugmx6Fablc5Cug==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-billboard@11.7.11':
+    resolution: {integrity: sha512-6sEwIK7eTqPqNRisE9g5rnAekqwocHrxM19Tq7wwUWYP6iT8IuQ3urhgvbCA2p1CH/k0scml2pLT59VH0eLnBw==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-breadcrumb@11.7.11':
+    resolution: {integrity: sha512-UgGue04qC3CPWXABP49CiPPMyvIHPXiswix7OA89n6TdoQQ/inj6xrZcQZ72GEeQ1sAWsObGg/OlRUIztzPNlA==}
+    peerDependencies:
+      react: '>=18 <=19'
+
   '@instructure/ui-buttons@11.7.11':
     resolution: {integrity: sha512-uXJ4RxRs5QpsolHyqczcgChLs8XJ15aDoL+WzajcTlW8zncBS6yvYNALTgdqSlHFdEpQO4CkOq8FaXnmMFIdZA==}
     peerDependencies:
       react: '>=18 <=19'
 
+  '@instructure/ui-byline@11.7.11':
+    resolution: {integrity: sha512-s9ikloUqJcAY1XAq3TBg+tlVVyCDOYCdn3p+BaScoExOXOymmJaZahd755X23LZsdYi1PEImXkNxmtS/AmrYwg==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-calendar@11.7.11':
+    resolution: {integrity: sha512-xknGQVrwf7h5G+dmG3F5wXFafC+KVhWljQ05mkvwYCVBgSnyQXI7Mq7hUY7/ewqZ0Ewy3XGFaG8cGN3YCpw07w==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-card@11.7.11':
+    resolution: {integrity: sha512-1NjK6FbS5gqA2I84jODnqu1OLX9LXiuLCvr0+gZI1OWrDfa7+nrwoodgzvqK6fNnMz+XCMcgiF7ohzXI7PHQQQ==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-checkbox@11.7.11':
+    resolution: {integrity: sha512-73mfcEdZV59GXa9KKagnvR/mhr8F5NwUAcXVXPuOiSQhMqzEAKForPwYM9g1L6AlICD4ewuzuX/RaYOObxmCJg==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-color-picker@11.7.11':
+    resolution: {integrity: sha512-EJ7E7pNMFMvfVAoiFvB3eUi+Zpa3FfsRz+GMfkcGDiezVZE6R91y43haRQAwKRHUVMT/WiUjtqjXKxXjPUJicw==}
+    peerDependencies:
+      react: '>=18 <=19'
+
   '@instructure/ui-color-utils@11.7.11':
     resolution: {integrity: sha512-3pNsQZ4yzZgzMCNjyXSiVGwS36aGHmJY3z3xKWdw0D2JO6gPQ2/BVa2G0Zum1wWYmxcESd8m/aODngoXqobm5w==}
+
+  '@instructure/ui-date-input@11.7.11':
+    resolution: {integrity: sha512-QF/od46kkeq2TVQCLZ2ANesd+MRTlh6YG2i9wWzBP+o4Qn4zoQndho/WkWOEjF5hWBB7OcieiCsWNVwVwHN7/Q==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-date-time-input@11.7.11':
+    resolution: {integrity: sha512-V7qcj/68hQrT5DvXo6bUdcyY3qgkQoOh19vRQNShNyKBPLKiJDaBGd80j5wS5sLTR46gh6feRz4kNVTU4F1mJw==}
+    peerDependencies:
+      react: '>=18 <=19'
 
   '@instructure/ui-decorator@11.7.11':
     resolution: {integrity: sha512-/neAgDQV+vZVQ1JmbD6rdcZBt6ealN5jHiGwbaOLfUumojtMVf+iLU70W45HYKKMuuVx7sD8SpC2LOs8PdIMtA==}
@@ -5243,8 +5313,49 @@ packages:
       react: '>=18 <=19'
       react-dom: '>=18 <=19'
 
+  '@instructure/ui-drawer-layout@11.7.11':
+    resolution: {integrity: sha512-mRloQl0Qz4NIxnCAXrpou/xsEkVmZ9yc4utW+LmUuPzHiA2NQ60/w+aVElydgOZ4QnDHaIE47mPuin3jyZHMBg==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-drilldown@11.7.11':
+    resolution: {integrity: sha512-ov50MqtCyB2kotZy+/xhahnCORNF6ulZmS6pHRnMxCtG1jykb+hpk5+RFQyA8I99HH547vopgitAewKUJmUhVw==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-editable@11.7.11':
+    resolution: {integrity: sha512-aU66ZQWjhiXV3yEZOyUthvowmjvu3WVoopjrE5YXHfnJ9nLXQGUo5Ava8dsb4BASZqyQxTXukoW15+Fgn4zl+w==}
+    peerDependencies:
+      react: '>=18 <=19'
+      react-dom: '>=18 <=19'
+
+  '@instructure/ui-expandable@11.7.11':
+    resolution: {integrity: sha512-NV6toJxSt1e/J1NswBGpkeyHTj3DXYJO+EinrKlhxwllfBk2HE9jbBI+RlfG56KLiJkn56aIgUcqcq4OzhtiUA==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-file-drop@11.7.11':
+    resolution: {integrity: sha512-NOa0524JVYRB497T8ZQWwnehjCYmSX1yP0g9fqKG2hR37xuB0I0TUrhE2x68Ashkhm+YA29fQqILICb5DzZ+eA==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-flex@11.7.11':
+    resolution: {integrity: sha512-81uRORpiC/ZGi1RQbdm2S60Py6WFseH/JCZ6P+Fx5EBxEXVYLL0DNH5OmKavJGhZlIf3+5gBuSSHsGpuNX0JLQ==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-focusable@11.7.11':
+    resolution: {integrity: sha512-UIxP0E6s6aJoqhaduaAsu5BaEidQ769JnSRqL97pEbUj72rr+xxRUcGsxLkWiH5DynKfoVPZZ6jhd3apkz5Hig==}
+    peerDependencies:
+      react: '>=18 <=19'
+
   '@instructure/ui-form-field@11.7.11':
     resolution: {integrity: sha512-m+HibVbXSxwSRGj2/TWdHgEbtjOyCnafhvgOWHr/OgH2Vvx6xMaE3Kcm4X0R3JLLhW3MQnyT1ItPwdiz/yMZwA==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-global-nav@11.7.11':
+    resolution: {integrity: sha512-nfviW+bBzFOAXNyfuU2Mo6/lx0Il5HuSlXFgsKasKNik/9VyMRAuxZXL7YImPLvQahctM3kfruyw4eMdqubYkg==}
     peerDependencies:
       react: '>=18 <=19'
 
@@ -5273,6 +5384,11 @@ packages:
     peerDependencies:
       react: '>=18 <=19'
 
+  '@instructure/ui-instructure@11.7.11':
+    resolution: {integrity: sha512-jMKCDNbVoTZdb0fqu72WBCnR0JLKoUGb0qKJ9eOw5EARz6JS7KNDa2qXpBDPixgzIhsNQkX3NJeWhZCQRdmilQ==}
+    peerDependencies:
+      react: '>=18 <=19'
+
   '@instructure/ui-link@11.7.11':
     resolution: {integrity: sha512-N23R3RUPT7045EPFQSieJsPamDCprmFZJDZDs8Knuvicd1F+yATHlIcy51gbnMUL7slq/2mGub7mhmVAi5vdLg==}
     peerDependencies:
@@ -5283,13 +5399,58 @@ packages:
     peerDependencies:
       react: '>=18 <=19'
 
+  '@instructure/ui-menu@11.7.11':
+    resolution: {integrity: sha512-0SoE/KK+8upZGRdDoeBLwM+fHl65eidlWekzLQZd3RO9BjdEb0VmlkGnUgS9uPfkr+IkQPrqwRPlg8L/CpDeLw==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-metric@11.7.11':
+    resolution: {integrity: sha512-S9nvSB3i34yxpf1A7C/wrREFMwiyRja+lujC64vaWjHEhnPrv5gkq0dptBXEfNsPK4JiwDwZ5yRwcoF2oSr5Lg==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-modal@11.7.11':
+    resolution: {integrity: sha512-iBLOTcE85LmKGzgz4Wxo7yNCNfJAkhoeow/e4V/L6AkPhyshKyU4q0yHND1FgtJY+vK77F6KjL5HsNv2fY83tg==}
+    peerDependencies:
+      react: '>=18 <=19'
+
   '@instructure/ui-motion@11.7.11':
     resolution: {integrity: sha512-0h9N9wg93PqxNe5GzcM0EuDihPrBV5+KJwec5WaDw54zbia7yL64ejk15FgjMWA5M3Dx4Ss9crL+PprCgHMvlg==}
     peerDependencies:
       react: '>=18 <=19'
 
+  '@instructure/ui-navigation@11.7.11':
+    resolution: {integrity: sha512-MgWABV0SDcMy36r1+cLNW0HsikK48txrx9IkH4ZS1jm/8wEjPm29+pjsTcW7Hi5wWoT2+W4qU9iiEu/yj2LWbg==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-number-input@11.7.11':
+    resolution: {integrity: sha512-6fe0SrSMNJw4cFqkBMIoQd/9A7+VtgvxikjSv8MxhIYaTBPqVT1WLoFu6HmNHGAV46QmWtnkk9GvKSE/TcVv6Q==}
+    peerDependencies:
+      react: '>=18 <=19'
+
   '@instructure/ui-options@11.7.11':
     resolution: {integrity: sha512-dtPmG3jbGOCGOBxF39+fGAc62SOgx1PpemdMsoHEBDiiiqjSxvtdtxPzZlVeqMGSHVr8yKTkKz/kUDq2GIWoPQ==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-overlays@11.7.11':
+    resolution: {integrity: sha512-xHqBOA5G8oVfvy71XLgWc923ufBXDw7NjrlWBq6eM18TJhNoDOeEOtMERzwnS5eCy7Mc5KNLJ0jpxFTmZWlPiQ==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-pages@11.7.11':
+    resolution: {integrity: sha512-I230qvyVuqrQ1i6CqrvkGjEOcOAse+JHNOLSt65zPuUy/H56yDPHi7wCCNbsR6rh6HhSYZyHs6p6vodrNWCJdg==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-pagination@11.7.11':
+    resolution: {integrity: sha512-m4cOhZfWU8NYBhpOZrdlzXqJW94wor74+OP+xJ7IT5kJqTDIGDAaiZHZMNZCwkbKbmlr/chNdYx7yCx6wrlNVg==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-pill@11.7.11':
+    resolution: {integrity: sha512-Le6ayGFAzK9Y62uRrDjiSjogAilkvTFfE9CgHp53OY5fyQkEohlbdYSyrwnuHxso/NU+695LtYkmQX4Tsd1R4A==}
     peerDependencies:
       react: '>=18 <=19'
 
@@ -5309,11 +5470,36 @@ packages:
     peerDependencies:
       react: '>=18 <=19'
 
+  '@instructure/ui-progress@11.7.11':
+    resolution: {integrity: sha512-JhEsvsepuYhdufRLrK5GwLfGm7sO2yh4DWuVmf9iyrzaCp1679Be1QYmBwfKwYxBfsAC3ra/ScFx3yLYHfpQbg==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-radio-input@11.7.11':
+    resolution: {integrity: sha512-ZZ3+fr/9SJUBQHPDM9y5YLsLIjI/yvuAzeRpZ7Synv0D4gTzJQNz7GQWJzSvS8JMN0hUg04uFmNlgfivi/zHTA==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-range-input@11.7.11':
+    resolution: {integrity: sha512-qOM3GE9C0y5P/ykJEGCCIHDo7focWvhmmLrd7kA2VEEAqW7retTfy1ZoOOmy2t7H/agIbksOhWuMRoBBhAi2Hg==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-rating@11.7.11':
+    resolution: {integrity: sha512-t0F0UOTZbxiRZK3tlIXnAPOW+2HldcNSeocvUKZlvVwcOOXCA0xKmD3wT9UOmm8GvInCJG8dn/yAtBuvu9on2w==}
+    peerDependencies:
+      react: '>=18 <=19'
+
   '@instructure/ui-react-utils@11.7.11':
     resolution: {integrity: sha512-CH+oq0TG79iVIfCvNR4CJ4qPbghrWDg763HYe699vQriZZEcHWLIeumnlxm9vswim1bswRcHJ00tWJq9hAlIAg==}
     peerDependencies:
       react: '>=18 <=19'
       react-dom: '>=18 <=19'
+
+  '@instructure/ui-responsive@11.7.11':
+    resolution: {integrity: sha512-reO5knDCIWnMQXIPiNAa1aoOJu7cXypCNnew+oGcfVWdNPs6K9IW08ewUDEptbDggC00UnIW73YdRDpTBOeNeg==}
+    peerDependencies:
+      react: '>=18 <=19'
 
   '@instructure/ui-select@11.7.11':
     resolution: {integrity: sha512-k57+67syIG/Y3Aq4o89PmqoVBV+PQci5SEpKLvJazcn98bqGuCqBo27W0FB/itR+Nbgpnpd5vcqWERvSmUWqSg==}
@@ -5322,6 +5508,11 @@ packages:
 
   '@instructure/ui-selectable@11.7.11':
     resolution: {integrity: sha512-pzWNBYefv7PdCP+ZE+eNwtc/Hd5saFdWEyhf09A6uzwHqIYDvmyBfSWEx4xcPyLBytI+psapaMLqEM2Aw9E/Bw==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-side-nav-bar@11.7.11':
+    resolution: {integrity: sha512-tHZ37SVsWycLbABPzBr/kKNVMFupy+Kz2j6L047rCLR254tNezQgvelSmjES6Mq1LPMsThgOlKOU8z7EFpJQLg==}
     peerDependencies:
       react: '>=18 <=19'
 
@@ -5335,6 +5526,17 @@ packages:
     peerDependencies:
       react: '>=18 <=19'
 
+  '@instructure/ui-source-code-editor@11.7.11':
+    resolution: {integrity: sha512-h6xNq28bTfRdw+IP0u3Fa1jSStUK/KYGN1EEtCP7oeXRHB2ptDacAYe/1NzBB/jNvejdqSu+zgSq7rjnptlZjg==}
+    peerDependencies:
+      react: '>=18 <=19'
+      react-dom: '>=18 <=19'
+
+  '@instructure/ui-spinner@11.7.11':
+    resolution: {integrity: sha512-wx66/K3vqf8tjX85DBtHke+CNqP+UtgxCjQL+/FsMSUHQZKFamsP+7RhXhawDUvJ2U28sXndjxPuCKoTJibybg==}
+    peerDependencies:
+      react: '>=18 <=19'
+
   '@instructure/ui-svg-images@11.7.11':
     resolution: {integrity: sha512-cD5+pIb1ZPNm1oMnd4UMlBJD5zCZN5q68FRVLJJD+Dw0hVBp9j3MQeLH0GoA7JpAuy+wJeztbOge5kFPUEYT7A==}
     peerDependencies:
@@ -5345,8 +5547,18 @@ packages:
     peerDependencies:
       react: '>=18 <=19'
 
+  '@instructure/ui-tabs@11.7.11':
+    resolution: {integrity: sha512-6o61awj6440wPTqRKpdqEIwB2gZDJfcv/LSE+lfkRUztxorLT4+0+TuCiAQCp7yp1E3d8BZ4A+0YNjvj93LGnA==}
+    peerDependencies:
+      react: '>=18 <=19'
+
   '@instructure/ui-tag@11.7.11':
     resolution: {integrity: sha512-e34So9kM8GS4m1OU/xwRGjvjyBMaxZPbpVZRoyV818LfqIUsiiqPT1SxeVpb0KpurKud0B1SDU2BIqtthoEkfA==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-text-area@11.7.11':
+    resolution: {integrity: sha512-W23EyCk3LCQ4erAg1vFroBCqBdHqmGHddPaSar9lyGPmTSvhTUsAv5pdZZ0MbnkNBvCKWo/BVFYeFglKuycAqg==}
     peerDependencies:
       react: '>=18 <=19'
 
@@ -5363,8 +5575,43 @@ packages:
   '@instructure/ui-themes@11.7.11':
     resolution: {integrity: sha512-+jaofZuLuM+6K1aEpMzvvkyVt1T/W+jEHzjQfwu7GWwqH3lYplVQqGnjf70d+g6hqQeG4hNqAbUyjVf/ShBO7g==}
 
+  '@instructure/ui-time-select@11.7.11':
+    resolution: {integrity: sha512-PyLVFLgR8dLl81qKdvhmWVqEt++Q6OFV12oMfC3BgrAFP5nayi944h0JZTcvW/OstCdqK89vfK0KdWVeuFSYig==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-toggle-details@11.7.11':
+    resolution: {integrity: sha512-iATCGnLTGfKKs+Uwn6aSI87w9DRLLdIQxWOyhD//Im/xdvNMMmakRpKIwnAlSJJGNfLsuavcAdJGLtKSyl6xeQ==}
+    peerDependencies:
+      react: '>=18 <=19'
+
   '@instructure/ui-tooltip@11.7.11':
     resolution: {integrity: sha512-/eE646ldTRS4g3b3dbTVLxDSoSCgCaxHwVMnw7vXYFWeZ+2mWkO1mdzd7OJ+wctenRJnTZLBrcpAr+acKKh/0A==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-top-nav-bar@11.7.11':
+    resolution: {integrity: sha512-o7yVi8ztdT/vZgcOy6h3tI+08fgvuPSy40UbmwrCsJ0LrXbk3cKl35jD37saTZb+upthtlEBHEYM0hiZLFcvqQ==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-tray@11.7.11':
+    resolution: {integrity: sha512-DqgRsw36YNsEqpv4AZG4iHXUIxwk4LzsYaoQhWauGj1SQQUCe5JX2xYPFgA/xLPs2mPcixKB8fLLkzHtArA5BA==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-tree-browser@11.7.11':
+    resolution: {integrity: sha512-d30Y9z1+b6juj96sZw+ijiPk4a8fscUzMSn6rWm3YlJjEHgfahITFh2178/aIihQQrroVyUGk5xNnskeej5rmA==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-truncate-list@11.7.11':
+    resolution: {integrity: sha512-ona2SbZARkU6N3DN9ZwPZlLagsKa06aohew2Ys67ibtYd5FWPNrlOtZhniVjUvJXx+aWekeLGEClyFZFQB6buA==}
+    peerDependencies:
+      react: '>=18 <=19'
+
+  '@instructure/ui-truncate-text@11.7.11':
+    resolution: {integrity: sha512-bV/nSucno4kL37YyZGgXRAkIBWXxZ1v/FxL4etWpIcf1hUWfyPBzyyB2yDHbNVJQu6pBYk8IEazcLyogQNx3MA==}
     peerDependencies:
       react: '>=18 <=19'
 
@@ -5378,6 +5625,12 @@ packages:
     resolution: {integrity: sha512-9xf9bdiydf33unHBqj7KDr5dXNlGuduT9MsneSypi+DIeyPxgAD7LOa8x2sl6+p7Fy7sagdj0an8FtgTfPmLcA==}
     peerDependencies:
       react: '>=18 <=19'
+
+  '@instructure/ui@11.7.11':
+    resolution: {integrity: sha512-TF5krOuJKP12IEQfPZebOBU79i1YwZSKTQmUv1CVh3JYCEiD7Dsg30nhQmpxMJlqDSrKe3XA7fiOBUmnVPfdRw==}
+    peerDependencies:
+      react: '>=18 <=19'
+      react-dom: '>=18 <=19'
 
   '@instructure/uid@11.7.11':
     resolution: {integrity: sha512-7+ZCScFFycup05Np0XwCa2mZJdAgsX5/Kvuc6pxOrIAgyRW76YRKynMZBFwouVnmOj/+g3YM3VQ1ZzTHNYT79w==}
@@ -5539,6 +5792,9 @@ packages:
   '@lezer/css@1.3.9':
     resolution: {integrity: sha512-ZmzgvTOBdJWGIsY/ItAfN7UW8DV802oZG+jeG6E508SwEzz5YhuAajptpWPICvIyqYAD2+VjMdOS40GgGkyEOQ==}
 
+  '@lezer/highlight@1.2.3':
+    resolution: {integrity: sha512-qXdH7UqTvGfdVBINrgKhDsVTJTxactNNxLk7+UMwZhU13lMHaOBlJe9Vqp907ya56Y3+ed2tlqzys7jDkTmW0g==}
+
   '@lezer/highlight@1.2.5':
     resolution: {integrity: sha512-O1GMVKgtf5YspFaRzpmqkVgMtIk2HG9uMAbH6wdAIdNh3TVzCsch/+cRi+6l2//UGDKe6NB9BW3cvuR5ezMQ0w==}
 
@@ -5548,8 +5804,14 @@ packages:
   '@lezer/javascript@1.5.8':
     resolution: {integrity: sha512-iUlrcmNPQNI4oK+a4dQsuswiLrXcUqXH2lWuVSxaRsLyWkQC/sla2qKwQQeiEL/lMDTwGNinQUQwRCvEjkiO8A==}
 
+  '@lezer/json@1.0.3':
+    resolution: {integrity: sha512-BP9KzdF9Y35PDpv04r0VeSTKDeox5vVr3efE7eBbx3r4s3oNLfunchejZhjArmeieBH+nVOpgIiBJpEAv8ilqQ==}
+
   '@lezer/lr@1.4.13':
     resolution: {integrity: sha512-Ez6qF9rXdnR/7hTcA6kHq1uTcPV+17hyUFjiHBVYNi0a81TgbkC0SwiNvxcuUMkvX7phuhTHo+QAXh9L2kjGdg==}
+
+  '@lezer/markdown@1.8.3':
+    resolution: {integrity: sha512-rI5BN6IpWmigtUPwvWvFck8/nptMhyYshEKCnyponMu8B+lBlt1d9rMbwHm4ejS+wd1fwd6P7hgAWZirfZ1lYg==}
 
   '@lit-labs/ssr-dom-shim@1.6.0':
     resolution: {integrity: sha512-VHb0ALPMTlgKjM6yIxxoQNnpKyUKLD04VzeQdsiXkMqkvYlAHxq9glGLmgbb889/1GsohSOAjvQYoiBppXFqrQ==}
@@ -9782,6 +10044,9 @@ packages:
       sass:
         optional: true
 
+  no-scroll@2.1.1:
+    resolution: {integrity: sha512-YTzGAJOo/B6hkodeT5SKKHpOhAzjMfkUCCXjLJwjWk2F4/InIg+HbdH9kmT7bKpleDuqLZDTRy2OdNtAj0IVyQ==}
+
   node-addon-api@7.1.1:
     resolution: {integrity: sha512-5m3bsyrjFWE1xf7nz7YXdN4udnVtXK6/Yfgn5qnahL6bCkf2yKt4k3nuTKAtT4r3IG8JNR2ncsIMdZuAzJjHQQ==}
 
@@ -11916,6 +12181,21 @@ snapshots:
       '@lezer/common': 1.5.7
       '@lezer/javascript': 1.5.8
 
+  '@codemirror/lang-json@6.0.2':
+    dependencies:
+      '@codemirror/language': 6.13.1
+      '@lezer/json': 1.0.3
+
+  '@codemirror/lang-markdown@6.5.3':
+    dependencies:
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/lang-html': 6.4.12
+      '@codemirror/language': 6.13.1
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.44.3
+      '@lezer/common': 1.5.7
+      '@lezer/markdown': 1.8.3
+
   '@codemirror/language@6.13.1':
     dependencies:
       '@codemirror/state': 6.7.6
@@ -11925,6 +12205,10 @@ snapshots:
       '@lezer/highlight': 1.2.5
       '@lezer/lr': 1.4.13
       style-mod: 4.1.5
+
+  '@codemirror/legacy-modes@6.5.5':
+    dependencies:
+      '@codemirror/streamparser': 6.0.0
 
   '@codemirror/lint@6.9.8':
     dependencies:
@@ -12918,6 +13202,73 @@ snapshots:
       - '@types/react'
       - supports-color
 
+  '@instructure/ui-avatar@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-badge@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-color-utils': 11.7.11
+      '@instructure/ui-position': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-billboard@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-heading': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-img': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-breadcrumb@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-link': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-tooltip': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-truncate-text': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
   '@instructure/ui-buttons@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
     dependencies:
       '@babel/runtime': 7.29.19
@@ -12942,10 +13293,154 @@ snapshots:
       - react-dom
       - supports-color
 
+  '@instructure/ui-byline@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-calendar@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-a11y-content': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-buttons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-i18n': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-simple-select': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/uid': 11.7.11
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-card@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-heading': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-checkbox@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-form-field': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-svg-images': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/uid': 11.7.11
+      keycode: 2.2.1
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-color-picker@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-a11y-content': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-buttons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-color-utils': 11.7.11
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-drilldown': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-form-field': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-heading': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-pill': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-popover': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-text': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-text-input': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-tooltip': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
   '@instructure/ui-color-utils@11.7.11':
     dependencies:
       '@babel/runtime': 7.29.19
       tinycolor2: 1.6.0
+
+  '@instructure/ui-date-input@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-buttons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-calendar': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-form-field': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-i18n': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-popover': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-position': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-selectable': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-text-input': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-date-time-input@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-a11y-content': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-buttons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-calendar': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-date-input': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-form-field': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-i18n': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-time-select': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
 
   '@instructure/ui-decorator@11.7.11':
     dependencies:
@@ -12973,6 +13468,131 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
+  '@instructure/ui-drawer-layout@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/debounce': 11.7.11
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-dialog': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-i18n': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-motion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-portal': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-position': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/uid': 11.7.11
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-drilldown@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-options': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-popover': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-position': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-selectable': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-editable@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-a11y-content': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-buttons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-flex': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-focusable': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+    transitivePeerDependencies:
+      - '@types/react'
+      - supports-color
+
+  '@instructure/ui-expandable@11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - react-dom
+
+  '@instructure/ui-file-drop@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-color-utils': 11.7.11
+      '@instructure/ui-form-field': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/uid': 11.7.11
+      keycode: 2.2.1
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-flex@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-focusable@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
   '@instructure/ui-form-field@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
     dependencies:
       '@babel/runtime': 7.29.19
@@ -12987,6 +13607,32 @@ snapshots:
       '@instructure/ui-themes': 11.7.11(react@19.3.1)
       '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@instructure/uid': 11.7.11
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-global-nav@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-a11y-content': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-avatar': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-badge': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-buttons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-checkbox': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-link': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-menu': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-pill': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-text': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-tooltip': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
     transitivePeerDependencies:
       - '@types/react'
@@ -13071,6 +13717,27 @@ snapshots:
       - react-dom
       - supports-color
 
+  '@instructure/ui-instructure@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-buttons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-heading': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-link': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-modal': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-popover': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-text': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
   '@instructure/ui-link@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
     dependencies:
       '@babel/runtime': 7.29.19
@@ -13106,6 +13773,64 @@ snapshots:
       - react-dom
       - supports-color
 
+  '@instructure/ui-menu@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-a11y-utils': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-popover': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-position': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      keycode: 2.2.1
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-metric@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-modal@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-buttons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-dialog': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-motion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-overlays': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-portal': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
   '@instructure/ui-motion@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
     dependencies:
       '@babel/runtime': 7.29.19
@@ -13121,6 +13846,51 @@ snapshots:
       - react-dom
       - supports-color
 
+  '@instructure/ui-navigation@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/debounce': 11.7.11
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-a11y-content': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-a11y-utils': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-badge': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-focusable': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-menu': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-tooltip': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-truncate-list': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-number-input@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-a11y-utils': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-form-field': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/uid': 11.7.11
+      keycode: 2.2.1
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
   '@instructure/ui-options@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
     dependencies:
       '@babel/runtime': 7.29.19
@@ -13129,6 +13899,94 @@ snapshots:
       '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
       '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-overlays@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-buttons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-dialog': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-focusable': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-i18n': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-motion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-popover': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-portal': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-position': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-tooltip': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/uid': 11.7.11
+      no-scroll: 2.1.1
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-pages@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-pagination@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-a11y-content': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-a11y-utils': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-buttons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-number-input': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-portal': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-text': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-tooltip': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/uid': 11.7.11
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-pill@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-tooltip': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-truncate-text': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
       '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
       react: 19.3.1
@@ -13188,6 +14046,79 @@ snapshots:
       - react-dom
       - supports-color
 
+  '@instructure/ui-progress@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-a11y-content': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-color-utils': 11.7.11
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-radio-input@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-a11y-utils': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-form-field': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-range-input@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-color-utils': 11.7.11
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-form-field': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-i18n': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/uid': 11.7.11
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-rating@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-a11y-content': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-motion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
   '@instructure/ui-react-utils@11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.29.19
@@ -13200,6 +14131,19 @@ snapshots:
       hoist-non-react-statics: 3.3.2
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
+
+  '@instructure/ui-responsive@11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/debounce': 11.7.11
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - react-dom
 
   '@instructure/ui-select@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
     dependencies:
@@ -13238,6 +14182,26 @@ snapshots:
     transitivePeerDependencies:
       - react-dom
 
+  '@instructure/ui-side-nav-bar@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/debounce': 11.7.11
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-a11y-content': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-a11y-utils': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-badge': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-tooltip': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
   '@instructure/ui-simple-select@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
     dependencies:
       '@babel/runtime': 7.29.19
@@ -13261,6 +14225,60 @@ snapshots:
       '@instructure/ui-i18n': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-source-code-editor@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/commands': 6.11.2
+      '@codemirror/lang-css': 6.3.1
+      '@codemirror/lang-html': 6.4.12
+      '@codemirror/lang-javascript': 6.2.5
+      '@codemirror/lang-json': 6.0.2
+      '@codemirror/lang-markdown': 6.5.3
+      '@codemirror/language': 6.13.1
+      '@codemirror/legacy-modes': 6.5.5
+      '@codemirror/lint': 6.9.8
+      '@codemirror/search': 6.7.3
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.44.3
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-a11y-content': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-buttons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-i18n': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-text-input': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@lezer/highlight': 1.2.3
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+    transitivePeerDependencies:
+      - '@types/react'
+      - supports-color
+
+  '@instructure/ui-spinner@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-a11y-content': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-color-utils': 11.7.11
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/uid': 11.7.11
       react: 19.3.1
     transitivePeerDependencies:
       - '@types/react'
@@ -13303,6 +14321,28 @@ snapshots:
       - react-dom
       - supports-color
 
+  '@instructure/ui-tabs@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/debounce': 11.7.11
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-focusable': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-i18n': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-motion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      keycode: 2.2.1
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
   '@instructure/ui-tag@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
     dependencies:
       '@babel/runtime': 7.29.19
@@ -13315,6 +14355,25 @@ snapshots:
       '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@instructure/ui-themes': 11.7.11(react@19.3.1)
       '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-text-area@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/debounce': 11.7.11
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-a11y-utils': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-form-field': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/uid': 11.7.11
       react: 19.3.1
     transitivePeerDependencies:
       - '@types/react'
@@ -13361,6 +14420,44 @@ snapshots:
     transitivePeerDependencies:
       - react
 
+  '@instructure/ui-time-select@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-form-field': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-i18n': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-position': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-select': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-toggle-details@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-buttons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-expandable': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-flex': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-motion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/uid': 11.7.11
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
   '@instructure/ui-tooltip@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
     dependencies:
       '@babel/runtime': 7.29.19
@@ -13368,6 +14465,107 @@ snapshots:
       '@instructure/shared-types': 11.7.11(react@19.3.1)
       '@instructure/ui-popover': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
       '@instructure/ui-position': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-top-nav-bar@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-a11y-content': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-avatar': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-breadcrumb': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-buttons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-dialog': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-drilldown': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-link': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-popover': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-responsive': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-tooltip': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-tray': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-truncate-list': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-tray@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-dialog': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-i18n': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-motion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-overlays': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-portal': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-position': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-tree-browser@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-img': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      keycode: 2.2.1
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-truncate-list@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/debounce': 11.7.11
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
+      - supports-color
+
+  '@instructure/ui-truncate-text@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/console': 11.7.11(react@19.3.1)
+      '@instructure/debounce': 11.7.11
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/shared-types': 11.7.11(react@19.3.1)
+      '@instructure/ui-dom-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@instructure/ui-react-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@instructure/ui-themes': 11.7.11(react@19.3.1)
       '@instructure/ui-utils': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -13408,6 +14606,91 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
       - react-dom
+      - supports-color
+
+  '@instructure/ui@11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@babel/runtime': 7.29.19
+      '@instructure/emotion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-a11y-content': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-alerts': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-avatar': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-badge': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-billboard': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-breadcrumb': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-buttons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-byline': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-calendar': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-card': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-checkbox': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-color-picker': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-date-input': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-date-time-input': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-dialog': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-drawer-layout': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-drilldown': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-editable': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-expandable': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-file-drop': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-flex': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-focusable': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-form-field': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-global-nav': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-grid': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-heading': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-i18n': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-icons': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-img': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-instructure': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-link': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-list': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-menu': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-metric': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-modal': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-motion': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-navigation': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-number-input': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-options': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-overlays': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-pages': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-pagination': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-pill': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-popover': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-portal': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-position': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-progress': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-radio-input': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-range-input': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-rating': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-responsive': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-select': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-selectable': 11.7.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@instructure/ui-side-nav-bar': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-simple-select': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-skeleton': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-source-code-editor': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-spinner': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-svg-images': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-table': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-tabs': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-tag': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-text': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-text-area': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-text-input': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-themes': 11.7.11(react@19.3.1)
+      '@instructure/ui-time-select': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-toggle-details': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-tooltip': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-top-nav-bar': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-tray': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-tree-browser': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-truncate-list': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-truncate-text': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      '@instructure/ui-view': 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+    transitivePeerDependencies:
+      - '@types/react'
       - supports-color
 
   '@instructure/uid@11.7.11':
@@ -13584,6 +14867,10 @@ snapshots:
       '@lezer/highlight': 1.2.5
       '@lezer/lr': 1.4.13
 
+  '@lezer/highlight@1.2.3':
+    dependencies:
+      '@lezer/common': 1.5.7
+
   '@lezer/highlight@1.2.5':
     dependencies:
       '@lezer/common': 1.5.7
@@ -13600,9 +14887,20 @@ snapshots:
       '@lezer/highlight': 1.2.5
       '@lezer/lr': 1.4.13
 
+  '@lezer/json@1.0.3':
+    dependencies:
+      '@lezer/common': 1.5.7
+      '@lezer/highlight': 1.2.3
+      '@lezer/lr': 1.4.13
+
   '@lezer/lr@1.4.13':
     dependencies:
       '@lezer/common': 1.5.7
+
+  '@lezer/markdown@1.8.3':
+    dependencies:
+      '@lezer/common': 1.5.7
+      '@lezer/highlight': 1.2.3
 
   '@lit-labs/ssr-dom-shim@1.6.0': {}
 
@@ -18302,6 +19600,8 @@ snapshots:
       - '@next/safe-image-optimization-wasm32'
       - '@types/node'
       - babel-plugin-macros
+
+  no-scroll@2.1.1: {}
 
   node-addon-api@7.1.1:
     optional: true
