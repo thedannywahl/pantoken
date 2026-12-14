@@ -1,0 +1,62 @@
+{
+  "cli_version": "0.14.0",
+  "checkpoint_id": "01M9TWB3C8MH19S566SR2TTFJ4",
+  "strategy": "manual-commit",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".changeset/clever-teeth-double.md",
+    "ai/pantoken-ai/skills/create-pantoken-mockup/SKILL.md",
+    "ai/pantoken-ai/tests/index.test.ts",
+    "docs/.vitepress/theme/components/PickerThemeControls.vue",
+    "docs/demos/checkbox/index.html",
+    "docs/demos/components/index.html",
+    "formats/components/src/components/checkbox/checkbox.css",
+    "formats/components/tests/components/checkbox.test.ts",
+    "packages/scaffold/assets/AGENTS.md",
+    "packages/scaffold/assets/copilot-instructions.md",
+    "packages/scaffold/assets/llms.txt",
+    "packages/scaffold/skills/create-pantoken-mockup/SKILL.md",
+    "packages/scaffold/templates/canvas-theme-editor/src/app.html",
+    "packages/scaffold/tests/index.test.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 129,
+    "cache_creation_tokens": 43743,
+    "cache_read_tokens": 6526777,
+    "output_tokens": 7203,
+    "api_call_count": 43
+  },
+  "redaction": {
+    "replacements": 34092,
+    "layers": {
+      "betterleaks": 7,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 85574,
+      "goredact": 0,
+      "key_context": 205,
+      "pii": 2,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 2,
+      "IP": 0,
+      "PHONE": 0
+    }
+  }
+}
