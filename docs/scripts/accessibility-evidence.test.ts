@@ -92,6 +92,7 @@ test("imports exact authored targets, preserves separate engine/check results an
   expect(row.digest).toMatch(/^[a-f0-9]{64}$/u);
   expect(row.warnings).toContain("Outdated browser: results may be unreliable");
   expect(loadAccessibilitySnapshot(JSON.parse(JSON.stringify(snapshot)))).toEqual(snapshot);
+  expect(JSON.stringify(loadAccessibilitySnapshot(snapshot))).toBe(JSON.stringify(snapshot));
 });
 
 test("keeps missing supplemental npm tiers visible instead of turning them into passes", () => {

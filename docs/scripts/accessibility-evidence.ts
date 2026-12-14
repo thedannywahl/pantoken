@@ -128,15 +128,18 @@ export function loadAccessibilitySnapshot(value: unknown): AccessibilitySnapshot
             source: row.source,
             run: string(row.run),
             date: string(row.date),
-            digest: string(row.digest),
             tools: Object.fromEntries(
               Object.entries(object(row.tools)).map(([key, value]) => [key, string(value)]),
             ),
+            digest: string(row.digest),
+            warnings: array(row.warnings).map(string),
+            notices: array(row.notices).map(string),
             configurations: totals.configurations!,
-            flags: totals.flags!,
             tiers: Object.fromEntries(
               Object.entries(object(row.tiers)).map(([key, value]) => [key, counts(value)]),
             ),
+            axe: storedEngine(row.axe),
+            ibm: storedEngine(row.ibm),
             checks: Object.fromEntries(
               Object.entries(object(row.checks)).map(([key, value]) => [key, counts(value)]),
             ),
@@ -151,11 +154,8 @@ export function loadAccessibilitySnapshot(value: unknown): AccessibilitySnapshot
                 elements: array(detail.elements ?? []).map(string),
               };
             }),
-            axe: storedEngine(row.axe),
-            ibm: storedEngine(row.ibm),
+            flags: totals.flags!,
             findings: array(row.findings).map(string),
-            notices: array(row.notices).map(string),
-            warnings: array(row.warnings).map(string),
           };
         }),
       ]),
