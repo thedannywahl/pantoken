@@ -3,6 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, expect, test, vi } from "vite-plus/test";
 import { parseCssDocs } from "@cssdoc/core";
+import { Window } from "happy-dom";
+import { auditRecords } from "../scripts/audit-plugin-components.ts";
 import {
   auditInvocation,
   authoredTargets,
@@ -59,6 +61,24 @@ test("requires unique records, explicit examples, and valid markup", () => {
   expect(() => collectExamples(entry("<button>Save</button>"), ["button"])).toThrow(
     "Missing automatica11y-labeled example",
   );
+});
+test("segmented control audit groups have visible legends", () => {
+  const record = auditRecords().find((item) => item.name === "segmented-control")!;
+  const examples = collectExamples(parseCssDocs(record.rules("instui-")), [record.name]);
+  const window = new Window();
+  try {
+    for (const example of examples) {
+      window.document.body.innerHTML = example.html;
+      const groups = window.document.querySelectorAll("fieldset");
+      expect(groups.length).toBeGreaterThan(0);
+      for (const group of groups) {
+        expect(group.querySelector(":scope > legend")?.textContent?.trim()).toBeTruthy();
+        expect(group.hasAttribute("aria-label")).toBe(false);
+      }
+    }
+  } finally {
+    void window.happyDOM.abort();
+  }
 });
 test("expands only four supported theme/scheme cases and loads local production assets", () => {
   const cases = expandCases(collectExamples(entry(), ["button"]));
