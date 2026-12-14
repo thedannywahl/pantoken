@@ -26,8 +26,8 @@ function validManifest(dir: string) {
     sideEffects: false,
     engines: ENGINES,
     publishConfig: { provenance: true },
-    license: "MIT",
-    files: ["dist"],
+    license: dir === "formats/css" ? "MIT AND ISC" : "MIT",
+    files: dir === "formats/css" ? ["dist", "LUCIDE-LICENSE"] : ["dist"],
     description: "A pantoken package.",
   };
 }
@@ -109,4 +109,15 @@ test("accepts a string repository field and a CSS-shipping sideEffects glob", as
   const messages = errSpy.mock.calls.map((c: unknown[]) => String(c[0])).join("\n");
   expect(messages).toContain("repository.directory");
   expect(messages).not.toContain("repository.url is");
+});
+
+test("rejects a Lucide package without its license notice", async () => {
+  loadWorkspacePackages.mockResolvedValue({ packages: [pkg("@pantoken/css", "formats/css")] });
+  readFile.mockResolvedValue(JSON.stringify({ ...validManifest("formats/css"), files: ["dist"] }));
+
+  await import("./check-repository-metadata.ts");
+  await vi.waitFor(() => expect(process.exitCode).toBe(1));
+  expect(errSpy.mock.calls.map((call: unknown[]) => String(call[0])).join("\n")).toContain(
+    "files must include LUCIDE-LICENSE",
+  );
 });

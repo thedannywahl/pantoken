@@ -26,6 +26,17 @@ interface PackageManifest {
 
 type PackageRef = { name: string; path: string };
 
+const LUCIDE_PACKAGES = new Set([
+  "@pantoken/components",
+  "@pantoken/css",
+  "@pantoken/tokens",
+  "@pantoken/web-components",
+]);
+
+function expectedLicense(pkg: PackageRef): string {
+  return LUCIDE_PACKAGES.has(pkg.name) ? "MIT AND ISC" : "MIT";
+}
+
 function repositoryUrlOf(repository: unknown): string | undefined {
   if (typeof repository === "string") return repository;
   if (!repository || typeof repository !== "object") return undefined;
@@ -87,8 +98,15 @@ const CHECKS: Check[] = [
   },
   // Regression insurance on the already-consistent fields.
   {
-    ok: (m) => m.license === "MIT",
-    msg: (m) => `license is ${JSON.stringify(m.license ?? "")}, expected "MIT"`,
+    ok: (m, pkg) => m.license === expectedLicense(pkg),
+    msg: (m, pkg) =>
+      `license is ${JSON.stringify(m.license ?? "")}, expected ${JSON.stringify(expectedLicense(pkg))}`,
+  },
+  {
+    ok: (m, pkg) =>
+      !LUCIDE_PACKAGES.has(pkg.name) ||
+      (Array.isArray(m.files) && m.files.includes("LUCIDE-LICENSE")),
+    msg: () => "files must include LUCIDE-LICENSE for the distributed Lucide artwork",
   },
   {
     ok: (m) => m.type === "module",
