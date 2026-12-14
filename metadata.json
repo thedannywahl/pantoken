@@ -28,7 +28,7 @@
     "api_call_count": 53
   },
   "redaction": {
-    "replacements": 55848,
+    "replacements": 56526,
     "layers": {
       "betterleaks": 12,
       "connection_string": 0,
@@ -36,16 +36,16 @@
       "credential_value": 0,
       "credentialed_uri": 0,
       "custom": 0,
-      "entropy": 138574,
+      "entropy": 139931,
       "goredact": 0,
       "key_context": 205,
-      "pii": 5,
+      "pii": 7,
       "provider_token": 0,
       "shell_stdin": 0
     },
     "custom_rules_active": 2,
     "pii": {
-      "EMAIL": 5,
+      "EMAIL": 7,
       "IP": 0,
       "PHONE": 0
     }
