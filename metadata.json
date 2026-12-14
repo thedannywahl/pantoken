@@ -1,0 +1,65 @@
+{
+  "cli_version": "0.14.0",
+  "checkpoint_id": "01M9TV539B36KMWWVQRSN06X9B",
+  "strategy": "manual-commit",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".changeset/empty-cups-juggle.md",
+    "cssdoc.docs.jsonc",
+    "docs/scripts/build-css-api.test.ts",
+    "docs/scripts/cdn-plugin-manifest.ts",
+    "packages/scaffold/assets/AGENTS.md",
+    "plugins/pantoken/custom-components/README.md",
+    "plugins/pantoken/custom-components/scripts/build-entries.ts",
+    "plugins/pantoken/custom-components/scripts/generate.ts",
+    "plugins/pantoken/custom-components/src/components/banner/banner.css",
+    "plugins/pantoken/custom-components/src/components/banner/index.ts",
+    "plugins/pantoken/custom-components/src/components/index.ts",
+    "plugins/pantoken/custom-components/src/index.ts",
+    "plugins/pantoken/custom-components/tests/index.test.ts",
+    "plugins/pantoken/custom-components/vite.config.ts",
+    "renderers/tinymce/src/cssdoc/model.ts",
+    "renderers/tinymce/tests/components-picker.test.ts",
+    "renderers/tinymce/tests/cssdoc-model.test.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 72,
+    "cache_creation_tokens": 28582,
+    "cache_read_tokens": 3613299,
+    "output_tokens": 7456,
+    "api_call_count": 24
+  },
+  "redaction": {
+    "replacements": 28441,
+    "layers": {
+      "betterleaks": 5,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 71007,
+      "goredact": 0,
+      "key_context": 205,
+      "pii": 2,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 2,
+      "IP": 0,
+      "PHONE": 0
+    }
+  }
+}
