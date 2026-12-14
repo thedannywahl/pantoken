@@ -24,7 +24,8 @@
  * ```
  */
 .pfx-agent-shell {
-  min-width: 320px;
+  box-sizing: border-box;
+  min-width: min(320px, 100%);
   min-height: 500px;
   border-radius: var(--instui-component-shared-tokens-border-radius-card-lg);
   background-color: var(--instui-color-background-base);

@@ -52,6 +52,11 @@ test("every custom component appears in the plugin css output", () => {
   expect(css).toContain(segmentedControlRules());
 });
 
+test("agent shell can shrink to a narrow container", () => {
+  expect(agentShellRules()).toContain("box-sizing: border-box;");
+  expect(agentShellRules()).toContain("min-width: min(320px, 100%);");
+});
+
 test("segmented control uses native radio states and the three upstream sizes", () => {
   const css = segmentedControlRules();
   expect(css).toContain(".instui-segmented-control");
