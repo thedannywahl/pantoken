@@ -15,4 +15,6 @@ test("in-place-edit reads as text, gets input chrome on focus, and has a readonl
   expect(css).toMatch(/&:focus/u);
   expect(css).toContain("var(--instui-component-text-input-border-color)");
   expect(css).toMatch(/&\.-readonly/u);
+  expect(css).toContain("&:focus:not(.-readonly)");
+  expect(css).toContain("&:focus-visible");
 });
