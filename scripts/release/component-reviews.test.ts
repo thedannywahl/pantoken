@@ -209,30 +209,33 @@ test("reports added and removed token families even when no emitted token names 
   ).toContain("do not create a standalone component");
 });
 
-test("routes shared-token changes, references, and removal to the token pipeline", () => {
-  const before = snapshot([token("--instui-component-shared-tokens-focus-color", "--old")]);
-  const after = snapshot([token("--instui-component-shared-tokens-focus-color", "--new")]);
-  const evidence = { ...inventory, families: ["shared-tokens"], custom: ["shared-tokens"] };
-  const findings = componentReviews(before, after, evidence);
-  expect(findings.map(({ kind, destination }) => ({ kind, destination }))).toEqual(
-    expect.arrayContaining([
-      { kind: "component-tokens", destination: "packages/core/src/build.ts" },
-      { kind: "reference-change", destination: "packages/core/src/build.ts" },
-    ]),
-  );
-  expect(findings.some(({ kind }) => kind === "promote-component")).toBe(false);
-  const [removed] = componentReviews(snapshot([]), snapshot([]), {
-    ...evidence,
-    previousFamilies: ["shared-tokens"],
-    families: [],
-  });
-  expect(removed).toMatchObject({
-    kind: "removed-family",
-    destination: "packages/core/src/build.ts",
-  });
-  expect(renderComponentReview(removed)).toContain("affected consumers");
-  expect(renderComponentReview(removed)).toContain("token deprecation lifecycle");
-});
+test.each(["shared-tokens", "mobile-shared-tokens"])(
+  "routes %s changes, references, and removal to the token pipeline",
+  (family) => {
+    const before = snapshot([token(`--instui-component-${family}-color`, "--old")]);
+    const after = snapshot([token(`--instui-component-${family}-color`, "--new")]);
+    const evidence = { ...inventory, families: [family], custom: [family] };
+    const findings = componentReviews(before, after, evidence);
+    expect(findings.map(({ kind, destination }) => ({ kind, destination }))).toEqual(
+      expect.arrayContaining([
+        { kind: "component-tokens", destination: "packages/core/src/build.ts" },
+        { kind: "reference-change", destination: "packages/core/src/build.ts" },
+      ]),
+    );
+    expect(findings.some(({ kind }) => kind === "promote-component")).toBe(false);
+    const [removed] = componentReviews(snapshot([]), snapshot([]), {
+      ...evidence,
+      previousFamilies: [family],
+      families: [],
+    });
+    expect(removed).toMatchObject({
+      kind: "removed-family",
+      destination: "packages/core/src/build.ts",
+    });
+    expect(renderComponentReview(removed)).toContain("affected consumers");
+    expect(renderComponentReview(removed)).toContain("token deprecation lifecycle");
+  },
+);
 
 test("moves token-backed custom components regardless of InstUI availability", () => {
   const findings = componentReviews(snapshot([]), snapshot([]), {

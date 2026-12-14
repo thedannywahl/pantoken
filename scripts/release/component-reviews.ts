@@ -51,6 +51,7 @@ const FAMILY_OWNERS: Readonly<Record<string, string>> = {
   "radio-input": "radio",
   "rating-icon": "rating",
 };
+const SHARED_TOKEN_FAMILIES = new Set(["shared-tokens", "mobile-shared-tokens"]);
 const COMPONENT_TOKEN_PROPERTIES = [
   "value",
   "flatValue",
@@ -75,7 +76,7 @@ function utilityOwner(component: string, inventory: ComponentInventory): string 
 
 function hasOwner(component: string, inventory: ComponentInventory): boolean {
   return (
-    component === "shared-tokens" ||
+    SHARED_TOKEN_FAMILIES.has(component) ||
     inventory.core.includes(canonicalOwner(component, inventory.core)) ||
     Boolean(utilityOwner(component, inventory)) ||
     inventory.custom.includes(component)
@@ -128,14 +129,13 @@ export function componentReviews(
       id: createHash("sha256").update(key).digest("hex").slice(0, 20),
       kind,
       component,
-      destination:
-        component === "shared-tokens"
-          ? "packages/core/src/build.ts"
-          : kind === "reference-change" && component === "token-map"
-            ? "packages/core/src/resolve.ts"
-            : utility
-              ? `formats/components/src/utilities/${utility}`
-              : `formats/components/src/components/${destination}`,
+      destination: SHARED_TOKEN_FAMILIES.has(component)
+        ? "packages/core/src/build.ts"
+        : kind === "reference-change" && component === "token-map"
+          ? "packages/core/src/resolve.ts"
+          : utility
+            ? `formats/components/src/utilities/${utility}`
+            : `formats/components/src/components/${destination}`,
       tokens: [],
       references: [],
       upstream: upstreamStatus(inventory, component),
@@ -186,7 +186,7 @@ export function componentReviews(
       }
     }
   }
-  for (const component of inventory.custom.filter((item) => item !== "shared-tokens")) {
+  for (const component of inventory.custom.filter((item) => !SHARED_TOKEN_FAMILIES.has(item))) {
     if (inventory.families?.includes(component) && !inventory.core.includes(component))
       ensure("promote-component", component);
   }
@@ -218,7 +218,7 @@ export function componentReviews(
 export function renderComponentReview(finding: ComponentReview): string {
   const component = finding.component;
   const shared =
-    component === "shared-tokens" && finding.destination === "packages/core/src/build.ts";
+    SHARED_TOKEN_FAMILIES.has(component) && finding.destination === "packages/core/src/build.ts";
   const checklists: Record<ComponentReview["kind"], string[]> = {
     "promote-component": [
       `- Move the implementation from plugins/pantoken/custom-components/src/components/${component} to ${finding.destination}.`,
