@@ -233,6 +233,10 @@ function fixture(
       uiIcons: { resolved: "11.7.10" },
       lucide: { resolved: "1.57.0" },
     }),
+    "formats/tokens/generated/raw.json": JSON.stringify({
+      rebrand: { component: { Card: {} } },
+      canvas: { component: { Card: {} } },
+    }),
     "tools/upstream-diff/baseline/manifest.json": "{}",
     "scripts/release/target-compatibility.json": JSON.stringify({
       "@pantoken/react": {
@@ -397,6 +401,33 @@ test("prepares metadata and accessibility evidence before the final gates", asyn
           command.args[0] === "fmt" && command.args.includes(".renovate/verified-targets.json"),
       ),
   ).toBe(true);
+});
+
+test("reports token family additions and removals from the built baseline", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Offline")));
+  fixture(
+    [],
+    {},
+    {
+      "formats/tokens/generated/meta.json": JSON.stringify({
+        designTokens: { ref: "v3.0.0" },
+        uiIcons: { resolved: "11.7.10" },
+        lucide: { resolved: "1.57.0" },
+      }),
+      "formats/tokens/generated/raw.json": JSON.stringify({
+        rebrand: { component: { Stepper: {} } },
+        canvas: { component: { Stepper: {} } },
+      }),
+    },
+  );
+  const base = "a".repeat(40);
+  const result = await prepareMaintenance(base, base);
+  expect(result.componentReviews).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ kind: "removed-family", component: "card" }),
+      expect.objectContaining({ kind: "new-component", component: "stepper" }),
+    ]),
+  );
 });
 
 test("bisects generated API locale drift and reports it as a release-gate block", async () => {

@@ -13,6 +13,7 @@ export interface ComponentInventory {
   upstreamComplete?: boolean;
   upstreamError?: string;
   families?: string[];
+  previousFamilies?: string[];
   upstreamChanged?: boolean;
 }
 
@@ -24,6 +25,7 @@ export interface ComponentReview {
     | "component-tokens"
     | "reference-change"
     | "promote-component"
+    | "removed-family"
     | "inventory-unavailable";
   component: string;
   destination: string;
@@ -151,6 +153,18 @@ export function componentReviews(
     if (inventory.families?.includes(component) && !inventory.core.includes(component))
       ensure("promote-component", component);
   }
+  if (inventory.previousFamilies && inventory.families) {
+    for (const component of inventory.previousFamilies) {
+      if (!inventory.families.includes(component)) ensure("removed-family", component);
+    }
+    for (const component of inventory.families) {
+      if (!inventory.previousFamilies.includes(component)) {
+        const owner = canonicalOwner(component, inventory.core);
+        const owned = inventory.core.includes(owner) || inventory.custom.includes(component);
+        ensure(owned ? "component-tokens" : "new-component", component);
+      }
+    }
+  }
   if (!hasCompleteUpstreamInventory(inventory))
     ensure("inventory-unavailable", "instui-export-inventory").upstreamError =
       inventory.upstreamError;
@@ -177,6 +191,10 @@ export function renderComponentReview(finding: ComponentReview): string {
     ],
     "inventory-unavailable": [
       "- Resolve the version-pinned InstUI inventory before classifying components as stable or beta.",
+    ],
+    "removed-family": [
+      "- Verify whether the upstream token family was removed or renamed and inspect all affected consumers.",
+      "- Apply the token deprecation lifecycle; don't remove a component solely because its token family disappeared.",
     ],
     "reference-change": [
       "- Inspect the authored token map and every changed reference below.",
@@ -437,6 +455,22 @@ async function fetchUpstreamInventory(
   }
 }
 
+/** Read every generated upstream component family without treating missing evidence as empty. */
+export function readComponentFamilies(directory: string): string[] {
+  const rawPath = join(directory, "formats/tokens/generated/raw.json");
+  if (!existsSync(rawPath)) throw new Error(`Missing token family inventory: ${rawPath}`);
+  const raw: unknown = JSON.parse(readFileSync(rawPath, "utf8"));
+  const families = new Set<string>();
+  for (const theme of ["rebrand", "canvas"]) {
+    if (!isRecord(raw) || !isRecord(raw[theme]) || !isRecord(raw[theme].component))
+      throw new Error(`Missing ${theme} component token families in ${rawPath}`);
+    const names = Object.keys(raw[theme].component);
+    if (!names.length) throw new Error(`Empty ${theme} component token families in ${rawPath}`);
+    for (const name of names) families.add(toKebab(name));
+  }
+  return [...families].sort();
+}
+
 /** Collect exact source/raw-token ownership and inspect pinned InstUI exports without importing them. */
 export async function collectComponentInventory(
   directory: string,
@@ -452,21 +486,10 @@ export async function collectComponentInventory(
           .sort()
       : [];
   };
-  const rawPath = join(directory, "formats/tokens/generated/raw.json");
-  if (!existsSync(rawPath)) throw new Error(`Missing token family inventory: ${rawPath}`);
-  const raw: unknown = JSON.parse(readFileSync(rawPath, "utf8"));
-  const families = new Set<string>();
-  for (const theme of ["rebrand", "canvas"]) {
-    if (!isRecord(raw) || !isRecord(raw[theme]) || !isRecord(raw[theme].component))
-      throw new Error(`Missing ${theme} component token families in ${rawPath}`);
-    const names = Object.keys(raw[theme].component);
-    if (!names.length) throw new Error(`Empty ${theme} component token families in ${rawPath}`);
-    for (const name of names) families.add(toKebab(name));
-  }
   return {
     core: names("formats/components/src/components"),
     custom: names("plugins/pantoken/custom-components/src/components"),
-    families: [...families].sort(),
+    families: readComponentFamilies(directory),
     ...(await fetchUpstreamInventory(directory, version)),
     upstreamChanged,
   };

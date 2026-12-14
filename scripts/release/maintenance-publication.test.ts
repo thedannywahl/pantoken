@@ -47,6 +47,21 @@ test("accepts a bounded prepared handoff only for its immutable base and proposa
   );
 });
 
+test("accepts a removed-family review in the validated handoff", () => {
+  const empty = { rebrand: [], canvas: [], canvasHighContrast: [] };
+  const reviews = componentReviews(empty, empty, {
+    core: ["card"],
+    custom: [],
+    upstream: ["card"],
+    previousFamilies: ["card"],
+    families: [],
+  });
+  expect(reviews[0]).toMatchObject({ kind: "removed-family", component: "card" });
+  expect(() =>
+    validateMaintenanceResult({ ...artifact(), componentReviews: reviews }, base, proposal),
+  ).not.toThrow();
+});
+
 test("reports unchanged base entries separately and rejects overlapping outcomes", async () => {
   const unchanged = {
     depName: "react",

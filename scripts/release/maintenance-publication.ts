@@ -58,6 +58,7 @@ export function validateMaintenanceResult(
           "component-tokens",
           "reference-change",
           "promote-component",
+          "removed-family",
           "inventory-unavailable",
         ].includes(review.kind),
       );

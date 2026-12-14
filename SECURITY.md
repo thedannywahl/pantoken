@@ -172,6 +172,9 @@ know what's in place:
   disposable gem home; no candidate version is interpolated into a shell command. Images and gem
   registries remain trusted build inputs. Unsupported TypeScript compiler majors remain excluded
   while the installed TypeDoc release's peer contract and import checks reject them.
+  Component follow-ups require generated Canvas and Rebrand family inventories and report added or
+  removed families against the built base. This comparison flags review work; it doesn't establish
+  component ownership or visual parity.
 - **Resumable maintenance evidence.** Validation groups carry the immutable base and proposal SHAs,
   trusted validator identity, coupled-group identity, and run attempt. Integration rejects missing,
   stale, duplicate, malformed, symlinked, or oversized result files and requires the newest attempt

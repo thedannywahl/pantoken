@@ -25,6 +25,7 @@ import type { TargetSupport } from "./compatibility.ts";
 import { npmTargets } from "./check-target-releases.ts";
 import {
   collectComponentInventory,
+  readComponentFamilies,
   componentReviews,
   promotionScaffold,
   type ComponentReview,
@@ -448,6 +449,7 @@ export async function prepareMaintenance(
     command(baseline, "vp", ["install", "--frozen-lockfile"]);
     command(baseline, "vp", ["run", "-r", "--concurrency-limit", "1", "build"]);
     const oldSnapshot = snapshot(baseline);
+    const previousFamilies = readComponentFamilies(baseline);
     const oldVersions = versions(baseline);
     const oldLedger = readJson<DeprecationLedger>(baseline, ledgerFile);
     const oldOutputs = packageOutputs(baseline);
@@ -721,11 +723,14 @@ export async function prepareMaintenance(
         const upstreamChanged = oldVersions.ui !== currentVersions.ui;
         const reviews =
           final && (upstreamChanged || oldVersions.designTokens !== currentVersions.designTokens)
-            ? componentReviews(
-                oldSnapshot,
-                snapshot(directory),
-                await collectComponentInventory(directory, currentVersions.ui, upstreamChanged),
-              )
+            ? componentReviews(oldSnapshot, snapshot(directory), {
+                ...(await collectComponentInventory(
+                  directory,
+                  currentVersions.ui,
+                  upstreamChanged,
+                )),
+                previousFamilies,
+              })
             : [];
         for (const review of reviews) {
           if (review.kind === "promote-component")

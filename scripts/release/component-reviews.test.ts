@@ -116,6 +116,26 @@ test("lists changed references per theme without guessing token-map replacements
   expect(renderComponentReview(findings[0])).toContain("--old -> --new");
 });
 
+test("reports added and removed token families even when no emitted token names change", () => {
+  const findings = componentReviews(snapshot([]), snapshot([]), {
+    ...inventory,
+    previousFamilies: ["card", "former-widget"],
+    families: ["card", "new-widget", "shared-tokens"],
+  });
+  expect(findings.map(({ component, kind }) => ({ component, kind }))).toEqual(
+    expect.arrayContaining([
+      { component: "former-widget", kind: "removed-family" },
+      { component: "new-widget", kind: "new-component" },
+      { component: "shared-tokens", kind: "new-component" },
+    ]),
+  );
+  const removed = findings.find((finding) => finding.kind === "removed-family")!;
+  expect(renderComponentReview(removed)).toContain("don't remove a component solely");
+  expect(
+    renderComponentReview(findings.find((finding) => finding.component === "shared-tokens")!),
+  ).toContain("shared infrastructure");
+});
+
 test("moves token-backed custom components regardless of InstUI availability", () => {
   const findings = componentReviews(snapshot([]), snapshot([]), {
     ...inventory,
