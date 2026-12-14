@@ -8,6 +8,7 @@
 import { Readable } from "node:stream";
 import { getIconSvgs } from "@pantoken/core";
 import { byTheme } from "@pantoken/tokens";
+import { lucideIconNames, lucideLicense } from "@pantoken/tokens/license";
 import { SVGIcons2SVGFontStream } from "svgicons2svgfont";
 import svg2ttf from "svg2ttf";
 import ttf2woff2 from "ttf2woff2";
@@ -84,7 +85,9 @@ function css(fontName: string, codepoints: Record<string, string>): string {
  */
 export async function buildIconFont(options: BuildIconFontOptions = {}): Promise<IconFontResult> {
   const fontName = options.fontName ?? "PanTokens";
-  const svgs = getIconSvgs(byTheme(options.theme ?? "rebrand"));
+  const tokens = byTheme(options.theme ?? "rebrand");
+  const svgs = getIconSvgs(tokens);
+  const lucideNames = lucideIconNames(tokens);
   const names = (options.icons?.length ? options.icons : [...svgs.keys()])
     .filter((n) => svgs.has(n))
     .sort();
@@ -104,12 +107,14 @@ export async function buildIconFont(options: BuildIconFontOptions = {}): Promise
   });
 
   const codepoints: Record<string, string> = {};
+  let includesLucide = false;
   let codepoint = 0xe000;
   for (const name of names) {
     const svg = svgs.get(name);
     if (!svg) continue;
     const { d, width, height } = svgToGlyphPath(svg);
     if (!d) continue;
+    if (lucideNames.has(name)) includesLucide = true;
     const code = codepoint++;
     codepoints[name] = code.toString(16);
     const glyph = Readable.from([
@@ -122,7 +127,10 @@ export async function buildIconFont(options: BuildIconFontOptions = {}): Promise
   await done;
 
   const ttf = new Uint8Array(
-    svg2ttf(svgFont, { description: "Instructure icons (pantoken)" }).buffer,
+    svg2ttf(svgFont, {
+      description: "Instructure icons (pantoken)",
+      ...(includesLucide ? { copyright: lucideLicense } : {}),
+    }).buffer,
   );
   const woff2 = new Uint8Array(ttf2woff2(ttf));
   return { ttf, woff2, css: css(fontName, codepoints), codepoints };

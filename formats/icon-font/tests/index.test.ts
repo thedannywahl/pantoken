@@ -1,4 +1,5 @@
 import { expect, test } from "vite-plus/test";
+import { lucideLicense } from "@pantoken/tokens/license";
 import { buildIconFont } from "../src/build.ts";
 import { svgToGlyphPath } from "../src/outline.ts";
 
@@ -31,4 +32,13 @@ test("builds a font with WOFF2 + TTF, CSS, and codepoints", async () => {
   expect(font.css).toContain("@font-face");
   expect(font.css).toContain(".instui-icon-arrow-left::before");
   expect(font.css).toContain('font-family: "PanTokens"');
+  expect(Buffer.from(font.ttf).includes(Buffer.from(lucideLicense, "utf16le").swap16())).toBe(true);
+}, 30000);
+
+test("does not attribute custom-only fonts to Lucide", async () => {
+  const font = await buildIconFont({ icons: ["accessibility-2"] });
+  expect(Object.keys(font.codepoints)).toContain("accessibility-2");
+  expect(Buffer.from(font.ttf).includes(Buffer.from(lucideLicense, "utf16le").swap16())).toBe(
+    false,
+  );
 }, 30000);

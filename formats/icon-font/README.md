@@ -38,6 +38,7 @@ Flags:
 - `--theme` is the source theme (default `rebrand`).
 
 The command writes four files: `<class>.woff2`, `<class>.ttf`, `icons.css`, and `codepoints.json`.
+When the font contains Lucide glyphs, its font metadata includes the Lucide and Feather notices.
 
 ## API
 
