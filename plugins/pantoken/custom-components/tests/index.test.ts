@@ -89,6 +89,12 @@ test("segmented control keeps the track focus outline inside its clipping bounda
   );
 });
 
+test("segmented control preserves a selected-state cue in forced colors", () => {
+  expect(segmentedControlRules()).toMatch(
+    /&:has\(input:checked\)\s*\{[^}]*@media \(forced-colors: active\)\s*\{\s*text-decoration: underline/u,
+  );
+});
+
 test("segmented control references only upstream or shared elevation/focus tokens", () => {
   for (const theme of ["rebrand", "canvas", "canvasHighContrast"] as const) {
     const drift = unknownReferences(segmentedControlRules(), byTheme(theme)).filter(

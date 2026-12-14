@@ -42,6 +42,10 @@
         color: var(--instui-component-segmented-control-selected-item-text-color);
         background: var(--instui-component-segmented-control-selected-item-background-color);
         box-shadow: var(--pantoken-segmented-selected-shadow);
+
+        @media (forced-colors: active) {
+          text-decoration: underline;
+        }
       }
 
       &:has(input:focus-visible) {
