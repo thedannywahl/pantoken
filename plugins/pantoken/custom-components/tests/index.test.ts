@@ -236,7 +236,7 @@ test.each([
       `${group}.-size-${size}\n  > ${button}:not([class*="-size-"]),\n${group} > ${button}.-size-${size} {\n  inline-size: calc(var(--instui-component-base-button-${tokenSize}-height) / 2);`,
     );
     expect(css).toContain(
-      `${group} > ${button} {\n  inline-size: calc(var(--instui-component-base-button-medium-height) / 2);\n  aspect-ratio: auto;\n  padding-inline: 0;\n  gap: 0;`,
+      `${group} > ${button} {\n  inline-size: calc(var(--instui-component-base-button-medium-height) / 2);\n  min-inline-size: 24px;\n  aspect-ratio: auto;\n  padding-inline: 0;\n  gap: 0;`,
     );
     expect(css).toContain(`${group} > ${button}::before {\n  inline-size: min(1em, 100%);`);
     expect(css).not.toContain(`.${prefix}button-set.-width-half`);

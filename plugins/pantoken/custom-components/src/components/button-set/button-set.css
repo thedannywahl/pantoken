@@ -11,7 +11,7 @@
  *   `-without-seam` is group-only: it hides that seam so the buttons read as
  *   one continuous control.
  *   Put `-width-half` on an individual icon-only child button for a split-action
- *   trigger with half the standard square width and the full button height.
+ *   trigger with half the standard square width, a 24px minimum width, and the full button height.
  * @modifier -without-seam — Hide the 1px seam between buttons.
  * @modifier -color-primary — Default every unmodified child to the primary color.
  * @modifier -color-secondary — Default every unmodified child to the secondary color.
@@ -31,7 +31,7 @@
  * @modifier -without-background — Default every unmodified child to no fill.
  * @modifier -without-border — Default every unmodified child to no border.
  * @modifier -display-block — Lay every unmodified child out full-width.
- * @remarks a11y - Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Give icon-only buttons an accessible name. Half-width triggers are narrow targets (16px, 20px, or 24px at the standard sizes); ensure sufficient target spacing or use a full-width square button for touch interfaces.
+ * @remarks a11y - Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Give icon-only buttons an accessible name. Half-width triggers have a 24px minimum width; check the resulting target size when overriding button dimensions.
  * @structure
  * .pfx-button-set {
  *   @component button:one-or-more {}
@@ -126,7 +126,7 @@
  * ```
  * ### Split action
  * Put `-width-half` on only the icon-only trigger to give it half the standard
- * square button's width, keeping the full height. The main action can have a text
+ * square button's width, with a 24px minimum, keeping the full height. The main action can have a text
  * label or be an icon-only square button. Group sizes and per-button size
  * overrides apply; the width isn't a fraction of the main action. Give the icon-only
  * button an accessible name. This example shows layout only: wire the trigger
@@ -581,6 +581,7 @@
 /* Outrank the button's tooltip-aware icon-only selectors as well as group defaults. */
 .pfx-button-set.pfx-button-set > .pfx-button.pfx-button.pfx-button.-width-half {
   inline-size: calc(var(--instui-component-base-button-medium-height) / 2);
+  min-inline-size: 24px;
   aspect-ratio: auto;
   padding-inline: 0;
   gap: 0;
