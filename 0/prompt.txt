@@ -1,0 +1,5 @@
+what does it mean the required installed InstUI entry is missing?
+
+---
+
+then add it and continue.
