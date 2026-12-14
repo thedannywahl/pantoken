@@ -46,9 +46,9 @@
  *   <h2 class="heading">Large empty state</h2>
  *   <div class="message">Create your first item to get started.</div>
  * </div>
- * <a class="pfx-billboard -clickable" href="#create-item" aria-labelledby="create-item-heading">
+ * <a class="pfx-billboard -clickable" href="#create-item">
  *   <span class="hero -icon-inbox" aria-hidden="true"></span>
- *   <h2 class="heading" id="create-item-heading">Create an item</h2>
+ *   <h2 class="heading">Create an item</h2>
  *   <div class="message">Open the item creation page.</div>
  * </a>
  * ```
