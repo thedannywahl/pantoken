@@ -4,14 +4,15 @@
   "description": "The npm-published, semver'd home for Instructure design tokens: the resolved @property-aligned IR plus the raw Tokens Studio JSON.",
   "homepage": "https://pantoken.app",
   "bugs": "https://github.com/thedannywahl/pantoken/issues",
-  "license": "MIT",
+  "license": "MIT AND ISC",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/thedannywahl/pantoken.git",
     "directory": "formats/tokens"
   },
   "files": [
-    "dist"
+    "dist",
+    "LUCIDE-LICENSE"
   ],
   "type": "module",
   "sideEffects": false,
