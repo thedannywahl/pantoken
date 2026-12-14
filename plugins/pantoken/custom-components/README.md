@@ -2,6 +2,10 @@
 
 Custom, cssdoc-documented component rules for downstream consumers.
 
+New components represented in Instructure design tokens belong in `@pantoken/components`, not this
+plugin. Existing token-backed plugin components are being migrated to the canonical package; see
+the [migration review](../../../docs/conventions/build-and-docs.md#upstream-component-follow-up).
+
 This package currently ships:
 
 - An extra-small `--instui-breakpoints-xs: 20em` declaration in the aggregate stylesheet

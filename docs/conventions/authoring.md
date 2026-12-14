@@ -13,12 +13,12 @@ contracts; don't hide differences with invented tokens or hardcoded values. For 
 MCP retrieval, output ownership, and visual validation, follow the
 [Figma workflow in AGENTS.md](../../AGENTS.md#figma-mcp-integration).
 
-Component ownership follows exports in the workspace's released version of `@instructure/ui`, not
-Figma's `Completed` or `Ready for dev` labels. Released components belong in `formats/components`;
-`Ready for dev` components absent from those exports belong in `plugins/pantoken/custom-components`.
-When adopted upstream, promote them with a functional deprecated custom-components alias for the
-existing compatibility period, following the
-[promotion policy](build-and-docs.md#upstream-component-follow-up).
+Real components represented in Instructure design tokens belong in `formats/components`; the
+custom-components plugin is for genuinely custom components. A token family or Figma status alone
+doesn't establish a standalone component. Check the installed, lockfile-pinned InstUI `./v11_7`
+export graph: mark verified nonexports with cssdoc `@stage beta`, and leave stable components
+untagged. An unavailable export lookup isn't evidence of absence. Follow the
+[migration review](build-and-docs.md#upstream-component-follow-up) for existing plugin components.
 
 ## Automatic user preferences
 

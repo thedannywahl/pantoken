@@ -55,16 +55,16 @@ doesn't establish that InstUI exports a component.
 
 Use the library's page groups to bound discovery:
 
-| Page group                   | Use                                                                                                                                                                                                          |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `● COMPONENTS`               | The actual component inventory.                                                                                                                                                                              |
-| `● INTERNALS`                | Mixed utilities and components; classify each target as a component only if `@instructure/ui` exports it under that name in the workspace's released version, otherwise treat it as a utility and report it. |
-| `● GUIDES`                   | Developer guidance, not component inventory.                                                                                                                                                                 |
-| `● NATIVE MOBILE COMPONENTS` | Ignore for this workflow.                                                                                                                                                                                    |
-| `Native resources`           | Ignore for this workflow.                                                                                                                                                                                    |
-| `● ICONS`                    | Ignore; Lucide-only. Use pantoken's existing icon pipeline.                                                                                                                                                  |
-| `● OTHERS`                   | Ignore for this workflow.                                                                                                                                                                                    |
-| `Draft`                      | Ignore for this workflow.                                                                                                                                                                                    |
+| Page group                   | Use                                                                                                                        |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `● COMPONENTS`               | The actual component inventory.                                                                                            |
+| `● INTERNALS`                | Mixed utilities and components; verify each target's actual role against its design, tokens, and versioned InstUI exports. |
+| `● GUIDES`                   | Developer guidance, not component inventory.                                                                               |
+| `● NATIVE MOBILE COMPONENTS` | Ignore for this workflow.                                                                                                  |
+| `Native resources`           | Ignore for this workflow.                                                                                                  |
+| `● ICONS`                    | Ignore; Lucide-only. Use pantoken's existing icon pipeline.                                                                |
+| `● OTHERS`                   | Ignore for this workflow.                                                                                                  |
+| `Draft`                      | Ignore for this workflow.                                                                                                  |
 
 These are default discovery boundaries, not instructions to remove corresponding repo outputs.
 Only inspect an excluded group when the user explicitly targets it.
@@ -72,29 +72,20 @@ Only inspect an excluded group when the user explicitly targets it.
 ### Component status and ownership
 
 Figma's `Completed` and `Ready for dev` labels describe design status, not upstream availability.
-`Ready for dev` covers both refreshed existing components and new components; never use it alone
-to identify a new component.
+Neither a design label nor a token family alone proves that a target is a standalone component.
 
-- Check whether the component is exported by the workspace's released version of `@instructure/ui`.
-  Verify exports by inspecting the installed `@instructure/ui` package in `node_modules` at the
-  version locked in the lockfile, checking its public entry points. If `node_modules` does not
-  contain that version, report the missing evidence and stop until the user confirms how to proceed.
-  Do not rely on memory or the GitHub `main` branch.
-  If it is, it belongs in `formats/components`, including when Figma marks a refresh `Ready for dev`.
-- If it's `Ready for dev` and isn't exported by that version of `@instructure/ui`, it belongs in
-  `plugins/pantoken/custom-components`.
-- Once released upstream and adopted by the workspace, move the implementation into
-  `formats/components` and retain a functional deprecated alias in custom-components for the
-  existing specified compatibility period. Follow the
-  [promotion and alias-retirement policy](docs/conventions/build-and-docs.md#upstream-component-follow-up);
-  don't invent a new retirement window.
-- An unavailable export lookup isn't proof of absence. Report missing evidence; don't infer
-  ownership from `Completed`, token presence, or Figma status alone.
-  If the export lookup cannot be completed, report the missing evidence with the node ID and stop
-  until the user confirms which output layer to use before implementing.
-- If a component is not exported by the workspace's released `@instructure/ui` and is not marked
-  `Ready for dev`, stop, report the node ID and the export evidence, and ask the user which output
-  layer to use before implementing.
+- Real components represented in the Instructure design tokens belong in `formats/components`,
+  including components not yet released in InstUI. Shared or internal token families aren't
+  automatically standalone components. The custom-components plugin is for genuinely custom
+  components rather than a staging area for token-backed components.
+- Check the installed, lockfile-pinned `@instructure/ui` version's `./v11_7` export graph to
+  determine stability. Mark a verified nonexport with cssdoc `@stage beta`; an untagged component
+  is stable. Don't infer exports from Figma status, token presence, memory, or GitHub `main`.
+- An unavailable export lookup isn't proof of absence. Report the missing evidence and node ID;
+  don't classify stability until the installed export graph can be verified.
+- Move token-backed plugin implementations to the canonical package and remove their plugin exports
+  and stylesheets without forwarders. Follow the migration review in
+  [Upstream Component Follow-Up](docs/conventions/build-and-docs.md#upstream-component-follow-up).
 
 ### Required flow
 
@@ -116,8 +107,8 @@ to identify a new component.
    context or screenshot, and stop until the user confirms how to proceed.
 2. Compare the target's semantic aliases, theme/mode, and values with the version-matched upstream
    tokens and current IR. Surface missing evidence and version or binding drift instead of guessing.
-3. Verify component ownership against `@instructure/ui` as described above, then choose the existing
-   output layer below. Reuse its components, tokens, utilities, and helpers;
+3. Verify the component's ownership and InstUI stability as described above, then choose the
+   existing output layer below. Reuse its components, tokens, utilities, and helpers;
    don't copy generated JSX, Tailwind classes, or absolute positioning as a mandated architecture.
    5a. Compare theme, mode, size, variant, and state against the screenshot.
    5b. Test keyboard and focus behavior.
@@ -135,9 +126,8 @@ to identify a new component.
 - **Semantic CSS:** use token-backed RSCSS records, modifiers, functional aliases, and co-located
   CSS/cssdoc under `formats/components`. Follow the
   [authoring conventions and per-component checklist](docs/conventions/authoring.md), including
-  tests, guides, demos, and browser verification. Use the component-status and ownership rules above
-  for unreleased components and promotion; neither tokens nor `Ready for dev` alone establish
-  canonical ownership.
+  tests, guides, demos, and browser verification. Apply the component-status and ownership rules
+  above; neither a token family nor `Ready for dev` alone establishes a standalone component.
 - **Behavior and renderers:** reuse [interactions](docs/conventions/interactions.md) and respect
   [web-component shadow boundaries](docs/conventions/web-components.md). Keep browser runtime graphs
   Node-free and framework wrappers consistent with their existing APIs. Don't add upstream React
