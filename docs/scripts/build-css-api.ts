@@ -260,11 +260,11 @@ const readCss = (subpath: string): string => readFileSync(cssPath(subpath), "utf
  * sentence it wraps — without touching how the real `.instui-pill` renders in a component preview.
  * Keep these classes in sync with the TypeDoc badge transformer via `api-badge-classes.ts`.
  */
-const classNames = {
+export const classNames = {
   deprecated: BADGE_CLASS_BY_LABEL.Deprecated,
   alias: BADGE_CLASS_BY_LABEL.Alias,
   interaction: BADGE_CLASS_BY_LABEL.Interaction,
-  stage: { stable: BADGE_CLASS_BY_LABEL.Stable },
+  stage: { stable: BADGE_CLASS_BY_LABEL.Stable, beta: BADGE_CLASS_BY_LABEL.Beta },
 };
 
 // The repo root (this worktree) and its GitHub blob base, for `**Source:**` links.

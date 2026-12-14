@@ -16,6 +16,7 @@ import { collectUnits, segmentMarkdown } from "./segment-markdown.ts";
 import {
   annotateJsRequirement,
   assertNoUnknownReferences,
+  classNames,
   componentSources,
   indexLocalVars,
   inferSyntax,
@@ -116,6 +117,30 @@ test("preserves self-hosted demo fences in CSS examples", () => {
     configFile: CssDocConfigFile.loadForFolder(repoRoot),
   });
   expect(readFileSync(result.pages[0]!, "utf8")).toContain("```demo\nself:button\n```");
+});
+
+test("renders beta-stage component documentation with the beta badge", () => {
+  const css = "/** @component beta-test - Test.\n * @stage beta\n */\n.beta-test {}";
+  const result = emitCssApi({
+    css,
+    sourceKey: "beta-test.css",
+    outputDirectory: tmp,
+    configFile: CssDocConfigFile.loadForFolder(repoRoot),
+    classNames,
+  });
+  expect(result.entries[0]?.releaseStage).toBe("beta");
+  expect(readFileSync(result.pages[0]!, "utf8")).toContain(
+    '<span class="instui-pill -color-warning pantoken-doc-tag">beta</span>',
+  );
+  const stable = emitCssApi({
+    css: "/** @component stable-test - Test. */\n.stable-test {}",
+    sourceKey: "stable-test.css",
+    outputDirectory: tmp,
+    configFile: CssDocConfigFile.loadForFolder(repoRoot),
+    classNames,
+  });
+  expect(stable.entries[0]?.releaseStage).toBeUndefined();
+  expect(readFileSync(stable.pages[0]!, "utf8")).not.toContain("pantoken-doc-tag");
 });
 
 test.each([prose, gap, spacing])("emits the $name generated CSS demo", (record) => {
