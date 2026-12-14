@@ -240,7 +240,8 @@ export function renderComponentReview(finding: ComponentReview): string {
     "component-tokens": [
       "- Review the added or changed tokens for new variants, properties, and visual or behavioral effects.",
       "- Check all other components that consume the changed token family, not only the primary destination.",
-      "- Author the component/variant in the owning directory, using the existing record and CSS conventions; do not register an empty placeholder.",
+      "- Verify the actual upstream component and Figma contract; a token consumer alone doesn't establish component coverage.",
+      "- Implement missing components or variants in their owning directories using existing conventions; do not register an empty placeholder.",
     ],
   };
   const lines = [

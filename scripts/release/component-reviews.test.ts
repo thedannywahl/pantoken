@@ -108,6 +108,9 @@ test("routes TruncateText changes to the existing utility without inventing a co
     upstream: ["truncate-text"],
   };
   const findings = componentReviews(before, after, evidence);
+  expect(
+    renderComponentReview(findings.find((finding) => finding.kind === "component-tokens")!),
+  ).toContain("a token consumer alone doesn't establish component coverage");
   expect(findings.map(({ kind, destination }) => ({ kind, destination }))).toEqual(
     expect.arrayContaining([
       { kind: "component-tokens", destination: "formats/components/src/utilities/truncate" },
