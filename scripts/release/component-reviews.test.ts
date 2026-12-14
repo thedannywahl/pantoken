@@ -231,6 +231,7 @@ test("routes shared-token changes, references, and removal to the token pipeline
     destination: "packages/core/src/build.ts",
   });
   expect(renderComponentReview(removed)).toContain("affected consumers");
+  expect(renderComponentReview(removed)).toContain("token deprecation lifecycle");
 });
 
 test("moves token-backed custom components regardless of InstUI availability", () => {

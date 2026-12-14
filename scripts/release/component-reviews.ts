@@ -265,6 +265,9 @@ export function renderComponentReview(finding: ComponentReview): string {
       ? [
           "- Review the shared token changes and references in the upstream source and token pipeline.",
           "- Inspect affected consumers across components and other packages; do not create a standalone component for this shared family.",
+          ...(finding.kind === "removed-family"
+            ? ["- Verify the removal or rename and apply the token deprecation lifecycle."]
+            : []),
         ]
       : checklists[finding.kind]),
     ...(shared
