@@ -4,6 +4,7 @@ import { numberInput } from "../../src/components/number-input/index.ts";
 import { validate } from "../_validate.ts";
 import { parseCssDocs } from "@cssdoc/core";
 import { Window, type HTMLButtonElement } from "happy-dom";
+import { readFileSync } from "node:fs";
 import { exampleHtml } from "../../scripts/audit-accessibility.ts";
 
 test("number-input: emits exactly one well-formed cssdoc record with no token drift", () => {
@@ -55,3 +56,57 @@ test("number-input examples keep redundant hidden arrows out of the tab order", 
     }
   }
 });
+
+test.each(["audit", "demo"] as const)(
+  "number-input %s pointer controls update the input without moving focus",
+  (example) => {
+    const window = new Window();
+    try {
+      if (example === "audit") {
+        const [record] = parseCssDocs(numberInputCss({ prefix: "instui" }));
+        const audit = record!.examples.find((item) => item.text.includes("audit-qty-small"));
+        expect(audit).toBeDefined();
+        window.document.body.innerHTML = exampleHtml(audit!.text);
+        const script = window.document.querySelector("script");
+        expect(script).not.toBeNull();
+        window.eval(script!.textContent);
+      } else {
+        window.document.body.innerHTML = readFileSync(
+          new URL("../../../../docs/demos/number-input/index.html", import.meta.url),
+          "utf8",
+        );
+        window.eval(
+          readFileSync(
+            new URL("../../../../docs/demos/number-input/script.js", import.meta.url),
+            "utf8",
+          ),
+        );
+      }
+
+      const facade = window.document.querySelector(".instui-number-input")!;
+      const input = facade.querySelector("input")!;
+      const [up, down] = facade.querySelectorAll("button");
+      const events: string[] = [];
+      input.addEventListener("input", () => events.push("input"));
+      input.addEventListener("change", () => events.push("change"));
+      input.focus();
+      const pointerDown = new window.Event("pointerdown", { cancelable: true });
+      up!.dispatchEvent(pointerDown);
+      expect(pointerDown.defaultPrevented).toBe(true);
+      up!.click();
+      expect(input.value).toBe("2");
+      expect(window.document.activeElement).toBe(input);
+      expect(events).toEqual(["input", "change"]);
+      down!.click();
+      expect(input.value).toBe("1");
+      expect(window.document.activeElement).toBe(input);
+      input.value = "10";
+      events.length = 0;
+      up!.click();
+      expect(input.value).toBe("10");
+      expect(events).toEqual([]);
+    } finally {
+      void window.happyDOM.abort();
+    }
+  },
+);
