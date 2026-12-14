@@ -30,7 +30,7 @@
  * @modifier -condensed — Default every unmodified child to tighter padding.
  * @modifier -without-background — Default every unmodified child to no fill.
  * @modifier -without-border — Default every unmodified child to no border.
- * @modifier -display-block — Lay every unmodified child out full-width.
+ * @modifier -display-block — Expand unmodified children to share the available row width.
  * @remarks a11y - Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Give icon-only buttons an accessible name. Half-width triggers have a 24px minimum width; check the resulting target size when overriding button dimensions.
  * @structure
  * .pfx-button-set {
@@ -575,6 +575,8 @@
 
 .pfx-button-set.-display-block > .pfx-button:not(.-display-block) {
   display: flex;
+  flex-shrink: 1;
+  min-inline-size: 0;
   width: 100%;
 }
 

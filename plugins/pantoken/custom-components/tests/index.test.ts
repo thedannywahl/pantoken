@@ -198,6 +198,13 @@ test("button-set cascades -size-sm and -toggle defaults to unmodified children",
   expect(css).toContain("var(--instui-color-background-interactive-action-secondary-active)");
 });
 
+test("button-set block children share the row without overriding a child block modifier", () => {
+  const css = buttonSetRules("instui-");
+  expect(css).toContain(
+    ".instui-button-set.-display-block > .instui-button:not(.-display-block) {\n  display: flex;\n  flex-shrink: 1;\n  min-inline-size: 0;\n  width: 100%;",
+  );
+});
+
 test("button-set cascades -color-secondary to unmodified children only", () => {
   const css = buttonSetRules("instui-");
   expect(css).toContain(
