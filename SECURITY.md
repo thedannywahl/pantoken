@@ -16,8 +16,8 @@ pantoken is a design-token transformation and distribution system. It converts I
 - Generated output is reproducible from the repository source and pinned dependencies.
 - Tokens Studio colour modifiers from the pinned upstream source are validated for structure,
   operation, colour space, numeric range, reference integrity, and colour type before publication.
-  Malformed modifiers are recorded for review and block replacement of generated artifacts until an
-  explicit rewrite is supplied.
+  Malformed modifiers are recorded for review and block replacement of generated artifacts,
+  including provenance metadata, until an explicit rewrite is supplied.
 - npm releases include provenance linking the package to its source commit and GitHub Actions workflow.
 - The project tests token resolution, output generation, reference integrity, package exports, and supported integrations in continuous integration.
 - Reported vulnerabilities affecting the latest release will be investigated and, when confirmed, fixed in a subsequent release.

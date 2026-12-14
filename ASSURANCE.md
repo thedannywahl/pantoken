@@ -388,8 +388,8 @@ for decoded icon SVGs and plugin-contributed SVG assets.
 Tokens Studio colour modifiers accept only `alpha`, `darken`, or `lighten` in HSL or CIE LCH with a
 finite amount from zero through one. The transformer verifies that modified references resolve
 through colour-typed tokens to a concrete colour, detects missing references and cycles, and blocks
-generated artifact replacement until every malformed modifier has an explicit reviewed ledger
-rewrite.
+generated artifact replacement, including provenance metadata, until every malformed modifier has
+an explicit reviewed ledger rewrite.
 Browser interaction helpers that consume numeric configuration validate it before scheduling work;
 missing, non-finite, and non-positive alert timeouts leave the element mounted. In-place edit's
 numeric input type is only an editing hint, so consumers remain responsible for validation.

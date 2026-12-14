@@ -321,7 +321,9 @@ const meta = {
     resolved: resolvedVersion(LUCIDE),
   },
 };
-writeFileSync(join(outDir, "meta.json"), `${JSON.stringify(meta)}\n`);
-console.log(
-  `✓ raw.json + meta.json (design-tokens ${meta.designTokens.ref}@${meta.designTokens.commit.slice(0, 7)}, ui-icons ${meta.uiIcons.resolved}, lucide ${meta.lucide.resolved})`,
-);
+if (unblessedModifierIssues.size === 0) {
+  writeFileSync(join(outDir, "meta.json"), `${JSON.stringify(meta)}\n`);
+  console.log(
+    `✓ raw.json + meta.json (design-tokens ${meta.designTokens.ref}@${meta.designTokens.commit.slice(0, 7)}, ui-icons ${meta.uiIcons.resolved}, lucide ${meta.lucide.resolved})`,
+  );
+}
