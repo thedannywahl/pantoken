@@ -11,7 +11,7 @@
  * @modifier -size-lg — Large.
  * @cssstate [aria-disabled="true"] — Styles a link marked as unavailable with ARIA.
  * @pseudo ::before — Draws the optional icon in the link's current colour.
- * @remarks a11y - Mark a disabled link with `aria-disabled="true"`.
+ * @remarks a11y - Mark a disabled link with `aria-disabled="true"`. Check inverse link contrast against the actual background; not every brand or accent background is dark enough.
  * @example canvas-rce -
  * <a class="pfx-link" href="#">A styled link</a>
  * @example automatica11y -
@@ -26,9 +26,9 @@
  *   <p><a class="pfx-link -unstyled" href="#audit-link-settings">Account overview</a></p>
  *   <p><a class="pfx-link -icon-arrow-right" href="#audit-link-settings">Continue to settings</a></p>
  *   <p><a class="pfx-link" role="link" aria-disabled="true">Settings unavailable</a></p>
- *   <div class="--bg-accent-blue --p-md">
- *     <p><a class="pfx-link -color-inverse" href="#audit-link-settings">Settings on brand</a></p>
- *     <p><a class="pfx-link -color-inverse" role="link" aria-disabled="true">Settings unavailable on brand</a></p>
+ *   <div class="--bg-dark --p-md">
+ *     <p><a class="pfx-link -color-inverse" href="#audit-link-settings">Settings on a dark background</a></p>
+ *     <p><a class="pfx-link -color-inverse" role="link" aria-disabled="true">Settings unavailable on a dark background</a></p>
  *   </div>
  *   <p id="audit-link-settings">Manage your account preferences here.</p>
  * </div>
