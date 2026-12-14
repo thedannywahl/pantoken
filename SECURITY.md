@@ -206,7 +206,9 @@ know what's in place:
 - **Component follow-up evidence.** Component review automation statically parses the installed,
   version-matched ES export entry, or a fixed HTTPS entry when it isn't installed; it does not execute
   upstream JavaScript. Its installed icons wildcard traversal is package-contained and bounded.
-  Missing or ambiguous export evidence remains unknown. Variants, component-token value,
+  Empty source directories aren't treated as components, and nonempty directories without an
+  `index.ts` record fail inventory collection. Missing or ambiguous export evidence remains unknown.
+  Variants, component-token value,
   resolved-value, syntax, inheritance, and theme-scope changes, and proposed
   custom-to-canonical promotions produce human-reviewed issues/scaffold drafts, never automatic
   component implementations. Promotion patches are published as text and are not applied by the

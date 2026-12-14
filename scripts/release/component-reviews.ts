@@ -490,12 +490,18 @@ export async function collectComponentInventory(
 ): Promise<ComponentInventory> {
   const names = (path: string): string[] => {
     const full = join(directory, path);
-    return existsSync(full)
-      ? readdirSync(full, { withFileTypes: true })
-          .filter((entry) => entry.isDirectory())
-          .map((entry) => entry.name)
-          .sort()
-      : [];
+    if (!existsSync(full)) return [];
+    return readdirSync(full, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .flatMap((entry) => {
+        const component = join(full, entry.name);
+        const files = readdirSync(component, { withFileTypes: true });
+        if (!files.length) return [];
+        if (!files.some((file) => file.name === "index.ts" && file.isFile()))
+          throw new Error(`Missing component record: ${join(component, "index.ts")}`);
+        return [entry.name];
+      })
+      .sort();
   };
   return {
     core: names("formats/components/src/components"),

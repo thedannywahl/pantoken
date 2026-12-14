@@ -263,6 +263,14 @@ test("collects exact family/source ownership and fails closed on unavailable exp
     mkdirSync(join(directory, "plugins/pantoken/custom-components/src/components/stepper"), {
       recursive: true,
     });
+    writeFileSync(join(directory, "formats/components/src/components/card/index.ts"), "");
+    writeFileSync(
+      join(directory, "plugins/pantoken/custom-components/src/components/stepper/index.ts"),
+      "",
+    );
+    mkdirSync(join(directory, "plugins/pantoken/custom-components/src/components/former"), {
+      recursive: true,
+    });
     writeTokenFamilies(directory, { Stepper: {}, NewWidget: {} });
     const fetch = vi.fn(async (url: string) => ({
       ok: true,
@@ -301,6 +309,13 @@ test("collects exact family/source ownership and fails closed on unavailable exp
       upstream: null,
       upstreamError: "Invalid InstUI version: unknown",
     });
+    writeFileSync(
+      join(directory, "plugins/pantoken/custom-components/src/components/former/former.css"),
+      "",
+    );
+    await expect(collectComponentInventory(directory, "11.7.10", true)).rejects.toThrow(
+      "Missing component record:",
+    );
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
