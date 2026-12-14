@@ -20,10 +20,11 @@ const generatedPaths = new Set([
   "scripts/release/target-compatibility.json",
   "tools/upstream-diff/baseline/manifest.json",
 ]);
-const utilityReviewDestinations = new Set(
-  ["component-tokens", "reference-change", "removed-family"].map(
-    (kind) => `truncate-text:${kind}:formats/components/src/utilities/truncate`,
-  ),
+const nonComponentReviewDestinations = new Set(
+  ["component-tokens", "reference-change", "removed-family"].flatMap((kind) => [
+    `truncate-text:${kind}:formats/components/src/utilities/truncate`,
+    `shared-tokens:${kind}:packages/core/src/build.ts`,
+  ]),
 );
 
 /** Fail closed before publishing a candidate-produced artifact into a privileged branch. */
@@ -88,7 +89,7 @@ export function validateMaintenanceResult(
           (/^(?:formats\/components|plugins\/pantoken\/custom-components)\/src\/components\/[a-z][a-z0-9-]*$/u.test(
             review.destination,
           ) ||
-            utilityReviewDestinations.has(
+            nonComponentReviewDestinations.has(
               `${review.component}:${review.kind}:${review.destination}`,
             ) ||
             (review.kind === "reference-change" &&

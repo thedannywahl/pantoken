@@ -72,6 +72,7 @@ test("accepts only the TruncateText utility as a utility review destination", ()
     previousFamilies: [],
     families: ["truncate-text"],
   });
+
   expect(reviews[0]).toMatchObject({
     kind: "component-tokens",
     destination: "formats/components/src/utilities/truncate",
@@ -88,6 +89,45 @@ test("accepts only the TruncateText utility as a utility review destination", ()
     expect(() =>
       validateMaintenanceResult(
         { ...artifact(), componentReviews: [{ ...reviews[0], ...change }] },
+        base,
+        proposal,
+      ),
+    ).toThrow();
+  }
+});
+
+test("limits shared-token review destinations to the token pipeline", () => {
+  const empty = { rebrand: [], canvas: [], canvasHighContrast: [] };
+  const [review] = componentReviews(empty, empty, {
+    core: [],
+    custom: [],
+    upstream: [],
+    previousFamilies: [],
+    families: ["shared-tokens"],
+  });
+  expect(review).toMatchObject({
+    kind: "component-tokens",
+    destination: "packages/core/src/build.ts",
+  });
+  for (const kind of ["component-tokens", "reference-change", "removed-family"]) {
+    expect(() =>
+      validateMaintenanceResult(
+        { ...artifact(), componentReviews: [{ ...review, kind }] },
+        base,
+        proposal,
+      ),
+    ).not.toThrow();
+  }
+  for (const change of [
+    { component: "other" },
+    { kind: "new-component" },
+    { kind: "promote-component" },
+    { destination: "packages/core/src/other.ts" },
+    { destination: "packages/core/src/../src/build.ts" },
+  ]) {
+    expect(() =>
+      validateMaintenanceResult(
+        { ...artifact(), componentReviews: [{ ...review, ...change }] },
         base,
         proposal,
       ),

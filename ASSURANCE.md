@@ -222,8 +222,10 @@ proving absence. The publisher validates component identifiers, paths, and
 bounded patch text, and writes review artifacts only under `.renovate/component-reviews`; it does
 not apply candidate-authored source patches. The only permitted utility destination is the exact
 `formats/components/src/utilities/truncate` path for TruncateText token, reference, or removed-family
-reviews; other utility paths and review kinds are rejected. Component availability, variants, CSS behavior, and
-alias retirement still require human validation. Evidence: `scripts/release/component-reviews.ts`
+reviews; other utility paths and review kinds are rejected. SharedTokens reviews of those same kinds
+may also target the exact `packages/core/src/build.ts` path; other families, kinds, and pipeline
+paths are rejected. Component availability, variants, CSS behavior, and alias retirement still
+require human validation. Evidence: `scripts/release/component-reviews.ts`
 and its co-located tests, plus the publisher's separate-draft regression test.
 
 Matrix validation uses immutable base/proposal refs and a validator identity bound to the base.

@@ -199,14 +199,38 @@ test("reports added and removed token families even when no emitted token names 
     expect.arrayContaining([
       { component: "former-widget", kind: "removed-family" },
       { component: "new-widget", kind: "new-component" },
-      { component: "shared-tokens", kind: "new-component" },
+      { component: "shared-tokens", kind: "component-tokens" },
     ]),
   );
   const removed = findings.find((finding) => finding.kind === "removed-family")!;
   expect(renderComponentReview(removed)).toContain("don't remove a component solely");
   expect(
     renderComponentReview(findings.find((finding) => finding.component === "shared-tokens")!),
-  ).toContain("shared infrastructure");
+  ).toContain("do not create a standalone component");
+});
+
+test("routes shared-token changes, references, and removal to the token pipeline", () => {
+  const before = snapshot([token("--instui-component-shared-tokens-focus-color", "--old")]);
+  const after = snapshot([token("--instui-component-shared-tokens-focus-color", "--new")]);
+  const evidence = { ...inventory, families: ["shared-tokens"], custom: ["shared-tokens"] };
+  const findings = componentReviews(before, after, evidence);
+  expect(findings.map(({ kind, destination }) => ({ kind, destination }))).toEqual(
+    expect.arrayContaining([
+      { kind: "component-tokens", destination: "packages/core/src/build.ts" },
+      { kind: "reference-change", destination: "packages/core/src/build.ts" },
+    ]),
+  );
+  expect(findings.some(({ kind }) => kind === "promote-component")).toBe(false);
+  const [removed] = componentReviews(snapshot([]), snapshot([]), {
+    ...evidence,
+    previousFamilies: ["shared-tokens"],
+    families: [],
+  });
+  expect(removed).toMatchObject({
+    kind: "removed-family",
+    destination: "packages/core/src/build.ts",
+  });
+  expect(renderComponentReview(removed)).toContain("affected consumers");
 });
 
 test("moves token-backed custom components regardless of InstUI availability", () => {

@@ -75,6 +75,7 @@ function utilityOwner(component: string, inventory: ComponentInventory): string 
 
 function hasOwner(component: string, inventory: ComponentInventory): boolean {
   return (
+    component === "shared-tokens" ||
     inventory.core.includes(canonicalOwner(component, inventory.core)) ||
     Boolean(utilityOwner(component, inventory)) ||
     inventory.custom.includes(component)
@@ -128,11 +129,13 @@ export function componentReviews(
       kind,
       component,
       destination:
-        kind === "reference-change" && component === "token-map"
-          ? "packages/core/src/resolve.ts"
-          : utility
-            ? `formats/components/src/utilities/${utility}`
-            : `formats/components/src/components/${destination}`,
+        component === "shared-tokens"
+          ? "packages/core/src/build.ts"
+          : kind === "reference-change" && component === "token-map"
+            ? "packages/core/src/resolve.ts"
+            : utility
+              ? `formats/components/src/utilities/${utility}`
+              : `formats/components/src/components/${destination}`,
       tokens: [],
       references: [],
       upstream: upstreamStatus(inventory, component),
@@ -183,7 +186,7 @@ export function componentReviews(
       }
     }
   }
-  for (const component of inventory.custom) {
+  for (const component of inventory.custom.filter((item) => item !== "shared-tokens")) {
     if (inventory.families?.includes(component) && !inventory.core.includes(component))
       ensure("promote-component", component);
   }
@@ -214,6 +217,8 @@ export function componentReviews(
 /** Render a concrete authoring scaffold without registering unimplemented or unverified component CSS. */
 export function renderComponentReview(finding: ComponentReview): string {
   const component = finding.component;
+  const shared =
+    component === "shared-tokens" && finding.destination === "packages/core/src/build.ts";
   const checklists: Record<ComponentReview["kind"], string[]> = {
     "promote-component": [
       `- Move the implementation from plugins/pantoken/custom-components/src/components/${component} to ${finding.destination}.`,
@@ -249,13 +254,22 @@ export function renderComponentReview(finding: ComponentReview): string {
     "",
     `Destination: ${finding.destination}`,
     "",
-    `InstUI export evidence: ${finding.upstream === null ? "unavailable; do not claim parity" : finding.upstream ? "present in the version-pinned upstream export inventory" : "not present in the version-pinned upstream export inventory"}.`,
+    shared
+      ? "Shared infrastructure: component export status does not establish ownership."
+      : `InstUI export evidence: ${finding.upstream === null ? "unavailable; do not claim parity" : finding.upstream ? "present in the version-pinned upstream export inventory" : "not present in the version-pinned upstream export inventory"}.`,
     ...(finding.upstreamError ? [`Inventory error: ${finding.upstreamError}`] : []),
     "",
     "## Implementation Checklist",
     "",
-    ...checklists[finding.kind],
-    "- Update the owning registry/exports, focused token-drift tests, guide, and real demo.",
+    ...(shared
+      ? [
+          "- Review the shared token changes and references in the upstream source and token pipeline.",
+          "- Inspect affected consumers across components and other packages; do not create a standalone component for this shared family.",
+        ]
+      : checklists[finding.kind]),
+    ...(shared
+      ? ["- Update affected consumers and their focused token-drift tests."]
+      : ["- Update the owning registry/exports, focused token-drift tests, guide, and real demo."]),
     "- Add relevant Changesets and run focused checks, browser verification, and publish gates before merging.",
     "",
     "## Added or Changed Tokens",
