@@ -165,6 +165,10 @@
     max-block-size: calc(100dvh - var(--instui-spacing-space-xl) * 2);
   }
 
+  dialog&.-overflow-fit:not([open]) {
+    display: none;
+  }
+
   &.-color-inverse {
     background: var(--instui-component-modal-inverse-background-color);
     color: var(--instui-component-modal-inverse-text-color);

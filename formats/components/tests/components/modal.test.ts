@@ -45,6 +45,7 @@ test("modal has sizes, a compact density, and an inverse scheme", () => {
   );
   expect(css).toMatch(/&\.-color-inverse/u);
   expect(css).toContain("var(--instui-component-modal-inverse-background-color)");
+  expect(css).toMatch(/dialog&\.-overflow-fit:not\(\[open\]\)\s*\{\s*display:\s*none/u);
   // Modals float, so they carry elevation (from the elevation plugin, like alert's shadow).
   expect(css).toContain("box-shadow: var(--instui-elevation-topmost)");
   // Native <dialog> support: UA reset + a ::backdrop dimmed by the Mask token.
