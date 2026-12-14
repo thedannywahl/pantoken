@@ -103,7 +103,11 @@
  * <div class="pfx-view -overflow-x-visible -overflow-y-visible">Visible overflow.</div>
  * <div class="pfx-view -overflow-x-hidden -overflow-y-hidden">Hidden overflow.</div>
  * <div class="pfx-view -overflow-x-auto -overflow-y-auto">Automatic overflow.</div>
- * <div class="pfx-view -overflow-x-scroll -overflow-y-scroll" tabindex="0" role="region" aria-label="Scrollable course notes">Scrollable notes.</div>
+ * <div class="pfx-view -overflow-x-scroll -overflow-y-scroll" tabindex="0" role="region" aria-label="Scrollable course notes" style="max-block-size: 3rem">
+ *   <p>Review the course outline.</p>
+ *   <p>Complete the first assignment.</p>
+ *   <p>Bring questions to the next meeting.</p>
+ * </div>
  * <div class="pfx-view -overflow-x-clip -overflow-y-clip">Clipped overflow.</div>
  * <div class="pfx-view -cursor-auto">Automatic cursor.</div>
  * <div class="pfx-view -cursor-default">Default cursor.</div>
