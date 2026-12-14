@@ -6,6 +6,7 @@
  * @modifier --border-color-ai-horizontal — Direction-aware horizontal variant.
  * @modifier --background-ai — Paint the element background with the shared AI gradient.
  * @modifier --background-ai-horizontal — Direction-aware horizontal variant.
+ * @remarks a11y - Pair the background with `.--text-inverse` for the supplied themes, verify contrast for custom themes, and don't use the AI treatment as the only sign that content came from an AI.
  */
 :where(*) .--border-color-ai {
   border: var(--instui-border-width-sm) solid transparent;
