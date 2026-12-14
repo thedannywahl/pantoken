@@ -40,6 +40,17 @@ export interface ComponentReview {
   scaffold?: string;
 }
 
+const FAMILY_OWNERS: Readonly<Record<string, string>> = {
+  "progress-bar": "progress",
+  "radio-input": "radio",
+  "rating-icon": "rating",
+};
+
+function canonicalOwner(component: string, core: readonly string[]): string {
+  const owner = FAMILY_OWNERS[component];
+  return owner && core.includes(owner) ? owner : component;
+}
+
 /** Derive stable token-family ownership using longest-first explicit component prefixes. */
 export function tokenComponent(name: string, known: readonly string[]): string | null {
   const prefix = "--instui-component-";
@@ -80,6 +91,7 @@ export function componentReviews(
     const key = `${kind}:${component}`;
     let finding = findings.get(key);
     if (!finding) {
+      const destination = canonicalOwner(component, inventory.core);
       finding = {
         id: createHash("sha256").update(key).digest("hex").slice(0, 20),
         kind,
@@ -87,7 +99,7 @@ export function componentReviews(
         destination:
           kind === "reference-change" && component === "token-map"
             ? "packages/core/src/resolve.ts"
-            : `formats/components/src/components/${component}`,
+            : `formats/components/src/components/${destination}`,
         tokens: [],
         references: [],
         upstream: upstreamStatus(inventory, component),
@@ -111,7 +123,9 @@ export function componentReviews(
         tokenComponent(token.name, known) ?? (changedReference ? "token-map" : null);
       if (!component || !/^[a-z][a-z0-9-]*$/u.test(component)) continue;
       if (!old) {
-        const owned = inventory.core.includes(component) || inventory.custom.includes(component);
+        const owned =
+          inventory.core.includes(canonicalOwner(component, inventory.core)) ||
+          inventory.custom.includes(component);
         const finding = ensure(owned ? "component-tokens" : "new-component", component);
         if (!finding.tokens.includes(token.name)) finding.tokens.push(token.name);
       } else if (changedReference) {
@@ -175,6 +189,7 @@ export function renderComponentReview(finding: ComponentReview): string {
     ],
     "component-tokens": [
       "- Identify whether the added tokens describe a new variant or additional properties of the existing component.",
+      "- Check all other components that consume the changed token family, not only the primary destination.",
       "- Author the component/variant in the owning directory, using the existing record and CSS conventions; do not register an empty placeholder.",
     ],
   };

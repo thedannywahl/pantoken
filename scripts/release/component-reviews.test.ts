@@ -73,6 +73,28 @@ test("routes new Card/imageCard variant tokens to the existing core component", 
   expect(findings[0].tokens).toHaveLength(1);
 });
 
+test.each([
+  ["progress-bar", "progress"],
+  ["radio-input", "radio"],
+  ["rating-icon", "rating"],
+])("routes %s tokens to the existing %s component", (family, owner) => {
+  const current = snapshot([token(`--instui-component-${family}-new-value`)]);
+  const evidence = { ...inventory, core: [owner], families: [family], upstream: [family] };
+  const [finding] = componentReviews(snapshot([]), current, evidence);
+  expect(finding).toMatchObject({
+    kind: "component-tokens",
+    component: family,
+    destination: `formats/components/src/components/${owner}`,
+    upstream: true,
+  });
+  expect(renderComponentReview(finding)).toContain("all other components");
+  const [missingOwner] = componentReviews(snapshot([]), current, { ...evidence, core: [] });
+  expect(missingOwner).toMatchObject({
+    kind: "new-component",
+    destination: `formats/components/src/components/${family}`,
+  });
+});
+
 test("routes token-backed custom variants to the canonical package and respects longest names", () => {
   const findings = componentReviews(
     snapshot([]),

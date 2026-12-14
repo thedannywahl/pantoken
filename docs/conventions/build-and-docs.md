@@ -450,6 +450,9 @@ a real component rather than shared infrastructure before adding it under `forma
 Token-backed components already in the custom-components plugin are migration candidates.
 The inventory requires the generated raw Canvas and Rebrand component families; maintenance fails
 explicitly if that evidence is missing or empty instead of treating it as an empty inventory.
+Known nonmatching families route to their existing records: `ProgressBar` to `progress`,
+`RadioInput` to `radio`, and `RatingIcon` to `rating`. Review all other consumers of a changed
+family too; the destination isn't an exhaustive impact analysis.
 
 Stable token names follow changed upstream references through the existing core resolver when
 registration and target evidence agree. Ambiguous changes list their before/after references and
