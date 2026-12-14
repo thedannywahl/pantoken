@@ -83,6 +83,21 @@ test("installed usage assets describe checkbox switch semantics", () => {
   }
 });
 
+test("installed guidance warns that aria-disabled doesn't suppress button activation", () => {
+  const dir = mkdtempSync(join(tmpdir(), "pantoken-ai-disabled-button-"));
+  try {
+    installAgentAssets("all", dir);
+    for (const file of ["AGENTS.md", "llms.txt", ".github/copilot-instructions.md"]) {
+      const content = readFileSync(join(dir, file), "utf8");
+      expect(content).toContain('aria-disabled="true"');
+      expect(content).toContain("doesn't prevent");
+      expect(content).toContain("suppress activation");
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("routes A2UI work through version-aware token guidance", () => {
   const dir = mkdtempSync(join(tmpdir(), "pantoken-ai-a2ui-"));
   try {

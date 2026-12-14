@@ -28,7 +28,7 @@
  * @cssstate :disabled — Styles a natively disabled button.
  * @cssstate [aria-disabled="true"] — Styles a button marked as unavailable with ARIA.
  * @cssstate [aria-pressed="true"] — Styles the pressed `-toggle` variant.
- * @remarks a11y - Drive the `-toggle` variant's pressed state with `aria-pressed`, and mark a disabled button with `aria-disabled` (or the native `disabled`).
+ * @remarks a11y - Drive the `-toggle` variant's pressed state with `aria-pressed`. Prefer native `disabled` for unavailable buttons. `aria-disabled="true"` only communicates and styles the state: it doesn't prevent activation or form submission. If using it to keep a control focusable, the application must suppress every activation and related action.
  * @example canvas-rce -
  * ```html
  * <div class="pfx-button-group">

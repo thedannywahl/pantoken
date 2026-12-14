@@ -9,6 +9,12 @@ test("button: emits exactly one well-formed cssdoc record with no token drift", 
   validate(button);
 });
 
+test("button guidance distinguishes aria-disabled styling from preventing activation", () => {
+  const css = buttonCss({ prefix: "instui" });
+  expect(css).toContain("doesn't prevent activation or form submission");
+  expect(css).toContain("the application must suppress every activation");
+});
+
 test("button has primary default plus secondary and danger variants", () => {
   const css = buttonCss({ prefix: "instui" });
   expect(css).toContain("@scope (.instui-button)");
