@@ -260,39 +260,38 @@ test("component example is inserted into editor", () => {
   expect(insertContent).toHaveBeenCalledWith('<button class="instui-button">Click me</button>');
 });
 
-test.each(["component", "custom-component"])(
-  "custom components with kind %s load their owning package",
-  (kind) => {
-    const editor = createMockEditor();
-    const currentAssets = [] as any[];
-    const buildAssetUrl = vi.fn(() => "/local/banner.css");
-    createComponentsPlugin({
-      model: [
-        {
-          name: "banner",
-          className: ".instui-banner",
-          kind,
-          examples: [{ text: '<div class="instui-banner">Announcement</div>' }],
-          modifiers: [],
-        },
-      ] as any,
-      currentAssets,
-      buildAssetUrl,
-    })(editor);
-    (editor.ui.registry.addButton as any).mock.calls[0][1].onAction();
-    (editor.windowManager.open as any).mock.calls[0][0].onSubmit({
-      getData: () => ({ component: "banner" }),
-      close: vi.fn(),
-    });
-    expect(currentAssets).toEqual([
-      { package: "@pantoken/plugin-custom-components", path: "dist/banner.css" },
-    ]);
-    expect(buildAssetUrl).toHaveBeenCalledWith(currentAssets[0]);
-    expect(editor.getDoc().head.querySelector("link")?.getAttribute("href")).toBe(
-      "/local/banner.css",
-    );
-  },
-);
+test.each([
+  ["banner", "component", "@pantoken/components"],
+  ["button-set", "component", "@pantoken/plugin-custom-components"],
+  ["button-set", "custom-component", "@pantoken/plugin-custom-components"],
+])("%s with kind %s loads its owning package", (name, kind, pkg) => {
+  const editor = createMockEditor();
+  const currentAssets = [] as any[];
+  const buildAssetUrl = vi.fn(() => `/local/${name}.css`);
+  createComponentsPlugin({
+    model: [
+      {
+        name,
+        className: `.instui-${name}`,
+        kind,
+        examples: [{ text: `<div class="instui-${name}">Example</div>` }],
+        modifiers: [],
+      },
+    ] as any,
+    currentAssets,
+    buildAssetUrl,
+  })(editor);
+  (editor.ui.registry.addButton as any).mock.calls[0][1].onAction();
+  (editor.windowManager.open as any).mock.calls[0][0].onSubmit({
+    getData: () => ({ component: name }),
+    close: vi.fn(),
+  });
+  expect(currentAssets).toEqual([{ package: pkg, path: `dist/${name}.css` }]);
+  expect(buildAssetUrl).toHaveBeenCalledWith(currentAssets[0]);
+  expect(editor.getDoc().head.querySelector("link")?.getAttribute("href")).toBe(
+    `/local/${name}.css`,
+  );
+});
 
 test("component example is written into the CodeMirror doc while the source view is active", () => {
   const editor = createMockEditor();

@@ -451,11 +451,6 @@ test.each([
 test.each([
   ["formats/components/src/components/alert/alert.css", "button-group", "two action buttons"],
   [
-    "plugins/pantoken/custom-components/src/components/banner/banner.css",
-    "button-group",
-    "banner action buttons",
-  ],
-  [
     "plugins/pantoken/custom-components/src/components/segmented-control/segmented-control.css",
     "viewport",
     "Clips the segment row",

@@ -20,7 +20,6 @@ import { breakpointDeclarations } from "./declarations/index.ts";
 import {
   agentShellRules,
   aiGradientRules,
-  bannerRules,
   buttonSetRules,
   logoRules,
   skeletonLoaderRules,
@@ -30,7 +29,6 @@ export { breakpointDeclarations } from "./declarations/index.ts";
 export {
   agentShellRules,
   aiGradientRules,
-  bannerRules,
   buttonSetRules,
   logoRules,
   skeletonLoaderRules,
@@ -55,7 +53,6 @@ export function customComponents(options: CustomComponentsOptions = {}): Pantoke
     breakpointDeclarations(),
     agentShellRules(),
     aiGradientRules(),
-    bannerRules(),
     buttonSetRules(),
     logoRules(),
     skeletonLoaderRules(),

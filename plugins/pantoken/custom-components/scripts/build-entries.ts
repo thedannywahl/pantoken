@@ -9,7 +9,6 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import {
   agentShellRules,
-  bannerRules,
   buttonSetRules,
   logoRules,
   skeletonLoaderRules,
@@ -22,7 +21,6 @@ mkdirSync(outDir, { recursive: true });
 
 const components: Array<[string, (prefix: string) => string]> = [
   ["agent-shell", agentShellRules],
-  ["banner", bannerRules],
   ["button-set", buttonSetRules],
   ["logo", logoRules],
   ["skeleton-loader", skeletonLoaderRules],

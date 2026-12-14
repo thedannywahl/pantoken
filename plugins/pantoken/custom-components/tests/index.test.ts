@@ -6,7 +6,6 @@ import * as customComponentExports from "../src/index.ts";
 import {
   agentShellRules,
   aiGradientRules,
-  bannerRules,
   breakpointDeclarations,
   buttonSetRules,
   customComponents,
@@ -37,15 +36,15 @@ test("appends by default, prepends when asked", () => {
   expect(prepended).toHaveProperty("prepend");
 });
 
-test("Card is not emitted or exported by the custom-components plugin", () => {
+test("Card and Banner are not emitted or exported by the custom-components plugin", () => {
   expect(customComponentExports).not.toHaveProperty("cardRules");
-  expect(cssOf(customComponents())).not.toMatch(/\.instui-card(?:[\s.{:#]|\[|$)/u);
+  expect(customComponentExports).not.toHaveProperty("bannerRules");
+  expect(cssOf(customComponents())).not.toMatch(/\.instui-(?:card|banner)(?:[\s.{:#]|\[|$)/u);
 });
 
 test("every custom component appears in the plugin css output", () => {
   const css = cssOf(customComponents());
   expect(css).toContain(agentShellRules());
-  expect(css).toContain(bannerRules());
   expect(css).toContain(aiGradientRules());
   expect(css).toContain(logoRules());
   expect(css).toContain(buttonSetRules());
@@ -266,32 +265,6 @@ test("agentShellRules emits prefixed and unprefixed selectors", () => {
   expect(agentShellRules("")).toContain(".agent-shell");
 });
 
-test("bannerRules emits prefixed and unprefixed selectors", () => {
-  expect(bannerRules()).toContain(".instui-banner");
-  expect(bannerRules("my-")).toContain(".my-banner");
-  expect(bannerRules("")).toContain(".banner {");
-});
-
-test("banner root uses border/color/radius tokens and defaults to relaxed size", () => {
-  const css = bannerRules("instui-");
-  expect(css).toContain("var(--instui-component-banner-border-color)");
-  expect(css).toContain("var(--instui-component-banner-border-radius)");
-  expect(css).toContain("var(--instui-component-banner-color)");
-  expect(css).toContain("var(--instui-component-banner-relaxed-padding-vertical)");
-  expect(css).toContain("var(--instui-component-banner-relaxed-content-gap-horizontal)");
-});
-
-test("banner actions use alert inline primary and secondary treatments", () => {
-  const css = bannerRules("instui-");
-  expect(css).toContain("--instui-color-background-interactive-action-primary-base");
-  expect(css).toContain("--instui-color-stroke-interactive-action-primary-hover");
-  expect(css).toContain("--instui-component-base-button-primary-disabled-background-color");
-  expect(css).toContain("--instui-component-base-button-primary-ghost-border-color");
-  expect(css).toContain("--instui-component-base-button-tertiary-hover-text-color");
-  expect(css).toContain("--instui-component-base-button-tertiary-disabled-border-color");
-  expect(css).not.toContain("--instui-component-base-button-primary-inverse-background");
-});
-
 test("banner border modifier is computed in every vendored theme", () => {
   for (const theme of ["rebrand", "canvas", "canvasHighContrast"] as const) {
     const token = byTheme(theme).find(
@@ -304,24 +277,6 @@ test("banner border modifier is computed in every vendored theme", () => {
     );
     expect(token?.flatValue ?? token?.value).not.toContain("var(");
   }
-});
-
-test("banner -size-compact switches padding/gap/icon-radius tokens", () => {
-  const css = bannerRules("instui-");
-  expect(css).toContain("-size-compact");
-  expect(css).toContain("var(--instui-component-banner-compact-padding-vertical)");
-  expect(css).toContain("var(--instui-component-banner-compact-content-gap-horizontal)");
-  expect(css).toContain("var(--instui-component-banner-compact-icon-border-radius)");
-});
-
-test("banner color modifiers set background and icon-background tokens", () => {
-  const css = bannerRules("instui-");
-  expect(css).toContain("-color-violet");
-  expect(css).toContain("var(--instui-component-banner-violet-background)");
-  expect(css).toContain("var(--instui-component-banner-violet-icon-background)");
-  expect(css).toContain("-color-sea");
-  expect(css).toContain("var(--instui-component-banner-sea-background)");
-  expect(css).toContain("var(--instui-component-banner-sea-icon-background)");
 });
 
 test("banner color backgrounds resolve through the upstream pastel tokens", () => {
@@ -337,92 +292,5 @@ test("banner color backgrounds resolve through the upstream pastel tokens", () =
     );
     expect(valueOf("--instui-color-background-pastel-violet")).not.toBe("");
     expect(valueOf("--instui-color-background-pastel-sea")).not.toBe("");
-  }
-});
-
-test("banner renders a megaphone icon by default and supports custom icon modifiers", () => {
-  const css = bannerRules("instui-");
-  expect(css).toContain("--pantoken-banner-glyph: var(--instui-icon-megaphone)");
-  expect(css).toContain('&:is([class^="-icon-"], [class*=" -icon-"])');
-  expect(css).not.toContain('[class*="-icon-"]');
-  expect(css).toContain("--pantoken-banner-glyph: var(--pantoken-glyph)");
-  expect(css).toContain("-webkit-mask: var(--pantoken-banner-glyph) center / 1.125rem no-repeat");
-});
-
-test("banner icon is absolutely positioned and sizes its swatch by spacing variant", () => {
-  const css = bannerRules("instui-");
-  expect(css).toContain("--pantoken-banner-icon-size: 2rem");
-  expect(css).toContain("--pantoken-banner-icon-size: 1.5rem");
-  expect(css).toContain("var(--instui-component-banner-relaxed-icon-border-radius)");
-  expect(css).toContain("var(--instui-component-banner-compact-icon-border-radius)");
-});
-
-test("banner title and content use typography appropriate to the spacing variant", () => {
-  const css = bannerRules("instui-");
-  expect(css).toMatch(
-    />\s*:is\(h1, h2, h3, h4, h5, h6, \.instui-heading:not\(\[class\*="-level-"\]\)\)/u,
-  );
-  expect(css).toContain("var(--instui-component-heading-title-card-regular-font-size)");
-  expect(css).toContain("var(--instui-component-heading-title-card-mini-font-size)");
-  expect(css).toContain("var(--instui-font-size-text-base)");
-  expect(css).toContain("var(--instui-component-text-content-small-font-size)");
-  expect(css).toContain("var(--instui-component-text-content-small-line-height)");
-});
-
-test("banner pins a small close button at the top end and reserves content space", () => {
-  const css = bannerRules("instui-");
-  expect(css).toMatch(/>\s*\.instui-close-button:not\(\[class\*="-size-"\]\)/u);
-  expect(css).toContain("var(--instui-component-base-button-small-height)");
-  expect(css).toContain("position: absolute");
-  expect(css).toContain(
-    "inset-block-start: var(--instui-component-banner-close-button-margin-top)",
-  );
-  expect(css).toContain(
-    "inset-inline-end: var(--instui-component-banner-close-button-margin-right)",
-  );
-  expect(css).toMatch(/:has\(>\s*\.instui-close-button\)\s*\{/u);
-  expect(css).toContain("--pantoken-banner-close-button-reserve");
-});
-
-test("banner keeps elevation absent and defaults button-group actions to inline styles", () => {
-  const css = bannerRules("instui-").replace(/\/\*[\s\S]*?\*\//gu, "");
-  expect(css).not.toContain("box-shadow:");
-  expect(css).toMatch(
-    />\s*\.instui-button:not\(\[class\*="-color-"\]\),\s*>\s*\.button-group\s*>\s*\.instui-button:not\(:has\(\+ \.instui-button\)\):not\(\[class\*="-color-"\]\)\s*\{/u,
-  );
-  expect(css).toContain(".button-group");
-  expect(css).toContain("var(--instui-color-background-interactive-action-primary-base)");
-  expect(css).toContain("var(--instui-color-stroke-interactive-action-primary-base)");
-  expect(css).toContain("var(--instui-color-text-interactive-action-primary-base)");
-  expect(css).toMatch(
-    />\s*\.button-group\s*>\s*\.instui-button:has\(\+ \.instui-button\):not\(\[class\*="-color-"\]\)\s*\{/u,
-  );
-  expect(css).toContain("var(--instui-component-base-button-primary-ghost-border-color)");
-  expect(css).toContain("var(--instui-component-base-button-primary-ghost-hover-background)");
-  expect(css).toContain("var(--instui-component-base-button-tertiary-hover-text-color)");
-  expect(css).toContain("var(--instui-component-base-button-primary-ghost-active-background)");
-  expect(css).toContain("var(--instui-component-base-button-tertiary-active-text-color)");
-  expect(css).toContain("var(--instui-component-base-button-tertiary-disabled-text-color)");
-  expect(css).toContain("var(--instui-component-shared-tokens-spacing-gap-buttons)");
-  expect(css).not.toContain("first-of-type");
-  expect(css).not.toContain("~ .instui-button");
-  expect(css).not.toContain("primary-inverse");
-  expect(css).not.toContain('[class*=" -"]');
-});
-
-test("banner defaults buttons to -size-sm unless a size modifier is present", () => {
-  const css = bannerRules("instui-");
-  expect(css).toMatch(
-    />\s*\.instui-button:not\(\[class\*="-size-"\]\),\s*>\s*\.button-group\s*>\s*\.instui-button:not\(\[class\*="-size-"\]\)\s*\{/u,
-  );
-  expect(css).toContain("var(--instui-component-base-button-small-font-size)");
-  expect(css).toContain("var(--instui-component-base-button-small-height)");
-  expect(css).toContain("var(--instui-component-base-button-small-padding-horizontal)");
-});
-
-test("banner references only real tokens per theme", () => {
-  for (const theme of ["rebrand", "canvas", "canvasHighContrast"] as const) {
-    const drift = unknownReferences(bannerRules("instui-"), byTheme(theme));
-    expect(drift).toEqual([]);
   }
 });

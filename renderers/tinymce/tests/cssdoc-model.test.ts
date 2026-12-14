@@ -83,7 +83,7 @@ test("listComponents returns only component entries", () => {
   expect(components.length).toBeGreaterThan(0);
   expect(components.every((e) => e.kind === "component")).toBe(true);
   expect(components.some((e) => e.name === "button")).toBe(true);
-  // Note: custom-components (agent-shell, banner) may be included but aren't guaranteed.
+  // Note: custom-components (such as agent-shell) may be included but aren't guaranteed.
 });
 
 test("listUtilities returns only utility entries", () => {

@@ -21,7 +21,6 @@ export default extendBase({
       index: "src/index.ts",
       "custom-components": "generated/custom-components.css",
       "agent-shell": "generated/agent-shell.css",
-      banner: "generated/banner.css",
       "button-set": "generated/button-set.css",
       logo: "generated/logo.css",
       "skeleton-loader": "generated/skeleton-loader.css",

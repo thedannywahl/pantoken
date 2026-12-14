@@ -9,7 +9,6 @@ import { breakpointDeclarations } from "../src/declarations/index.ts";
 import {
   agentShellRules,
   aiGradientRules,
-  bannerRules,
   buttonSetRules,
   logoRules,
   skeletonLoaderRules,
@@ -21,7 +20,6 @@ const allInstui = [
   breakpointDeclarations(),
   agentShellRules("instui-"),
   aiGradientRules("instui-"),
-  bannerRules("instui-"),
   buttonSetRules("instui-"),
   logoRules("instui-"),
   skeletonLoaderRules("instui-"),
@@ -31,7 +29,6 @@ const allPfx = [
   breakpointDeclarations(),
   agentShellRules("pfx-"),
   aiGradientRules("pfx-"),
-  bannerRules("pfx-"),
   buttonSetRules("pfx-"),
   logoRules("pfx-"),
   skeletonLoaderRules("pfx-"),

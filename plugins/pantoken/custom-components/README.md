@@ -5,7 +5,6 @@ Custom, cssdoc-documented component rules for downstream consumers.
 This package currently ships:
 
 - An extra-small `--instui-breakpoints-xs: 20em` declaration in the aggregate stylesheet
-- `banner` rules (the plugin output)
 - `agent-shell` rules (the plugin output)
 - `button-set` rules (the plugin output)
 
@@ -80,14 +79,17 @@ keyboard interaction, and focus management.
 
 - `customComponents(options?)` — returns a CSS plugin with `position: "append" | "prepend"`.
 - `breakpointDeclarations()` — returns the extra-small viewport token declaration.
-- `bannerRules(prefix?)` — returns the banner rules as CSS text.
 - `agentShellRules(prefix?)` — returns the agent-shell rules as CSS text.
 - `buttonSetRules(prefix?)` — returns the button-set rules as CSS text.
 - `./custom-components.css` — aggregate stylesheet export.
-- `./banner.css`, `./agent-shell.css`, `./button-set.css` — per-component stylesheet exports.
+- `./agent-shell.css`, `./button-set.css` — per-component stylesheet exports.
 
 The former `cardRules` export and `card.css` stylesheet were removed. Use `cardCss` or
 `@pantoken/components/card.css` instead.
+
+The former `bannerRules` export and plugin `banner.css` stylesheet were removed. Use `bannerCss` or
+`@pantoken/components/banner.css` instead. The canonical Banner uses `-theme-*`, `.heading`, and
+`.content`; plugin-only `-color-*` modifiers and action-group styling aren't supported.
 
 ## cssdoc
 
