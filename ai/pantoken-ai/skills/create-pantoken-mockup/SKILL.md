@@ -29,6 +29,8 @@ workflow; it is for package-managed projects.
 2. Discover plugin styles from `https://pantoken.app/cdn-plugin-manifest.json`.
 3. Use canonical HTML from `https://pantoken.app/demos/<component>.html` or the component's cssdoc
    documentation. Preserve native elements, nesting, ARIA attributes, and documented state classes.
+   For `.instui-checkbox.-variant-toggle`, put `role="switch"` on the labeled checkbox input;
+   switches don't support a mixed state.
 4. Load a version-pinned token foundation first:
 
    ```html

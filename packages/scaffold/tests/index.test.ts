@@ -50,6 +50,8 @@ test("canvas-theme-editor is a known, template-only platform (no preset)", async
   expect(appHtml.match(/class="instui-button -size-sm -color-secondary -toggle"/g)).toHaveLength(3);
   expect(appHtml).toContain('aria-pressed="true"');
   expect(appHtml).toContain('class="instui-checkbox -variant-toggle"');
+  expect(appHtml).toContain('type="checkbox" role="switch" id="include-dark-mode"');
+  expect(appHtml).toContain('type="checkbox" role="switch" id="include-interactions"');
   expect(appHtml).toContain('class="instui-simple-select" id="cdn-provider"');
   expect(appHtml).toContain('class="instui-close-button -size-sm theme-tray__close"');
   expect(appHtml).toContain('popovertargetaction="hide"');

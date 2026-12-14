@@ -64,6 +64,25 @@ test("ships intent routing for apps, browser mockups, and sendable email", () =>
   expect(AGENTS_MD).toContain("pantoken generate email");
 });
 
+test("installed usage assets describe checkbox switch semantics", () => {
+  const dir = mkdtempSync(join(tmpdir(), "pantoken-ai-switch-"));
+  try {
+    installAgentAssets("all", dir);
+    for (const file of [
+      "AGENTS.md",
+      "llms.txt",
+      ".github/copilot-instructions.md",
+      ".claude/skills/create-pantoken-mockup/SKILL.md",
+    ]) {
+      const content = readFileSync(join(dir, file), "utf8");
+      expect(content).toContain('role="switch"');
+      expect(content).toContain("mixed state");
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("routes A2UI work through version-aware token guidance", () => {
   const dir = mkdtempSync(join(tmpdir(), "pantoken-ai-a2ui-"));
   try {

@@ -65,6 +65,7 @@ function updateProvider(event: Event): void {
         <input
           :id="`${props.idPrefix}-include-dark-mode`"
           type="checkbox"
+          role="switch"
           :checked="props.mode === 'adaptive'"
           @change="updateIncludeDarkMode"
         />

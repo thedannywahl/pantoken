@@ -51,6 +51,9 @@ test("checkbox examples retain native label associations even when a label match
       }
       for (const input of inputs) {
         expect(input.type).toBe("checkbox");
+        expect(input.getAttribute("role")).toBe(
+          input.closest(".instui-checkbox.-variant-toggle") ? "switch" : null,
+        );
         expect(input.labels).toHaveLength(1);
         expect(input.labels![0]!.textContent.trim()).toBeTruthy();
         expect(input.closest('[aria-hidden="true"]')).toBeNull();
