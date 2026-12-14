@@ -429,6 +429,7 @@ const A2UI_COMPONENT_OVERRIDES: Partial<Record<ElementName, A2uiComponentContrac
     description: "An inline editable value with A2UI state updates.",
     properties: {
       value: text("value"),
+      label: text("aria-label"),
       readOnly: boolean("readonly"),
       inputType: enumeration(["text", "number", "email", "url", "tel", "search"], "input-type"),
     },

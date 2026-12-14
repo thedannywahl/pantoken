@@ -509,7 +509,8 @@ The following risks remain or are deliberately outside the security claim:
   authorize actions or sanitize unrelated application data. Allowed remote media URLs can still
   cause external resource requests, and allowed absolute links can still navigate to unwanted
   destinations; hosts should apply destination policy for their use case. The published JSON endpoint is mutable
-  and unsigned; clients should review the catalog and package version they adopt. Host applications
+  and unsigned; clients should review the catalog and package version they adopt. InPlaceEdit labels
+  are assigned as attribute values, not parsed as markup. Host applications
   must authorize every action independently.
 
 - **Automated maintenance evidence.** Compatibility tests do not establish visual equivalence,

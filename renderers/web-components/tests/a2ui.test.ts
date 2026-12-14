@@ -140,6 +140,26 @@ test("reacts to model changes and writes native input values back to the same bi
   expect(input.value).toBe("Katherine");
 });
 
+test("names an in-place-edit textbox from its dynamic label", async () => {
+  const schema = pantokenA2uiCatalog.components.get("PantokenInPlaceEdit")!.schema;
+  expect(schema.safeParse({ value: "Title", label: { "@path": "/label" } }).success).toBe(true);
+  expect(schema.safeParse({ value: "Title" }).success).toBe(true);
+  const { element, root, surface } = await mountAdapter(
+    "PantokenInPlaceEdit",
+    { value: "Title", label: { "@path": "/label" }, readOnly: true },
+    { label: "Course title" },
+  );
+  const host = root.querySelector("instui-in-place-edit")!;
+  const textbox = host.shadowRoot!.querySelector('[role="textbox"]')!;
+  expect(textbox.getAttribute("aria-label")).toBe("Course title");
+  expect(textbox.getAttribute("aria-readonly")).toBe("true");
+
+  surface.dataModel.set("/label", '<img src=x onerror="alert(1)">');
+  await element.updateComplete;
+  expect(textbox.getAttribute("aria-label")).toBe('<img src=x onerror="alert(1)">');
+  expect(host.shadowRoot!.querySelector("img")).toBeNull();
+});
+
 test.each([
   ["PantokenCheckbox", "checked", false, "value-change", { value: true }, true],
   ["PantokenCalendar", "value", "2026-01-01", "change", { value: "2026-02-02" }, "2026-02-02"],

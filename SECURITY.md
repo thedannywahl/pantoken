@@ -99,7 +99,7 @@ pantoken is a design-token transformation and distribution system. It converts I
   rejects undeclared properties, allowlists icon names and variants, excludes raw HTML, sanitizes
   `MediaUrl` values before assigning image sources, and restricts link URLs to safe schemes and
   same-origin relative references (not protocol-relative URLs or raw backslashes). Lit adapters
-  render text as text and route declared actions through A2UI;
+  render text as text, assign InPlaceEdit labels as attribute values, and route declared actions through A2UI;
   these controls are not an authorization boundary. The published catalog JSON is mutable and
   unsigned, so clients should review the versioned schema, apply their own media-source and link
   policies, and authorize action effects in the host application.

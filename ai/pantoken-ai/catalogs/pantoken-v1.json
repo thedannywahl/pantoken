@@ -5219,6 +5219,9 @@
         "value": {
           "$ref": "common_types.json#/$defs/DynamicString"
         },
+        "label": {
+          "$ref": "common_types.json#/$defs/DynamicString"
+        },
         "readOnly": {
           "$ref": "common_types.json#/$defs/DynamicBoolean"
         },
