@@ -9,6 +9,7 @@ import type { ThemeSnapshot } from "../../tools/upstream-diff/lifecycle.ts";
 export interface ComponentInventory {
   core: string[];
   custom: string[];
+  utilities?: string[];
   upstream: string[] | null;
   upstreamComplete?: boolean;
   upstreamError?: string;
@@ -64,6 +65,22 @@ function canonicalOwner(component: string, core: readonly string[]): string {
   return owner && core.includes(owner) ? owner : component;
 }
 
+function utilityOwner(component: string, inventory: ComponentInventory): string | undefined {
+  return component === "truncate-text" &&
+    !inventory.core.includes(component) &&
+    inventory.utilities?.includes("truncate")
+    ? "truncate"
+    : undefined;
+}
+
+function hasOwner(component: string, inventory: ComponentInventory): boolean {
+  return (
+    inventory.core.includes(canonicalOwner(component, inventory.core)) ||
+    Boolean(utilityOwner(component, inventory)) ||
+    inventory.custom.includes(component)
+  );
+}
+
 /** Derive stable token-family ownership using longest-first explicit component prefixes. */
 export function tokenComponent(name: string, known: readonly string[]): string | null {
   const prefix = "--instui-component-";
@@ -104,6 +121,7 @@ export function componentReviews(
     const key = `${kind}:${component}`;
     const existing = findings.get(key);
     if (existing) return existing;
+    const utility = kind === "promote-component" ? undefined : utilityOwner(component, inventory);
     const destination = canonicalOwner(component, inventory.core);
     const finding: ComponentReview = {
       id: createHash("sha256").update(key).digest("hex").slice(0, 20),
@@ -112,7 +130,9 @@ export function componentReviews(
       destination:
         kind === "reference-change" && component === "token-map"
           ? "packages/core/src/resolve.ts"
-          : `formats/components/src/components/${destination}`,
+          : utility
+            ? `formats/components/src/utilities/${utility}`
+            : `formats/components/src/components/${destination}`,
       tokens: [],
       references: [],
       upstream: upstreamStatus(inventory, component),
@@ -138,10 +158,10 @@ export function componentReviews(
         family !== null &&
         (!old || COMPONENT_TOKEN_PROPERTIES.some((property) => old[property] !== token[property]))
       ) {
-        const owned =
-          inventory.core.includes(canonicalOwner(component, inventory.core)) ||
-          inventory.custom.includes(component);
-        const finding = ensure(owned ? "component-tokens" : "new-component", component);
+        const finding = ensure(
+          hasOwner(component, inventory) ? "component-tokens" : "new-component",
+          component,
+        );
         if (!finding.tokens.includes(token.name)) finding.tokens.push(token.name);
       }
       if (changedReference) {
@@ -173,9 +193,7 @@ export function componentReviews(
     }
     for (const component of inventory.families) {
       if (!inventory.previousFamilies.includes(component)) {
-        const owner = canonicalOwner(component, inventory.core);
-        const owned = inventory.core.includes(owner) || inventory.custom.includes(component);
-        ensure(owned ? "component-tokens" : "new-component", component);
+        ensure(hasOwner(component, inventory) ? "component-tokens" : "new-component", component);
       }
     }
   }
@@ -509,6 +527,7 @@ export async function collectComponentInventory(
   return {
     core: names("formats/components/src/components"),
     custom: names("plugins/pantoken/custom-components/src/components"),
+    utilities: names("formats/components/src/utilities"),
     families: readComponentFamilies(directory),
     ...(await fetchUpstreamInventory(directory, version)),
     upstreamChanged,

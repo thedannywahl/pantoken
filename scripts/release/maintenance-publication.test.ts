@@ -62,6 +62,39 @@ test("accepts a removed-family review in the validated handoff", () => {
   ).not.toThrow();
 });
 
+test("accepts only the TruncateText utility as a utility review destination", () => {
+  const empty = { rebrand: [], canvas: [], canvasHighContrast: [] };
+  const reviews = componentReviews(empty, empty, {
+    core: [],
+    custom: [],
+    utilities: ["truncate"],
+    upstream: ["truncate-text"],
+    previousFamilies: [],
+    families: ["truncate-text"],
+  });
+  expect(reviews[0]).toMatchObject({
+    kind: "component-tokens",
+    destination: "formats/components/src/utilities/truncate",
+  });
+  expect(() =>
+    validateMaintenanceResult({ ...artifact(), componentReviews: reviews }, base, proposal),
+  ).not.toThrow();
+  for (const change of [
+    { component: "other" },
+    { kind: "new-component" },
+    { destination: "formats/components/src/utilities/other" },
+    { destination: "formats/components/src/utilities/../truncate" },
+  ]) {
+    expect(() =>
+      validateMaintenanceResult(
+        { ...artifact(), componentReviews: [{ ...reviews[0], ...change }] },
+        base,
+        proposal,
+      ),
+    ).toThrow();
+  }
+});
+
 test("reports unchanged base entries separately and rejects overlapping outcomes", async () => {
   const unchanged = {
     depName: "react",

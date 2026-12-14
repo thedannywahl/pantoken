@@ -220,7 +220,9 @@ accepts only relative JavaScript targets, and bounds file sizes and graph size. 
 unsupported exports, and lookup/parser failures produce an inventory-review finding rather than
 proving absence. The publisher validates component identifiers, paths, and
 bounded patch text, and writes review artifacts only under `.renovate/component-reviews`; it does
-not apply candidate-authored source patches. Component availability, variants, CSS behavior, and
+not apply candidate-authored source patches. The only permitted utility destination is the exact
+`formats/components/src/utilities/truncate` path for TruncateText token, reference, or removed-family
+reviews; other utility paths and review kinds are rejected. Component availability, variants, CSS behavior, and
 alias retirement still require human validation. Evidence: `scripts/release/component-reviews.ts`
 and its co-located tests, plus the publisher's separate-draft regression test.
 

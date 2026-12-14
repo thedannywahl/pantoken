@@ -98,6 +98,40 @@ test.each([
   });
 });
 
+test("routes TruncateText changes to the existing utility without inventing a component", () => {
+  const before = snapshot([token("--instui-component-truncate-text-font-family", "--old")]);
+  const after = snapshot([token("--instui-component-truncate-text-font-family", "--new")]);
+  const evidence = {
+    ...inventory,
+    utilities: ["truncate"],
+    families: ["truncate-text"],
+    upstream: ["truncate-text"],
+  };
+  const findings = componentReviews(before, after, evidence);
+  expect(findings.map(({ kind, destination }) => ({ kind, destination }))).toEqual(
+    expect.arrayContaining([
+      { kind: "component-tokens", destination: "formats/components/src/utilities/truncate" },
+      { kind: "reference-change", destination: "formats/components/src/utilities/truncate" },
+    ]),
+  );
+  const withoutUtility = componentReviews(before, after, { ...evidence, utilities: [] });
+  expect(withoutUtility.find((finding) => finding.kind === "new-component")?.destination).toBe(
+    "formats/components/src/components/truncate-text",
+  );
+  const withComponent = componentReviews(before, after, {
+    ...evidence,
+    core: ["truncate-text"],
+  });
+  expect(withComponent.find((finding) => finding.kind === "component-tokens")?.destination).toBe(
+    "formats/components/src/components/truncate-text",
+  );
+  const promotion = componentReviews(snapshot([]), snapshot([]), {
+    ...evidence,
+    custom: ["truncate-text"],
+  }).find((finding) => finding.kind === "promote-component");
+  expect(promotion?.destination).toBe("formats/components/src/components/truncate-text");
+});
+
 test("routes token-backed custom variants to the canonical package and respects longest names", () => {
   const findings = componentReviews(
     snapshot([]),
@@ -271,6 +305,8 @@ test("collects exact family/source ownership and fails closed on unavailable exp
       join(directory, "plugins/pantoken/custom-components/src/components/stepper/index.ts"),
       "",
     );
+    mkdirSync(join(directory, "formats/components/src/utilities/truncate"), { recursive: true });
+    writeFileSync(join(directory, "formats/components/src/utilities/truncate/index.ts"), "");
     mkdirSync(join(directory, "plugins/pantoken/custom-components/src/components/former"), {
       recursive: true,
     });
@@ -289,6 +325,7 @@ test("collects exact family/source ownership and fails closed on unavailable exp
     expect(await collectComponentInventory(directory, "11.7.10", true)).toMatchObject({
       core: ["card"],
       custom: ["stepper"],
+      utilities: ["truncate"],
       upstream: ["card"],
       upstreamComplete: false,
       upstreamError: "Installed @instructure/ui@11.7.10 not found",
