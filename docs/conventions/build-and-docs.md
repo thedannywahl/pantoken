@@ -443,8 +443,9 @@ unchanged until an administrator follows these activation steps.
 ## Upstream Component Follow-Up
 
 Weekly maintenance also produces a separate `maintenance/component-reviews` draft and deduplicated
-issues for new component token families, new tokens/variants on existing components, unresolved
-reference-map changes, and token-backed custom components that need an ownership review. These
+issues for new component token families, added or changed component tokens, unresolved reference-map
+changes, and token-backed custom components that need an ownership review. Value, resolved-value,
+syntax, inheritance, and theme-scope changes trigger review even when the token name is stable. These
 authoring tasks do not auto-merge with dependency updates. Review whether a token family represents
 a real component rather than shared infrastructure before adding it under `formats/components`.
 Token-backed components already in the custom-components plugin are migration candidates.

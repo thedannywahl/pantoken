@@ -47,6 +47,14 @@ const FAMILY_OWNERS: Readonly<Record<string, string>> = {
   "radio-input": "radio",
   "rating-icon": "rating",
 };
+const COMPONENT_TOKEN_PROPERTIES = [
+  "value",
+  "flatValue",
+  "syntax",
+  "inherits",
+  "themed",
+  "refersTo",
+] as const;
 
 function canonicalOwner(component: string, core: readonly string[]): string {
   const owner = FAMILY_OWNERS[component];
@@ -91,23 +99,22 @@ export function componentReviews(
   const findings = new Map<string, ComponentReview>();
   const ensure = (kind: ComponentReview["kind"], component: string): ComponentReview => {
     const key = `${kind}:${component}`;
-    let finding = findings.get(key);
-    if (!finding) {
-      const destination = canonicalOwner(component, inventory.core);
-      finding = {
-        id: createHash("sha256").update(key).digest("hex").slice(0, 20),
-        kind,
-        component,
-        destination:
-          kind === "reference-change" && component === "token-map"
-            ? "packages/core/src/resolve.ts"
-            : `formats/components/src/components/${destination}`,
-        tokens: [],
-        references: [],
-        upstream: upstreamStatus(inventory, component),
-      };
-      findings.set(key, finding);
-    }
+    const existing = findings.get(key);
+    if (existing) return existing;
+    const destination = canonicalOwner(component, inventory.core);
+    const finding: ComponentReview = {
+      id: createHash("sha256").update(key).digest("hex").slice(0, 20),
+      kind,
+      component,
+      destination:
+        kind === "reference-change" && component === "token-map"
+          ? "packages/core/src/resolve.ts"
+          : `formats/components/src/components/${destination}`,
+      tokens: [],
+      references: [],
+      upstream: upstreamStatus(inventory, component),
+    };
+    findings.set(key, finding);
     return finding;
   };
   for (const [theme, tokens] of Object.entries(current)) {
@@ -120,17 +127,21 @@ export function componentReviews(
         old &&
         (old.refersTo !== token.refersTo ||
           (old.value !== token.value &&
-            (old.value.includes("var(") || token.value.includes("var("))));
-      const component =
-        tokenComponent(token.name, known) ?? (changedReference ? "token-map" : null);
+            [old.value, token.value].some((value) => value.includes("var("))));
+      const family = tokenComponent(token.name, known);
+      const component = family ?? (changedReference ? "token-map" : null);
       if (!component || !/^[a-z][a-z0-9-]*$/u.test(component)) continue;
-      if (!old) {
+      if (
+        family !== null &&
+        (!old || COMPONENT_TOKEN_PROPERTIES.some((property) => old[property] !== token[property]))
+      ) {
         const owned =
           inventory.core.includes(canonicalOwner(component, inventory.core)) ||
           inventory.custom.includes(component);
         const finding = ensure(owned ? "component-tokens" : "new-component", component);
         if (!finding.tokens.includes(token.name)) finding.tokens.push(token.name);
-      } else if (changedReference) {
+      }
+      if (changedReference) {
         const finding = ensure("reference-change", component);
         const target =
           token.refersTo && tokens.find((candidate) => candidate.name === token.refersTo);
@@ -206,7 +217,7 @@ export function renderComponentReview(finding: ComponentReview): string {
       "- Author the component/variant in the owning directory, using the existing record and CSS conventions; do not register an empty placeholder.",
     ],
     "component-tokens": [
-      "- Identify whether the added tokens describe a new variant or additional properties of the existing component.",
+      "- Review the added or changed tokens for new variants, properties, and visual or behavioral effects.",
       "- Check all other components that consume the changed token family, not only the primary destination.",
       "- Author the component/variant in the owning directory, using the existing record and CSS conventions; do not register an empty placeholder.",
     ],
@@ -225,7 +236,7 @@ export function renderComponentReview(finding: ComponentReview): string {
     "- Update the owning registry/exports, focused token-drift tests, guide, and real demo.",
     "- Add relevant Changesets and run focused checks, browser verification, and publish gates before merging.",
     "",
-    "## Added Tokens",
+    "## Added or Changed Tokens",
     "",
     ...(finding.tokens.length ? finding.tokens.map((token) => `- ${token}`) : ["None."]),
     "",

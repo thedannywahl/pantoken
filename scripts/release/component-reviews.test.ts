@@ -112,8 +112,41 @@ test("lists changed references per theme without guessing token-map replacements
   const before = snapshot([token("--instui-component-card-gap", "--old")]);
   const after = snapshot([token("--instui-component-card-gap", "--new")]);
   const findings = componentReviews(before, after, inventory);
-  expect(findings[0].references).toHaveLength(3);
-  expect(renderComponentReview(findings[0])).toContain("--old -> --new");
+  const reference = findings.find((finding) => finding.kind === "reference-change")!;
+  expect(reference.references).toHaveLength(3);
+  expect(renderComponentReview(reference)).toContain("--old -> --new");
+});
+
+test("reports component value and registration changes for human review", () => {
+  const before = snapshot([
+    token("--instui-component-card-padding"),
+    { ...token("--instui-component-card-color", "--color"), flatValue: "#000" },
+    token("--instui-component-card-radius"),
+    token("--instui-component-card-border"),
+    token("--instui-component-card-width"),
+    token("--instui-component-card-gap", "--old"),
+  ]);
+  const after = snapshot([
+    { ...token("--instui-component-card-padding"), value: "2px" },
+    { ...token("--instui-component-card-color", "--color"), flatValue: "#fff" },
+    { ...token("--instui-component-card-radius"), syntax: "*" },
+    { ...token("--instui-component-card-border"), inherits: false },
+    { ...token("--instui-component-card-width"), themed: true },
+    { ...token("--instui-component-card-gap", "--old"), refersTo: "--new" },
+  ]);
+  const finding = componentReviews(before, after, inventory).find(
+    (review) => review.kind === "component-tokens",
+  )!;
+  expect(finding.tokens).toEqual([
+    "--instui-component-card-border",
+    "--instui-component-card-color",
+    "--instui-component-card-gap",
+    "--instui-component-card-padding",
+    "--instui-component-card-radius",
+    "--instui-component-card-width",
+  ]);
+  expect(renderComponentReview(finding)).toContain("## Added or Changed Tokens");
+  expect(componentReviews(before, before, inventory)).toEqual([]);
 });
 
 test("reports added and removed token families even when no emitted token names change", () => {
@@ -212,7 +245,9 @@ test("lists compound reference expressions instead of silently treating them as 
   const after = snapshot([
     { ...token("--instui-component-card-gap"), value: "calc(var(--new) * 2)" },
   ]);
-  const finding = componentReviews(before, after, inventory)[0];
+  const finding = componentReviews(before, after, inventory).find(
+    (review) => review.kind === "reference-change",
+  )!;
   expect(finding.references[0]).toMatchObject({
     before: "calc(var(--old) * 2)",
     after: "calc(var(--new) * 2)",

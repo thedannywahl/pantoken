@@ -618,6 +618,7 @@ test("publishes component promotion issues and an independent scaffold draft wit
     upstream: ["card"],
     families: ["card"],
   });
+
   const fixture = githubFixture({ ...artifact(), files: {}, componentReviews: reviews });
   await publishMaintenance(["publish", fixture.file, base, proposal]);
   expect(
@@ -636,6 +637,31 @@ test("publishes component promotion issues and an independent scaffold draft wit
   expect(
     fixture.calls.some((call) =>
       String(call.body.content).includes("do not generate a deprecated forwarder"),
+    ),
+  ).toBe(true);
+});
+
+test("publishes a component review for a changed token value", async () => {
+  const previous = {
+    name: "--instui-component-card-padding",
+    value: "1px",
+    syntax: "<length>" as const,
+    inherits: true,
+  };
+  const current = { ...previous, value: "2px" };
+  const reviews = componentReviews(
+    { rebrand: [previous], canvas: [previous], canvasHighContrast: [previous] },
+    { rebrand: [current], canvas: [current], canvasHighContrast: [current] },
+    { core: ["card"], custom: [], upstream: ["card"] },
+  );
+  const fixture = githubFixture({ ...artifact(), files: {}, componentReviews: reviews });
+  await publishMaintenance(["publish", fixture.file, base, proposal]);
+  expect(
+    fixture.calls.some(
+      (call) =>
+        call.endpoint.endsWith("/issues") &&
+        String(call.body.title).includes("component-tokens / card") &&
+        String(call.body.body).includes("--instui-component-card-padding"),
     ),
   ).toBe(true);
 });
