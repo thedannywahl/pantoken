@@ -444,21 +444,22 @@ unchanged until an administrator follows these activation steps.
 
 Weekly maintenance also produces a separate `maintenance/component-reviews` draft and deduplicated
 issues for new component token families, new tokens/variants on existing components, unresolved
-reference-map changes, and custom components newly exported by InstUI. These authoring tasks do
-not auto-merge with dependency updates. Raw token families and source directories determine
-ownership: token-only components go to `plugins/pantoken/custom-components`; existing canonical
-components, such as Card, retain their owner under `formats/components`.
+reference-map changes, and token-backed custom components that need an ownership review. These
+authoring tasks do not auto-merge with dependency updates. Review whether a token family represents
+a real component rather than shared infrastructure before adding it under `formats/components`.
+Token-backed components already in the custom-components plugin are migration candidates.
 
 Stable token names follow changed upstream references through the existing core resolver when
 registration and target evidence agree. Ambiguous changes list their before/after references and
 themes for manual mapping review. A failed version-pinned InstUI export lookup is itself reported;
 automation never treats a token's existence as proof of upstream component availability.
 
-For promotions, the draft includes an unapplied patch moving the custom CSS into the canonical
-component directory and replacing the custom function with a functional deprecated forwarder,
-following `cardRules` and `cardCss`. The patch records the upstream adoption and alias retirement
-boundaries. Registry order, exports, focused drift tests, guides, demos, browser verification, and
-actual InstUI parity remain mandatory human-reviewed work before applying and merging it.
+For migrations, the draft includes an unapplied patch moving custom CSS into the canonical component
+directory without generating a deprecated plugin forwarder. Remove the old plugin export, aggregate
+rules, and CSS subpath as part of the reviewed migration. Verify the versioned InstUI export before
+classifying a component as stable or using `@stage beta`; unavailable evidence isn't proof of
+absence. Registry order, exports, focused drift tests, guides, demos, and browser verification remain
+mandatory human-reviewed work before applying and merging the patch.
 
 ## Linting CSS
 
