@@ -1,0 +1,59 @@
+{
+  "cli_version": "0.14.0",
+  "checkpoint_id": "01M9VDA3VW4TWYPPJ17KV6YQXJ",
+  "session_id": "6e40b40f-028a-44c4-8f9f-efbb26fe9034",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-14T23:13:25.649667Z",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 1,
+  "save_step_count": 2,
+  "files_touched": [
+    ".changeset/puny-moose-flow.md",
+    "plugins/pantoken/custom-components/src/components/agent-shell/agent-shell.css",
+    "plugins/pantoken/custom-components/tests/index.test.ts"
+  ],
+  "agent": "Copilot CLI",
+  "model": "gpt-6.1-terra",
+  "turn_id": "a9aa20ea7fc7",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 165,
+    "cache_creation_tokens": 76047,
+    "cache_read_tokens": 9383812,
+    "output_tokens": 11561,
+    "api_call_count": 55
+  },
+  "session_token_usage": {
+    "input_tokens": 5949,
+    "cache_creation_tokens": 2952614,
+    "cache_read_tokens": 290392945,
+    "output_tokens": 458135,
+    "api_call_count": 1983
+  },
+  "redaction": {
+    "replacements": 84981,
+    "layers": {
+      "betterleaks": 22,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 214160,
+      "goredact": 0,
+      "key_context": 205,
+      "pii": 9,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 9,
+      "IP": 0,
+      "PHONE": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 23
+  }
+}
