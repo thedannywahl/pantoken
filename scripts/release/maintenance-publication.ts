@@ -23,6 +23,7 @@ const generatedPaths = new Set([
 const nonComponentReviewDestinations = new Set(
   ["component-tokens", "reference-change", "removed-family"].flatMap((kind) => [
     `truncate-text:${kind}:formats/components/src/utilities/truncate`,
+    `icon:${kind}:formats/components/src/utilities/icon`,
     `shared-tokens:${kind}:packages/core/src/build.ts`,
     `mobile-shared-tokens:${kind}:packages/core/src/build.ts`,
   ]),

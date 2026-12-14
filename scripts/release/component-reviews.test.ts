@@ -157,6 +157,45 @@ test("routes TruncateText changes to the existing utility without inventing a co
   expect(promotion?.destination).toBe("formats/components/src/components/truncate-text");
 });
 
+test("routes Icon-family changes to the icon utility without claiming an InstUI Icon export", () => {
+  const before = snapshot([token("--instui-component-icon-size-xs", "--old")]);
+  const after = snapshot([token("--instui-component-icon-size-xs", "--new")]);
+  const evidence = {
+    ...inventory,
+    core: [],
+    custom: [],
+    utilities: ["icon"],
+    families: ["icon"],
+    upstream: [],
+  };
+  const findings = componentReviews(before, after, evidence);
+  expect(
+    findings.map(({ kind, destination, upstream }) => ({ kind, destination, upstream })),
+  ).toEqual(
+    expect.arrayContaining([
+      {
+        kind: "component-tokens",
+        destination: "formats/components/src/utilities/icon",
+        upstream: false,
+      },
+      {
+        kind: "reference-change",
+        destination: "formats/components/src/utilities/icon",
+        upstream: false,
+      },
+    ]),
+  );
+  const [missingOwner] = componentReviews(snapshot([]), after, { ...evidence, utilities: [] });
+  expect(missingOwner).toMatchObject({
+    kind: "new-component",
+    destination: "formats/components/src/components/icon",
+  });
+  const withComponent = componentReviews(before, after, { ...evidence, core: ["icon"] });
+  expect(withComponent.find((finding) => finding.kind === "component-tokens")?.destination).toBe(
+    "formats/components/src/components/icon",
+  );
+});
+
 test("routes token-backed custom variants to the canonical package and respects longest names", () => {
   const findings = componentReviews(
     snapshot([]),

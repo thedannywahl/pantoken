@@ -96,6 +96,46 @@ test("accepts only the TruncateText utility as a utility review destination", ()
   }
 });
 
+test("accepts only Icon review kinds at the icon utility destination", () => {
+  const empty = { rebrand: [], canvas: [], canvasHighContrast: [] };
+  const [review] = componentReviews(empty, empty, {
+    core: [],
+    custom: [],
+    utilities: ["icon"],
+    upstream: [],
+    previousFamilies: [],
+    families: ["icon"],
+  });
+  expect(review).toMatchObject({
+    kind: "component-tokens",
+    destination: "formats/components/src/utilities/icon",
+  });
+  for (const kind of ["component-tokens", "reference-change", "removed-family"]) {
+    expect(() =>
+      validateMaintenanceResult(
+        { ...artifact(), componentReviews: [{ ...review, kind }] },
+        base,
+        proposal,
+      ),
+    ).not.toThrow();
+  }
+  for (const change of [
+    { component: "other" },
+    { kind: "new-component" },
+    { kind: "promote-component" },
+    { destination: "formats/components/src/utilities/other" },
+    { destination: "formats/components/src/utilities/../icon" },
+  ]) {
+    expect(() =>
+      validateMaintenanceResult(
+        { ...artifact(), componentReviews: [{ ...review, ...change }] },
+        base,
+        proposal,
+      ),
+    ).toThrow();
+  }
+});
+
 test.each(["shared-tokens", "mobile-shared-tokens"])(
   "limits %s review destinations to the token pipeline",
   (family) => {

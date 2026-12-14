@@ -53,6 +53,10 @@ const FAMILY_OWNERS: Readonly<Record<string, string>> = {
   toggle: "checkbox",
 };
 const SHARED_TOKEN_FAMILIES = new Set(["shared-tokens", "mobile-shared-tokens"]);
+const UTILITY_OWNERS = new Map([
+  ["truncate-text", "truncate"],
+  ["icon", "icon"],
+]);
 const COMPONENT_TOKEN_PROPERTIES = [
   "value",
   "flatValue",
@@ -68,10 +72,9 @@ function canonicalOwner(component: string, core: readonly string[]): string {
 }
 
 function utilityOwner(component: string, inventory: ComponentInventory): string | undefined {
-  return component === "truncate-text" &&
-    !inventory.core.includes(component) &&
-    inventory.utilities?.includes("truncate")
-    ? "truncate"
+  const utility = UTILITY_OWNERS.get(component);
+  return utility && !inventory.core.includes(component) && inventory.utilities?.includes(utility)
+    ? utility
     : undefined;
 }
 
