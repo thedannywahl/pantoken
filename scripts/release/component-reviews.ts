@@ -60,7 +60,7 @@ function upstreamStatus(inventory: ComponentInventory, component: string): boole
   return hasCompleteUpstreamInventory(inventory) ? false : null;
 }
 
-/** Classify added tokens, changed references, and custom-to-upstream promotion without guessing CSS. */
+/** Classify token changes and token-backed custom components without guessing CSS. */
 export function componentReviews(
   previous: ThemeSnapshot,
   current: ThemeSnapshot,
@@ -79,9 +79,6 @@ export function componentReviews(
     const key = `${kind}:${component}`;
     let finding = findings.get(key);
     if (!finding) {
-      const owner = inventory.core.includes(component)
-        ? "formats/components"
-        : "plugins/pantoken/custom-components";
       finding = {
         id: createHash("sha256").update(key).digest("hex").slice(0, 20),
         kind,
@@ -89,7 +86,7 @@ export function componentReviews(
         destination:
           kind === "reference-change" && component === "token-map"
             ? "packages/core/src/resolve.ts"
-            : `${kind === "promote-component" ? "formats/components" : owner}/src/components/${component}`,
+            : `formats/components/src/components/${component}`,
         tokens: [],
         references: [],
         upstream: upstreamStatus(inventory, component),
@@ -136,10 +133,10 @@ export function componentReviews(
     }
   }
   for (const component of inventory.custom) {
-    if (inventory.upstream?.includes(component) && !inventory.core.includes(component))
+    if (inventory.families?.includes(component) && !inventory.core.includes(component))
       ensure("promote-component", component);
   }
-  if (inventory.upstreamChanged && !hasCompleteUpstreamInventory(inventory))
+  if (!hasCompleteUpstreamInventory(inventory))
     ensure("inventory-unavailable", "instui-export-inventory").upstreamError =
       inventory.upstreamError;
   return [...findings.values()]
@@ -156,6 +153,30 @@ export function componentReviews(
 /** Render a concrete authoring scaffold without registering unimplemented or unverified component CSS. */
 export function renderComponentReview(finding: ComponentReview): string {
   const component = finding.component;
+  const checklists: Record<ComponentReview["kind"], string[]> = {
+    "promote-component": [
+      `- Move the implementation from plugins/pantoken/custom-components/src/components/${component} to ${finding.destination}.`,
+      "- Preserve selectors, modifiers, prefix behavior, and token references; validate against the installed InstUI component.",
+      "- Remove the old plugin export, aggregate rules, and CSS subpath; do not generate a deprecated forwarder.",
+      "- Verify the versioned InstUI export; use @stage beta only when absence is established, and report incomplete evidence.",
+    ],
+    "inventory-unavailable": [
+      "- Resolve the version-pinned InstUI inventory before classifying components as stable or beta.",
+    ],
+    "reference-change": [
+      "- Inspect the authored token map and every changed reference below.",
+      "- Stable component-token names already resolve their new upstream references through the normal build; do not rewrite their names.",
+      "- Rewrite explicit mappings only with verified, unambiguous source/target evidence; list unresolved or ambiguous changes rather than guessing replacements.",
+    ],
+    "new-component": [
+      "- Confirm that the token family represents a real component rather than shared infrastructure before authoring it in the canonical package.",
+      "- Author the component/variant in the owning directory, using the existing record and CSS conventions; do not register an empty placeholder.",
+    ],
+    "component-tokens": [
+      "- Identify whether the added tokens describe a new variant or additional properties of the existing component.",
+      "- Author the component/variant in the owning directory, using the existing record and CSS conventions; do not register an empty placeholder.",
+    ],
+  };
   const lines = [
     `# ${finding.kind}: ${component}`,
     "",
@@ -166,25 +187,7 @@ export function renderComponentReview(finding: ComponentReview): string {
     "",
     "## Implementation Checklist",
     "",
-    ...(finding.kind === "promote-component"
-      ? [
-          `- Move the implementation from plugins/pantoken/custom-components/src/components/${component} to ${finding.destination}.`,
-          "- Preserve selectors, modifiers, prefix behavior, and token references; validate against the installed InstUI component.",
-          `- Keep the existing custom-component export as a functional deprecated forwarder to the canonical ${component} stylesheet, following cardRules/cardCss.`,
-          "- Preserve the compatibility export until two upstream minor increments or the next upstream major, whichever comes first; record its adopted upstream version and retirement boundary.",
-        ]
-      : finding.kind === "reference-change"
-        ? [
-            "- Inspect the authored token map and every changed reference below.",
-            "- Stable component-token names already resolve their new upstream references through the normal build; do not rewrite their names.",
-            "- Rewrite explicit mappings only with verified, unambiguous source/target evidence; list unresolved or ambiguous changes rather than guessing replacements.",
-          ]
-        : [
-            finding.kind === "new-component"
-              ? "- Confirm the token family name from raw upstream metadata before authoring a custom component; token existence does not establish an InstUI component."
-              : "- Identify whether the added tokens describe a new variant or additional properties of the existing component.",
-            "- Author the component/variant in the owning directory, using the existing record and CSS conventions; do not register an empty placeholder.",
-          ]),
+    ...checklists[finding.kind],
     "- Update the owning registry/exports, focused token-drift tests, guide, and real demo.",
     "- Add relevant Changesets and run focused checks, browser verification, and publish gates before merging.",
     "",
@@ -239,13 +242,9 @@ async function parseUpstreamExports(
   return { names: [...names].sort(), complete };
 }
 
-/** Prepare an unapplied CSS promotion and functional alias patch for explicit human validation. */
-export function promotionScaffold(
-  directory: string,
-  component: string,
-  version: string,
-): string | undefined {
-  if (!/^[a-z][a-z0-9-]*$/u.test(component) || !/^\d+\.\d+\.\d+$/u.test(version)) return undefined;
+/** Prepare an unapplied CSS move for explicit human validation. */
+export function promotionScaffold(directory: string, component: string): string | undefined {
+  if (!/^[a-z][a-z0-9-]*$/u.test(component)) return undefined;
   const previous = `plugins/pantoken/custom-components/src/components/${component}`;
   const destination = `formats/components/src/components/${component}`;
   const oldFile = `${previous}/index.ts`;
@@ -262,20 +261,6 @@ export function promotionScaffold(
   if (!exported) return undefined;
   const name = component.replace(/-([a-z])/gu, (_, letter: string) => letter.toUpperCase());
   const canonical = `import { defineComponent, type Definition } from "../../lib/define.ts";\nimport { SENTINEL } from "../../lib/sentinel.ts";\nimport { ${name} as ${name}Raw } from "../../generated/component-styles.ts";\n\nexport const ${name}: Definition = defineComponent({\n  name: "${component}",\n  css: (prefix) => ${name}Raw.replaceAll(SENTINEL, prefix),\n});\nexport const ${name}Css: Definition["css"] = ${name}.css;\n`;
-  const alias = `import { ${name}Css } from "@pantoken/components";\n\n/** @deprecated Import ${name}Css from @pantoken/components instead. */\nexport function ${exported}(prefix = "instui-"): string {\n  return ${name}Css({ prefix: prefix.endsWith("-") ? prefix.slice(0, -1) : prefix });\n}\n`;
-  const [major, minor] = version.split(".").map(Number);
-  const lifecycle =
-    JSON.stringify(
-      {
-        component,
-        deprecatedIn: `ui@${version}`,
-        removeIn: `ui@${major}.${minor + 2}.0`,
-        nextMajor: `ui@${major + 1}.0.0`,
-        export: exported,
-      },
-      null,
-      2,
-    ) + "\n";
   const addition = (file: string, text: string): string =>
     `diff --git a/${file} b/${file}\nnew file mode 100644\n--- /dev/null\n+++ b/${file}\n@@ -0,0 +1,${text.trimEnd().split("\n").length} @@\n${text
       .trimEnd()
@@ -285,27 +270,26 @@ export function promotionScaffold(
   return [
     `diff --git a/${previous}/${component}.css b/${destination}/${component}.css\nsimilarity index 100%\nrename from ${previous}/${component}.css\nrename to ${destination}/${component}.css\n`,
     addition(`${destination}/index.ts`, canonical),
-    `diff --git a/${oldFile} b/${oldFile}\n--- a/${oldFile}\n+++ b/${oldFile}\n@@ -1,${source.trimEnd().split("\n").length} +1,${alias.trimEnd().split("\n").length} @@\n${source
+    `diff --git a/${oldFile} b/${oldFile}\ndeleted file mode 100644\n--- a/${oldFile}\n+++ /dev/null\n@@ -1,${source.trimEnd().split("\n").length} +0,0 @@\n${source
       .trimEnd()
       .split("\n")
       .map((line) => `-${line}`)
-      .join("\n")}\n${alias
-      .trimEnd()
-      .split("\n")
-      .map((line) => `+${line}`)
       .join("\n")}\n`,
-    addition(`.renovate/component-aliases/${component}.json`, lifecycle),
   ].join("\n");
 }
 
 async function fetchUpstreamInventory(
+  directory: string,
   version: string,
 ): Promise<Pick<ComponentInventory, "upstream" | "upstreamComplete" | "upstreamError">> {
   if (!/^\d+\.\d+\.\d+$/u.test(version))
     return { upstream: null, upstreamError: `Invalid InstUI version: ${version}` };
   try {
     const base = `https://unpkg.com/@instructure/ui@${version}`;
+    const installed = join(directory, "node_modules/@instructure/ui");
+    const hasInstalledManifest = existsSync(join(installed, "package.json"));
     const read = async (path: string): Promise<string> => {
+      if (hasInstalledManifest) return readFileSync(join(installed, path), "utf8");
       const response = await fetch(`${base}/${path}`, { signal: AbortSignal.timeout(20_000) });
       if (!response.ok) throw new Error(`InstUI inventory request failed: ${response.status}`);
       const text = await response.text();
@@ -336,12 +320,16 @@ async function fetchUpstreamInventory(
     )
       throw new Error(`Invalid InstUI import target for ${key}`);
     const parsed = await parseUpstreamExports(await read(entry.import.slice(2)));
+    const errors = [
+      ...(!hasInstalledManifest ? [`Installed @instructure/ui@${version} not found`] : []),
+      ...(!parsed.complete
+        ? ["Unresolved wildcard exports; manual inventory review required"]
+        : []),
+    ];
     return {
       upstream: parsed.names,
-      upstreamComplete: parsed.complete,
-      ...(parsed.complete
-        ? {}
-        : { upstreamError: "Unresolved wildcard exports; manual inventory review required" }),
+      upstreamComplete: parsed.complete && hasInstalledManifest,
+      ...(errors.length ? { upstreamError: errors.join("; ") } : {}),
     };
   } catch (error) {
     return {
@@ -381,7 +369,7 @@ export async function collectComponentInventory(
     core: names("formats/components/src/components"),
     custom: names("plugins/pantoken/custom-components/src/components"),
     families,
-    ...(await fetchUpstreamInventory(version)),
+    ...(await fetchUpstreamInventory(directory, version)),
     upstreamChanged,
   };
 }

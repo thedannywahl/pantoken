@@ -601,6 +601,7 @@ test("publishes component promotion issues and an independent scaffold draft wit
     core: [],
     custom: ["card"],
     upstream: ["card"],
+    families: ["card"],
   });
   const fixture = githubFixture({ ...artifact(), files: {}, componentReviews: reviews });
   await publishMaintenance(["publish", fixture.file, base, proposal]);
@@ -619,7 +620,7 @@ test("publishes component promotion issues and an independent scaffold draft wit
   expect(fixture.calls.some((call) => call.endpoint === "graphql")).toBe(false);
   expect(
     fixture.calls.some((call) =>
-      String(call.body.content).includes("functional deprecated forwarder"),
+      String(call.body.content).includes("do not generate a deprecated forwarder"),
     ),
   ).toBe(true);
 });

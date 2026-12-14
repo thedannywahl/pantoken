@@ -729,7 +729,7 @@ export async function prepareMaintenance(
             : [];
         for (const review of reviews) {
           if (review.kind === "promote-component")
-            review.scaffold = promotionScaffold(directory, review.component, currentVersions.ui);
+            review.scaffold = promotionScaffold(directory, review.component);
         }
         prepared = {
           failures,

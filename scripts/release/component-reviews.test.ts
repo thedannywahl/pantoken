@@ -45,7 +45,7 @@ test("scaffolds Stepper tokens without inventing InstUI validation", () => {
     kind: "new-component",
     component: "stepper",
     upstream: false,
-    destination: "plugins/pantoken/custom-components/src/components/stepper",
+    destination: "formats/components/src/components/stepper",
   });
   expect(renderComponentReview(findings[0])).toContain("do not register an empty placeholder");
 });
@@ -64,13 +64,13 @@ test("routes new Card/imageCard variant tokens to the existing core component", 
   expect(findings[0].tokens).toHaveLength(1);
 });
 
-test("routes custom-component variants to their existing owner and respects longest names", () => {
+test("routes token-backed custom variants to the canonical package and respects longest names", () => {
   const findings = componentReviews(
     snapshot([]),
     snapshot([token("--instui-component-banner-info-gap")]),
     inventory,
   );
-  expect(findings[0].destination).toContain("custom-components/src/components/banner");
+  expect(findings[0].destination).toContain("formats/components/src/components/banner");
   expect(tokenComponent("--instui-component-side-nav-bar-gap", ["side", "side-nav-bar"])).toBe(
     "side-nav-bar",
   );
@@ -85,10 +85,11 @@ test("lists changed references per theme without guessing token-map replacements
   expect(renderComponentReview(findings[0])).toContain("--old -> --new");
 });
 
-test("promotes custom components only with installed export evidence and retains a functional alias", () => {
+test("moves token-backed custom components regardless of InstUI availability", () => {
   const findings = componentReviews(snapshot([]), snapshot([]), {
     ...inventory,
-    upstream: ["card", "banner"],
+    families: ["banner"],
+    upstream: ["card"],
   });
   expect(findings).toHaveLength(1);
   expect(findings[0]).toMatchObject({
@@ -96,10 +97,16 @@ test("promotes custom components only with installed export evidence and retains
     component: "banner",
     destination: "formats/components/src/components/banner",
   });
-  expect(renderComponentReview(findings[0])).toContain("functional deprecated forwarder");
-  expect(componentReviews(snapshot([]), snapshot([]), { ...inventory, upstream: null })).toEqual(
-    [],
-  );
+  expect(findings[0].upstream).toBe(false);
+  expect(renderComponentReview(findings[0])).toContain("do not generate a deprecated forwarder");
+  expect(componentReviews(snapshot([]), snapshot([]), { ...inventory, families: [] })).toEqual([]);
+  const unavailable = componentReviews(snapshot([]), snapshot([]), {
+    ...inventory,
+    families: ["banner"],
+    upstream: null,
+  });
+  expect(unavailable.find((finding) => finding.component === "banner")?.upstream).toBeNull();
+  expect(unavailable.some((finding) => finding.kind === "inventory-unavailable")).toBe(true);
 });
 
 test("parses explicit version-pinned ES exports without evaluating upstream code", async () => {
@@ -126,7 +133,7 @@ test("uses raw multiword families and marks verified stable reference retargetin
   ]);
   const findings = componentReviews(before, after, { ...inventory, families: ["new-widget"] });
   expect(findings.find((finding) => finding.component === "new-widget")?.destination).toContain(
-    "custom-components/src/components/new-widget",
+    "formats/components/src/components/new-widget",
   );
   const references = findings.find((finding) => finding.kind === "reference-change")!;
   expect(references.references.every((reference) => reference.automatic)).toBe(true);
@@ -190,6 +197,8 @@ test("collects exact family/source ownership and fails closed on unavailable exp
       core: ["card"],
       custom: ["stepper"],
       upstream: ["card"],
+      upstreamComplete: false,
+      upstreamError: "Installed @instructure/ui@11.7.10 not found",
       families: ["stepper", "new-widget"],
     });
     expect(fetch.mock.calls.map(([url]) => url)).toEqual([
@@ -200,11 +209,48 @@ test("collects exact family/source ownership and fails closed on unavailable exp
     const unavailable = await collectComponentInventory(directory, "11.7.10", true);
     expect(unavailable).toMatchObject({ upstream: null, upstreamError: "Offline" });
     expect(
-      renderComponentReview(componentReviews(snapshot([]), snapshot([]), unavailable)[0]),
+      renderComponentReview(
+        componentReviews(snapshot([]), snapshot([]), unavailable).find(
+          (finding) => finding.kind === "inventory-unavailable",
+        )!,
+      ),
     ).toContain("Inventory error: Offline");
     expect(await collectComponentInventory(directory, "unknown", true)).toMatchObject({
       upstream: null,
       upstreamError: "Invalid InstUI version: unknown",
+    });
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test("classifies absence only with a complete version-matched installed entry", async () => {
+  const directory = mkdtempSync(join(tmpdir(), "pantoken-installed-exports-"));
+  try {
+    const installed = join(directory, "node_modules/@instructure/ui");
+    mkdirSync(join(installed, "es"), { recursive: true });
+    writeFileSync(
+      join(installed, "package.json"),
+      JSON.stringify({
+        version: "11.7.11",
+        exports: { "./v11_7": { import: "./es/v11_7.js" } },
+      }),
+    );
+    writeFileSync(join(installed, "es/v11_7.js"), "export { Card } from 'card';");
+    const fetch = vi.fn();
+    vi.stubGlobal("fetch", fetch);
+    const installedInventory = await collectComponentInventory(directory, "11.7.11", true);
+    expect(installedInventory).toMatchObject({ upstream: ["card"], upstreamComplete: true });
+    const finding = componentReviews(
+      snapshot([]),
+      snapshot([token("--instui-component-stepper-gap")]),
+      installedInventory,
+    )[0];
+    expect(finding.upstream).toBe(false);
+    expect(fetch).not.toHaveBeenCalled();
+    expect(await collectComponentInventory(directory, "11.7.10", true)).toMatchObject({
+      upstream: null,
+      upstreamError: "Invalid InstUI package export map",
     });
   } finally {
     rmSync(directory, { recursive: true, force: true });
@@ -262,7 +308,7 @@ test("fails closed when the versioned export map or entry is unavailable", async
   }
 });
 
-test("scaffolds a real CSS move and a functional deprecated forwarder without applying it", () => {
+test("scaffolds a real CSS move and removes the old export without applying it", () => {
   const directory = mkdtempSync(join(tmpdir(), "pantoken-promotion-scaffold-"));
   try {
     const source = join(directory, "plugins/pantoken/custom-components/src/components/banner");
@@ -272,14 +318,13 @@ test("scaffolds a real CSS move and a functional deprecated forwarder without ap
       join(source, "index.ts"),
       'export function bannerRules(prefix = "instui-"): string {\n  return prefix;\n}\n',
     );
-    const patch = promotionScaffold(directory, "banner", "11.7.10")!;
+    const patch = promotionScaffold(directory, "banner")!;
     expect(patch).toContain("rename to formats/components/src/components/banner/banner.css");
-    expect(patch).toContain('import { bannerCss } from "@pantoken/components"');
-    expect(patch).toContain('return bannerCss({ prefix: prefix.endsWith("-")');
-    expect(patch).toContain('"removeIn": "ui@11.9.0"');
-    expect(patch).toContain('"nextMajor": "ui@12.0.0"');
-    expect(promotionScaffold(directory, "../escape", "11.7.10")).toBeUndefined();
-    expect(promotionScaffold(directory, "unknown", "11.7.10")).toBeUndefined();
+    expect(patch).toContain("deleted file mode 100644");
+    expect(patch).not.toContain('import { bannerCss } from "@pantoken/components"');
+    expect(patch).not.toContain(".renovate/component-aliases/");
+    expect(promotionScaffold(directory, "../escape")).toBeUndefined();
+    expect(promotionScaffold(directory, "unknown")).toBeUndefined();
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
