@@ -115,4 +115,4 @@ covers the styleable, static ones.
 
 ## License
 
-MIT
+MIT AND ISC. See `LUCIDE-LICENSE` for the Lucide and Feather notices.

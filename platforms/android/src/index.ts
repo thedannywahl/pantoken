@@ -13,6 +13,7 @@ import { join } from "node:path";
 import { getIconSvgs, toStyleDictionary, toVectorDrawable } from "@pantoken/core";
 import { buildPlatform } from "@pantoken/sd-config";
 import { byTheme } from "@pantoken/tokens";
+import { lucideIconNames, withLucideLicense } from "@pantoken/tokens/license";
 import type { Mode } from "@pantoken/core";
 import type { Theme, Token } from "@pantoken/model";
 
@@ -35,6 +36,7 @@ function writeIconDrawables(
   valuesDir: string,
 ): string[] {
   const svgs = getIconSvgs(tokens);
+  const lucideNames = lucideIconNames(tokens);
   const drawableDir = join(valuesDir, "..", "drawable");
   mkdirSync(drawableDir, { recursive: true });
   const out: string[] = [];
@@ -42,7 +44,8 @@ function writeIconDrawables(
     const svg = svgs.get(name);
     if (!svg) continue;
     const file = join(drawableDir, `ic_${name.replace(/-/g, "_")}.xml`);
-    writeFileSync(file, toVectorDrawable(svg));
+    const xml = toVectorDrawable(svg);
+    writeFileSync(file, lucideNames.has(name) ? withLucideLicense(xml) : xml);
     out.push(file);
   }
   return out;

@@ -18,6 +18,7 @@
   "sideEffects": false,
   "exports": {
     ".": "./dist/index.mjs",
+    "./license": "./dist/license.mjs",
     "./meta": "./dist/meta.mjs",
     "./raw": "./dist/raw.mjs",
     "./package.json": "./package.json"

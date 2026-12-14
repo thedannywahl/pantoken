@@ -10,7 +10,7 @@ export default extendBase({
     },
   },
   pack: {
-    entry: ["src/index.ts", "src/raw.ts", "src/meta.ts"],
+    entry: ["src/index.ts", "src/raw.ts", "src/meta.ts", "src/license.ts"],
     exports: true,
   },
 });

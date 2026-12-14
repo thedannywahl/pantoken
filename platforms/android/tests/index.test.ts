@@ -21,7 +21,7 @@ const fixture: Token[] = [
     syntax: "<image>",
     inherits: true,
     value: `url('data:image/svg+xml;utf8,${encodeURIComponent(arrowSvg)}')`,
-    meta: { kind: "icon" },
+    meta: { kind: "icon", source: "lucide" },
   },
 ];
 
@@ -46,4 +46,6 @@ test("emits VectorDrawables for requested icons", async () => {
   const xml = readFileSync(drawable as string, "utf8");
   expect(xml).toContain("<vector");
   expect(xml).toContain('android:pathData="M5 12h14"');
+  expect(xml).toContain("Copyright (c) 2026 Lucide Icons and Contributors");
+  expect(xml).toContain("Copyright (c) 2013-present Cole Bemis");
 });

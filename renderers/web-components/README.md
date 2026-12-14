@@ -105,4 +105,4 @@ support. See the [published catalog](https://pantoken.app/a2ui/) and the
 
 ## License
 
-MIT
+MIT AND ISC. See `LUCIDE-LICENSE` for the Lucide and Feather notices.
