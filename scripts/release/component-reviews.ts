@@ -260,7 +260,7 @@ async function parseUpstreamExports(
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
-  return value !== null && typeof value === "object";
+  return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
 async function installedIconExports(installed: string, version: string): Promise<string[]> {
@@ -438,20 +438,20 @@ export async function collectComponentInventory(
       : [];
   };
   const rawPath = join(directory, "formats/tokens/generated/raw.json");
-  const raw = existsSync(rawPath)
-    ? (JSON.parse(readFileSync(rawPath, "utf8")) as Record<string, { component?: object }>)
-    : {};
-  const families = [
-    ...new Set(
-      Object.values(raw).flatMap((theme) =>
-        theme && typeof theme === "object" ? Object.keys(theme.component ?? {}).map(toKebab) : [],
-      ),
-    ),
-  ];
+  if (!existsSync(rawPath)) throw new Error(`Missing token family inventory: ${rawPath}`);
+  const raw: unknown = JSON.parse(readFileSync(rawPath, "utf8"));
+  const families = new Set<string>();
+  for (const theme of ["rebrand", "canvas"]) {
+    if (!isRecord(raw) || !isRecord(raw[theme]) || !isRecord(raw[theme].component))
+      throw new Error(`Missing ${theme} component token families in ${rawPath}`);
+    const names = Object.keys(raw[theme].component);
+    if (!names.length) throw new Error(`Empty ${theme} component token families in ${rawPath}`);
+    for (const name of names) families.add(toKebab(name));
+  }
   return {
     core: names("formats/components/src/components"),
     custom: names("plugins/pantoken/custom-components/src/components"),
-    families,
+    families: [...families].sort(),
     ...(await fetchUpstreamInventory(directory, version)),
     upstreamChanged,
   };

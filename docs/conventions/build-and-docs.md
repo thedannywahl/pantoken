@@ -448,6 +448,8 @@ reference-map changes, and token-backed custom components that need an ownership
 authoring tasks do not auto-merge with dependency updates. Review whether a token family represents
 a real component rather than shared infrastructure before adding it under `formats/components`.
 Token-backed components already in the custom-components plugin are migration candidates.
+The inventory requires the generated raw Canvas and Rebrand component families; maintenance fails
+explicitly if that evidence is missing or empty instead of treating it as an empty inventory.
 
 Stable token names follow changed upstream references through the existing core resolver when
 registration and target evidence agree. Ambiguous changes list their before/after references and

@@ -34,6 +34,15 @@ const inventory: ComponentInventory = {
 
 afterEach(() => vi.unstubAllGlobals());
 
+function writeTokenFamilies(directory: string, component: Record<string, object> = { Card: {} }) {
+  const generated = join(directory, "formats/tokens/generated");
+  mkdirSync(generated, { recursive: true });
+  writeFileSync(
+    join(generated, "raw.json"),
+    JSON.stringify({ rebrand: { component }, canvas: { component } }),
+  );
+}
+
 test("scaffolds Stepper tokens without inventing InstUI validation", () => {
   const findings = componentReviews(
     snapshot([]),
@@ -177,11 +186,7 @@ test("collects exact family/source ownership and fails closed on unavailable exp
     mkdirSync(join(directory, "plugins/pantoken/custom-components/src/components/stepper"), {
       recursive: true,
     });
-    mkdirSync(join(directory, "formats/tokens/generated"), { recursive: true });
-    writeFileSync(
-      join(directory, "formats/tokens/generated/raw.json"),
-      JSON.stringify({ rebrand: { component: { Stepper: {}, NewWidget: {} } } }),
-    );
+    writeTokenFamilies(directory, { Stepper: {}, NewWidget: {} });
     const fetch = vi.fn(async (url: string) => ({
       ok: true,
       text: async () =>
@@ -199,7 +204,7 @@ test("collects exact family/source ownership and fails closed on unavailable exp
       upstream: ["card"],
       upstreamComplete: false,
       upstreamError: "Installed @instructure/ui@11.7.10 not found",
-      families: ["stepper", "new-widget"],
+      families: ["new-widget", "stepper"],
     });
     expect(fetch.mock.calls.map(([url]) => url)).toEqual([
       "https://unpkg.com/@instructure/ui@11.7.10/package.json",
@@ -227,6 +232,7 @@ test("collects exact family/source ownership and fails closed on unavailable exp
 test("classifies absence only with a complete version-matched installed entry", async () => {
   const directory = mkdtempSync(join(tmpdir(), "pantoken-installed-exports-"));
   try {
+    writeTokenFamilies(directory);
     const installed = join(directory, "node_modules/@instructure/ui");
     mkdirSync(join(installed, "es"), { recursive: true });
     writeFileSync(
@@ -260,6 +266,7 @@ test("classifies absence only with a complete version-matched installed entry", 
 test("resolves installed icon wildcard exports and fails closed on unsupported paths", async () => {
   const directory = mkdtempSync(join(tmpdir(), "pantoken-installed-wildcards-"));
   try {
+    writeTokenFamilies(directory);
     const installed = join(directory, "node_modules/@instructure/ui");
     const icons = join(directory, "node_modules/@instructure/ui-icons");
     mkdirSync(join(installed, "es"), { recursive: true });
@@ -335,6 +342,7 @@ test("fails closed when the versioned export map or entry is unavailable", async
     text: async () => text,
   });
   try {
+    writeTokenFamilies(directory);
     for (const manifest of [
       "invalid json",
       JSON.stringify({ version: "11.7.11", exports: {} }),
@@ -373,6 +381,29 @@ test("fails closed when the versioned export map or entry is unavailable", async
     expect(
       reviews.find((finding) => finding.kind === "inventory-unavailable")?.upstreamError,
     ).toContain("wildcard exports");
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test("fails explicitly when the generated token-family inventory is unavailable or incomplete", async () => {
+  const directory = mkdtempSync(join(tmpdir(), "pantoken-missing-families-"));
+  try {
+    await expect(collectComponentInventory(directory, "11.7.11", true)).rejects.toThrow(
+      "Missing token family inventory",
+    );
+    writeTokenFamilies(directory);
+    const path = join(directory, "formats/tokens/generated/raw.json");
+    for (const raw of [
+      { rebrand: { component: { Card: {} } } },
+      { rebrand: { component: { Card: {} } }, canvas: { component: {} } },
+      { rebrand: { component: { Card: {} } }, canvas: { component: [] } },
+    ]) {
+      writeFileSync(path, JSON.stringify(raw));
+      await expect(collectComponentInventory(directory, "11.7.11", true)).rejects.toThrow(
+        "canvas component token families",
+      );
+    }
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
