@@ -280,31 +280,31 @@ catalogs:
       specifier: 11.7.11
       version: 11.7.11
     '@instructure/ui-alerts':
-      specifier: ^11.7.10
+      specifier: ^11.7.11
       version: 11.7.11
     '@instructure/ui-heading':
-      specifier: ^11.7.10
+      specifier: ^11.7.11
       version: 11.7.11
     '@instructure/ui-icons':
-      specifier: ^11.7.10
+      specifier: ^11.7.11
       version: 11.7.11
     '@instructure/ui-img':
-      specifier: ^11.7.10
+      specifier: ^11.7.11
       version: 11.7.11
     '@instructure/ui-link':
-      specifier: ^11.7.10
+      specifier: ^11.7.11
       version: 11.7.11
     '@instructure/ui-list':
-      specifier: ^11.7.10
+      specifier: ^11.7.11
       version: 11.7.11
     '@instructure/ui-table':
-      specifier: ^11.7.10
+      specifier: ^11.7.11
       version: 11.7.11
     '@instructure/ui-text':
-      specifier: ^11.7.10
+      specifier: ^11.7.11
       version: 11.7.11
     '@instructure/ui-view':
-      specifier: ^11.7.10
+      specifier: ^11.7.11
       version: 11.7.11
     '@lucide/lab':
       specifier: ^0.14.0
