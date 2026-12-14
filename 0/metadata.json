@@ -1,0 +1,72 @@
+{
+  "cli_version": "0.14.0",
+  "checkpoint_id": "01M9TTDEK99WAMHHM3AEVM02VM",
+  "session_id": "6e40b40f-028a-44c4-8f9f-efbb26fe9034",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-14T17:43:11.991667Z",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 1,
+  "save_step_count": 1,
+  "files_touched": [
+    ".changeset/clean-forks-wait.md",
+    "formats/components/README.md",
+    "formats/components/scripts/build-icon-entries.ts",
+    "formats/components/scripts/generate.ts",
+    "formats/css/README.md",
+    "formats/css/scripts/generate.ts",
+    "formats/css/src/to-css.ts",
+    "formats/css/tests/to-css.test.ts",
+    "formats/tokens/README.md",
+    "formats/tokens/src/license.ts",
+    "formats/tokens/tests/license.test.ts",
+    "renderers/web-components/README.md",
+    "renderers/web-components/scripts/build-iife.ts",
+    "scripts/release/check-repository-metadata.test.ts",
+    "scripts/release/check-repository-metadata.ts",
+    "tools/validate-generated/index.ts"
+  ],
+  "agent": "Copilot CLI",
+  "model": "gpt-6.1-terra",
+  "turn_id": "28202c70d553",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 192,
+    "cache_creation_tokens": 74068,
+    "cache_read_tokens": 10821107,
+    "output_tokens": 17582,
+    "api_call_count": 64
+  },
+  "session_token_usage": {
+    "input_tokens": 1563,
+    "cache_creation_tokens": 1061417,
+    "cache_read_tokens": 75350012,
+    "output_tokens": 162325,
+    "api_call_count": 521
+  },
+  "redaction": {
+    "replacements": 25895,
+    "layers": {
+      "betterleaks": 5,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 62619,
+      "goredact": 0,
+      "key_context": 200,
+      "pii": 2,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 2,
+      "IP": 0,
+      "PHONE": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 8
+  }
+}
