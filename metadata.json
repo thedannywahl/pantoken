@@ -1,0 +1,52 @@
+{
+  "cli_version": "0.14.0",
+  "checkpoint_id": "01M9VA1E2BC6WKNCEKXAB742HT",
+  "strategy": "manual-commit",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".changeset/shaky-llamas-relax.md",
+    "plugins/pantoken/custom-components/README.md",
+    "plugins/pantoken/custom-components/src/components/button-set/button-set.css",
+    "plugins/pantoken/custom-components/tests/index.test.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 54,
+    "cache_creation_tokens": 8996,
+    "cache_read_tokens": 3164872,
+    "output_tokens": 3505,
+    "api_call_count": 18
+  },
+  "redaction": {
+    "replacements": 74715,
+    "layers": {
+      "betterleaks": 18,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 189111,
+      "goredact": 0,
+      "key_context": 205,
+      "pii": 9,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 9,
+      "IP": 0,
+      "PHONE": 0
+    }
+  }
+}
