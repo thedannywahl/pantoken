@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readFileSync, readdirSync, realpathSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join, relative, resolve } from "node:path";
 import { toKebab } from "../../packages/core/src/utils.ts";
 import type { ThemeSnapshot } from "../../tools/upstream-diff/lifecycle.ts";
 
@@ -211,35 +212,119 @@ export function renderComponentReview(finding: ComponentReview): string {
 /** Read exported component names from a version-pinned ES entry without executing upstream JavaScript. */
 export async function upstreamComponentExports(source: string): Promise<string[]> {
   const parsed = await parseUpstreamExports(source);
-  if (!parsed.complete)
+  if (parsed.wildcards.length)
     throw new Error("Unresolved InstUI wildcard exports; manual inventory review required");
+  if (!parsed.names.length)
+    throw new Error("No explicit InstUI component exports found; manual inventory review required");
   return parsed.names;
 }
 
 async function parseUpstreamExports(
   source: string,
-): Promise<{ names: string[]; complete: boolean }> {
+): Promise<{ names: string[]; wildcards: string[] }> {
   const { parse } = await import("acorn");
   const module = parse(source, { ecmaVersion: "latest", sourceType: "module" });
   const names = new Set<string>();
-  let complete = true;
-  for (const statement of module.body) {
-    if (statement.type === "ExportAllDeclaration") {
-      complete = false;
-      continue;
-    }
-    if (statement.type !== "ExportNamedDeclaration") continue;
-    for (const specifier of statement.specifiers) {
-      const name =
-        specifier.exported.type === "Identifier"
-          ? specifier.exported.name
-          : String(specifier.exported.value);
-      if (/^[A-Z][A-Za-z0-9]*$/u.test(name)) names.add(toKebab(name));
-    }
+  const wildcards: string[] = [];
+  const add = (name: string): void => {
+    if (/^[A-Z][A-Za-z0-9]*$/u.test(name)) names.add(toKebab(name));
+  };
+  const exportName = (node: { type: string; name?: string; value?: unknown }): string =>
+    node.type === "Identifier" ? String(node.name) : String(node.value);
+  const allExports = module.body.filter((statement) => statement.type === "ExportAllDeclaration");
+  const namedExports = module.body.filter(
+    (statement) => statement.type === "ExportNamedDeclaration",
+  );
+  for (const statement of allExports) {
+    if (statement.exported) add(exportName(statement.exported));
+    else wildcards.push(String(statement.source.value));
   }
-  if (!names.size)
-    throw new Error("No explicit InstUI component exports found; manual inventory review required");
-  return { names: [...names].sort(), complete };
+  for (const statement of namedExports) {
+    for (const specifier of statement.specifiers) add(exportName(specifier.exported));
+  }
+  const declarations = namedExports.flatMap((statement) =>
+    statement.declaration ? [statement.declaration] : [],
+  );
+  const bindings = declarations.flatMap((declaration) =>
+    declaration.type === "VariableDeclaration" ? declaration.declarations : [],
+  );
+  for (const declaration of declarations) {
+    if (declaration.type !== "VariableDeclaration" && declaration.id) add(declaration.id.name);
+  }
+  for (const binding of bindings) {
+    if (binding.id.type !== "Identifier")
+      throw new Error("Unsupported destructured InstUI export; manual inventory review required");
+    add(binding.id.name);
+  }
+  return { names: [...names].sort(), wildcards };
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object";
+}
+
+async function installedIconExports(installed: string, version: string): Promise<string[]> {
+  const require = createRequire(realpathSync(join(installed, "package.json")));
+  const manifestPath = require.resolve("@instructure/ui-icons/package.json");
+  const root = dirname(realpathSync(manifestPath));
+  const manifest: unknown = JSON.parse(readFileSync(manifestPath, "utf8"));
+  if (
+    !isRecord(manifest) ||
+    manifest.version !== version ||
+    !isRecord(manifest.exports) ||
+    !("." in manifest.exports)
+  )
+    throw new Error("Invalid installed InstUI icons export map");
+  const entry: unknown = manifest.exports["."];
+  if (!isRecord(entry) || entry.import !== "./es/index.js")
+    throw new Error("Invalid installed InstUI icons import target");
+
+  const seen = new Set<string>();
+  const names = new Set<string>();
+  const visit = async (path: string): Promise<void> => {
+    const file = realpathSync(path);
+    const local = relative(root, file);
+    if (local.startsWith("..") || !local.endsWith(".js"))
+      throw new Error("InstUI icons export leaves its package");
+    if (seen.has(file)) return;
+    seen.add(file);
+    if (seen.size > 100) throw new Error("InstUI icons export graph exceeds size limit");
+    const source = readFileSync(file, "utf8");
+    if (Buffer.byteLength(source) > 2 * 1024 * 1024)
+      throw new Error("InstUI icons export exceeds size limit");
+    const parsed = await parseUpstreamExports(source);
+    for (const name of parsed.names) {
+      if (names.has(name)) throw new Error(`Ambiguous InstUI icons export: ${name}`);
+      names.add(name);
+    }
+    for (const wildcard of parsed.wildcards) {
+      if (!wildcard.startsWith("./"))
+        throw new Error(`Unsupported InstUI icons wildcard: ${wildcard}`);
+      await visit(resolve(dirname(file), wildcard));
+    }
+  };
+  await visit(join(root, "es/index.js"));
+  return [...names];
+}
+
+async function resolveInstalledWildcards(
+  parsed: { names: string[]; wildcards: string[] },
+  installed: string | undefined,
+  version: string,
+): Promise<string | undefined> {
+  if (
+    !installed ||
+    parsed.wildcards.length !== 1 ||
+    parsed.wildcards[0] !== "@instructure/ui-icons"
+  )
+    return undefined;
+  try {
+    parsed.names.push(...(await installedIconExports(installed, version)));
+    parsed.wildcards.length = 0;
+  } catch (error) {
+    return error instanceof Error ? error.message : String(error);
+  }
+  return undefined;
 }
 
 /** Prepare an unapplied CSS move for explicit human validation. */
@@ -298,37 +383,35 @@ async function fetchUpstreamInventory(
       return text;
     };
     const manifest: unknown = JSON.parse(await read("package.json"));
-    if (
-      !manifest ||
-      typeof manifest !== "object" ||
-      !("version" in manifest) ||
-      manifest.version !== version ||
-      !("exports" in manifest) ||
-      !manifest.exports ||
-      typeof manifest.exports !== "object"
-    )
+    if (!isRecord(manifest) || manifest.version !== version || !isRecord(manifest.exports))
       throw new Error("Invalid InstUI package export map");
     const [major, minor] = version.split(".");
     const key = `./v${major}_${minor}`;
     if (!(key in manifest.exports)) throw new Error(`Missing InstUI export ${key}`);
     const entry: unknown = (manifest.exports as Record<string, unknown>)[key];
-    if (
-      !entry ||
-      typeof entry !== "object" ||
-      !("import" in entry) ||
-      entry.import !== `./es/v${major}_${minor}.js`
-    )
+    if (!isRecord(entry) || entry.import !== `./es/v${major}_${minor}.js`)
       throw new Error(`Invalid InstUI import target for ${key}`);
     const parsed = await parseUpstreamExports(await read(entry.import.slice(2)));
-    const errors = [
-      ...(!hasInstalledManifest ? [`Installed @instructure/ui@${version} not found`] : []),
-      ...(!parsed.complete
-        ? ["Unresolved wildcard exports; manual inventory review required"]
-        : []),
-    ];
+    if (!parsed.names.length)
+      throw new Error(
+        "No explicit InstUI component exports found; manual inventory review required",
+      );
+    const wildcardError = await resolveInstalledWildcards(
+      parsed,
+      hasInstalledManifest ? installed : undefined,
+      version,
+    );
+    const errors: string[] = [];
+    if (!hasInstalledManifest) errors.push(`Installed @instructure/ui@${version} not found`);
+    if (parsed.wildcards.length)
+      errors.push(
+        ["Unresolved wildcard exports; manual inventory review required", wildcardError]
+          .filter(Boolean)
+          .join(": "),
+      );
     return {
-      upstream: parsed.names,
-      upstreamComplete: parsed.complete && hasInstalledManifest,
+      upstream: [...new Set(parsed.names)].sort(),
+      upstreamComplete: parsed.wildcards.length === 0 && hasInstalledManifest,
       ...(errors.length ? { upstreamError: errors.join("; ") } : {}),
     };
   } catch (error) {

@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from "vite-plus/test";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
@@ -252,6 +252,76 @@ test("classifies absence only with a complete version-matched installed entry", 
       upstream: null,
       upstreamError: "Invalid InstUI package export map",
     });
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test("resolves installed icon wildcard exports and fails closed on unsupported paths", async () => {
+  const directory = mkdtempSync(join(tmpdir(), "pantoken-installed-wildcards-"));
+  try {
+    const installed = join(directory, "node_modules/@instructure/ui");
+    const icons = join(directory, "node_modules/@instructure/ui-icons");
+    mkdirSync(join(installed, "es"), { recursive: true });
+    mkdirSync(join(icons, "es"), { recursive: true });
+    writeFileSync(
+      join(installed, "package.json"),
+      JSON.stringify({
+        version: "11.7.11",
+        exports: { "./v11_7": { import: "./es/v11_7.js" } },
+      }),
+    );
+    writeFileSync(
+      join(installed, "es/v11_7.js"),
+      "export { Card } from 'card'; export * from '@instructure/ui-icons';",
+    );
+    writeFileSync(
+      join(icons, "package.json"),
+      JSON.stringify({
+        version: "11.7.11",
+        exports: { ".": { import: "./es/index.js" }, "./package.json": "./package.json" },
+      }),
+    );
+    writeFileSync(
+      join(icons, "es/index.js"),
+      "export * from './icons.js'; export * as CustomIcons from './icons.js';",
+    );
+    writeFileSync(join(icons, "es/icons.js"), "export const IconStar = 1;");
+    const complete = await collectComponentInventory(directory, "11.7.11", true);
+    expect(complete).toMatchObject({
+      upstream: ["card", "custom-icons", "icon-star"],
+      upstreamComplete: true,
+    });
+    writeFileSync(
+      join(icons, "es/index.js"),
+      "export * from './icons.js'; export * from './duplicate.js';",
+    );
+    writeFileSync(join(icons, "es/duplicate.js"), "export const IconStar = 2;");
+    const ambiguous = await collectComponentInventory(directory, "11.7.11", true);
+    expect(ambiguous).toMatchObject({ upstream: ["card"], upstreamComplete: false });
+    expect(ambiguous.upstreamError).toContain("Ambiguous InstUI icons export");
+    writeFileSync(join(directory, "outside.js"), "export const Outside = 1;");
+    symlinkSync(join(directory, "outside.js"), join(icons, "es/escape.js"));
+    writeFileSync(join(icons, "es/index.js"), "export * from './escape.js';");
+    const escape = await collectComponentInventory(directory, "11.7.11", true);
+    expect(escape).toMatchObject({ upstream: ["card"], upstreamComplete: false });
+    expect(escape.upstreamError).toContain("leaves its package");
+    writeFileSync(join(icons, "es/index.js"), "export * from './oversized.js';");
+    writeFileSync(join(icons, "es/oversized.js"), " ".repeat(2 * 1024 * 1024 + 1));
+    const oversized = await collectComponentInventory(directory, "11.7.11", true);
+    expect(oversized).toMatchObject({ upstream: ["card"], upstreamComplete: false });
+    expect(oversized.upstreamError).toContain("exceeds size limit");
+    writeFileSync(join(icons, "es/index.js"), "export * from '../package.json';");
+    const incomplete = await collectComponentInventory(directory, "11.7.11", true);
+    expect(incomplete).toMatchObject({ upstream: ["card"], upstreamComplete: false });
+    expect(incomplete.upstreamError).toContain("Unresolved wildcard exports");
+    expect(
+      componentReviews(
+        snapshot([]),
+        snapshot([token("--instui-component-stepper-gap")]),
+        incomplete,
+      ).find((finding) => finding.component === "stepper")?.upstream,
+    ).toBeNull();
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

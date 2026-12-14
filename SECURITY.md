@@ -200,9 +200,10 @@ know what's in place:
   upstream minors or the next major, whichever comes first. Existing earlier deadlines remain.
   Automated tests do not establish visual equivalence or guarantee dependency safety. Unrecognized
   failures remain excluded for investigation rather than being treated as compatible.
-- **Component follow-up evidence.** Component review automation statically parses the ES export
-  entry from a fixed HTTPS endpoint pinned to the adopted InstUI version. It does not import or
-  execute the downloaded JavaScript. Missing evidence, ambiguous references, variants, and proposed
+- **Component follow-up evidence.** Component review automation statically parses the installed,
+  version-matched ES export entry, or a fixed HTTPS entry when it isn't installed; it does not execute
+  upstream JavaScript. Its installed icons wildcard traversal is package-contained and bounded.
+  Missing or ambiguous export evidence remains unknown. Variants and proposed
   custom-to-canonical promotions produce human-reviewed issues/scaffold drafts, never automatic
   component implementations. Promotion patches are published as text and are not applied by the
   write-enabled publication job.

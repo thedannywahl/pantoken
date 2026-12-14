@@ -213,9 +213,12 @@ Evidence: `scripts/release/renovate-policy.ts`, its tests, and
 `.github/workflows/renovate-policy.yml`. The ruleset administrator must activate this required
 context after its first successful deployed run; until then the new status is advisory.
 
-Component follow-up adds one fixed, version-pinned upstream export lookup in the credential-free
-preparation job. Acorn parses the returned ES module without executing it. Lookup/parser failures
-produce an inventory-review finding. The publisher validates component identifiers, paths, and
+Component follow-up reads the version-pinned installed InstUI export entry, or a fixed HTTPS entry
+when it isn't installed, in the credential-free preparation job. Acorn parses exports without
+executing them. For the installed icons wildcard, traversal stays within the version-matched package,
+accepts only relative JavaScript targets, and bounds file sizes and graph size. Duplicate names,
+unsupported exports, and lookup/parser failures produce an inventory-review finding rather than
+proving absence. The publisher validates component identifiers, paths, and
 bounded patch text, and writes review artifacts only under `.renovate/component-reviews`; it does
 not apply candidate-authored source patches. Component availability, variants, CSS behavior, and
 alias retirement still require human validation. Evidence: `scripts/release/component-reviews.ts`
