@@ -1,5 +1,6 @@
 /**
  * @component banner - A styled container for display of important information with two size variants and color themes.
+ * @stage beta
  * @remarks - Banners present key information with a heading and content in a contained block. Use `-size-compact` for minimal spacing and `-size-relaxed` for expanded spacing. Apply a color theme with `-theme-sea` or `-theme-violet` to change the background and icon colors. Close buttons and icons can be positioned within the banner structure.
  * @selector .pfx-banner
  * @modifier -size-compact — Compact sizing with smaller heading, content font size, and tighter spacing.

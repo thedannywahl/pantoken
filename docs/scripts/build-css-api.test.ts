@@ -7,6 +7,7 @@ import { parseCssDocs, type CssDocEntry, type CssModifier } from "@cssdoc/core";
 import { emitCssApi } from "@cssdoc/typedoc";
 import type { Token } from "@pantoken/tokens";
 import { elevation } from "../../formats/components/src/declarations/elevation/index.ts";
+import { bannerCss } from "../../formats/components/src/components/banner/index.ts";
 import { focus } from "../../formats/components/src/declarations/focus/index.ts";
 import { base } from "../../formats/components/src/rules/base/index.ts";
 import { prose } from "../../formats/components/src/rules/prose/index.ts";
@@ -141,6 +142,20 @@ test("renders beta-stage component documentation with the beta badge", () => {
   });
   expect(stable.entries[0]?.releaseStage).toBeUndefined();
   expect(readFileSync(stable.pages[0]!, "utf8")).not.toContain("pantoken-doc-tag");
+});
+
+test("renders the canonical Banner with its beta badge", () => {
+  const result = emitCssApi({
+    css: bannerCss({ prefix: "instui" }),
+    sourceKey: "banner.css",
+    outputDirectory: tmp,
+    configFile: CssDocConfigFile.loadForFolder(repoRoot),
+    classNames,
+  });
+  expect(result.entries.find((entry) => entry.name === "banner")?.releaseStage).toBe("beta");
+  expect(readFileSync(result.pages[0]!, "utf8")).toContain(
+    '<span class="instui-pill -color-warning pantoken-doc-tag">beta</span>',
+  );
 });
 
 test.each([prose, gap, spacing])("emits the $name generated CSS demo", (record) => {

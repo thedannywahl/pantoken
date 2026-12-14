@@ -147,6 +147,7 @@ test("modifiers are key-value: sizes alias short/long, deviations keep a depreca
 
 test("banner has size and theme variants with typography tokens", () => {
   const banner = bannerCss({ prefix: "instui" });
+  expect(parseCssDocs(banner).find((entry) => entry.name === "banner")?.releaseStage).toBe("beta");
   expect(banner).toContain("&.-size-compact");
   expect(banner).toContain("&.-size-relaxed");
   expect(banner).toContain("&.-theme-sea");
