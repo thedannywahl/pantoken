@@ -115,7 +115,14 @@
  *   <div class="pfx-alert -inline --mb-md" id="save-status" role="status" aria-live="polite" aria-atomic="true" data-a11y-root></div>
  *   <div class="pfx-alert -color-info --mb-md" role="status">Your export is ready.</div>
  *   <div class="pfx-alert -color-success --mb-md" role="status">Settings saved.</div>
- *   <div class="pfx-alert -color-warning --mb-md" role="alert">Your session expires soon.</div>
+ *   <div class="pfx-alert -color-warning --mb-md" role="alert">
+ *     Your session expires soon.
+ *     <div class="button-group">
+ *       <button class="pfx-button">Dismiss</button>
+ *       <button class="pfx-button">Extend session</button>
+ *     </div>
+ *     <button class="pfx-close-button" aria-label="Close"></button>
+ *   </div>
  *   <div class="pfx-alert -color-danger --mb-md" role="alert">The upload failed.</div>
  *   <div class="pfx-alert -color-info -inline --mb-md" role="status">An update is available.</div>
  *   <div class="pfx-alert -color-success -inline --mb-md" role="status">Your changes are published.</div>
@@ -244,13 +251,7 @@
   &:is(.-variant-warning, .-color-warning) {
     background: var(--instui-component-alert-warning-background);
     border-color: var(--instui-component-alert-warning-border-color);
-    color: var(--instui-color-text-base);
     --pantoken-alert-glyph: var(--instui-icon-triangle-exclamation-point);
-    --pantoken-alert-icon-color: var(--instui-color-text-base);
-
-    > .pfx-close-button {
-      color: var(--instui-color-text-base);
-    }
   }
 
   &:is(.-variant-error, .-color-danger, .-color-error) {
@@ -427,11 +428,8 @@
     }
   }
 
-  &:is(.-inline, .-variant-warning, .-color-warning)
-    > .pfx-button:not(:has(+ .pfx-button)):not([class*=" -"]),
-  &:is(.-inline, .-variant-warning, .-color-warning)
-    > .button-group
-    > .pfx-button:not(:has(+ .pfx-button)):not([class*=" -"]) {
+  &.-inline > .pfx-button:not(:has(+ .pfx-button)):not([class*=" -"]),
+  &.-inline > .button-group > .pfx-button:not(:has(+ .pfx-button)):not([class*=" -"]) {
     background: var(--instui-color-background-interactive-action-primary-base);
     border-color: var(--instui-color-stroke-interactive-action-primary-base);
     color: var(--instui-color-text-interactive-action-primary-base);
@@ -455,11 +453,8 @@
     }
   }
 
-  &:is(.-inline, .-variant-warning, .-color-warning)
-    > .pfx-button:has(+ .pfx-button):not([class*=" -"]),
-  &:is(.-inline, .-variant-warning, .-color-warning)
-    > .button-group
-    > .pfx-button:has(+ .pfx-button):not([class*=" -"]) {
+  &.-inline > .pfx-button:has(+ .pfx-button):not([class*=" -"]),
+  &.-inline > .button-group > .pfx-button:has(+ .pfx-button):not([class*=" -"]) {
     background: transparent;
     border-color: var(--instui-component-base-button-primary-ghost-border-color);
     color: var(--instui-component-base-button-primary-ghost-color);
