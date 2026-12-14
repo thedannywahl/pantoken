@@ -50,6 +50,7 @@ const FAMILY_OWNERS: Readonly<Record<string, string>> = {
   "progress-bar": "progress",
   "radio-input": "radio",
   "rating-icon": "rating",
+  toggle: "checkbox",
 };
 const SHARED_TOKEN_FAMILIES = new Set(["shared-tokens", "mobile-shared-tokens"]);
 const COMPONENT_TOKEN_PROPERTIES = [

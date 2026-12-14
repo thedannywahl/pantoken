@@ -98,6 +98,28 @@ test.each([
   });
 });
 
+test("routes Toggle tokens to the checkbox switch without treating it as an InstUI export", () => {
+  const current = snapshot([token("--instui-component-toggle-toggle-width")]);
+  const evidence = {
+    ...inventory,
+    core: ["checkbox"],
+    families: ["toggle"],
+    upstream: ["checkbox"],
+  };
+  const [finding] = componentReviews(snapshot([]), current, evidence);
+  expect(finding).toMatchObject({
+    kind: "component-tokens",
+    component: "toggle",
+    destination: "formats/components/src/components/checkbox",
+    upstream: false,
+  });
+  const [missingOwner] = componentReviews(snapshot([]), current, { ...evidence, core: [] });
+  expect(missingOwner).toMatchObject({
+    kind: "new-component",
+    destination: "formats/components/src/components/toggle",
+  });
+});
+
 test("routes TruncateText changes to the existing utility without inventing a component", () => {
   const before = snapshot([token("--instui-component-truncate-text-font-family", "--old")]);
   const after = snapshot([token("--instui-component-truncate-text-font-family", "--new")]);
