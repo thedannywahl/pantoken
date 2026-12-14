@@ -84,7 +84,7 @@
       }
     }
 
-    [dir="rtl"] & li:not(:last-child)::after {
+    &:dir(rtl) li:not(:last-child)::after {
       -webkit-mask: var(--instui-icon-chevron-left) center / contain no-repeat;
       mask: var(--instui-icon-chevron-left) center / contain no-repeat;
       @media (forced-colors: active) {
@@ -113,7 +113,7 @@
         mask: var(--instui-icon-chevron-left) center / contain no-repeat;
       }
 
-      [dir="rtl"] & > li:nth-last-child(2) > a::before {
+      &:dir(rtl) li:nth-last-child(2)::before {
         -webkit-mask: var(--instui-icon-chevron-right) center / contain no-repeat;
         mask: var(--instui-icon-chevron-right) center / contain no-repeat;
       }
