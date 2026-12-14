@@ -43,6 +43,17 @@ test("readonly renders a non-editable field with the -readonly modifier", () => 
   const { field } = ipe(`value="x" readonly`);
   expect(field.getAttribute("contenteditable")).toBe("false");
   expect(field.className).toContain("-readonly");
+  expect(field.getAttribute("aria-readonly")).toBe("true");
+  expect(field.tabIndex).toBe(0);
+});
+
+test("the host aria-label names the textbox and tracks changes", () => {
+  const { el, field } = ipe(`value="x" aria-label="Project"`);
+  expect(field.getAttribute("aria-label")).toBe("Project");
+  el.setAttribute("aria-label", "Course");
+  expect(field.getAttribute("aria-label")).toBe("Course");
+  el.removeAttribute("aria-label");
+  expect(field.hasAttribute("aria-label")).toBe(false);
 });
 
 test("committing on blur writes the value attribute and fires a `change` with the new value", () => {
@@ -102,4 +113,40 @@ test("a readonly field wires no editing listeners (blur does not commit)", () =>
   el.addEventListener("change", () => (fired = true));
   field.dispatchEvent(new Event("blur"));
   expect(fired).toBe(false);
+});
+
+test("readonly updates preserve the value and install editing behavior only when editable", () => {
+  const { el, field } = ipe(`value="Start" readonly`);
+  field.focus();
+  el.setAttribute("value", "Updated");
+  expect(field.textContent).toBe("Updated");
+
+  el.removeAttribute("readonly");
+  expect(field.getAttribute("contenteditable")).toBe("true");
+  expect(field.hasAttribute("aria-readonly")).toBe(false);
+  field.focus();
+  field.textContent = "Edited";
+  el.setAttribute("readonly", "");
+  expect(el.getAttribute("value")).toBe("Edited");
+  expect(field.getAttribute("contenteditable")).toBe("false");
+  expect(field.getAttribute("aria-readonly")).toBe("true");
+  expect(field.tabIndex).toBe(0);
+  field.dispatchEvent(new Event("blur"));
+  expect(el.getAttribute("value")).toBe("Edited");
+
+  el.removeAttribute("readonly");
+  field.focus();
+  field.textContent = "Again";
+  field.blur();
+  expect(el.getAttribute("value")).toBe("Again");
+});
+
+test("reconnecting does not leave editing listeners on the detached field", () => {
+  const { el, field } = ipe(`value="Original"`);
+  el.remove();
+  document.body.append(el);
+  field.textContent = "Stale";
+  field.dispatchEvent(new Event("blur"));
+  expect(el.getAttribute("value")).toBe("Original");
+  expect(el.shadowRoot?.querySelector('[role="textbox"]')?.textContent).toBe("Original");
 });

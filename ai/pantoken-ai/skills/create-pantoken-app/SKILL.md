@@ -177,6 +177,7 @@ above; only skip to step 5 if there is no `package.json` and no JS framework det
 - Next: wrap the config with `withPantoken(...)` and import the CSS in the root layout.
 - Vite: add the `pantoken()` plugin. Tailwind: add `pantokenPreset()` to `presets`.
 - Web components: `import "@pantoken/web-components";` then use `<instui-icon name="…">`.
+- Give `<instui-in-place-edit>` an `aria-label` on the host so its shadow textbox has a name.
 - Verify the app renders and `getComputedStyle(document.documentElement).getPropertyValue('--instui-color-background-brand')` is non-empty.
   If the property is empty, check that the token CSS import (`@pantoken/components/base.css` or
   `@pantoken/css/inject`) appears before any component imports in the entry file, and that the dev

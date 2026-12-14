@@ -8,6 +8,7 @@
 - In shadcn projects, use `shadcn search/view/add @pantoken/...` for CSS styles and metadata. The
   registry does not provide React components; `@pantoken/shadcn` is the variable bridge.
 - Web: `import "@pantoken/css/inject";`. Icons: `@pantoken/web-components` (`<instui-icon>`).
+- Name `<instui-in-place-edit>` with `aria-label` on the host; it labels the shadow textbox.
 - A2UI: for verified A2UI 1.0 Lit clients, use Pantoken's catalog
   (`@pantoken/ai/a2ui/catalog-v1.json`) with `@pantoken/web-components/a2ui` alongside the Basic
   Catalog; use only its listed components and properties. React/Angular runtime support is pending

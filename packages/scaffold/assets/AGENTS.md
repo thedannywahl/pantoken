@@ -84,6 +84,7 @@ After selecting a base package, also consider `@pantoken/plugin-layouts` (app-sh
 - `@pantoken/interactions` — vanilla JS behavior functions for components (modal, tooltip, in-place-edit, close-button). IIFE entry points for CDN consumers; ESM for bundlers.
 - `@pantoken/web-components` — `<instui-icon name="arrow-left">` + styled primitives. Framework-agnostic.
   Prefer this for drop-in icon markup; it renders `@pantoken/icons` under the hood as a custom element.
+  Give `<instui-in-place-edit>` an `aria-label` on the host to name its shadow textbox.
 
 **Frameworks:**
 
