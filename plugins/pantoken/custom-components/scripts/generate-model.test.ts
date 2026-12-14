@@ -3,10 +3,9 @@ import { buildCssDocModel } from "./generate-model.ts";
 
 test("buildCssDocModel includes documented component records and described skeleton-loader parts", () => {
   const model = buildCssDocModel();
-  expect(model.some((entry) => entry.name === "card")).toBe(true);
   expect(model.some((entry) => entry.name === "agent-shell")).toBe(true);
-  expect(model.some((entry) => entry.name === "banner")).toBe(true);
-  expect(model.some((entry) => entry.className === ".instui-card")).toBe(true);
+  expect(model.some((entry) => entry.name === "card" || entry.name === "banner")).toBe(false);
+  expect(model.some((entry) => entry.className === ".instui-agent-shell")).toBe(true);
   const skeletonLoader = model.find((entry) => entry.name === "skeleton-loader");
   expect(skeletonLoader?.modifiers.map((modifier) => modifier.name)).toContain("-type-text");
   expect(skeletonLoader?.modifiers.map((modifier) => modifier.name)).toContain("-size-md");

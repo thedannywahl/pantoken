@@ -11,7 +11,8 @@ test("pantokenCss emits the token stylesheet for a theme", () => {
 
 test("plugins contribute CSS to the injected sheet", () => {
   const css = pantokenCss({ plugins: [customComponents()] });
-  expect(css).toContain(".instui-card");
+  expect(css).toContain(".instui-agent-shell");
+  expect(css).not.toContain(".instui-card");
 });
 
 test("InstUI is a Starlight plugin that injects a head style entry", () => {
