@@ -10,6 +10,26 @@ afterEach(() => {
   document.body.innerHTML = "";
 });
 
+test("tabs support manual activation through their host attribute", () => {
+  const host = document.createElement("instui-tabs");
+  host.setAttribute("manual-activation", "");
+  host.innerHTML = `
+    <div role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="first">First</button>
+      <button role="tab" aria-selected="false" aria-controls="second">Second</button>
+    </div>
+    <div role="tabpanel" id="first">First panel</div>
+    <div role="tabpanel" id="second">Second panel</div>`;
+  document.body.append(host);
+  const tabs = host.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+  tabs[0].focus();
+  tabs[0].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+  expect(document.activeElement).toBe(tabs[1]);
+  expect(tabs[0].getAttribute("aria-selected")).toBe("true");
+  tabs[1].dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true }));
+  expect(tabs[1].getAttribute("aria-selected")).toBe("true");
+});
+
 test("every root CSS component has a web-component export", () => {
   const exported = new Set<string>(ELEMENTS);
   const missing = COMPONENTS.map(({ name }) => name).filter(

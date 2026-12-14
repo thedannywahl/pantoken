@@ -67,6 +67,73 @@ test("keyboard navigation selects and focuses the next enabled tab", () => {
 
   expect(document.activeElement).toBe(tabs[1]);
   expect(tabs[1].getAttribute("aria-selected")).toBe("true");
+  expect([...tabs].map((tab) => tab.tabIndex)).toEqual([-1, 0]);
+});
+
+test("manual activation moves the tab stop without selecting until Enter or Space", () => {
+  const { host, handle } = setup();
+  handle.cleanup();
+  host.setAttribute("manual-activation", "");
+  const manual = initTabs(host);
+  const tabs = host.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+  const panels = host.querySelectorAll<HTMLElement>('[role="tabpanel"]');
+  const changes: number[] = [];
+  host.addEventListener("change", (event) =>
+    changes.push((event as CustomEvent<{ index: number }>).detail.index),
+  );
+
+  tabs[0].focus();
+  tabs[0].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+  expect(document.activeElement).toBe(tabs[1]);
+  expect([...tabs].map((tab) => tab.tabIndex)).toEqual([-1, 0]);
+  expect(tabs[0].getAttribute("aria-selected")).toBe("true");
+  expect(panels[0].hidden).toBe(false);
+  expect(changes).toEqual([]);
+  tabs[1].dispatchEvent(
+    new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
+  );
+  expect(tabs[1].getAttribute("aria-selected")).toBe("true");
+  expect(panels[1].hidden).toBe(false);
+  expect(changes).toEqual([1]);
+  manual.cleanup();
+});
+
+test("manual focus leaving the tab list restores the selected tab stop", () => {
+  const { host, handle } = setup();
+  handle.cleanup();
+  initTabs(host, { activationMode: "manual" });
+  const tabs = host.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+  const outside = document.createElement("button");
+  host.querySelector('[role="tabpanel"]')!.append(outside);
+  tabs[1].focus();
+  expect([...tabs].map((tab) => tab.tabIndex)).toEqual([-1, 0]);
+  outside.focus();
+  expect([...tabs].map((tab) => tab.tabIndex)).toEqual([0, -1]);
+});
+
+test("arrow navigation follows RTL and supports vertical keys", () => {
+  const { host } = setup();
+  const tabs = host.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+  host.style.direction = "rtl";
+  tabs[0].focus();
+  tabs[0].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+  expect(document.activeElement).toBe(tabs[1]);
+  tabs[1].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }));
+  expect(document.activeElement).toBe(tabs[0]);
+});
+
+test("skips disabled initial selections and restores authored tab indices on cleanup", () => {
+  const { host, handle } = setup();
+  handle.cleanup();
+  const tabs = host.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+  tabs[0].disabled = true;
+  tabs[0].setAttribute("tabindex", "3");
+  const nextHandle = initTabs(host);
+  expect(tabs[1].getAttribute("aria-selected")).toBe("true");
+  expect([...tabs].map((tab) => tab.tabIndex)).toEqual([-1, 0]);
+  nextHandle.cleanup();
+  expect(tabs[0].getAttribute("tabindex")).toBe("3");
+  expect(tabs[1].hasAttribute("tabindex")).toBe(false);
 });
 
 test("reports pointer and keyboard selection changes once, but not initialization or reselection", () => {

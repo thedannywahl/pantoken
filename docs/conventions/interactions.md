@@ -71,6 +71,11 @@ can't clear a newer open state; separate hosts still receive a bubbling `close` 
 interaction changes the selected tab. Initialization and reselection don't emit it. A2UI uses this
 event for two-way `activeIndex` bindings, so keyboard navigation updates the model as well as panels.
 
+Tabs use a roving tab stop and select on arrow navigation by default. Set `manual-activation` on
+`.instui-tabs` or `<instui-tabs>`, or pass `{ activationMode: "manual" }` to `initTabs`, to move
+focus without selecting until Enter or Space. Leaving the tab list returns its tab stop to the
+selected tab. Arrow keys respect RTL; Home and End move to the first and last enabled tabs.
+
 ### Progressively enhanced tooltips
 
 `initTooltip(wrapper, tip, { showDelay, hideDelay })` owns visibility once initialized.

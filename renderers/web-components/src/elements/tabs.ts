@@ -5,6 +5,7 @@ import type { ElementDefinition } from "../lib/context.ts";
  * `<instui-tabs>` — a light-DOM tabbed panel set. It keeps the existing `.instui-tabs` CSS contract
  * intact while adding selection, panel visibility, and keyboard behavior through the shared tabs
  * interaction. Load `@pantoken/components/components.css` for the tab visuals.
+ * Add `manual-activation` to move focus with arrow keys without selecting until Enter or Space.
  *
  * @example
  * ```html
