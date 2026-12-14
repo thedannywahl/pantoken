@@ -11,7 +11,7 @@
  * @modifier -without-shadow {@deprecated} {@replacement -inline}
  * @modifier -has-shadow-false {@alias -without-shadow}
  * @modifier -screen-reader-only — Visually hidden but announced.
- * @modifier -text-color-base — Use base text color instead of on-color (high-contrast).
+ * @modifier -text-color-base — Use base text color instead of on-color; check contrast against the chosen surface.
  * @modifier -text-color-on-color — Use on-color text (default for floating).
  * @modifier -variant-info {@deprecated} {@replacement -color-info}
  * @modifier -variant-success {@deprecated} {@replacement -color-success}
