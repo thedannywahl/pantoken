@@ -1,0 +1,68 @@
+{
+  "cli_version": "0.14.0",
+  "checkpoint_id": "01M9VEPXB55STT1ZNHEVRXGFTJ",
+  "session_id": "6e40b40f-028a-44c4-8f9f-efbb26fe9034",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-14T23:37:54.309347Z",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 1,
+  "save_step_count": 1,
+  "files_touched": [
+    ".changeset/floppy-pears-swim.md",
+    "ai/pantoken-ai/skills/create-pantoken-app/SKILL.md",
+    "ai/pantoken-ai/tests/index.test.ts",
+    "formats/interactions/src/behaviors/in-place-edit.ts",
+    "formats/interactions/tests/in-place-edit.test.ts",
+    "packages/scaffold/assets/AGENTS.md",
+    "packages/scaffold/assets/copilot-instructions.md",
+    "packages/scaffold/assets/llms.txt",
+    "packages/scaffold/assets/windsurf.md",
+    "packages/scaffold/skills/create-pantoken-app/SKILL.md",
+    "renderers/web-components/src/elements/in-place-edit.ts",
+    "renderers/web-components/tests/in-place-edit.test.ts"
+  ],
+  "agent": "Copilot CLI",
+  "model": "gpt-6.1-terra",
+  "turn_id": "8a410e57843d",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 204,
+    "cache_creation_tokens": 85510,
+    "cache_read_tokens": 12756250,
+    "output_tokens": 13540,
+    "api_call_count": 68
+  },
+  "session_token_usage": {
+    "input_tokens": 6471,
+    "cache_creation_tokens": 3149047,
+    "cache_read_tokens": 317388905,
+    "output_tokens": 493933,
+    "api_call_count": 2157
+  },
+  "redaction": {
+    "replacements": 90538,
+    "layers": {
+      "betterleaks": 24,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 231759,
+      "goredact": 0,
+      "key_context": 205,
+      "pii": 9,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 9,
+      "IP": 0,
+      "PHONE": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 25
+  }
+}
