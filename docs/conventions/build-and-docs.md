@@ -455,9 +455,10 @@ Empty source directories aren't component records; a nonempty directory without 
 stops the inventory rather than being classified as an owner.
 It compares the family inventory with the built baseline and flags additions and removals for review,
 even when the IR contains no uniquely named tokens for that family.
-Known nonmatching families route to their existing records: `ProgressBar` to `progress`,
-`RadioInput` to `radio`, and `RatingIcon` to `rating`. Review all other consumers of a changed
-family too; the destination isn't an exhaustive impact analysis.
+Known nonmatching families route to their existing records: `BaseButton` to `button`,
+`FormFieldLayout` to `form-field`, `FormFieldMessage` to `form-field-messages`, `ProgressBar` to
+`progress`, `RadioInput` to `radio`, and `RatingIcon` to `rating`. Review all other consumers of a
+changed family too; the destination isn't an exhaustive impact analysis.
 
 Stable token names follow changed upstream references through the existing core resolver when
 registration and target evidence agree. Ambiguous changes list their before/after references and

@@ -74,6 +74,9 @@ test("routes new Card/imageCard variant tokens to the existing core component", 
 });
 
 test.each([
+  ["base-button", "button"],
+  ["form-field-layout", "form-field"],
+  ["form-field-message", "form-field-messages"],
   ["progress-bar", "progress"],
   ["radio-input", "radio"],
   ["rating-icon", "rating"],
