@@ -111,6 +111,9 @@ test("parses explicit version-pinned ES exports without evaluating upstream code
   await expect(upstreamComponentExports("export * from 'unknown'")).rejects.toThrow(
     "manual inventory",
   );
+  await expect(
+    upstreamComponentExports("export { Card } from 'card'; export * from 'unknown';"),
+  ).rejects.toThrow("manual inventory");
   await expect(upstreamComponentExports("invalid export !")).rejects.toThrow();
 });
 
@@ -172,22 +175,88 @@ test("collects exact family/source ownership and fails closed on unavailable exp
       join(directory, "formats/tokens/generated/raw.json"),
       JSON.stringify({ rebrand: { component: { Stepper: {}, NewWidget: {} } } }),
     );
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
-        ok: true,
-        text: async () => 'export { Card } from "@instructure/ui-card";',
-      }),
-    );
+    const fetch = vi.fn(async (url: string) => ({
+      ok: true,
+      text: async () =>
+        url.endsWith("/package.json")
+          ? JSON.stringify({
+              version: "11.7.10",
+              exports: { "./v11_7": { import: "./es/v11_7.js" } },
+            })
+          : 'export { Card } from "@instructure/ui-card";',
+    }));
+    vi.stubGlobal("fetch", fetch);
     expect(await collectComponentInventory(directory, "11.7.10", true)).toMatchObject({
       core: ["card"],
       custom: ["stepper"],
       upstream: ["card"],
       families: ["stepper", "new-widget"],
     });
+    expect(fetch.mock.calls.map(([url]) => url)).toEqual([
+      "https://unpkg.com/@instructure/ui@11.7.10/package.json",
+      "https://unpkg.com/@instructure/ui@11.7.10/es/v11_7.js",
+    ]);
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Offline")));
-    expect((await collectComponentInventory(directory, "11.7.10", true)).upstream).toBeNull();
-    expect((await collectComponentInventory(directory, "unknown", true)).upstream).toBeNull();
+    const unavailable = await collectComponentInventory(directory, "11.7.10", true);
+    expect(unavailable).toMatchObject({ upstream: null, upstreamError: "Offline" });
+    expect(
+      renderComponentReview(componentReviews(snapshot([]), snapshot([]), unavailable)[0]),
+    ).toContain("Inventory error: Offline");
+    expect(await collectComponentInventory(directory, "unknown", true)).toMatchObject({
+      upstream: null,
+      upstreamError: "Invalid InstUI version: unknown",
+    });
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test("fails closed when the versioned export map or entry is unavailable", async () => {
+  const directory = mkdtempSync(join(tmpdir(), "pantoken-component-exports-"));
+  const response = (text: string, ok = true) => ({
+    ok,
+    status: ok ? 200 : 404,
+    text: async () => text,
+  });
+  try {
+    for (const manifest of [
+      "invalid json",
+      JSON.stringify({ version: "11.7.11", exports: {} }),
+      JSON.stringify({ version: "11.7.11", exports: { "./v11_7": { import: "../other.js" } } }),
+      JSON.stringify({ version: "11.7.10", exports: { "./v11_7": { import: "./es/v11_7.js" } } }),
+    ]) {
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response(manifest)));
+      expect((await collectComponentInventory(directory, "11.7.11", true)).upstream).toBeNull();
+    }
+    const manifest = JSON.stringify({
+      version: "11.7.11",
+      exports: { "./v11_7": { import: "./es/v11_7.js" } },
+    });
+    for (const entry of [response("", false), response("export * from 'unknown'")]) {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValueOnce(response(manifest)).mockResolvedValueOnce(entry),
+      );
+      expect((await collectComponentInventory(directory, "11.7.11", true)).upstream).toBeNull();
+    }
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce(response(manifest))
+        .mockResolvedValueOnce(response("export { Card } from 'card'; export * from 'unknown';")),
+    );
+    const partial = await collectComponentInventory(directory, "11.7.11", true);
+    expect(partial).toMatchObject({ upstream: ["card"], upstreamComplete: false });
+    const reviews = componentReviews(
+      snapshot([]),
+      snapshot([token("--instui-component-stepper-gap")]),
+      partial,
+    );
+    expect(reviews.find((finding) => finding.component === "stepper")?.upstream).toBeNull();
+    expect(
+      reviews.find((finding) => finding.kind === "inventory-unavailable")?.upstreamError,
+    ).toContain("wildcard exports");
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

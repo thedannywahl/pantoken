@@ -9,6 +9,8 @@ export interface ComponentInventory {
   core: string[];
   custom: string[];
   upstream: string[] | null;
+  upstreamComplete?: boolean;
+  upstreamError?: string;
   families?: string[];
   upstreamChanged?: boolean;
 }
@@ -33,6 +35,7 @@ export interface ComponentReview {
     automatic?: boolean;
   }>;
   upstream: boolean | null;
+  upstreamError?: string;
   scaffold?: string;
 }
 
@@ -46,6 +49,15 @@ export function tokenComponent(name: string, known: readonly string[]): string |
       .sort((left, right) => right.length - left.length)
       .find((component) => remainder.startsWith(`${component}-`)) ?? remainder.split("-")[0]
   );
+}
+
+function hasCompleteUpstreamInventory(inventory: ComponentInventory): boolean {
+  return inventory.upstream !== null && inventory.upstreamComplete !== false;
+}
+
+function upstreamStatus(inventory: ComponentInventory, component: string): boolean | null {
+  if (inventory.upstream?.includes(component)) return true;
+  return hasCompleteUpstreamInventory(inventory) ? false : null;
 }
 
 /** Classify added tokens, changed references, and custom-to-upstream promotion without guessing CSS. */
@@ -80,7 +92,7 @@ export function componentReviews(
             : `${kind === "promote-component" ? "formats/components" : owner}/src/components/${component}`,
         tokens: [],
         references: [],
-        upstream: inventory.upstream === null ? null : inventory.upstream.includes(component),
+        upstream: upstreamStatus(inventory, component),
       };
       findings.set(key, finding);
     }
@@ -127,8 +139,9 @@ export function componentReviews(
     if (inventory.upstream?.includes(component) && !inventory.core.includes(component))
       ensure("promote-component", component);
   }
-  if (inventory.upstreamChanged && inventory.upstream === null)
-    ensure("inventory-unavailable", "instui-export-inventory");
+  if (inventory.upstreamChanged && !hasCompleteUpstreamInventory(inventory))
+    ensure("inventory-unavailable", "instui-export-inventory").upstreamError =
+      inventory.upstreamError;
   return [...findings.values()]
     .map((finding) => ({
       ...finding,
@@ -149,6 +162,7 @@ export function renderComponentReview(finding: ComponentReview): string {
     `Destination: ${finding.destination}`,
     "",
     `InstUI export evidence: ${finding.upstream === null ? "unavailable; do not claim parity" : finding.upstream ? "present in the version-pinned upstream export inventory" : "not present in the version-pinned upstream export inventory"}.`,
+    ...(finding.upstreamError ? [`Inventory error: ${finding.upstreamError}`] : []),
     "",
     "## Implementation Checklist",
     "",
@@ -193,10 +207,24 @@ export function renderComponentReview(finding: ComponentReview): string {
 
 /** Read exported component names from a version-pinned ES entry without executing upstream JavaScript. */
 export async function upstreamComponentExports(source: string): Promise<string[]> {
+  const parsed = await parseUpstreamExports(source);
+  if (!parsed.complete)
+    throw new Error("Unresolved InstUI wildcard exports; manual inventory review required");
+  return parsed.names;
+}
+
+async function parseUpstreamExports(
+  source: string,
+): Promise<{ names: string[]; complete: boolean }> {
   const { parse } = await import("acorn");
   const module = parse(source, { ecmaVersion: "latest", sourceType: "module" });
   const names = new Set<string>();
+  let complete = true;
   for (const statement of module.body) {
+    if (statement.type === "ExportAllDeclaration") {
+      complete = false;
+      continue;
+    }
     if (statement.type !== "ExportNamedDeclaration") continue;
     for (const specifier of statement.specifiers) {
       const name =
@@ -208,7 +236,7 @@ export async function upstreamComponentExports(source: string): Promise<string[]
   }
   if (!names.size)
     throw new Error("No explicit InstUI component exports found; manual inventory review required");
-  return [...names].sort();
+  return { names: [...names].sort(), complete };
 }
 
 /** Prepare an unapplied CSS promotion and functional alias patch for explicit human validation. */
@@ -270,6 +298,59 @@ export function promotionScaffold(
   ].join("\n");
 }
 
+async function fetchUpstreamInventory(
+  version: string,
+): Promise<Pick<ComponentInventory, "upstream" | "upstreamComplete" | "upstreamError">> {
+  if (!/^\d+\.\d+\.\d+$/u.test(version))
+    return { upstream: null, upstreamError: `Invalid InstUI version: ${version}` };
+  try {
+    const base = `https://unpkg.com/@instructure/ui@${version}`;
+    const read = async (path: string): Promise<string> => {
+      const response = await fetch(`${base}/${path}`, { signal: AbortSignal.timeout(20_000) });
+      if (!response.ok) throw new Error(`InstUI inventory request failed: ${response.status}`);
+      const text = await response.text();
+      if (Buffer.byteLength(text) > 2 * 1024 * 1024)
+        throw new Error("InstUI export inventory exceeds size limit");
+      return text;
+    };
+    const manifest: unknown = JSON.parse(await read("package.json"));
+    if (
+      !manifest ||
+      typeof manifest !== "object" ||
+      !("version" in manifest) ||
+      manifest.version !== version ||
+      !("exports" in manifest) ||
+      !manifest.exports ||
+      typeof manifest.exports !== "object"
+    )
+      throw new Error("Invalid InstUI package export map");
+    const [major, minor] = version.split(".");
+    const key = `./v${major}_${minor}`;
+    if (!(key in manifest.exports)) throw new Error(`Missing InstUI export ${key}`);
+    const entry: unknown = (manifest.exports as Record<string, unknown>)[key];
+    if (
+      !entry ||
+      typeof entry !== "object" ||
+      !("import" in entry) ||
+      entry.import !== `./es/v${major}_${minor}.js`
+    )
+      throw new Error(`Invalid InstUI import target for ${key}`);
+    const parsed = await parseUpstreamExports(await read(entry.import.slice(2)));
+    return {
+      upstream: parsed.names,
+      upstreamComplete: parsed.complete,
+      ...(parsed.complete
+        ? {}
+        : { upstreamError: "Unresolved wildcard exports; manual inventory review required" }),
+    };
+  } catch (error) {
+    return {
+      upstream: null,
+      upstreamError: error instanceof Error ? error.message : String(error),
+    };
+  }
+}
+
 /** Collect exact source/raw-token ownership and inspect pinned InstUI exports without importing them. */
 export async function collectComponentInventory(
   directory: string,
@@ -296,27 +377,11 @@ export async function collectComponentInventory(
       ),
     ),
   ];
-  let upstream: string[] | null = null;
-  if (/^\d+\.\d+\.\d+$/u.test(version)) {
-    try {
-      const response = await fetch(`https://unpkg.com/@instructure/ui@${version}/es/index.js`, {
-        signal: AbortSignal.timeout(20_000),
-      });
-      if (response.ok) {
-        const source = await response.text();
-        if (Buffer.byteLength(source) > 2 * 1024 * 1024)
-          throw new Error("InstUI export inventory exceeds size limit");
-        upstream = await upstreamComponentExports(source);
-      }
-    } catch {
-      upstream = null;
-    }
-  }
   return {
     core: names("formats/components/src/components"),
     custom: names("plugins/pantoken/custom-components/src/components"),
     families,
-    upstream,
+    ...(await fetchUpstreamInventory(version)),
     upstreamChanged,
   };
 }
