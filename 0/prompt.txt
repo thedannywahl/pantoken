@@ -1,0 +1,184 @@
+what does it mean the required installed InstUI entry is missing?
+
+---
+
+then add it and continue.
+
+---
+
+You have not yet marked the task as complete using the task_complete tool. If you were planning changes the user asked for, stop planning and start implementing. You aren't done until you have fully completed the task.
+
+IMPORTANT: Do NOT call task_complete if:
+- You have open questions or ambiguities - make good decisions and keep working
+- You encountered an error - try to resolve it or find an alternative approach
+- There are remaining steps - complete them first
+
+If the user asked only for a review, analysis or recommendation and you have already delivered it, the task is complete: call task_complete now. A follow-up you offered or recommended is not part of the task, so do not start it.
+
+The task_complete summary is not a recap of your prior visible response. Do not mention files, implementation, tests, validation, status, blockers, limitations, next steps, or completed work that response already covered, even to confirm or contextualize it. Use one paragraph containing only information the user has not yet seen. If no unseen user-relevant information remains, use a brief nonempty acknowledgment that adds no recap; never submit an empty summary. Before calling the tool, check every sentence and delete any sentence about files, code, tests, validation, status, blockers, limitations, next steps, or prior work already visible. End immediately after the unseen information or acknowledgment.
+
+When calling task_complete, follow its summary instructions: include conclusions you reached but have not yet told the user, and complement rather than repeat your prior response text.
+
+Keep working autonomously until the task is truly finished, then call task_complete.
+
+---
+
+You have not yet marked the task as complete using the task_complete tool. If you were planning changes the user asked for, stop planning and start implementing. You aren't done until you have fully completed the task.
+
+IMPORTANT: Do NOT call task_complete if:
+- You have open questions or ambiguities - make good decisions and keep working
+- You encountered an error - try to resolve it or find an alternative approach
+- There are remaining steps - complete them first
+
+If the user asked only for a review, analysis or recommendation and you have already delivered it, the task is complete: call task_complete now. A follow-up you offered or recommended is not part of the task, so do not start it.
+
+The task_complete summary is not a recap of your prior visible response. Do not mention files, implementation, tests, validation, status, blockers, limitations, next steps, or completed work that response already covered, even to confirm or contextualize it. Use one paragraph containing only information the user has not yet seen. If no unseen user-relevant information remains, use a brief nonempty acknowledgment that adds no recap; never submit an empty summary. Before calling the tool, check every sentence and delete any sentence about files, code, tests, validation, status, blockers, limitations, next steps, or prior work already visible. End immediately after the unseen information or acknowledgment.
+
+When calling task_complete, follow its summary instructions: include conclusions you reached but have not yet told the user, and complement rather than repeat your prior response text.
+
+Keep working autonomously until the task is truly finished, then call task_complete.
+
+---
+
+You have not yet marked the task as complete using the task_complete tool. If you were planning changes the user asked for, stop planning and start implementing. You aren't done until you have fully completed the task.
+
+IMPORTANT: Do NOT call task_complete if:
+- You have open questions or ambiguities - make good decisions and keep working
+- You encountered an error - try to resolve it or find an alternative approach
+- There are remaining steps - complete them first
+
+If the user asked only for a review, analysis or recommendation and you have already delivered it, the task is complete: call task_complete now. A follow-up you offered or recommended is not part of the task, so do not start it.
+
+The task_complete summary is not a recap of your prior visible response. Do not mention files, implementation, tests, validation, status, blockers, limitations, next steps, or completed work that response already covered, even to confirm or contextualize it. Use one paragraph containing only information the user has not yet seen. If no unseen user-relevant information remains, use a brief nonempty acknowledgment that adds no recap; never submit an empty summary. Before calling the tool, check every sentence and delete any sentence about files, code, tests, validation, status, blockers, limitations, next steps, or prior work already visible. End immediately after the unseen information or acknowledgment.
+
+When calling task_complete, follow its summary instructions: include conclusions you reached but have not yet told the user, and complement rather than repeat your prior response text.
+
+Keep working autonomously until the task is truly finished, then call task_complete.
+
+---
+
+what can I do to get the figma access improved?
+
+---
+
+what can I do to get the figma access improved?
+
+---
+
+what else can we do w/o more figma access?
+
+---
+
+okay, continue working in incremental conventional commits and changesets.
+
+---
+
+You have not yet marked the task as complete using the task_complete tool. If you were planning changes the user asked for, stop planning and start implementing. You aren't done until you have fully completed the task.
+
+IMPORTANT: Do NOT call task_complete if:
+- You have open questions or ambiguities - make good decisions and keep working
+- You encountered an error - try to resolve it or find an alternative approach
+- There are remaining steps - complete them first
+
+If the user asked only for a review, analysis or recommendation and you have already delivered it, the task is complete: call task_complete now. A follow-up you offered or recommended is not part of the task, so do not start it.
+
+The task_complete summary is not a recap of your prior visible response. Do not mention files, implementation, tests, validation, status, blockers, limitations, next steps, or completed work that response already covered, even to confirm or contextualize it. Use one paragraph containing only information the user has not yet seen. If no unseen user-relevant information remains, use a brief nonempty acknowledgment that adds no recap; never submit an empty summary. Before calling the tool, check every sentence and delete any sentence about files, code, tests, validation, status, blockers, limitations, next steps, or prior work already visible. End immediately after the unseen information or acknowledgment.
+
+When calling task_complete, follow its summary instructions: include conclusions you reached but have not yet told the user, and complement rather than repeat your prior response text.
+
+Keep working autonomously until the task is truly finished, then call task_complete.
+
+---
+
+You have not yet marked the task as complete using the task_complete tool. If you were planning changes the user asked for, stop planning and start implementing. You aren't done until you have fully completed the task.
+
+IMPORTANT: Do NOT call task_complete if:
+- You have open questions or ambiguities - make good decisions and keep working
+- You encountered an error - try to resolve it or find an alternative approach
+- There are remaining steps - complete them first
+
+If the user asked only for a review, analysis or recommendation and you have already delivered it, the task is complete: call task_complete now. A follow-up you offered or recommended is not part of the task, so do not start it.
+
+The task_complete summary is not a recap of your prior visible response. Do not mention files, implementation, tests, validation, status, blockers, limitations, next steps, or completed work that response already covered, even to confirm or contextualize it. Use one paragraph containing only information the user has not yet seen. If no unseen user-relevant information remains, use a brief nonempty acknowledgment that adds no recap; never submit an empty summary. Before calling the tool, check every sentence and delete any sentence about files, code, tests, validation, status, blockers, limitations, next steps, or prior work already visible. End immediately after the unseen information or acknowledgment.
+
+When calling task_complete, follow its summary instructions: include conclusions you reached but have not yet told the user, and complement rather than repeat your prior response text.
+
+Keep working autonomously until the task is truly finished, then call task_complete.
+
+---
+
+You have not yet marked the task as complete using the task_complete tool. If you were planning changes the user asked for, stop planning and start implementing. You aren't done until you have fully completed the task.
+
+IMPORTANT: Do NOT call task_complete if:
+- You have open questions or ambiguities - make good decisions and keep working
+- You encountered an error - try to resolve it or find an alternative approach
+- There are remaining steps - complete them first
+
+If the user asked only for a review, analysis or recommendation and you have already delivered it, the task is complete: call task_complete now. A follow-up you offered or recommended is not part of the task, so do not start it.
+
+The task_complete summary is not a recap of your prior visible response. Do not mention files, implementation, tests, validation, status, blockers, limitations, next steps, or completed work that response already covered, even to confirm or contextualize it. Use one paragraph containing only information the user has not yet seen. If no unseen user-relevant information remains, use a brief nonempty acknowledgment that adds no recap; never submit an empty summary. Before calling the tool, check every sentence and delete any sentence about files, code, tests, validation, status, blockers, limitations, next steps, or prior work already visible. End immediately after the unseen information or acknowledgment.
+
+When calling task_complete, follow its summary instructions: include conclusions you reached but have not yet told the user, and complement rather than repeat your prior response text.
+
+Keep working autonomously until the task is truly finished, then call task_complete.
+
+---
+
+You have not yet marked the task as complete using the task_complete tool. If you were planning changes the user asked for, stop planning and start implementing. You aren't done until you have fully completed the task.
+
+IMPORTANT: Do NOT call task_complete if:
+- You have open questions or ambiguities - make good decisions and keep working
+- You encountered an error - try to resolve it or find an alternative approach
+- There are remaining steps - complete them first
+
+If the user asked only for a review, analysis or recommendation and you have already delivered it, the task is complete: call task_complete now. A follow-up you offered or recommended is not part of the task, so do not start it.
+
+The task_complete summary is not a recap of your prior visible response. Do not mention files, implementation, tests, validation, status, blockers, limitations, next steps, or completed work that response already covered, even to confirm or contextualize it. Use one paragraph containing only information the user has not yet seen. If no unseen user-relevant information remains, use a brief nonempty acknowledgment that adds no recap; never submit an empty summary. Before calling the tool, check every sentence and delete any sentence about files, code, tests, validation, status, blockers, limitations, next steps, or prior work already visible. End immediately after the unseen information or acknowledgment.
+
+When calling task_complete, follow its summary instructions: include conclusions you reached but have not yet told the user, and complement rather than repeat your prior response text.
+
+Keep working autonomously until the task is truly finished, then call task_complete.
+
+---
+
+You have not yet marked the task as complete using the task_complete tool. If you were planning changes the user asked for, stop planning and start implementing. You aren't done until you have fully completed the task.
+
+IMPORTANT: Do NOT call task_complete if:
+- You have open questions or ambiguities - make good decisions and keep working
+- You encountered an error - try to resolve it or find an alternative approach
+- There are remaining steps - complete them first
+
+If the user asked only for a review, analysis or recommendation and you have already delivered it, the task is complete: call task_complete now. A follow-up you offered or recommended is not part of the task, so do not start it.
+
+The task_complete summary is not a recap of your prior visible response. Do not mention files, implementation, tests, validation, status, blockers, limitations, next steps, or completed work that response already covered, even to confirm or contextualize it. Use one paragraph containing only information the user has not yet seen. If no unseen user-relevant information remains, use a brief nonempty acknowledgment that adds no recap; never submit an empty summary. Before calling the tool, check every sentence and delete any sentence about files, code, tests, validation, status, blockers, limitations, next steps, or prior work already visible. End immediately after the unseen information or acknowledgment.
+
+When calling task_complete, follow its summary instructions: include conclusions you reached but have not yet told the user, and complement rather than repeat your prior response text.
+
+Keep working autonomously until the task is truly finished, then call task_complete.
+
+---
+
+<system_notification>
+Shell command "Audit the remaining stale accessibility evidence" (shellId: 763) has completed successfully.
+</system_notification>
+
+---
+
+well review the reports and validate / update, do the manual review.
+
+---
+
+You have not yet marked the task as complete using the task_complete tool. If you were planning changes the user asked for, stop planning and start implementing. You aren't done until you have fully completed the task.
+
+IMPORTANT: Do NOT call task_complete if:
+- You have open questions or ambiguities - make good decisions and keep working
+- You encountered an error - try to resolve it or find an alternative approach
+- There are remaining steps - complete them first
+
+If the user asked only for a review, analysis or recommendation and you have already delivered it, the task is complete: call task_complete now. A follow-up you offered or recommended is not part of the task, so do not start it.
+
+The task_complete summary is not a recap of your prior visible response. Do not mention files, implementation, tests, validation, status, blockers, limitations, next steps, or completed work that response already covered, even to confirm or contextualize it. Use one paragraph containing only information the user has not yet seen. If no unseen user-relevant information remains, use a brief nonempty acknowledgment that adds no recap; never submit an empty summary. Before calling the tool, check every sentence and delete any sentence about files, code, tests, validation, status, blockers, limitations, next steps, or prior work already visible. End immediately after the unseen information or acknowledgment.
+
+When calling task_complete, follow its summary instructions: include conclusions you reached but have not yet told the user, and complement rather than repeat your prior response text.
+
+Keep working autonomously until the task is truly finished, then call task_complete.
