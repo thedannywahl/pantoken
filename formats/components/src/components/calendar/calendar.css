@@ -4,44 +4,70 @@
  * @part .grid — The seven-column day grid.
  * @part .weekday — A weekday column header.
  * @remarks - See the `calendar.day` member for the individual day cells.
- * @remarks a11y - Expose the grid with `role="table"` and a descriptive `aria-label`, and give each navigation button its own `aria-label`.
+ * @remarks a11y - Expose a static grid as a named table with rows, column headers, and cells. Give each day a full-date accessible name, identify today with `aria-current="date"`, and include the selected state in its name. Give each navigation button its own `aria-label`.
  * @example canvas-rce,docs -
  * ```html
- * <div class="pfx-calendar" role="table" aria-label="March 2026">
+ * <div class="pfx-calendar">
  *   <div class="nav">
  *     <button class="pfx-button -color-tertiary -shape-square -without-border -icon-chevron-left" aria-label="Previous month"></button>
  *     <strong>March 2026</strong>
  *     <button class="pfx-button -color-tertiary -shape-square -without-border -icon-chevron-right" aria-label="Next month"></button>
  *   </div>
- *   <div class="grid">
- *     <span class="weekday">Su</span>
- *     <span class="weekday">Mo</span>
- *     <span class="weekday">Tu</span>
- *     <span class="weekday">We</span>
- *     <span class="weekday">Th</span>
- *     <span class="weekday">Fr</span>
- *     <span class="weekday">Sa</span>
- *     <span class="day -outside-month">23</span>
- *     <span class="day -outside-month">24</span>
- *     <span class="day -outside-month">25</span>
- *     <span class="day -outside-month">26</span>
- *     <span class="day -outside-month">27</span>
- *     <span class="day -outside-month">28</span>
- *     <span class="day">1</span>
- *     <span class="day">2</span>
- *     <span class="day">3</span>
- *     <span class="day">4</span>
- *     <span class="day">5</span>
- *     <span class="day">6</span>
- *     <span class="day -today">7</span>
- *     <span class="day">8</span>
- *     <span class="day">9</span>
- *     <span class="day">10</span>
- *     <span class="day">11</span>
- *     <span class="day -selected">12</span>
- *     <span class="day">13</span>
- *     <span class="day">14</span>
- *     <span class="day">15</span>
+ *   <div class="grid" role="table" aria-label="March 2026">
+ *     <div role="row" style="display: contents">
+ *       <span class="weekday" role="columnheader" aria-label="Sunday">Su</span>
+ *       <span class="weekday" role="columnheader" aria-label="Monday">Mo</span>
+ *       <span class="weekday" role="columnheader" aria-label="Tuesday">Tu</span>
+ *       <span class="weekday" role="columnheader" aria-label="Wednesday">We</span>
+ *       <span class="weekday" role="columnheader" aria-label="Thursday">Th</span>
+ *       <span class="weekday" role="columnheader" aria-label="Friday">Fr</span>
+ *       <span class="weekday" role="columnheader" aria-label="Saturday">Sa</span>
+ *     </div>
+ *     <div role="row" style="display: contents">
+ *       <span class="day" role="cell" aria-label="March 1, 2026">1</span>
+ *       <span class="day" role="cell" aria-label="March 2, 2026">2</span>
+ *       <span class="day" role="cell" aria-label="March 3, 2026">3</span>
+ *       <span class="day" role="cell" aria-label="March 4, 2026">4</span>
+ *       <span class="day" role="cell" aria-label="March 5, 2026">5</span>
+ *       <span class="day" role="cell" aria-label="March 6, 2026">6</span>
+ *       <span class="day -today" role="cell" aria-current="date" aria-label="March 7, 2026">7</span>
+ *     </div>
+ *     <div role="row" style="display: contents">
+ *       <span class="day" role="cell" aria-label="March 8, 2026">8</span>
+ *       <span class="day" role="cell" aria-label="March 9, 2026">9</span>
+ *       <span class="day" role="cell" aria-label="March 10, 2026">10</span>
+ *       <span class="day" role="cell" aria-label="March 11, 2026">11</span>
+ *       <span class="day -selected" role="cell" aria-label="March 12, 2026, selected">12</span>
+ *       <span class="day" role="cell" aria-label="March 13, 2026">13</span>
+ *       <span class="day" role="cell" aria-label="March 14, 2026">14</span>
+ *     </div>
+ *     <div role="row" style="display: contents">
+ *       <span class="day" role="cell" aria-label="March 15, 2026">15</span>
+ *       <span class="day" role="cell" aria-label="March 16, 2026">16</span>
+ *       <span class="day" role="cell" aria-label="March 17, 2026">17</span>
+ *       <span class="day" role="cell" aria-label="March 18, 2026">18</span>
+ *       <span class="day" role="cell" aria-label="March 19, 2026">19</span>
+ *       <span class="day" role="cell" aria-label="March 20, 2026">20</span>
+ *       <span class="day" role="cell" aria-label="March 21, 2026">21</span>
+ *     </div>
+ *     <div role="row" style="display: contents">
+ *       <span class="day" role="cell" aria-label="March 22, 2026">22</span>
+ *       <span class="day" role="cell" aria-label="March 23, 2026">23</span>
+ *       <span class="day" role="cell" aria-label="March 24, 2026">24</span>
+ *       <span class="day" role="cell" aria-label="March 25, 2026">25</span>
+ *       <span class="day" role="cell" aria-label="March 26, 2026">26</span>
+ *       <span class="day" role="cell" aria-label="March 27, 2026">27</span>
+ *       <span class="day" role="cell" aria-label="March 28, 2026">28</span>
+ *     </div>
+ *     <div role="row" style="display: contents">
+ *       <span class="day" role="cell" aria-label="March 29, 2026">29</span>
+ *       <span class="day" role="cell" aria-label="March 30, 2026">30</span>
+ *       <span class="day" role="cell" aria-label="March 31, 2026">31</span>
+ *       <span class="day -outside-month" role="cell" aria-label="April 1, 2026">1</span>
+ *       <span class="day -outside-month" role="cell" aria-label="April 2, 2026">2</span>
+ *       <span class="day -outside-month" role="cell" aria-label="April 3, 2026">3</span>
+ *       <span class="day -outside-month" role="cell" aria-label="April 4, 2026">4</span>
+ *     </div>
  *   </div>
  * </div>
  * ```
@@ -52,8 +78,10 @@
  *     strong {}
  *   }
  *   .grid {
- *     .weekday {}
- *     .day:many {}
+ *     div:many {
+ *       .weekday:many {}
+ *       .day:many {}
+ *     }
  *   }
  * }
  * @example automatica11y -
