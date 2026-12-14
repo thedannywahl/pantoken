@@ -2303,9 +2303,6 @@ importers:
 
   plugins/pantoken/custom-components:
     dependencies:
-      '@pantoken/components':
-        specifier: workspace:*
-        version: link:../../../formats/components
       '@pantoken/model':
         specifier: workspace:*
         version: link:../../../packages/model

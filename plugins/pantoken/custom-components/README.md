@@ -5,7 +5,6 @@ Custom, cssdoc-documented component rules for downstream consumers.
 This package currently ships:
 
 - An extra-small `--instui-breakpoints-xs: 20em` declaration in the aggregate stylesheet
-- `cardRules(prefix?)` and `card.css` as deprecated compatibility aliases; use `cardCss` from `@pantoken/components`
 - `banner` rules (the plugin output)
 - `agent-shell` rules (the plugin output)
 - `button-set` rules (the plugin output)
@@ -39,7 +38,7 @@ import "@pantoken/plugin-custom-components/custom-components.css";
 Or import one component:
 
 ```ts
-import "@pantoken/plugin-custom-components/card.css";
+import "@pantoken/plugin-custom-components/button-set.css";
 ```
 
 ### Split-action button set
@@ -81,12 +80,14 @@ keyboard interaction, and focus management.
 
 - `customComponents(options?)` — returns a CSS plugin with `position: "append" | "prepend"`.
 - `breakpointDeclarations()` — returns the extra-small viewport token declaration.
-- `cardRules(prefix?)` — deprecated alias for the `@pantoken/components` Card stylesheet.
 - `bannerRules(prefix?)` — returns the banner rules as CSS text.
 - `agentShellRules(prefix?)` — returns the agent-shell rules as CSS text.
 - `buttonSetRules(prefix?)` — returns the button-set rules as CSS text.
 - `./custom-components.css` — aggregate stylesheet export.
-- `./card.css`, `./banner.css`, `./agent-shell.css`, `./button-set.css` — per-component stylesheet exports.
+- `./banner.css`, `./agent-shell.css`, `./button-set.css` — per-component stylesheet exports.
+
+The former `cardRules` export and `card.css` stylesheet were removed. Use `cardCss` or
+`@pantoken/components/card.css` instead.
 
 ## cssdoc
 

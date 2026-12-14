@@ -157,7 +157,7 @@ component registry.
 - **Bootstrap a plain web app:** `npm i @pantoken/components` then import `base.css` +
   `components.css` (+ `utilities.css` as needed). Apply classes like `class="instui-button"` to your
   markup. Add `@pantoken/plugin-layouts` for an app-shell layout and
-  `@pantoken/plugin-custom-components` for extra components (`card`, `banner`, `agent-shell`).
+  `@pantoken/plugin-custom-components` for extra components (`banner`, `agent-shell`).
 - **Style from raw tokens only (no components):** `npm i @pantoken/css` then
   `import "@pantoken/css/inject";`. Use `var(--instui-color-background-brand)` etc. in your own CSS.
 - **Icons anywhere:** `npm i @pantoken/web-components`, `import "@pantoken/web-components";`, then

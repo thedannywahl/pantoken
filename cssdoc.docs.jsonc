@@ -3,7 +3,6 @@
   "extends": ["./cssdoc.jsonc"],
   "render": {
     "destinations": {
-      "source(\"plugins/pantoken/custom-components/generated/custom-components.css\")::component:card": "plugins/custom-components/card",
       "source(\"plugins/pantoken/custom-components/generated/custom-components.css\")::component:banner": "plugins/custom-components/banner",
       "source(\"plugins/pantoken/visual-debug/generated/visual-debug.css\")::utility:visual-debug": "plugins/visual-debug"
     }

@@ -231,7 +231,7 @@ const BRIDGES = [
   ["renderers/vitepress", "custom.css"],
   // The primitive utilities only ever reference real `--instui-primitive-*` tokens.
   ["plugins/pantoken/primitives", "primitives.css"],
-  // Consumes tokens from elsewhere (card/banner) and declares none of its own.
+  // Consumes tokens from elsewhere and declares none of its own.
   ["plugins/pantoken/custom-components", "custom-components.css"],
 ] as const;
 // Declared by the shared elevation/focus-ring sheets at final assembly, not this token IR.

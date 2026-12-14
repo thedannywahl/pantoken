@@ -2,13 +2,13 @@ import { expect, test } from "vite-plus/test";
 import { capabilitiesOf } from "@pantoken/plugin-kit";
 import { unknownReferences } from "@pantoken/utils";
 import { byTheme } from "@pantoken/tokens";
+import * as customComponentExports from "../src/index.ts";
 import {
   agentShellRules,
   aiGradientRules,
   bannerRules,
   breakpointDeclarations,
   buttonSetRules,
-  cardRules,
   customComponents,
   logoRules,
   skeletonLoaderRules,
@@ -37,54 +37,13 @@ test("appends by default, prepends when asked", () => {
   expect(prepended).toHaveProperty("prepend");
 });
 
-test("card root uses the dedicated background, sm border-radius as mobile default, and elevation-card", () => {
-  const css = cssOf(customComponents());
-  expect(css).toContain("var(--instui-component-card-background-color)");
-  expect(css).toContain("var(--instui-component-card-border-radius-base-sm)");
-  expect(css).toContain("var(--instui-elevation-card)");
-});
-
-test("card root has overflow:hidden and flex-shrink:0", () => {
-  const css = cssOf(customComponents());
-  expect(css).toContain("overflow: hidden");
-  expect(css).toContain("flex-shrink: 0");
-});
-
-test("responsive breakpoints step padding and border-radius at 320px and 640px", () => {
-  const css = cssOf(customComponents());
-  expect(css).toContain("@media (min-width: 20rem)");
-  expect(css).toContain("@media (min-width: 40rem)");
-  expect(css).toContain("var(--instui-component-card-padding-base-sm)");
-  expect(css).toContain("var(--instui-component-card-padding-base-md)");
-  expect(css).toContain("var(--instui-component-card-padding-base-lg)");
-  expect(css).toContain("var(--instui-component-card-border-radius-base-md)");
-  expect(css).toContain("var(--instui-component-card-border-radius-base-lg)");
-});
-
-test("container variant adds border and responsive gap/border-radius to direct children", () => {
-  const css = cssOf(customComponents());
-  expect(css).toContain("-variant-container");
-  expect(css).toContain("var(--instui-component-card-nested-border-color)");
-  expect(css).toContain("--instui-component-card-border-radius-nested-sm");
-  expect(css).toContain("--instui-component-card-border-radius-nested-lg");
-  expect(css).toContain(
-    "var(--instui-component-shared-tokens-spacing-gap-cards-nested-containers-sm)",
-  );
-  expect(css).toContain(
-    "var(--instui-component-shared-tokens-spacing-gap-cards-nested-containers-lg)",
-  );
-});
-
-test("@scope block contains container-variant direct-child rules", () => {
-  const css = cssOf(customComponents());
-  expect(css).toContain("@scope (.instui-card)");
-  expect(css).toMatch(/&\.-variant-container\s*>\s*:not\(\.content\)/u);
-  expect(css).toMatch(/&\.-variant-container\s*>\s*\.content\s*>\s*\*/u);
+test("Card is not emitted or exported by the custom-components plugin", () => {
+  expect(customComponentExports).not.toHaveProperty("cardRules");
+  expect(cssOf(customComponents())).not.toMatch(/\.instui-card(?:[\s.{:#]|\[|$)/u);
 });
 
 test("every custom component appears in the plugin css output", () => {
   const css = cssOf(customComponents());
-  expect(css).toContain(cardRules());
   expect(css).toContain(agentShellRules());
   expect(css).toContain(bannerRules());
   expect(css).toContain(aiGradientRules());
@@ -301,26 +260,10 @@ test("aiGradientRules emits AI border/background helpers in the plugin API", () 
   expect(css).toContain(":dir(rtl)");
 });
 
-test("cardRules accepts an explicit prefix", () => {
-  expect(cardRules("my-")).toContain(".my-card");
-  expect(cardRules("")).toContain(".card {");
-});
-
 test("agentShellRules emits prefixed and unprefixed selectors", () => {
   expect(agentShellRules()).toContain(".instui-agent-shell");
   expect(agentShellRules("my-")).toContain(".my-agent-shell");
   expect(agentShellRules("")).toContain(".agent-shell");
-});
-
-test("card references only real tokens per theme", () => {
-  // --instui-elevation-* is declared by the shared elevation sheet, not the base token IR.
-  const isLocal = (ref: string): boolean => ref.startsWith("--instui-elevation-");
-  for (const theme of ["rebrand", "canvas", "canvasHighContrast"] as const) {
-    const drift = unknownReferences(cardRules("instui-"), byTheme(theme)).filter(
-      (ref) => !isLocal(ref),
-    );
-    expect(drift).toEqual([]);
-  }
 });
 
 test("bannerRules emits prefixed and unprefixed selectors", () => {

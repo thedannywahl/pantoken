@@ -406,13 +406,7 @@ export function makeSourceResolver(
   return (entry) => {
     const plugin = entry.source?.file && plugins.get(entry.source.file);
     if (!plugin) return core(entry);
-    const source = plugin(entry);
-    if (source) return source;
-    // The custom-components card is a compatibility export of the core card.
-    return entry.source?.file ===
-      "plugins/pantoken/custom-components/generated/custom-components.css" && entry.name === "card"
-      ? core(entry)
-      : undefined;
+    return plugin(entry);
   };
 }
 

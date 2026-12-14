@@ -11,7 +11,6 @@ import {
   agentShellRules,
   bannerRules,
   buttonSetRules,
-  cardRules,
   logoRules,
   skeletonLoaderRules,
   segmentedControlRules,
@@ -22,7 +21,6 @@ const outDir = resolve(import.meta.dirname, "../generated");
 mkdirSync(outDir, { recursive: true });
 
 const components: Array<[string, (prefix: string) => string]> = [
-  ["card", cardRules],
   ["agent-shell", agentShellRules],
   ["banner", bannerRules],
   ["button-set", buttonSetRules],

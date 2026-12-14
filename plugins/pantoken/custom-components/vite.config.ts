@@ -20,7 +20,6 @@ export default extendBase({
     entry: {
       index: "src/index.ts",
       "custom-components": "generated/custom-components.css",
-      card: "generated/card.css",
       "agent-shell": "generated/agent-shell.css",
       banner: "generated/banner.css",
       "button-set": "generated/button-set.css",

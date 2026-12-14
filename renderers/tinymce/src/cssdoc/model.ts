@@ -21,7 +21,7 @@ export interface ApplicableModifier {
   scope: "component" | "utility";
 }
 
-// Merged model: core components + utilities + custom-components (card, agent-shell, banner).
+// Merged model: core components + utilities + custom-components (agent-shell, banner).
 const MERGED_MODEL = [
   ...componentsModel.entries,
   ...customComponentsModel.entries,

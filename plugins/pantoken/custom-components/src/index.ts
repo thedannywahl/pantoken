@@ -22,7 +22,6 @@ import {
   aiGradientRules,
   bannerRules,
   buttonSetRules,
-  cardRules,
   logoRules,
   skeletonLoaderRules,
   segmentedControlRules,
@@ -33,7 +32,6 @@ export {
   aiGradientRules,
   bannerRules,
   buttonSetRules,
-  cardRules,
   logoRules,
   skeletonLoaderRules,
   segmentedControlRules,
@@ -55,7 +53,6 @@ export function customComponents(options: CustomComponentsOptions = {}): Pantoke
   const position = options.position ?? "append";
   const rules = [
     breakpointDeclarations(),
-    cardRules(),
     agentShellRules(),
     aiGradientRules(),
     bannerRules(),
