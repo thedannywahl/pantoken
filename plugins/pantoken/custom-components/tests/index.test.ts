@@ -80,6 +80,15 @@ test("segmented control arrow-padding-lg variant applies padding to arrow icons"
   expect(css).toContain("var(--instui-component-segmented-control-arrow-padding-lg)");
 });
 
+test("segmented control keeps the track focus outline inside its clipping boundary", () => {
+  expect(segmentedControlRules()).toMatch(
+    /> \.viewport > \.track > label:has\(input:focus-visible\)\s*\{\s*outline-offset:\s*calc\(-1 \* var\(--instui-focus-outline-width\)\)/u,
+  );
+  expect(segmentedControlRules()).toMatch(
+    /> \.viewport > \.track > label:has\(input:checked:focus-visible\)\s*\{\s*outline-color:\s*currentColor/u,
+  );
+});
+
 test("segmented control references only upstream or shared elevation/focus tokens", () => {
   for (const theme of ["rebrand", "canvas", "canvasHighContrast"] as const) {
     const drift = unknownReferences(segmentedControlRules(), byTheme(theme)).filter(

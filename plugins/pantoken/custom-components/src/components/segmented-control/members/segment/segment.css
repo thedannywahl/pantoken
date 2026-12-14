@@ -82,5 +82,13 @@
         box-shadow: none;
       }
     }
+
+    > .viewport > .track > label:has(input:focus-visible) {
+      outline-offset: calc(-1 * var(--instui-focus-outline-width));
+    }
+
+    > .viewport > .track > label:has(input:checked:focus-visible) {
+      outline-color: currentColor;
+    }
   }
 }
