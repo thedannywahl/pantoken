@@ -1,0 +1,37 @@
+this branch updates to instructure-design-tokens 2.6.0, 3.0.0 is now available and we need to go through and implement everything included.
+
+In addition, instui 11.7.11 has been released and we need to upgrade that.
+
+I also want to restructure how we're approaching pantoken/components and plugins/pantoken/custom-components.
+
+We were previously using custom components for a couple of things: truly custom components (not defined in design tokens, not in instui) and things that are in the design tokens but haven't been built into instui yet.  Then we've taken things and moved them from custom-components to components when they're released in instui and kept a stub/reference in custom-components until a future release.
+
+Instead everyting in instructure-design-tokens should be in pantoken/components and validated by instui/figma mcp components. Things that aren't in instui can carry a `@beta` tag in cssdoc and stable for everything else. custom-components becomes purely components that aren't part of instui.
+
+---
+
+do all of that analysis and write a robust plan to .agents/plans
+
+---
+
+I approve writing the plan to disk.
+
+---
+
+the figma MCP should now have edit access to the instui-design-library. do not actually edit anything, but you can now take screenshots.
+
+---
+
+take another pass now that you can screenshot
+
+---
+
+update the plan, store screenshots in plans/resources where appropriate.
+
+---
+
+work with the rate limiter to capture theme where appropriate, or write into the plan to capture the appropriate screenshots at each stage/step
+
+---
+
+implement the plan working in incremental conventional commits and changesets following repo guidance around fallow health, test coverage, etc.

@@ -1,0 +1,50 @@
+{
+  "cli_version": "0.14.0",
+  "checkpoint_id": "01M9TP8PD2JPD5ECE0D5EPVRZ1",
+  "strategy": "manual-commit",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 5,
+  "files_touched": [
+    "docs/scripts/build-css-api.test.ts",
+    "docs/scripts/build-css-api.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 60,
+    "cache_creation_tokens": 23394,
+    "cache_read_tokens": 1680851,
+    "output_tokens": 2905,
+    "api_call_count": 20
+  },
+  "redaction": {
+    "replacements": 9395,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 25791,
+      "goredact": 0,
+      "key_context": 195,
+      "pii": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 0,
+      "IP": 0,
+      "PHONE": 0
+    }
+  }
+}
