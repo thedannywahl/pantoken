@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, test } from "vite-plus/test";
 import { danglingReferences } from "@pantoken/utils";
+import { lucideLicense } from "@pantoken/tokens/license";
 import {
   buttonCss,
   cardCss,
@@ -20,8 +21,18 @@ test("generated global.css starts with the exact package version", () => {
     version: string;
   };
   const css = readFileSync(resolve(root, "generated/global.css"), "utf8");
-  expect(css.startsWith(`/*! ${packageJson.name}@${packageJson.version} */\n`)).toBe(true);
+  expect(css.startsWith(`/*! ${packageJson.name}@${packageJson.version}\n`)).toBe(true);
+  expect(css).toContain(lucideLicense);
 });
+
+test.each([{}, { scope: false, prune: false }, { flatten: true, mangle: true }])(
+  "retains icon notices in composed CSS for %j",
+  (options) => {
+    const css = buildPendoCss(options);
+    expect(css.startsWith(`/*!\n${lucideLicense}*/\n`)).toBe(true);
+    expect(css).toContain("data:image/svg+xml");
+  },
+);
 
 test("composes token layer, layer order, and all component layers", () => {
   const css = buildPendoCss();

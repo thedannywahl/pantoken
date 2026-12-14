@@ -263,6 +263,7 @@ const iconArtifacts = [
   "formats/css/dist/properties.css",
   "formats/css/dist/scope.css",
   "formats/components/dist/icons.css",
+  "renderers/pendo/dist/global.css",
   ...[...lucideNames].map((name) => `formats/components/dist/icons/${name}.css`),
 ];
 const webBundles = listFiles(join(root, "renderers/web-components/dist")).filter((file) =>

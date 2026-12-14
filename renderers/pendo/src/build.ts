@@ -14,6 +14,7 @@ import postcss from "postcss";
 import { toCss } from "@pantoken/css";
 import { elevationCss, focusOutlineDeclarations, focusOutlineRules } from "@pantoken/components";
 import { byTheme } from "@pantoken/tokens";
+import { lucideLicenseComment } from "@pantoken/tokens/license";
 import {
   pruneCustomProps,
   flattenProperty,
@@ -112,7 +113,8 @@ export function buildPendoCss(options: BuildPendoCssOptions = {}): string {
   } = options;
 
   const rootSelector = scope ? ":scope" : GUIDE_SELECTOR;
-  const tokenCss = toCss(byTheme(theme), { scope: rootSelector });
+  const notice = lucideLicenseComment();
+  const tokenCss = toCss(byTheme(theme), { scope: rootSelector }).replace(notice, "");
   const order = `@layer ${LAYER_ORDER.map((l) => `instui.${l}`).join(", ")};`;
   const varsCss = scope ? PENDO_VARS_CSS.replaceAll(GUIDE_SELECTOR, ":scope") : PENDO_VARS_CSS;
   const tokenLayer = `@layer instui.tokens {\n${tokenCss}\n\n${varsCss}\n}`;
@@ -134,5 +136,5 @@ export function buildPendoCss(options: BuildPendoCssOptions = {}): string {
   if (scope) plugins.push(addScope({ selector: scopeSelector }));
   const css = plugins.length ? postcss(plugins).process(full, { from: undefined }).css : full;
 
-  return `${css}\n`;
+  return `${notice}${css}\n`;
 }

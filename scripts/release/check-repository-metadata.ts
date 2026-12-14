@@ -29,6 +29,7 @@ type PackageRef = { name: string; path: string };
 const LUCIDE_PACKAGES = new Set([
   "@pantoken/components",
   "@pantoken/css",
+  "@pantoken/pendo",
   "@pantoken/tokens",
   "@pantoken/web-components",
 ]);

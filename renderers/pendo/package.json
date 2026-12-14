@@ -4,14 +4,15 @@
   "description": "Instructure-styled global CSS for Pendo guides, built on pantoken tokens (ported from @instructure/pendo-global-css).",
   "homepage": "https://pantoken.app",
   "bugs": "https://github.com/thedannywahl/pantoken/issues",
-  "license": "MIT",
+  "license": "MIT AND ISC",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/thedannywahl/pantoken.git",
     "directory": "renderers/pendo"
   },
   "files": [
-    "dist"
+    "dist",
+    "LUCIDE-LICENSE"
   ],
   "type": "module",
   "sideEffects": [

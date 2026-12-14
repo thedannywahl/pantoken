@@ -46,8 +46,8 @@ pantoken generate pendo --out ./pendo --theme canvas --no-scope --no-important
 
 Writes `global.css`.
 
-The first line is a minifier-preserved package coordinate such as
-`/*! @pantoken/pendo@0.3.13 */`, so deployed styles can be traced to their exact release.
+The first preserved comment starts with a package coordinate such as
+`/*! @pantoken/pendo@0.3.13` and contains the Lucide and Feather notices for the bundled glyphs.
 
 ## Banner guides
 
@@ -116,4 +116,4 @@ Component CSS ported from [`@instructure/pendo-global-css`](https://github.com/i
 
 ## License
 
-MIT
+MIT AND ISC. See `LUCIDE-LICENSE` for the Lucide and Feather notices.

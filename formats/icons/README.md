@@ -28,6 +28,11 @@ resolve("arrow-left"); // IconResolver — for the plugin / rehype stages
 Each icon carries `bidirectional` (RTL flipping) and `source` (`custom` or `lucide`) metadata,
 plus the decoded `svg` and the original `dataUri`.
 
+When redistributing an extracted Lucide SVG or data URI, include the Lucide and Feather notices
+from the installed `@pantoken/tokens` package's `LUCIDE-LICENSE` file with the copy. The raw `svg`
+and `dataUri` values don't embed those notices; `@pantoken/tokens/license` provides the notice text
+and XML helper.
+
 ## API
 
 - **`icons: PantokenIcon[]`** — every pantoken icon, sorted by name.
