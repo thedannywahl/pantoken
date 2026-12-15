@@ -537,10 +537,14 @@
   border-radius: 50%;
 }
 
-.pfx-button-set.-toggle > .pfx-button:not(.-toggle)[aria-pressed="true"] {
+.pfx-button-set.-toggle > .pfx-button[aria-pressed="true"],
+.pfx-button-set > .pfx-button.-toggle[aria-pressed="true"] {
   background: var(--instui-color-background-interactive-action-secondary-active);
+  background-clip: border-box;
   border-color: var(--instui-color-stroke-interactive-action-secondary-active);
   color: var(--instui-color-text-interactive-action-secondary-base);
+  -webkit-text-fill-color: currentColor;
+  box-shadow: inset 0 -3px 0 currentColor;
 }
 
 .pfx-button-set.-condensed > .pfx-button:not(.-condensed) {

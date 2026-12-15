@@ -659,8 +659,11 @@
 
   &.-toggle[aria-pressed="true"] {
     background: var(--instui-color-background-interactive-action-secondary-active);
+    background-clip: border-box;
     border-color: var(--instui-color-stroke-interactive-action-secondary-active);
     color: var(--instui-color-text-interactive-action-secondary-base);
+    -webkit-text-fill-color: currentColor;
+    box-shadow: inset 0 -3px 0 currentColor;
   }
 
   /* InstUI's withBorder={false}: drop the border but keep the button's box (border-box sizing). */

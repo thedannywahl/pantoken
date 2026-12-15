@@ -165,7 +165,7 @@ test("button-set joins show one shared 1px border that -without-seam hides", () 
   expect(css).toContain("gap: 0");
   expect(css).toContain("flex-wrap: nowrap");
   expect(css).not.toContain("flex-wrap: wrap");
-  expect(css).not.toContain("box-shadow");
+  expect(css.match(/\.instui-button-set \{[^}]*\}/u)?.[0]).not.toContain("box-shadow");
   expect(css).toContain(".instui-button-set > .instui-button {");
   expect(css).toContain("border-radius: 0");
   expect(css).toContain(
@@ -192,9 +192,7 @@ test("button-set cascades -size-sm and -toggle defaults to unmodified children",
   const css = buttonSetRules("instui-");
   expect(css).toContain('.instui-button-set.-size-sm > .instui-button:not([class*="-size-"])');
   expect(css).toContain("var(--instui-component-base-button-small-height)");
-  expect(css).toContain(
-    '.instui-button-set.-toggle > .instui-button:not(.-toggle)[aria-pressed="true"]',
-  );
+  expect(css).toContain('.instui-button-set.-toggle > .instui-button[aria-pressed="true"]');
   expect(css).toContain("var(--instui-color-background-interactive-action-secondary-active)");
 });
 
@@ -203,6 +201,16 @@ test("button-set preserves pressed toggle borders in forced colors", () => {
   expect(css).toMatch(
     /@media \(forced-colors: active\) \{\s*\.instui-button-set\.instui-button-set\.-toggle > \.instui-button,\s*\.instui-button-set\.instui-button-set > \.instui-button\.-toggle \{\s*border: 3px solid currentColor;\s*\}\s*\.instui-button-set\.instui-button-set\.-toggle > \.instui-button\[aria-pressed="true"\],\s*\.instui-button-set\.instui-button-set > \.instui-button\.-toggle\[aria-pressed="true"\] \{\s*border-style: double;/u,
   );
+});
+
+test("button-set provides an inset pressed cue for group-default toggles", () => {
+  const css = buttonSetRules("instui-");
+  const rule = css.match(
+    /\.instui-button-set\.-toggle > \.instui-button\[aria-pressed="true"\],\s*\.instui-button-set > \.instui-button\.-toggle\[aria-pressed="true"\] \{[^}]*\}/u,
+  )?.[0];
+  expect(rule).toContain("box-shadow: inset 0 -3px 0 currentColor;");
+  expect(rule).toContain("-webkit-text-fill-color: currentColor;");
+  expect(rule).toContain("background-clip: border-box;");
 });
 
 test("button-set block children share the row without overriding a child block modifier", () => {

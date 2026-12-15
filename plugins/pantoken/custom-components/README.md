@@ -70,8 +70,8 @@ Set `-size-sm`, `-size-md`, or `-size-lg` on the group to size both buttons. A
 button's own size modifier overrides the group default.
 
 For toggle sets, put `-toggle` on the group and keep each button's `aria-pressed` state current.
-In forced colors, unpressed buttons use a solid border and pressed buttons use a double border,
-including when the set normally hides borders or seams.
+Pressed buttons have an inset underline. In forced colors, unpressed buttons use a solid border and
+pressed buttons use a double border, including when the set normally hides borders or seams.
 
 Apply `-width-half` to the child button, not the set. It also narrows a child
 that has `-shape-square`; other buttons remain unchanged. If you override button
