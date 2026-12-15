@@ -57,6 +57,7 @@ export function initProgressCircle(
     if (motion?.matches) finish();
     else {
       // Resolve the mount state before releasing it on a later task.
+      // oxlint-disable-next-line typescript/no-meaningless-void-operator -- Force a synchronous layout.
       void target.offsetWidth;
       timer = setTimeout(finish, delay);
       motion?.addEventListener("change", onMotion);

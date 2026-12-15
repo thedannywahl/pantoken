@@ -6,4 +6,4 @@ export default extendBase({
     entry: ["src/index.ts", "src/mdx.tsx"],
     exports: true,
   },
-});
+}) as ReturnType<typeof extendBase>;
