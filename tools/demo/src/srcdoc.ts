@@ -24,6 +24,8 @@ export interface ExampleSrcdocOptions {
   card?: boolean;
   /** Text direction for the isolated document's `<html>` (default `"ltr"`) — a srcdoc never inherits it from the embedding page. */
   dir?: "ltr" | "rtl";
+  /** Language tag for the isolated document's `<html>`, when known. */
+  lang?: string;
 }
 
 // Boots the preview: asks the parent for the active theme (a sandboxed srcdoc frame without
@@ -87,8 +89,9 @@ export function buildExampleSrcdoc(html: string, options: ExampleSrcdocOptions):
     .map((src) => `<script src="${src}"></script>`)
     .join("");
   const body = options.card === false ? html : `<div class="pantoken-demo-card">${html}</div>`;
+  const lang = options.lang === undefined ? "" : ` lang="${escapeSrcdoc(options.lang)}"`;
   return (
-    `<!doctype html><html dir="${options.dir ?? "ltr"}"><head><meta charset="utf-8">${links}` +
+    `<!doctype html><html${lang} dir="${options.dir ?? "ltr"}"><head><meta charset="utf-8">${links}` +
     `<style>body{padding:var(--instui-spacing-space-md, 1rem);margin:0}</style></head>` +
     `<body class="pantoken-prose">${body}${scripts}${BOOT_SCRIPT}</body></html>`
   );

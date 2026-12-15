@@ -976,6 +976,7 @@ export default defineConfig({
               scriptUrls: [`${base}demos-assets/interactions.iife.js`],
               card: !flags.has("-nocard"),
               dir: LOCALE_THEMES[locale].dir,
+              lang: LOCALE_THEMES[locale].lang,
             });
             return (
               `<div class="css-example-frame">` +
