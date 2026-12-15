@@ -60,6 +60,7 @@ const BEHAVIORAL_COMPONENTS = new Set([
   "progress-circle",
   "truncate",
   "tabs",
+  "tray",
   "skeleton-loader",
   "segmented-control",
 ]);

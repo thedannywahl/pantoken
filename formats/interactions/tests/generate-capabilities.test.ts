@@ -44,4 +44,10 @@ test("custom component behaviors map to plugin CSS and interaction bundles", () 
     css: "https://cdn.jsdelivr.net/npm/@pantoken/plugin-custom-components/dist/segmented-control.css",
     js: "https://cdn.jsdelivr.net/npm/@pantoken/interactions/dist/segmented-control.iife.js",
   });
+  expect(manifest.components.find(({ name }) => name === "tray")).toEqual({
+    name: "tray",
+    type: "both",
+    css: "https://cdn.jsdelivr.net/npm/@pantoken/components/dist/tray.css",
+    js: "https://cdn.jsdelivr.net/npm/@pantoken/interactions/dist/tray.iife.js",
+  });
 });

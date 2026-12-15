@@ -94,6 +94,10 @@ date/datetime pickers. The consistent declarative layer is the **Invoker Command
 - `instui-popover`/`instui-tray`/`instui-context-view`: already native `[popover]`, so the built-in
   `command="toggle-popover"` works with no code.
 
+`instui-tray` also uses the shared focus behavior: opening moves focus into the tray, and leaving
+focus on an obscured target dismisses it without trapping keyboard traversal or forcing focus back
+to the trigger.
+
 Drawer-layout keeps InstUI-style regions for its tray and content. Supply nonempty `tray-label`
 and `content-label` attributes on the host; they name the corresponding shadow-DOM panes and
 update when the attributes change. A label on a slotted heading or navigation element doesn't

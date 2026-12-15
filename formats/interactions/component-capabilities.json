@@ -336,8 +336,9 @@
     },
     {
       "name": "tray",
-      "type": "css-only",
-      "css": "https://cdn.jsdelivr.net/npm/@pantoken/components/dist/tray.css"
+      "type": "both",
+      "css": "https://cdn.jsdelivr.net/npm/@pantoken/components/dist/tray.css",
+      "js": "https://cdn.jsdelivr.net/npm/@pantoken/interactions/dist/tray.iife.js"
     },
     {
       "name": "tree-browser",

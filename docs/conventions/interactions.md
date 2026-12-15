@@ -63,6 +63,13 @@ still considers the dialog modal.
 Native Escape/cancel policy stays with the browser and application listeners. A queued close event
 can't clear a newer open state; separate hosts still receive a bubbling `close` notification.
 
+### Nonmodal trays
+
+`initTray(host)` moves focus to the first available focusable descendant when a native tray popover
+opens. If focus later leaves the tray for a target covered by its surface, the tray closes without
+moving focus back or trapping traversal. A target that remains visible doesn't dismiss the tray.
+The behavior doesn't intercept native popover dismissal or force focus back to the trigger.
+
 ## Shared helpers
 
 ### Tab selection notifications
