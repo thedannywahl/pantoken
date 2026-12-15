@@ -160,6 +160,18 @@ test("names an in-place-edit textbox from its dynamic label", async () => {
   expect(host.shadowRoot!.querySelector("img")).toBeNull();
 });
 
+test("names an in-place-edit textbox from a literal label", async () => {
+  const { root } = await mountAdapter("PantokenInPlaceEdit", {
+    value: "Title",
+    label: "Course title",
+  });
+  const textbox = root
+    .querySelector("instui-in-place-edit")!
+    .shadowRoot!.querySelector('[role="textbox"]')!;
+  expect(textbox.getAttribute("aria-label")).toBe("Course title");
+  expect(textbox.getAttribute("aria-readonly")).toBeNull();
+});
+
 test.each([
   ["PantokenCheckbox", "checked", false, "value-change", { value: true }, true],
   ["PantokenCalendar", "value", "2026-01-01", "change", { value: "2026-02-02" }, "2026-02-02"],
