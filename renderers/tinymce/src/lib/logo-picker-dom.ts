@@ -20,12 +20,12 @@ import {
 } from "./tile-picker-dom.js";
 
 /** Localized labels the picker renders. */
-export interface LogoPickerStrings extends TilePickerStrings {
+interface LogoPickerStrings extends TilePickerStrings {
   allProductsLabel: string;
 }
 
 /** Options for {@link mountLogoPicker}. */
-export interface LogoPickerOptions {
+interface LogoPickerOptions {
   strings: LogoPickerStrings;
   /** Double-click (or Enter) on a tile: insert it immediately and close the dialog. */
   onPick: (logo: LogoMeta) => void;

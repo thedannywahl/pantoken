@@ -8,7 +8,6 @@
 import { makeStrings } from "./lib/strings.ts";
 import type { WebComponentStrings } from "./lib/strings.ts";
 
-export type { WebComponentStrings };
 export { makeStrings };
 
 /** A fully resolved locale bundle: BCP47 tag, direction, display label, and translated strings. */

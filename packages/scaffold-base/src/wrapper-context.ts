@@ -10,7 +10,7 @@
 import { wrapperRules } from "@pantoken/plugin-layouts";
 
 /** A parsed wrapper-layout element, ready to render as HTML/JSX markup. */
-export interface WrapperNode {
+interface WrapperNode {
   /** Real element tag, e.g. "div", "button". "body" is remapped by the caller. */
   tag: string;
   className?: string;

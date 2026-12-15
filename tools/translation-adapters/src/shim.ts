@@ -25,7 +25,7 @@ export interface ShimProfile {
 }
 
 /** Per-profile consecutive-failure tracking with a time-based reset — never reaches for API keys. */
-export interface CircuitBreakerOptions {
+interface CircuitBreakerOptions {
   /** Consecutive failures (timeout or non-zero exit) before a profile is skipped. */
   maxConsecutiveFailures: number;
   /** How long a profile stays skipped before another attempt reopens it. */
@@ -72,7 +72,7 @@ export function makeSpawnPromptFn(timeoutMs: number): PromptFn {
 }
 
 /** Dependencies and lifecycle hooks used by the profile-rotation loop. */
-export interface RunShimOptions {
+interface RunShimOptions {
   profiles: ShimProfile[];
   breaker: ProfileBreaker;
   promptFn: PromptFn;
@@ -82,7 +82,7 @@ export interface RunShimOptions {
 }
 
 /** Content returned by a provider and the profile that produced it. */
-export interface ShimResult {
+interface ShimResult {
   content: string;
   /** Which profile actually produced `content` — required so a rotated batch stays attributable. */
   profile: string;
@@ -121,17 +121,17 @@ export async function runWithBreaker(prompt: string, options: RunShimOptions): P
 
 /** Minimal subset of the OpenAI chat-completions request/response shapes this shim needs. */
 /** Minimal chat message accepted by the OpenAI-compatible shim. */
-export interface ChatMessage {
+interface ChatMessage {
   role: string;
   content: string;
 }
 /** Minimal chat-completions request accepted by the shim. */
-export interface ChatCompletionsRequest {
+interface ChatCompletionsRequest {
   model?: string;
   messages: ChatMessage[];
 }
 /** Minimal chat-completions response emitted by the shim. */
-export interface ChatCompletionsResponse {
+interface ChatCompletionsResponse {
   id: string;
   object: "chat.completion";
   choices: [{ index: 0; message: { role: "assistant"; content: string }; finish_reason: "stop" }];
@@ -162,7 +162,7 @@ export function createChatCompletionsHandler(
 }
 
 /** A local translation server whose listening address cannot be widened by callers. */
-export interface ShimServer {
+interface ShimServer {
   /** Listen on an ephemeral or specified TCP port, always on IPv4 loopback. */
   listen(port: number, callback?: () => void): void;
   /** Report the bound loopback address. */

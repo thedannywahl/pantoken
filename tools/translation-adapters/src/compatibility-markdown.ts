@@ -21,7 +21,7 @@ interface Table {
 }
 
 /** Independently translated prose, table headers, and identity-scoped table rows. */
-export interface CompatibilityMarkdown {
+interface CompatibilityMarkdown {
   scaffold: string;
   tables: Table[];
 }

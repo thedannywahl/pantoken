@@ -10,7 +10,7 @@ import { makeResolver } from "../../packages/utils/src/resolver.ts";
 export type ThemeSnapshot = Record<Theme, Token[]>;
 
 /** Ledger changes to rebuild before the upstream baseline is blessed. */
-export interface LifecycleUpdate {
+interface LifecycleUpdate {
   ledger: DeprecationLedger;
   added: string[];
   retired: string[];

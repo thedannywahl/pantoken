@@ -22,7 +22,7 @@ import type { Theme, Token } from "@pantoken/tokens";
 import type { Provenance } from "@pantoken/tokens/meta";
 
 /** A non-icon token's compact snapshot. */
-export interface TokenEntry {
+interface TokenEntry {
   syntax: string;
   inherits: boolean;
   value: string;
@@ -33,7 +33,7 @@ export interface TokenEntry {
 }
 
 /** An icon token's compact snapshot (the fat data-URI is stored as a hash). */
-export interface IconEntry {
+interface IconEntry {
   source?: string;
   style?: string;
   viewBox?: string;
@@ -49,7 +49,7 @@ export interface Manifest {
 }
 
 /** The kind of a single classified change. */
-export type ChangeKind =
+type ChangeKind =
   | "token-added"
   | "token-removed"
   | "token-value-changed"
@@ -61,10 +61,10 @@ export type ChangeKind =
   | "icon-changed";
 
 /** The value family a change touches, derived from `@property` syntax — routes the review. */
-export type ValueCategory = "color" | "length" | "number" | "image" | "other";
+type ValueCategory = "color" | "length" | "number" | "image" | "other";
 
 /** One classified change between two manifests. */
-export interface TokenChange {
+interface TokenChange {
   name: string;
   kind: ChangeKind;
   /** The theme a value/ref/syntax change occurred in (omitted for structural + icon changes). */
@@ -78,7 +78,7 @@ export interface TokenChange {
 }
 
 /** The full classified diff between a baseline and a current manifest. */
-export interface UpstreamDiff {
+interface UpstreamDiff {
   before: Provenance;
   after: Provenance;
   buckets: {

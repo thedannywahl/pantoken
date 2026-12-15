@@ -21,7 +21,7 @@ export interface Leaf {
 }
 
 /** A malformed Tokens Studio colour modifier discovered while collecting leaves. */
-export interface ModifyIssue {
+interface ModifyIssue {
   raw: unknown;
   reason: string;
 }

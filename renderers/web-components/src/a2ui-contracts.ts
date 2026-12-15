@@ -19,7 +19,7 @@ export interface A2uiPropertyContract {
 }
 
 /** Maps a Pantoken interaction event to an A2UI property update. */
-export interface A2uiValueChange {
+interface A2uiValueChange {
   event: string;
   property: string;
   detailProperty?: string;

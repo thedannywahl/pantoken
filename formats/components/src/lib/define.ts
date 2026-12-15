@@ -32,7 +32,7 @@ export interface Definition {
 }
 
 /** A record definition's input: the record's programmatic name + its CSS builder. */
-export interface DefineInput {
+interface DefineInput {
   /** The record's identity — used for the standalone-sheet header, the exports, and `validate()`. */
   name: string;
   /**

@@ -134,7 +134,7 @@ export const NON_LATIN_LOCALES: Partial<Record<DocsLocale, string>> = {
  * `docs/.vitepress/i18n.json`). Structural, non-translated metadata (route prefixes, the
  * TypeDoc sidebar path, the BCP47 tag, text direction) lives in {@link LocaleStructure} instead.
  */
-export interface UiStrings {
+interface UiStrings {
   description: string;
   nav: { guide: string; css: string; api: string };
   sidebar: {
@@ -279,7 +279,7 @@ function unflattenStrings(flat: Record<string, string>): UiStrings {
 export const ENGLISH_UI_STRINGS: UiStrings = unflattenStrings(sourceUiStrings);
 
 /** Structural, non-translated per-locale metadata: route prefixes, BCP47 tag, direction, sidebar path. */
-export interface LocaleStructure {
+interface LocaleStructure {
   label: string;
   lang: string;
   dir: "ltr" | "rtl";
@@ -358,7 +358,7 @@ const uiStringsFor = (locale: DocsLocale): UiStrings => {
 };
 
 /** Per-locale route structure plus all translated UI chrome strings. */
-export type LocaleTheme = LocaleStructure & UiStrings;
+type LocaleTheme = LocaleStructure & UiStrings;
 
 // Computed lazily (and memoized) behind a Proxy: merely importing this module — e.g. for
 // `NON_ROOT_LOCALES`/`ENGLISH_UI_STRINGS`/`flattenStrings` stay cheap to import; PO resolution only

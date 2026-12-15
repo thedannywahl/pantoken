@@ -36,7 +36,7 @@ export function aiProviderConfigured(): boolean {
 }
 
 /** How to invoke a translation provider for one run. */
-export interface ProviderInvocation {
+interface ProviderInvocation {
   command: string;
   args: string[];
   concurrency: number;

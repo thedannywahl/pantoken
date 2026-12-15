@@ -14,7 +14,7 @@ import { TINYMCE_STRINGS, type TinymceStrings } from "../strings.js";
 /**
  * Configuration options for the pantoken HTML linter.
  */
-export interface PantokenLinterOptions {
+interface PantokenLinterOptions {
   model: CssDocEntry[];
   /** Localized diagnostics, with English defaults for missing keys. */
   strings?: Partial<TinymceStrings>;
