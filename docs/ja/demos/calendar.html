@@ -1,16 +1,21 @@
 <div class="instui-card">
-  <!-- A static month grid. The dates and month navigation are the consumer's (or web-component's) job;
-       this styles the .nav header, the .weekday labels, and the .day cells (-today/-selected/-outside-month). -->
+  <!-- The companion script supplies calendar behavior and locale-specific dates. -->
   <div class="instui-calendar">
     <div class="nav">
       <button
         class="instui-button -color-tertiary -shape-square -without-border -icon-chevron-left"
-        aria-label="Previous month"
+        type="button"
+        aria-label="前の月"
+        data-calendar-previous
+        disabled
       ></button>
-      <strong id="calendar-demo-month">March 2026</strong>
+      <strong id="calendar-demo-month" aria-live="polite" aria-atomic="true">March 2026</strong>
       <button
         class="instui-button -color-tertiary -shape-square -without-border -icon-chevron-right"
-        aria-label="Next month"
+        type="button"
+        aria-label="次の月"
+        data-calendar-next
+        disabled
       ></button>
     </div>
     <div class="grid" role="table" aria-labelledby="calendar-demo-month">
@@ -30,7 +35,7 @@
         <time class="day" role="cell" datetime="2026-03-04">4</time>
         <time class="day" role="cell" datetime="2026-03-05">5</time>
         <time class="day" role="cell" datetime="2026-03-06">6</time>
-        <time class="day -today" role="cell" datetime="2026-03-07" aria-current="date">7</time>
+        <time class="day" role="cell" datetime="2026-03-07">7</time>
       </div>
       <div role="row" style="display: contents">
         <time class="day" role="cell" datetime="2026-03-08">8</time>

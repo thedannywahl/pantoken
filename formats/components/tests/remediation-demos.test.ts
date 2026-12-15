@@ -1,5 +1,5 @@
 import { expect, test } from "vite-plus/test";
-import { Window } from "happy-dom";
+import { Window, type HTMLButtonElement } from "happy-dom";
 import { loadDemoI18n, renderDemoI18n } from "../../../docs/scripts/demo-i18n.ts";
 
 function withDemo(name: string, check: (window: Window) => void): void {
@@ -131,10 +131,74 @@ test("the localized calendar demo groups correctly aligned days into table rows"
       expect(date.getUTCDay()).toBe(index % 7);
       expect(date.getUTCDate()).toBe(Number(day.textContent));
     }
-    expect(days[6].getAttribute("aria-current")).toBe("date");
+    expect(table.querySelector("[aria-current]")).toBeNull();
     expect(days[11].classList.contains("-selected")).toBe(true);
     expect(days.slice(31).every((day) => day.classList.contains("-outside-month"))).toBe(true);
   });
+});
+
+test.each([
+  ["en-US", "2026-03-01", "Sunday"],
+  ["hu", "2026-02-23", "hétfő"],
+])("the calendar demo localizes and navigates its dates in %s", (locale, firstDate, weekday) => {
+  const demo = loadDemoI18n(new URL("../../../docs/demos/calendar/", import.meta.url).pathname);
+  const window = new Window();
+  try {
+    window.document.documentElement.lang = locale;
+    window.document.body.innerHTML = renderDemoI18n(demo.template, demo.strings);
+    window.eval(demo.assets["script.js"]!);
+    const { document } = window;
+    const grid = document.querySelector('.grid[role="table"]')!;
+    const previous = document.querySelector<HTMLButtonElement>("[data-calendar-previous]")!;
+    const next = document.querySelector<HTMLButtonElement>("[data-calendar-next]")!;
+    expect(grid.querySelector('[role="columnheader"]')?.getAttribute("aria-label")).toBe(weekday);
+    expect(grid.querySelector("button[data-date]")?.getAttribute("data-date")).toBe(firstDate);
+    const selected = grid.querySelector<HTMLButtonElement>('button[data-date="2026-03-12"]')!;
+    expect(selected.getAttribute("aria-pressed")).toBe("true");
+    expect(selected.getAttribute("aria-label")).toBe(
+      new Intl.DateTimeFormat(locale, { calendar: "gregory", dateStyle: "full" }).format(
+        new Date(2026, 2, 12),
+      ),
+    );
+    const other = grid.querySelector<HTMLButtonElement>('button[data-date="2026-03-13"]')!;
+    other.focus();
+    other.click();
+    expect(document.activeElement).toBe(other);
+    expect(other.getAttribute("aria-pressed")).toBe("true");
+    expect(selected.getAttribute("aria-pressed")).toBe("false");
+    next.focus();
+    next.click();
+    expect(document.activeElement).toBe(next);
+    expect(document.querySelector("#calendar-demo-month")?.textContent).toBe(
+      new Intl.DateTimeFormat(locale, {
+        calendar: "gregory",
+        month: "long",
+        year: "numeric",
+      }).format(new Date(2026, 3, 1)),
+    );
+    previous.click();
+    expect(grid.querySelector('button[data-date="2026-03-13"]')?.getAttribute("aria-pressed")).toBe(
+      "true",
+    );
+  } finally {
+    void window.happyDOM.abort();
+  }
+});
+
+test("the calendar demo remains usable without Intl.Locale", () => {
+  const demo = loadDemoI18n(new URL("../../../docs/demos/calendar/", import.meta.url).pathname);
+  const window = new Window();
+  try {
+    window.document.documentElement.lang = "hu";
+    window.document.body.innerHTML = renderDemoI18n(demo.template, demo.strings);
+    window.eval(
+      `{ const Intl = Object.create(globalThis.Intl); Intl.Locale = undefined;\n${demo.assets["script.js"]!}\n}`,
+    );
+    expect(window.document.querySelector("[data-calendar-next]:not([disabled])")).not.toBeNull();
+    expect(window.document.querySelector('button[data-date="2026-03-12"]')).not.toBeNull();
+  } finally {
+    void window.happyDOM.abort();
+  }
 });
 
 test("spinner and mask demos keep named loading statuses when their animation is reduced", () => {

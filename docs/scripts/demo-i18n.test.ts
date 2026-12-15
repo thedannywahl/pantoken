@@ -1,5 +1,8 @@
 import { expect, test } from "vite-plus/test";
 import { join } from "node:path";
+import { readFileSync } from "node:fs";
+import { parsePo } from "@pantoken/i18n-engine";
+import { NON_ROOT_LOCALES } from "../.vitepress/i18n.ts";
 import { loadDemoI18n, renderDemoI18n, validateDemoI18n } from "./demo-i18n.ts";
 
 test("renders HTML, CSS, and JavaScript templates from an adjacent i18n source", () => {
@@ -48,4 +51,32 @@ test("the Pendo demo uses semantic popover, alert, and banner guide shells", () 
   expect(demo.template.indexOf("{{alertPrimaryLabel}}")).toBeLessThan(
     demo.template.indexOf('id="pendo-base-demo-banner"'),
   );
+});
+
+test("localized calendar demos reuse reviewed month-navigation labels and include their behavior", () => {
+  const root = join(import.meta.dirname, "../..");
+  const demo = loadDemoI18n(join(root, "docs/demos/calendar"));
+  for (const locale of NON_ROOT_LOCALES) {
+    const ui = parsePo(readFileSync(join(root, "l10n", locale, "ui.strings.po"), "utf8"));
+    const catalog = parsePo(readFileSync(join(root, "l10n", locale, "docs.demos.po"), "utf8"));
+    const html = readFileSync(join(root, "docs", locale, "demos/calendar.html"), "utf8");
+    for (const key of ["prevMonth", "nextMonth"]) {
+      const source = ui.find(
+        (entry) => entry.msgctxt === `ui.strings:${key}` && !entry.obsolete && !entry.fuzzy,
+      );
+      const translation = catalog.find(
+        (entry) =>
+          entry.msgctxt === `docs.demos:calendar:${key}` && !entry.obsolete && !entry.fuzzy,
+      );
+      expect(source?.msgstr, `${locale}: ${key}`).toBeTruthy();
+      expect(translation?.msgstr, `${locale}: ${key}`).toBe(source?.msgstr);
+      expect(html, `${locale}: ${key}`).toContain(`aria-label="${source?.msgstr}"`);
+    }
+    for (const [file, content] of Object.entries(demo.assets)) {
+      const extension = file.slice(file.lastIndexOf(".") + 1);
+      expect(readFileSync(join(root, "docs", locale, `demos/calendar.${extension}`), "utf8")).toBe(
+        content,
+      );
+    }
+  }
 });

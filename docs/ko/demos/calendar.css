@@ -1,0 +1,5 @@
+.instui-calendar button.day {
+  appearance: none;
+  border: 0;
+  font-family: inherit;
+}
