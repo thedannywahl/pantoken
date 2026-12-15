@@ -75,6 +75,7 @@ Tabs use a roving tab stop and select on arrow navigation by default. Set `manua
 `.instui-tabs` or `<instui-tabs>`, or pass `{ activationMode: "manual" }` to `initTabs`, to move
 focus without selecting until Enter or Space. Leaving the tab list returns its tab stop to the
 selected tab. Arrow keys respect RTL; Home and End move to the first and last enabled tabs.
+Tabs inside a controlled panel belong to their nested tab set and don't change the parent set.
 
 ### Progressively enhanced tooltips
 

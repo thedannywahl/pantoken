@@ -11,9 +11,12 @@ export interface TabsOptions {
 /** Wire a tablist and its controlled panels inside a host element. */
 export function initTabs(host: HTMLElement, options: TabsOptions = {}): TabsHandle {
   const originalTabIndices = new Map<HTMLButtonElement, string | null>();
-  const tabs = (): HTMLButtonElement[] => [
-    ...host.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
-  ];
+  const owns = (tab: HTMLButtonElement): boolean => {
+    const panel = tab.closest('[role="tabpanel"]');
+    return host.contains(tab) && (!panel || panel === host || !host.contains(panel));
+  };
+  const tabs = (): HTMLButtonElement[] =>
+    [...host.querySelectorAll<HTMLButtonElement>('[role="tab"]')].filter(owns);
 
   const setTabStop = (tab?: HTMLButtonElement): void => {
     for (const candidate of tabs()) {
@@ -52,12 +55,12 @@ export function initTabs(host: HTMLElement, options: TabsOptions = {}): TabsHand
 
   const onClick = (event: Event): void => {
     const tab = (event.target as Element | null)?.closest<HTMLButtonElement>('[role="tab"]');
-    if (tab && host.contains(tab) && !tab.disabled) select(tab);
+    if (tab && owns(tab) && !tab.disabled) select(tab);
   };
 
   const onKeyDown = (event: KeyboardEvent): void => {
     const tab = (event.target as Element | null)?.closest<HTMLButtonElement>('[role="tab"]');
-    if (!tab || !host.contains(tab) || tab.disabled) return;
+    if (!tab || !owns(tab) || tab.disabled) return;
 
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
@@ -94,11 +97,11 @@ export function initTabs(host: HTMLElement, options: TabsOptions = {}): TabsHand
 
   const onFocusIn = (event: FocusEvent): void => {
     const tab = (event.target as Element | null)?.closest<HTMLButtonElement>('[role="tab"]');
-    if (tab && host.contains(tab) && !tab.disabled) setTabStop(tab);
+    if (tab && owns(tab) && !tab.disabled) setTabStop(tab);
   };
   const onFocusOut = (event: FocusEvent): void => {
     const tab = (event.target as Element | null)?.closest<HTMLButtonElement>('[role="tab"]');
-    if (!tab || !host.contains(tab)) return;
+    if (!tab || !owns(tab)) return;
     const tablist = tab.closest('[role="tablist"]');
     if (event.relatedTarget instanceof Node && tablist?.contains(event.relatedTarget)) return;
     setTabStop(tabs().find((tab) => !tab.disabled && tab.getAttribute("aria-selected") === "true"));

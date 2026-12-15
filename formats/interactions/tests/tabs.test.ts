@@ -58,6 +58,70 @@ test("resolves controlled panels inside the host shadow root", () => {
   expect(panels[1].hidden).toBe(false);
 });
 
+test("nested tab sets keep selection and keyboard navigation independent", () => {
+  document.body.innerHTML = `
+    <div id="outer">
+      <div role="tablist">
+        <button id="outer-one" role="tab" aria-selected="true" aria-controls="outer-panel-one">Outer one</button>
+        <button id="outer-two" role="tab" aria-selected="false" aria-controls="outer-panel-two">Outer two</button>
+      </div>
+      <div id="outer-panel-one" role="tabpanel">
+        <div id="inner">
+          <div role="tablist">
+            <button id="inner-one" role="tab" aria-selected="false" aria-controls="inner-panel-one">Inner one</button>
+            <button id="inner-two" role="tab" aria-selected="true" aria-controls="inner-panel-two">Inner two</button>
+          </div>
+          <div id="inner-panel-one" role="tabpanel" hidden>First</div>
+          <div id="inner-panel-two" role="tabpanel">Second</div>
+        </div>
+      </div>
+      <div id="outer-panel-two" role="tabpanel" hidden>Outer second</div>
+    </div>`;
+  const outer = document.querySelector<HTMLElement>("#outer")!;
+  const inner = document.querySelector<HTMLElement>("#inner")!;
+  const outerOne = document.querySelector<HTMLButtonElement>("#outer-one")!;
+  const outerTwo = document.querySelector<HTMLButtonElement>("#outer-two")!;
+  const innerOne = document.querySelector<HTMLButtonElement>("#inner-one")!;
+  const innerTwo = document.querySelector<HTMLButtonElement>("#inner-two")!;
+  const outerHandle = initTabs(outer);
+  expect(innerTwo.getAttribute("aria-selected")).toBe("true");
+  const innerHandle = initTabs(inner);
+
+  expect(innerTwo.getAttribute("aria-selected")).toBe("true");
+  innerOne.click();
+  expect(innerOne.getAttribute("aria-selected")).toBe("true");
+  expect(outerOne.getAttribute("aria-selected")).toBe("true");
+  expect(document.querySelector<HTMLElement>("#outer-panel-one")!.hidden).toBe(false);
+
+  innerOne.focus();
+  innerOne.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
+  expect(document.activeElement).toBe(innerTwo);
+  expect(outerOne.getAttribute("aria-selected")).toBe("true");
+  outerOne.focus();
+  outerOne.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
+  expect(document.activeElement).toBe(outerTwo);
+  expect(innerTwo.getAttribute("aria-selected")).toBe("true");
+
+  innerHandle.cleanup();
+  outerHandle.cleanup();
+});
+
+test("a host that is itself a tab panel still owns its tabs", () => {
+  document.body.innerHTML = `
+    <div role="tabpanel">
+      <div role="tablist">
+        <button role="tab" aria-selected="true">One</button>
+        <button role="tab" aria-selected="false">Two</button>
+      </div>
+    </div>`;
+  const host = document.querySelector<HTMLElement>('[role="tabpanel"]')!;
+  const tabs = host.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+  initTabs(host);
+  tabs[1].click();
+  expect(tabs[0].getAttribute("aria-selected")).toBe("false");
+  expect(tabs[1].getAttribute("aria-selected")).toBe("true");
+});
+
 test("keyboard navigation selects and focuses the next enabled tab", () => {
   const { host } = setup();
   const tabs = host.querySelectorAll<HTMLButtonElement>('[role="tab"]');
