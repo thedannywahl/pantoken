@@ -274,8 +274,8 @@ catalogs:
       specifier: ^11.14.1
       version: 11.14.1
     '@instructure/instructure-design-tokens':
-      specifier: github:instructure/instructure-design-tokens#v2.6.0
-      version: https://codeload.github.com/instructure/instructure-design-tokens/tar.gz/6d9cdb99e36c9421b87693f170cf5ec61e5d4480
+      specifier: github:instructure/instructure-design-tokens#v3.0.0
+      version: https://codeload.github.com/instructure/instructure-design-tokens/tar.gz/99ba5472158d1b52b988c23203ef97dc30ead354
     '@instructure/ui':
       specifier: 11.7.11
       version: 11.7.11
@@ -1390,7 +1390,7 @@ importers:
     devDependencies:
       '@instructure/instructure-design-tokens':
         specifier: 'catalog:'
-        version: https://codeload.github.com/instructure/instructure-design-tokens/tar.gz/6d9cdb99e36c9421b87693f170cf5ec61e5d4480
+        version: https://codeload.github.com/instructure/instructure-design-tokens/tar.gz/99ba5472158d1b52b988c23203ef97dc30ead354
       '@instructure/ui-icons':
         specifier: 'catalog:'
         version: 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
@@ -1511,7 +1511,7 @@ importers:
     dependencies:
       '@instructure/instructure-design-tokens':
         specifier: 'catalog:'
-        version: https://codeload.github.com/instructure/instructure-design-tokens/tar.gz/6d9cdb99e36c9421b87693f170cf5ec61e5d4480
+        version: https://codeload.github.com/instructure/instructure-design-tokens/tar.gz/99ba5472158d1b52b988c23203ef97dc30ead354
       '@instructure/ui-icons':
         specifier: 'catalog:'
         version: 11.7.11(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
@@ -5208,8 +5208,8 @@ packages:
     peerDependencies:
       react: '>=18 <=19'
 
-  '@instructure/instructure-design-tokens@https://codeload.github.com/instructure/instructure-design-tokens/tar.gz/6d9cdb99e36c9421b87693f170cf5ec61e5d4480':
-    resolution: {gitHosted: true, integrity: sha512-OBZBRos1YjH0pVc/VVdoS+QzzecYKL0FbqvOYqjU4zCF3Ao33YcavT9B57Wwo/61GDNGpuSHMLKav0yHJDPl/g==, tarball: https://codeload.github.com/instructure/instructure-design-tokens/tar.gz/6d9cdb99e36c9421b87693f170cf5ec61e5d4480}
+  '@instructure/instructure-design-tokens@https://codeload.github.com/instructure/instructure-design-tokens/tar.gz/99ba5472158d1b52b988c23203ef97dc30ead354':
+    resolution: {gitHosted: true, integrity: sha512-ZAYH/s9pnouzDfz9zzZhNbZssHUcQUcJ8pYLx2a3zfYBVcJVlPaOxn0EOaSaAVKgNc6W10obNrZqSbcXEx7Mpg==, tarball: https://codeload.github.com/instructure/instructure-design-tokens/tar.gz/99ba5472158d1b52b988c23203ef97dc30ead354}
     version: 1.0.0
 
   '@instructure/shared-types@11.7.11':
@@ -13143,7 +13143,7 @@ snapshots:
       - react-dom
       - supports-color
 
-  '@instructure/instructure-design-tokens@https://codeload.github.com/instructure/instructure-design-tokens/tar.gz/6d9cdb99e36c9421b87693f170cf5ec61e5d4480':
+  '@instructure/instructure-design-tokens@https://codeload.github.com/instructure/instructure-design-tokens/tar.gz/99ba5472158d1b52b988c23203ef97dc30ead354':
     dependencies:
       glob: 13.0.7
 

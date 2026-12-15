@@ -15,17 +15,17 @@ os pacotes. Os pacotes React `@instructure/ui-*` são usados somente por
 
 | Pacote                                   | Alimenta     | Intervalo                                             | Resolvido             |
 | ---------------------------------------- | ------------ | ----------------------------------------------------- | --------------------- |
-| `@instructure/instructure-design-tokens` | token-ir     | `github:instructure/instructure-design-tokens#v2.6.0` | `v2.6.0@6d9cdb99e36c` |
-| `@instructure/ui-icons`                  | icons        | `^11.7.10`                                            | `11.7.10`             |
-| `lucide`                                 | icons        | `^1.75.0`                                             | `1.75.0`              |
-| `@instructure/ui-heading`                | instui-react | `^11.7.10`                                            | `11.7.10`             |
-| `@instructure/ui-text`                   | instui-react | `^11.7.10`                                            | `11.7.10`             |
-| `@instructure/ui-link`                   | instui-react | `^11.7.10`                                            | `11.7.10`             |
-| `@instructure/ui-list`                   | instui-react | `^11.7.10`                                            | `11.7.10`             |
-| `@instructure/ui-table`                  | instui-react | `^11.7.10`                                            | `11.7.10`             |
-| `@instructure/ui-view`                   | instui-react | `^11.7.10`                                            | `11.7.10`             |
-| `@instructure/ui-img`                    | instui-react | `^11.7.10`                                            | `11.7.10`             |
-| `@instructure/ui-alerts`                 | instui-react | `^11.7.10`                                            | `11.7.10`             |
+| `@instructure/instructure-design-tokens` | token-ir     | `github:instructure/instructure-design-tokens#v3.0.0` | `v3.0.0@99ba5472158d` |
+| `@instructure/ui-icons`                  | icons        | `^11.7.11`                                            | `11.7.11`             |
+| `lucide`                                 | icons        | `^1.75.0`                                             | `1.90.0`              |
+| `@instructure/ui-heading`                | instui-react | `^11.7.11`                                            | `11.7.11`             |
+| `@instructure/ui-text`                   | instui-react | `^11.7.11`                                            | `11.7.11`             |
+| `@instructure/ui-link`                   | instui-react | `^11.7.11`                                            | `11.7.11`             |
+| `@instructure/ui-list`                   | instui-react | `^11.7.11`                                            | `11.7.11`             |
+| `@instructure/ui-table`                  | instui-react | `^11.7.11`                                            | `11.7.11`             |
+| `@instructure/ui-view`                   | instui-react | `^11.7.11`                                            | `11.7.11`             |
+| `@instructure/ui-img`                    | instui-react | `^11.7.11`                                            | `11.7.11`             |
+| `@instructure/ui-alerts`                 | instui-react | `^11.7.11`                                            | `11.7.11`             |
 
 ## Consumidores
 
@@ -97,16 +97,34 @@ Tokens abandonados upstream que o pantoken ainda distribui como uma camada de co
 que sua versão secundária upstream `Removed in` seja adotada, momento em que a compatibilidade é desativada e uma
 versão secundária do consumidor é lançada. Uma compatibilidade temporária encaminha para um token `Replacement` ou congela seu último valor conhecido.
 
-| Token                                      | Obsoleto em           | Removido em           | Substituição                     |
-| ------------------------------------------ | --------------------- | --------------------- | -------------------------------- |
-| `--instui-component-pill-padding-vertical` | `design-tokens@2.6.0` | `design-tokens@3.0.0` | _valor congelado_                |
-| `--instui-icon-angry`                      | `ui@11.7.6`           | `ui@11.8.0`           | _valor congelado_                |
-| `--instui-icon-annoyed`                    | `ui@11.7.6`           | `ui@11.8.0`           | _valor congelado_                |
-| `--instui-icon-frown`                      | `ui@11.7.6`           | `ui@11.8.0`           | _valor congelado_                |
-| `--instui-icon-history`                    | `ui@11.7.6`           | `ui@11.8.0`           | `--instui-icon-rotate-ccw-clock` |
-| `--instui-icon-laugh`                      | `ui@11.7.6`           | `ui@11.8.0`           | _valor congelado_                |
-| `--instui-icon-meh`                        | `ui@11.7.6`           | `ui@11.8.0`           | _valor congelado_                |
-| `--instui-icon-podcast`                    | `ui@11.7.6`           | `ui@11.8.0`           | _valor congelado_                |
-| `--instui-icon-smile`                      | `ui@11.7.6`           | `ui@11.8.0`           | _valor congelado_                |
-| `--instui-icon-smile-plus`                 | `ui@11.7.6`           | `ui@11.8.0`           | _valor congelado_                |
-| `--instui-icon-trash-2`                    | `ui@11.7.6`           | `ui@11.8.0`           | _valor congelado_                |
+| Token                                                                | Obsoleto em            | Removido em           | Substituição                     |
+| -------------------------------------------------------------------- | ---------------------- | --------------------- | -------------------------------- |
+| `--instui-component-collapse-button-inner-focus-outline-color`       | `design-tokens@v3.0.0` | `design-tokens@3.2.0` | _valor congelado_                |
+| `--instui-component-collapse-button-outer-focus-outline-color`       | `design-tokens@v3.0.0` | `design-tokens@3.2.0` | _valor congelado_                |
+| `--instui-component-sub-nav-item-icon-color`                         | `design-tokens@v3.0.0` | `design-tokens@3.2.0` | _valor congelado_                |
+| `--instui-component-sub-nav-item-inner-focus-outline-color`          | `design-tokens@v3.0.0` | `design-tokens@3.2.0` | _valor congelado_                |
+| `--instui-component-sub-nav-item-outer-focus-outline-color`          | `design-tokens@v3.0.0` | `design-tokens@3.2.0` | _valor congelado_                |
+| `--instui-component-sub-nav-item-selected-icon-color`                | `design-tokens@v3.0.0` | `design-tokens@3.2.0` | _valor congelado_                |
+| `--instui-component-sub-nav-item-selected-inner-focus-outline-color` | `design-tokens@v3.0.0` | `design-tokens@3.2.0` | _valor congelado_                |
+| `--instui-component-sub-nav-item-selected-outer-focus-outline-color` | `design-tokens@v3.0.0` | `design-tokens@3.2.0` | _valor congelado_                |
+| `--instui-icon-accessibility`                                        | `lucide@1.90.0`        | `lucide@1.92.0`       | _valor congelado_                |
+| `--instui-icon-angry`                                                | `ui@11.7.6`            | `ui@11.8.0`           | _valor congelado_                |
+| `--instui-icon-annoyed`                                              | `ui@11.7.6`            | `ui@11.8.0`           | _valor congelado_                |
+| `--instui-icon-bike`                                                 | `lucide@1.90.0`        | `lucide@1.92.0`       | _valor congelado_                |
+| `--instui-icon-frown`                                                | `ui@11.7.6`            | `ui@11.8.0`           | _valor congelado_                |
+| `--instui-icon-history`                                              | `ui@11.7.6`            | `ui@11.8.0`           | `--instui-icon-rotate-ccw-clock` |
+| `--instui-icon-laugh`                                                | `ui@11.7.6`            | `ui@11.8.0`           | _valor congelado_                |
+| `--instui-icon-link-2`                                               | `lucide@1.90.0`        | `lucide@1.92.0`       | _valor congelado_                |
+| `--instui-icon-link-2-off`                                           | `lucide@1.90.0`        | `lucide@1.92.0`       | _valor congelado_                |
+| `--instui-icon-meh`                                                  | `ui@11.7.6`            | `ui@11.8.0`           | _valor congelado_                |
+| `--instui-icon-navigation-2`                                         | `lucide@1.90.0`        | `lucide@1.92.0`       | _valor congelado_                |
+| `--instui-icon-navigation-2-off`                                     | `lucide@1.90.0`        | `lucide@1.92.0`       | _valor congelado_                |
+| `--instui-icon-person-standing`                                      | `lucide@1.90.0`        | `lucide@1.92.0`       | _valor congelado_                |
+| `--instui-icon-podcast`                                              | `ui@11.7.6`            | `ui@11.8.0`           | _valor congelado_                |
+| `--instui-icon-smile`                                                | `ui@11.7.6`            | `ui@11.8.0`           | _valor congelado_                |
+| `--instui-icon-smile-plus`                                           | `ui@11.7.6`            | `ui@11.8.0`           | _valor congelado_                |
+| `--instui-icon-square-split-horizontal`                              | `lucide@1.90.0`        | `lucide@1.92.0`       | _valor congelado_                |
+| `--instui-icon-square-split-vertical`                                | `lucide@1.90.0`        | `lucide@1.92.0`       | _valor congelado_                |
+| `--instui-icon-trash-2`                                              | `ui@11.7.6`            | `ui@11.8.0`           | _valor congelado_                |
+| `--instui-icon-unlink`                                               | `lucide@1.90.0`        | `lucide@1.92.0`       | _valor congelado_                |
+| `--instui-icon-unlink-2`                                             | `lucide@1.90.0`        | `lucide@1.92.0`       | _valor congelado_                |

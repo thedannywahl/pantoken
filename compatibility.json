@@ -1,58 +1,58 @@
 {
   "upstream": {
     "@instructure/instructure-design-tokens": {
-      "range": "github:instructure/instructure-design-tokens#v2.6.0",
-      "resolved": "v2.6.0@6d9cdb99e36c",
+      "range": "github:instructure/instructure-design-tokens#v3.0.0",
+      "resolved": "v3.0.0@99ba5472158d",
       "feeds": "token-ir"
     },
     "@instructure/ui-icons": {
-      "range": "^11.7.10",
-      "resolved": "11.7.10",
+      "range": "^11.7.11",
+      "resolved": "11.7.11",
       "feeds": "icons"
     },
     "lucide": {
       "range": "^1.75.0",
-      "resolved": "1.75.0",
+      "resolved": "1.90.0",
       "feeds": "icons"
     },
     "@instructure/ui-heading": {
-      "range": "^11.7.10",
-      "resolved": "11.7.10",
+      "range": "^11.7.11",
+      "resolved": "11.7.11",
       "feeds": "instui-react"
     },
     "@instructure/ui-text": {
-      "range": "^11.7.10",
-      "resolved": "11.7.10",
+      "range": "^11.7.11",
+      "resolved": "11.7.11",
       "feeds": "instui-react"
     },
     "@instructure/ui-link": {
-      "range": "^11.7.10",
-      "resolved": "11.7.10",
+      "range": "^11.7.11",
+      "resolved": "11.7.11",
       "feeds": "instui-react"
     },
     "@instructure/ui-list": {
-      "range": "^11.7.10",
-      "resolved": "11.7.10",
+      "range": "^11.7.11",
+      "resolved": "11.7.11",
       "feeds": "instui-react"
     },
     "@instructure/ui-table": {
-      "range": "^11.7.10",
-      "resolved": "11.7.10",
+      "range": "^11.7.11",
+      "resolved": "11.7.11",
       "feeds": "instui-react"
     },
     "@instructure/ui-view": {
-      "range": "^11.7.10",
-      "resolved": "11.7.10",
+      "range": "^11.7.11",
+      "resolved": "11.7.11",
       "feeds": "instui-react"
     },
     "@instructure/ui-img": {
-      "range": "^11.7.10",
-      "resolved": "11.7.10",
+      "range": "^11.7.11",
+      "resolved": "11.7.11",
       "feeds": "instui-react"
     },
     "@instructure/ui-alerts": {
-      "range": "^11.7.10",
-      "resolved": "11.7.10",
+      "range": "^11.7.11",
+      "resolved": "11.7.11",
       "feeds": "instui-react"
     }
   },
@@ -602,10 +602,58 @@
   ],
   "deprecations": [
     {
-      "token": "--instui-component-pill-padding-vertical",
-      "deprecatedIn": "design-tokens@2.6.0",
-      "removeIn": "design-tokens@3.0.0",
-      "note": "The upstream token was removed in v2.6.0."
+      "token": "--instui-component-collapse-button-inner-focus-outline-color",
+      "deprecatedIn": "design-tokens@v3.0.0",
+      "removeIn": "design-tokens@3.2.0",
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-component-collapse-button-outer-focus-outline-color",
+      "deprecatedIn": "design-tokens@v3.0.0",
+      "removeIn": "design-tokens@3.2.0",
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-component-sub-nav-item-icon-color",
+      "deprecatedIn": "design-tokens@v3.0.0",
+      "removeIn": "design-tokens@3.2.0",
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-component-sub-nav-item-inner-focus-outline-color",
+      "deprecatedIn": "design-tokens@v3.0.0",
+      "removeIn": "design-tokens@3.2.0",
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-component-sub-nav-item-outer-focus-outline-color",
+      "deprecatedIn": "design-tokens@v3.0.0",
+      "removeIn": "design-tokens@3.2.0",
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-component-sub-nav-item-selected-icon-color",
+      "deprecatedIn": "design-tokens@v3.0.0",
+      "removeIn": "design-tokens@3.2.0",
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-component-sub-nav-item-selected-inner-focus-outline-color",
+      "deprecatedIn": "design-tokens@v3.0.0",
+      "removeIn": "design-tokens@3.2.0",
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-component-sub-nav-item-selected-outer-focus-outline-color",
+      "deprecatedIn": "design-tokens@v3.0.0",
+      "removeIn": "design-tokens@3.2.0",
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-icon-accessibility",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
     },
     {
       "token": "--instui-icon-angry",
@@ -618,6 +666,12 @@
       "deprecatedIn": "ui@11.7.6",
       "removeIn": "ui@11.8.0",
       "note": "The upstream icon was removed and has no pantoken implementation reference."
+    },
+    {
+      "token": "--instui-icon-bike",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
     },
     {
       "token": "--instui-icon-frown",
@@ -639,10 +693,40 @@
       "note": "The upstream icon was removed and has no pantoken implementation reference."
     },
     {
+      "token": "--instui-icon-link-2",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-icon-link-2-off",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
       "token": "--instui-icon-meh",
       "deprecatedIn": "ui@11.7.6",
       "removeIn": "ui@11.8.0",
       "note": "The upstream icon was removed and has no pantoken implementation reference."
+    },
+    {
+      "token": "--instui-icon-navigation-2",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-icon-navigation-2-off",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-icon-person-standing",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
     },
     {
       "token": "--instui-icon-podcast",
@@ -663,10 +747,34 @@
       "note": "The upstream icon was removed and has no pantoken implementation reference."
     },
     {
+      "token": "--instui-icon-square-split-horizontal",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-icon-square-split-vertical",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
       "token": "--instui-icon-trash-2",
       "deprecatedIn": "ui@11.7.6",
       "removeIn": "ui@11.8.0",
       "note": "The upstream icon was removed and has no pantoken implementation reference."
+    },
+    {
+      "token": "--instui-icon-unlink",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-icon-unlink-2",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
     }
   ]
 }
