@@ -7329,8 +7329,8 @@
         "theme": "rebrand",
         "scheme": "light",
         "source": "page",
-        "run": "2026-12-14T20-37-30.463Z",
-        "date": "2026-12-14T20:54:16.874Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:46:23.362Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -7341,7 +7341,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "58fc8ae4dc1a85a81ff029e4f8f8b65cd5e63fe45aed155d24191d8e55065c1e",
+        "digest": "166aa0787f6f0446795b2f433cd3d2a880a7a4bb562c33b1346eb7cc706dd19b",
         "warnings": [],
         "notices": [],
         "configurations": 1,
@@ -7379,9 +7379,9 @@
         },
         "checks": {
           "conditions": {
-            "pass": 5,
-            "not-applicable": 2,
-            "fail": 1
+            "not-applicable": 3,
+            "fail": 1,
+            "pass": 4
           }
         },
         "details": [
@@ -7404,7 +7404,7 @@
             "name": "reduced-motion-respected",
             "criteria": ["2.3.3", "2.2.2"],
             "counts": {
-              "pass": 1
+              "not-applicable": 1
             },
             "notes": [],
             "elements": []
@@ -7502,8 +7502,8 @@
         "theme": "rebrand",
         "scheme": "dark",
         "source": "page",
-        "run": "2026-12-14T20-37-30.463Z",
-        "date": "2026-12-14T21:10:37.889Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:47:11.451Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -7514,7 +7514,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "bdc12362907a7ce1d3e259189d0db4274e11e41666b4935c6f4d456c65866f2f",
+        "digest": "e264aa45cc147465cd4da8c2535df53b8b6313da423cba000de6f232d77edbe2",
         "warnings": [],
         "notices": [],
         "configurations": 1,
@@ -7675,8 +7675,8 @@
         "theme": "canvas",
         "scheme": "light",
         "source": "page",
-        "run": "2026-12-14T20-37-30.463Z",
-        "date": "2026-12-14T21:26:16.927Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:47:56.435Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -7687,7 +7687,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "c549c97b0cf90303c062ca48331a3035d56a6beb534b1915beb094ae058f1c17",
+        "digest": "43e5a15c9bbd7404c84a6ed8616c8481df4b874bc435b6c5195f704ba9b282cb",
         "warnings": [],
         "notices": [],
         "configurations": 1,
@@ -7725,9 +7725,9 @@
         },
         "checks": {
           "conditions": {
-            "pass": 4,
-            "not-applicable": 3,
-            "fail": 1
+            "not-applicable": 4,
+            "fail": 1,
+            "pass": 3
           }
         },
         "details": [
@@ -7750,7 +7750,7 @@
             "name": "reduced-motion-respected",
             "criteria": ["2.3.3", "2.2.2"],
             "counts": {
-              "pass": 1
+              "not-applicable": 1
             },
             "notes": [],
             "elements": []
@@ -7848,8 +7848,8 @@
         "theme": "canvasHighContrast",
         "scheme": "light",
         "source": "page",
-        "run": "2026-12-14T20-37-30.463Z",
-        "date": "2026-12-14T21:41:26.704Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:48:48.750Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -7860,7 +7860,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "731dff895988fb1eff8b0d8f3dbedde9cf585533ae1a3c029199e28f60eb4020",
+        "digest": "f2c6a7ece8c26bedbfb18d7c0e1297e2163a6982608207afa262c6401768c2f1",
         "warnings": [],
         "notices": [],
         "configurations": 1,
@@ -8021,8 +8021,8 @@
         "theme": "rebrand",
         "scheme": "light",
         "source": "npm",
-        "run": "2026-12-14T20-37-30.463Z",
-        "date": "2026-12-14T21:42:48.852Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:50:44.327Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -8033,7 +8033,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "75dfe6d5ad586c17508424a9bacda7be1ef2caf338209ad22e44c1e2b09395e9",
+        "digest": "6f622fa3fbd0441b2fa91ddcf122ae99fe1b1706ed8697f9180bffcf3c38adc0",
         "warnings": [],
         "notices": [],
         "configurations": 1,
@@ -8285,8 +8285,8 @@
         "theme": "rebrand",
         "scheme": "dark",
         "source": "npm",
-        "run": "2026-12-14T20-37-30.463Z",
-        "date": "2026-12-14T21:42:48.852Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:50:44.327Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -8297,7 +8297,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "75dfe6d5ad586c17508424a9bacda7be1ef2caf338209ad22e44c1e2b09395e9",
+        "digest": "6f622fa3fbd0441b2fa91ddcf122ae99fe1b1706ed8697f9180bffcf3c38adc0",
         "warnings": [],
         "notices": [],
         "configurations": 1,
@@ -8552,8 +8552,8 @@
         "theme": "canvas",
         "scheme": "light",
         "source": "npm",
-        "run": "2026-12-14T20-37-30.463Z",
-        "date": "2026-12-14T21:42:48.852Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:50:44.327Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -8564,7 +8564,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "75dfe6d5ad586c17508424a9bacda7be1ef2caf338209ad22e44c1e2b09395e9",
+        "digest": "6f622fa3fbd0441b2fa91ddcf122ae99fe1b1706ed8697f9180bffcf3c38adc0",
         "warnings": [],
         "notices": [],
         "configurations": 1,
@@ -8607,9 +8607,9 @@
         },
         "checks": {
           "conditions": {
-            "pass": 3,
-            "not-applicable": 3,
-            "fail": 2
+            "not-applicable": 4,
+            "fail": 2,
+            "pass": 2
           },
           "interactions": {
             "pass": 5
@@ -8638,7 +8638,7 @@
             "name": "reduced-motion-respected",
             "criteria": ["2.3.3", "2.2.2"],
             "counts": {
-              "pass": 1
+              "not-applicable": 1
             },
             "notes": [],
             "elements": []
@@ -8819,8 +8819,8 @@
         "theme": "canvasHighContrast",
         "scheme": "light",
         "source": "npm",
-        "run": "2026-12-14T20-37-30.463Z",
-        "date": "2026-12-14T21:42:48.852Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:50:44.327Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -8831,7 +8831,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "75dfe6d5ad586c17508424a9bacda7be1ef2caf338209ad22e44c1e2b09395e9",
+        "digest": "6f622fa3fbd0441b2fa91ddcf122ae99fe1b1706ed8697f9180bffcf3c38adc0",
         "warnings": [],
         "notices": [],
         "configurations": 1,
@@ -9088,8 +9088,8 @@
         "theme": "rebrand",
         "scheme": "light",
         "source": "page",
-        "run": "2026-12-14T23-24-23.722Z",
-        "date": "2026-12-14T23:24:36.950Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:46:23.362Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -9100,7 +9100,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "27226ec0a9bfcff7f97b562d9c5503130a5fb3d6dc00bc1e9578042a8227ae3e",
+        "digest": "166aa0787f6f0446795b2f433cd3d2a880a7a4bb562c33b1346eb7cc706dd19b",
         "warnings": [],
         "notices": [],
         "configurations": 1,
@@ -9260,8 +9260,8 @@
         "theme": "rebrand",
         "scheme": "dark",
         "source": "page",
-        "run": "2026-12-14T23-24-23.722Z",
-        "date": "2026-12-14T23:24:52.542Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:47:11.451Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -9272,7 +9272,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "b995eca1da19f6826adb28044032f4bb71041954f17a297095547107ec1f5ee1",
+        "digest": "e264aa45cc147465cd4da8c2535df53b8b6313da423cba000de6f232d77edbe2",
         "warnings": [],
         "notices": [],
         "configurations": 1,
@@ -9432,8 +9432,8 @@
         "theme": "canvas",
         "scheme": "light",
         "source": "page",
-        "run": "2026-12-14T23-24-23.722Z",
-        "date": "2026-12-14T23:25:08.603Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:47:56.435Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -9444,7 +9444,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "c569d3dc22cb84ec329c794d023683877990fbc6cefaf94c55c7a569f9520932",
+        "digest": "43e5a15c9bbd7404c84a6ed8616c8481df4b874bc435b6c5195f704ba9b282cb",
         "warnings": [],
         "notices": [],
         "configurations": 1,
@@ -9604,8 +9604,8 @@
         "theme": "canvasHighContrast",
         "scheme": "light",
         "source": "page",
-        "run": "2026-12-14T23-24-23.722Z",
-        "date": "2026-12-14T23:25:20.832Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:48:48.750Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -9616,7 +9616,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "e36add2e76783bb8efbecab501173ae503bda32a1da6ddceb770b3161458cb33",
+        "digest": "f2c6a7ece8c26bedbfb18d7c0e1297e2163a6982608207afa262c6401768c2f1",
         "warnings": [],
         "notices": [],
         "configurations": 1,
@@ -77971,8 +77971,8 @@
         "theme": "rebrand",
         "scheme": "light",
         "source": "page",
-        "run": "2026-12-14T20-37-30.463Z",
-        "date": "2026-12-14T20:54:16.874Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:46:23.362Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -77983,7 +77983,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "58fc8ae4dc1a85a81ff029e4f8f8b65cd5e63fe45aed155d24191d8e55065c1e",
+        "digest": "166aa0787f6f0446795b2f433cd3d2a880a7a4bb562c33b1346eb7cc706dd19b",
         "warnings": [],
         "notices": [
           "tabs-1-rebrand-light/page/0/conditions/more-contrast-respected: undetermined: All six measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
@@ -78129,8 +78129,8 @@
         "theme": "rebrand",
         "scheme": "dark",
         "source": "page",
-        "run": "2026-12-14T20-37-30.463Z",
-        "date": "2026-12-14T21:10:37.889Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:47:11.451Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -78141,7 +78141,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "bdc12362907a7ce1d3e259189d0db4274e11e41666b4935c6f4d456c65866f2f",
+        "digest": "e264aa45cc147465cd4da8c2535df53b8b6313da423cba000de6f232d77edbe2",
         "warnings": [],
         "notices": [
           "tabs-1-rebrand-dark/page/0/conditions/more-contrast-respected: undetermined: All six measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
@@ -78287,8 +78287,8 @@
         "theme": "canvas",
         "scheme": "light",
         "source": "page",
-        "run": "2026-12-14T20-37-30.463Z",
-        "date": "2026-12-14T21:26:16.927Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:47:56.435Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -78299,7 +78299,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "c549c97b0cf90303c062ca48331a3035d56a6beb534b1915beb094ae058f1c17",
+        "digest": "43e5a15c9bbd7404c84a6ed8616c8481df4b874bc435b6c5195f704ba9b282cb",
         "warnings": [],
         "notices": [
           "tabs-1-canvas-light/page/0/conditions/more-contrast-respected: undetermined: All six measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
@@ -78336,9 +78336,9 @@
         },
         "checks": {
           "conditions": {
-            "pass": 4,
-            "not-applicable": 3,
-            "undetermined": 1
+            "not-applicable": 4,
+            "undetermined": 1,
+            "pass": 3
           }
         },
         "details": [
@@ -78347,7 +78347,7 @@
             "name": "reduced-motion-respected",
             "criteria": ["2.3.3", "2.2.2"],
             "counts": {
-              "pass": 1
+              "not-applicable": 1
             },
             "notes": [],
             "elements": []
@@ -78445,8 +78445,8 @@
         "theme": "canvasHighContrast",
         "scheme": "light",
         "source": "page",
-        "run": "2026-12-14T20-37-30.463Z",
-        "date": "2026-12-14T21:41:26.704Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:48:48.750Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -78457,7 +78457,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "731dff895988fb1eff8b0d8f3dbedde9cf585533ae1a3c029199e28f60eb4020",
+        "digest": "f2c6a7ece8c26bedbfb18d7c0e1297e2163a6982608207afa262c6401768c2f1",
         "warnings": [],
         "notices": [
           "tabs-1-canvashighcontrast-light/page/0/conditions/more-contrast-respected: undetermined: All six measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
@@ -78603,8 +78603,8 @@
         "theme": "rebrand",
         "scheme": "light",
         "source": "npm",
-        "run": "2026-12-14T20-37-30.463Z",
-        "date": "2026-12-14T21:54:32.191Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:50:44.769Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -78615,7 +78615,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "b3ecaa546cf1a55981b7c3c10dfa5d7964b3ae7bfe2195a9820413d56101c794",
+        "digest": "b2567ec4df6470797cf32bce3e219513c235355d9ff3091d474e272a68e3f6ff",
         "warnings": [],
         "notices": [
           "npm-tabs-1-rebrand-light/tabs/0/conditions/more-contrast-respected: undetermined: All six measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
@@ -78657,9 +78657,9 @@
         },
         "checks": {
           "conditions": {
-            "not-applicable": 4,
-            "undetermined": 1,
-            "pass": 3
+            "pass": 4,
+            "not-applicable": 3,
+            "undetermined": 1
           },
           "interactions": {
             "pass": 4,
@@ -78675,7 +78675,7 @@
             "name": "reduced-motion-respected",
             "criteria": ["2.3.3", "2.2.2"],
             "counts": {
-              "not-applicable": 1
+              "pass": 1
             },
             "notes": [],
             "elements": []
@@ -78865,8 +78865,8 @@
         "theme": "rebrand",
         "scheme": "dark",
         "source": "npm",
-        "run": "2026-12-14T20-37-30.463Z",
-        "date": "2026-12-14T21:54:32.191Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:50:44.769Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -78877,7 +78877,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "b3ecaa546cf1a55981b7c3c10dfa5d7964b3ae7bfe2195a9820413d56101c794",
+        "digest": "b2567ec4df6470797cf32bce3e219513c235355d9ff3091d474e272a68e3f6ff",
         "warnings": [],
         "notices": [
           "npm-tabs-1-rebrand-dark/tabs/0/conditions/more-contrast-respected: undetermined: All six measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
@@ -79127,8 +79127,8 @@
         "theme": "canvas",
         "scheme": "light",
         "source": "npm",
-        "run": "2026-12-14T20-37-30.463Z",
-        "date": "2026-12-14T21:54:32.191Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:50:44.769Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -79139,7 +79139,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "b3ecaa546cf1a55981b7c3c10dfa5d7964b3ae7bfe2195a9820413d56101c794",
+        "digest": "b2567ec4df6470797cf32bce3e219513c235355d9ff3091d474e272a68e3f6ff",
         "warnings": [],
         "notices": [
           "npm-tabs-1-canvas-light/tabs/0/conditions/more-contrast-respected: undetermined: All six measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
@@ -79389,8 +79389,8 @@
         "theme": "canvasHighContrast",
         "scheme": "light",
         "source": "npm",
-        "run": "2026-12-14T20-37-30.463Z",
-        "date": "2026-12-14T21:54:32.191Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:50:44.769Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -79401,7 +79401,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "b3ecaa546cf1a55981b7c3c10dfa5d7964b3ae7bfe2195a9820413d56101c794",
+        "digest": "b2567ec4df6470797cf32bce3e219513c235355d9ff3091d474e272a68e3f6ff",
         "warnings": [],
         "notices": [
           "npm-tabs-1-canvashighcontrast-light/tabs/0/conditions/more-contrast-respected: undetermined: All six measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
@@ -80259,8 +80259,8 @@
         "theme": "rebrand",
         "scheme": "light",
         "source": "page",
-        "run": "2026-12-14T20-37-30.463Z",
-        "date": "2026-12-14T20:54:16.874Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:46:23.362Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -80271,7 +80271,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "58fc8ae4dc1a85a81ff029e4f8f8b65cd5e63fe45aed155d24191d8e55065c1e",
+        "digest": "166aa0787f6f0446795b2f433cd3d2a880a7a4bb562c33b1346eb7cc706dd19b",
         "warnings": [],
         "notices": [
           "tabs.tab-0-rebrand-light/page/0/conditions/more-contrast-respected: undetermined: All four measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
@@ -80417,8 +80417,8 @@
         "theme": "rebrand",
         "scheme": "dark",
         "source": "page",
-        "run": "2026-12-14T20-37-30.463Z",
-        "date": "2026-12-14T21:10:37.889Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:47:11.451Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -80429,7 +80429,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "bdc12362907a7ce1d3e259189d0db4274e11e41666b4935c6f4d456c65866f2f",
+        "digest": "e264aa45cc147465cd4da8c2535df53b8b6313da423cba000de6f232d77edbe2",
         "warnings": [],
         "notices": [
           "tabs.tab-0-rebrand-dark/page/0/conditions/more-contrast-respected: undetermined: All four measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
@@ -80575,8 +80575,8 @@
         "theme": "canvas",
         "scheme": "light",
         "source": "page",
-        "run": "2026-12-14T20-37-30.463Z",
-        "date": "2026-12-14T21:26:16.927Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:47:56.435Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -80587,7 +80587,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "c549c97b0cf90303c062ca48331a3035d56a6beb534b1915beb094ae058f1c17",
+        "digest": "43e5a15c9bbd7404c84a6ed8616c8481df4b874bc435b6c5195f704ba9b282cb",
         "warnings": [],
         "notices": [
           "tabs.tab-0-canvas-light/page/0/conditions/more-contrast-respected: undetermined: All four measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
@@ -80733,8 +80733,8 @@
         "theme": "canvasHighContrast",
         "scheme": "light",
         "source": "page",
-        "run": "2026-12-14T20-37-30.463Z",
-        "date": "2026-12-14T21:41:26.704Z",
+        "run": "2026-12-15T14-45-34.733Z",
+        "date": "2026-12-15T14:48:48.750Z",
         "tools": {
           "node": "26.15.0",
           "automatica11y": "0.12.2",
@@ -80745,7 +80745,7 @@
           "guidepup-vsr": "0.33.0",
           "chromium": "159.0.8154.59"
         },
-        "digest": "731dff895988fb1eff8b0d8f3dbedde9cf585533ae1a3c029199e28f60eb4020",
+        "digest": "f2c6a7ece8c26bedbfb18d7c0e1297e2163a6982608207afa262c6401768c2f1",
         "warnings": [],
         "notices": [
           "tabs.tab-0-canvashighcontrast-light/page/0/conditions/more-contrast-respected: undetermined: All four measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
@@ -80782,9 +80782,9 @@
         },
         "checks": {
           "conditions": {
-            "pass": 4,
-            "not-applicable": 3,
-            "undetermined": 1
+            "not-applicable": 4,
+            "undetermined": 1,
+            "pass": 3
           }
         },
         "details": [
@@ -80793,7 +80793,7 @@
             "name": "reduced-motion-respected",
             "criteria": ["2.3.3", "2.2.2"],
             "counts": {
-              "pass": 1
+              "not-applicable": 1
             },
             "notes": [],
             "elements": []
@@ -95263,8 +95263,8 @@
     "billboard": "d7bd2519d4049764",
     "breadcrumb": "30b90689eeb5431e",
     "breadcrumb.link": "69c1f9b608915c11",
-    "button": "7055218f47435ac3",
-    "button-set": "e6205c793e46971f",
+    "button": "d89c8d3f518ea3a2",
+    "button-set": "0bd46252fdd84054",
     "byline": "58f337796d4ab8ad",
     "calendar": "0a2417d5a5ebae15",
     "calendar.day": "3c057331a1fefb16",
@@ -95336,9 +95336,9 @@
     "table.head": "a207e1c1f5986ad9",
     "table.row": "f7707c9ab7bff970",
     "table.row-header": "3b2d3c5e8e445d61",
-    "tabs": "ddb3ceec733d96d5",
+    "tabs": "965446600a759ce3",
     "tabs.panel": "f92725c89714dceb",
-    "tabs.tab": "2ec29cf00f693c28",
+    "tabs.tab": "fdac21e9cb145e0b",
     "tag": "ec3ab4362c520616",
     "text": "d16a840a30631875",
     "text-area": "937d9627e6ed6dc3",
