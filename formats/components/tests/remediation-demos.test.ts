@@ -132,7 +132,7 @@ test("the localized calendar demo groups correctly aligned days into table rows"
       expect(date.getUTCDate()).toBe(Number(day.textContent));
     }
     expect(table.querySelector("[aria-current]")).toBeNull();
-    expect(days[11].classList.contains("-selected")).toBe(true);
+    expect(table.querySelector(".-selected")).toBeNull();
     expect(days.slice(31).every((day) => day.classList.contains("-outside-month"))).toBe(true);
   });
 });
