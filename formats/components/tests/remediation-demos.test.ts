@@ -201,6 +201,31 @@ test("the calendar demo remains usable without Intl.Locale", () => {
   }
 });
 
+test("the calendar demo distinguishes today from its selected date", () => {
+  const demo = loadDemoI18n(new URL("../../../docs/demos/calendar/", import.meta.url).pathname);
+  const window = new Window();
+  try {
+    window.document.body.innerHTML = renderDemoI18n(demo.template, demo.strings);
+    window.eval(`{
+      const OriginalDate = globalThis.Date;
+      class Date extends OriginalDate {
+        constructor(...args) {
+          super(...(args.length ? args : [2026, 2, 20, 12]));
+        }
+      }
+      ${demo.assets["script.js"]!}
+    }`);
+    const today = window.document.querySelector('button[aria-current="date"]')!;
+    const selected = window.document.querySelector('button[aria-pressed="true"]')!;
+    expect(today.getAttribute("data-date")).toBe("2026-03-20");
+    expect(today.getAttribute("aria-pressed")).toBe("false");
+    expect(selected.getAttribute("data-date")).toBe("2026-03-12");
+    expect(selected.hasAttribute("aria-current")).toBe(false);
+  } finally {
+    void window.happyDOM.abort();
+  }
+});
+
 test("spinner and mask demos keep named loading statuses when their animation is reduced", () => {
   for (const name of ["spinner", "mask"]) {
     withDemo(name, ({ document }) => {
