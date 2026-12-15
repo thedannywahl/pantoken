@@ -112,7 +112,7 @@
  * <div class="pfx-view -cursor-auto">Automatic cursor.</div>
  * <div class="pfx-view -cursor-default">Default cursor.</div>
  * <button class="pfx-view -cursor-pointer" type="button">Open notes</button>
- * <button class="pfx-view -cursor-not-allowed" type="button" disabled>Notes unavailable</button>
+ * <button class="pfx-view pfx-button -cursor-not-allowed" type="button" disabled>Notes unavailable</button>
  * <p class="pfx-view -cursor-text">Select this text.</p>
  * <div class="pfx-view -cursor-move">Move cursor preview.</div>
  * <div class="pfx-view -cursor-grab">Grab cursor preview.</div>

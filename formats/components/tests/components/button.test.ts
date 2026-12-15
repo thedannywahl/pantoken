@@ -15,6 +15,14 @@ test("button guidance distinguishes aria-disabled styling from preventing activa
   expect(css).toContain("the application must suppress every activation");
 });
 
+test("disabled buttons use system colors when more contrast is requested", () => {
+  const css = buttonCss({ prefix: "instui" });
+  expect(css).toContain("@media (prefers-contrast: more)");
+  expect(css).toContain("background: Canvas;");
+  expect(css).toContain("border-color: CanvasText;");
+  expect(css).toContain("color: CanvasText;");
+});
+
 test("button has primary default plus secondary and danger variants", () => {
   const css = buttonCss({ prefix: "instui" });
   expect(css).toContain("@scope (.instui-button)");
