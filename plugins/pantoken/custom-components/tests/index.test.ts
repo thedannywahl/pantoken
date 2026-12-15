@@ -203,7 +203,7 @@ test("button-set preserves pressed toggle borders in forced colors", () => {
   );
 });
 
-test("button-set provides an inset pressed cue for group-default toggles", () => {
+test("button-set provides a non-color pressed cue for group-default toggles", () => {
   const css = buttonSetRules("instui-");
   const rule = css.match(
     /\.instui-button-set\.-toggle > \.instui-button\[aria-pressed="true"\],\s*\.instui-button-set > \.instui-button\.-toggle\[aria-pressed="true"\] \{[^}]*\}/u,

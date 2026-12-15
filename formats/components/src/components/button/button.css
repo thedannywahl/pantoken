@@ -28,7 +28,7 @@
  * @cssstate :disabled — Styles a natively disabled button.
  * @cssstate [aria-disabled="true"] — Styles a button marked as unavailable with ARIA.
  * @cssstate [aria-pressed="true"] — Styles the pressed `-toggle` variant.
- * @remarks a11y - Drive the `-toggle` variant's pressed state with `aria-pressed`. Prefer native `disabled` for unavailable buttons. `aria-disabled="true"` only communicates and styles the state: it doesn't prevent activation or form submission. If using it to keep a control focusable, the application must suppress every activation and related action.
+ * @remarks a11y - Drive the `-toggle` variant's pressed state with `aria-pressed`; pressed toggles also underline their label as a non-color cue. Prefer native `disabled` for unavailable buttons. `aria-disabled="true"` only communicates and styles the state: it doesn't prevent activation or form submission. If using it to keep a control focusable, the application must suppress every activation and related action.
  * @example canvas-rce -
  * ```html
  * <div class="pfx-button-group">
@@ -664,6 +664,12 @@
     color: var(--instui-color-text-interactive-action-secondary-base);
     -webkit-text-fill-color: currentColor;
     box-shadow: inset 0 -3px 0 currentColor;
+  }
+
+  &[aria-pressed="true"] {
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
   }
 
   /* InstUI's withBorder={false}: drop the border but keep the button's box (border-box sizing). */

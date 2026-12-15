@@ -85,12 +85,16 @@ test("pressed toggle buttons retain a non-color cue in forced colors", () => {
   );
 });
 
-test("pressed toggle buttons have a visible inset state marker", () => {
+test("pressed toggle buttons have a visible non-color state cue", () => {
   const css = buttonCss({ prefix: "instui" });
-  const rule = css.match(/&\.-toggle\[aria-pressed="true"\] \{[^}]*\}/u)?.[0];
-  expect(rule).toContain("box-shadow: inset 0 -3px 0 currentColor;");
-  expect(rule).toContain("-webkit-text-fill-color: currentColor;");
-  expect(rule).toContain("background-clip: border-box;");
+  const toggleRule = css.match(/&\.-toggle\[aria-pressed="true"\] \{[^}]*\}/u)?.[0];
+  const pressedRule = css.match(/&\[aria-pressed="true"\] \{[^}]*\}/u)?.[0];
+  expect(toggleRule).toContain("box-shadow: inset 0 -3px 0 currentColor;");
+  expect(toggleRule).toContain("-webkit-text-fill-color: currentColor;");
+  expect(toggleRule).toContain("background-clip: border-box;");
+  expect(pressedRule).toContain("text-decoration-line: underline;");
+  expect(pressedRule).toContain("text-decoration-thickness: 2px;");
+  expect(pressedRule).toContain("text-underline-offset: 0.2em;");
 });
 
 test("button icon modifiers center the glyph and add the expected gap", () => {
