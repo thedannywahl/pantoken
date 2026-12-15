@@ -38,6 +38,8 @@ md.use(demoMarkdownIt, {
 
 Serve `runner.html` at `<base>play/`, put demo snippets at `<base>demos/<id>.html`, and import
 `@pantoken/demo/demo.css`. Then a `@demo self:button` tag renders `demos/button.html` live.
+The runner and its result inherit the embedding document's language when it's same-origin. A
+cross-origin or unlabelled host uses the runner's own language.
 
 ## License
 

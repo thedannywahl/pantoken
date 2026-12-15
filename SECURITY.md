@@ -74,6 +74,8 @@ pantoken is a design-token transformation and distribution system. It converts I
   explicitly sandboxed `srcdoc` previews without `allow-same-origin`; malformed and other opaque
   frame URLs are skipped. These messages carry public presentation settings, never credentials or
   confidential application state.
+- The self-hosted demo runner reads its same-origin embedding document's language and escapes it
+  before inserting it into the result iframe's HTML. Cross-origin hosts aren't read.
 - `@pantoken/tinymce-save` persists trusted author snapshots in origin-local localStorage. Presets
   may contain HTML, CSS, JavaScript, and host application state; they are schema-validated before
   restoration but are not sanitized. localStorage is not secret or synchronized storage, and other
