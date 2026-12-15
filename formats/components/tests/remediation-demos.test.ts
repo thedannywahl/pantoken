@@ -106,6 +106,37 @@ test("the localized table demo provides named scrolling and matching responsive 
   });
 });
 
+test("the localized calendar demo groups correctly aligned days into table rows", () => {
+  withDemo("calendar", ({ document }) => {
+    const table = document.querySelector('.instui-calendar [role="table"]')!;
+    const label = document.getElementById(table.getAttribute("aria-labelledby")!)!;
+    expect(label.textContent?.trim()).toBe("March 2026");
+    const rows = [...table.querySelectorAll('[role="row"]')];
+    expect(rows).toHaveLength(6);
+    expect(rows[0].querySelectorAll('[role="columnheader"]')).toHaveLength(7);
+    const days = rows.slice(1).flatMap((row) => {
+      const cells = [...row.querySelectorAll('[role="cell"]')];
+      expect(cells).toHaveLength(7);
+      return cells;
+    });
+    expect(days.map((day) => Number(day.textContent))).toEqual([
+      ...Array.from({ length: 31 }, (_, index) => index + 1),
+      1,
+      2,
+      3,
+      4,
+    ]);
+    for (const [index, day] of days.entries()) {
+      const date = new Date(`${day.getAttribute("datetime")}T00:00:00Z`);
+      expect(date.getUTCDay()).toBe(index % 7);
+      expect(date.getUTCDate()).toBe(Number(day.textContent));
+    }
+    expect(days[6].getAttribute("aria-current")).toBe("date");
+    expect(days[11].classList.contains("-selected")).toBe(true);
+    expect(days.slice(31).every((day) => day.classList.contains("-outside-month"))).toBe(true);
+  });
+});
+
 test("spinner and mask demos keep named loading statuses when their animation is reduced", () => {
   for (const name of ["spinner", "mask"]) {
     withDemo(name, ({ document }) => {
