@@ -1,0 +1,61 @@
+{
+  "cli_version": "0.14.0",
+  "checkpoint_id": "01M9VWYD7A1EHD4EBWGS0092F4",
+  "session_id": "6e40b40f-028a-44c4-8f9f-efbb26fe9034",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-15T03:46:40.208621Z",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 1,
+  "save_step_count": 1,
+  "files_touched": [
+    ".changeset/ripe-oranges-bet.md",
+    "docs/conventions/web-components.md",
+    "renderers/web-components/src/lib/strings.ts",
+    "renderers/web-components/tests/calendar.test.ts",
+    "renderers/web-components/tests/i18n-runtime.test.ts"
+  ],
+  "agent": "Copilot CLI",
+  "model": "gpt-6.1-terra",
+  "turn_id": "b0112b87f026",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 183,
+    "cache_creation_tokens": 78672,
+    "cache_read_tokens": 7455005,
+    "output_tokens": 14592,
+    "api_call_count": 61
+  },
+  "session_token_usage": {
+    "input_tokens": 8394,
+    "cache_creation_tokens": 4224350,
+    "cache_read_tokens": 409520231,
+    "output_tokens": 626127,
+    "api_call_count": 2798
+  },
+  "redaction": {
+    "replacements": 114461,
+    "layers": {
+      "betterleaks": 29,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 6,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 297920,
+      "goredact": 0,
+      "key_context": 205,
+      "pii": 15,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 15,
+      "IP": 0,
+      "PHONE": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 33
+  }
+}
