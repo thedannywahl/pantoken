@@ -103,6 +103,8 @@ A shared `onCommand(target, handler)` helper adds the `command` listener and, wh
 (`!("command" in HTMLButtonElement.prototype)`), falls back to a click delegate reading the same
 attributes. It listens on `target.getRootNode()` so it covers a light-DOM host (document) and the
 calendar grid (shadow root). Date helpers use **local** dates (avoid `toISOString` UTC shift).
+Calendar day buttons expose a locale-formatted full date, `aria-pressed` for selection, and
+`aria-current="date"` for today.
 
 ## Universal spacing
 

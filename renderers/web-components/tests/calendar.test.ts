@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
-import { afterEach, expect, test } from "vite-plus/test";
+import { afterEach, expect, test, vi } from "vite-plus/test";
 import { register } from "../src/index.ts";
 import { isoDate } from "../src/lib/helpers.ts";
 
 register();
 afterEach(() => {
+  vi.useRealTimers();
   document.body.innerHTML = "";
 });
 
@@ -23,11 +24,33 @@ test("renders a labelled month grid with weekday headers and 35–42 day cells",
   expect(days.length).toBeGreaterThanOrEqual(28);
 });
 
-test("marks the selected day with -selected and aria-current", () => {
+test("distinguishes the selected date from today and names each day", () => {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date(2026, 6, 9, 12));
   const el = calendar(`value="2026-07-08"`);
   const selected = el.shadowRoot?.querySelector('button[data-value="2026-07-08"]');
+  const today = el.shadowRoot?.querySelector('button[data-value="2026-07-09"]');
+  const other = el.shadowRoot?.querySelector('button[data-value="2026-07-10"]');
   expect(selected?.className).toContain("-selected");
-  expect(selected?.getAttribute("aria-current")).toBe("date");
+  expect(selected?.getAttribute("aria-pressed")).toBe("true");
+  expect(selected?.hasAttribute("aria-current")).toBe(false);
+  expect(today?.getAttribute("aria-current")).toBe("date");
+  expect(today?.getAttribute("aria-pressed")).toBe("false");
+  expect(other?.getAttribute("aria-pressed")).toBe("false");
+  expect(selected?.getAttribute("aria-label")).toBe(
+    new Date(2026, 6, 8).toLocaleDateString("en", { dateStyle: "full" }),
+  );
+});
+
+test("uses the registered locale for full date labels", () => {
+  register(undefined, { prefix: "hu-test", locale: "hu", only: ["calendar"] });
+  document.body.innerHTML = '<hu-test-calendar value="2026-07-08"></hu-test-calendar>';
+  const day = document
+    .querySelector("hu-test-calendar")
+    ?.shadowRoot?.querySelector('button[data-value="2026-07-08"]');
+  expect(day?.getAttribute("aria-label")).toBe(
+    new Date(2026, 6, 8).toLocaleDateString("hu", { dateStyle: "full" }),
+  );
 });
 
 test("days outside the visible month get -outside-month", () => {
@@ -42,6 +65,8 @@ test("marks today with -today", () => {
   const el = calendar(`value="${today}"`);
   const cell = el.shadowRoot?.querySelector(`button[data-value="${today}"]`);
   expect(cell?.className).toContain("-today");
+  expect(cell?.getAttribute("aria-current")).toBe("date");
+  expect(cell?.getAttribute("aria-pressed")).toBe("true");
 });
 
 test("clicking a day selects it: updates value/view and dispatches a composed `change`", () => {

@@ -60,6 +60,7 @@ export const calendar: ElementDefinition = {
           const year = view.getFullYear();
           const month = view.getMonth();
           const label = view.toLocaleDateString(ctx.locale, { month: "long", year: "numeric" });
+          const dateLabel = new Intl.DateTimeFormat(ctx.locale, { dateStyle: "full" });
           const today = isoDate(new Date());
           // Leading blank cells: offset from the locale's first-day-of-week.
           const lead = (new Date(year, month, 1).getDay() - ctx.firstDay + 7) % 7;
@@ -75,8 +76,8 @@ export const calendar: ElementDefinition = {
               if (date.getMonth() !== month) classes.push("-outside-month");
               if (iso === today) classes.push("-today");
               if (iso === selected) classes.push("-selected");
-              const current = iso === selected ? ' aria-current="date"' : "";
-              return `<button type="button" class="${classes.join(" ")}" data-value="${iso}" command="--calendar-select" commandfor="cal"${current}>${String(date.getDate())}</button>`;
+              const current = iso === today ? ' aria-current="date"' : "";
+              return `<button type="button" class="${classes.join(" ")}" data-value="${iso}" command="--calendar-select" commandfor="cal" aria-label="${esc(dateLabel.format(date))}" aria-pressed="${String(iso === selected)}"${current}>${String(date.getDate())}</button>`;
             })
             .join("");
           const weekdays = ctx.strings.weekdays
