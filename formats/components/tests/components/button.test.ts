@@ -78,6 +78,13 @@ test("button gains icon, condensed, and toggle modifiers", () => {
   expect(css).toContain("&.-without-border"); // InstUI withBorder={false}
 });
 
+test("pressed toggle buttons retain a non-color cue in forced colors", () => {
+  const css = buttonCss({ prefix: "instui" });
+  expect(css).toMatch(
+    /@media \(forced-colors: active\) \{\s*&\.-toggle \{\s*border: 3px solid currentColor;\s*\}\s*&\.-toggle\[aria-pressed="true"\] \{\s*border-style: double;/u,
+  );
+});
+
 test("button icon modifiers center the glyph and add the expected gap", () => {
   const css = buttonCss({ prefix: "instui" });
   expect(css).toMatch(/&:is\(\s*\[class\^="-icon-"\],\s*\[class\*=" -icon-"\]/u);

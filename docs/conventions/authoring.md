@@ -43,6 +43,8 @@ in the token preference generator and a real-browser check.
 In forced colors, keep browser adjustment on surrounding components and text. Masked glyphs can use
 `forced-color-adjust: preserve-parent-color` on the painter itself, with system-color fills. Give
 gradient text a solid system-color fallback, and keep selected states visible without shadows.
+Toggle buttons use solid and double borders for unpressed and pressed states, respectively, in
+forced colors; both states reserve the same border width so toggling doesn't shift the layout.
 Native progress needs authored value parts and a CSS-owned indeterminate segment: suppressing CSS
 animations alone doesn't stop the browser's built-in loading animation. Check actual rendered pixels,
 native range semantics, and live preference changes, including RTL.

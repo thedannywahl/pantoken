@@ -198,6 +198,13 @@ test("button-set cascades -size-sm and -toggle defaults to unmodified children",
   expect(css).toContain("var(--instui-color-background-interactive-action-secondary-active)");
 });
 
+test("button-set preserves pressed toggle borders in forced colors", () => {
+  const css = buttonSetRules("instui-");
+  expect(css).toMatch(
+    /@media \(forced-colors: active\) \{\s*\.instui-button-set\.instui-button-set\.-toggle > \.instui-button,\s*\.instui-button-set\.instui-button-set > \.instui-button\.-toggle \{\s*border: 3px solid currentColor;\s*\}\s*\.instui-button-set\.instui-button-set\.-toggle > \.instui-button\[aria-pressed="true"\],\s*\.instui-button-set\.instui-button-set > \.instui-button\.-toggle\[aria-pressed="true"\] \{\s*border-style: double;/u,
+  );
+});
+
 test("button-set block children share the row without overriding a child block modifier", () => {
   const css = buttonSetRules("instui-");
   expect(css).toContain(

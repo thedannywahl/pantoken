@@ -656,3 +656,15 @@
   ) {
   border-inline-end-color: color-mix(in srgb, currentColor 35%, transparent);
 }
+
+@media (forced-colors: active) {
+  .pfx-button-set.pfx-button-set.-toggle > .pfx-button,
+  .pfx-button-set.pfx-button-set > .pfx-button.-toggle {
+    border: 3px solid currentColor;
+  }
+
+  .pfx-button-set.pfx-button-set.-toggle > .pfx-button[aria-pressed="true"],
+  .pfx-button-set.pfx-button-set > .pfx-button.-toggle[aria-pressed="true"] {
+    border-style: double;
+  }
+}
