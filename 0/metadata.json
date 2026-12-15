@@ -1,0 +1,66 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01M9XKB45RZ9HRTCRD40W3G07H",
+  "session_id": "6e40b40f-028a-44c4-8f9f-efbb26fe9034",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-15T19:37:27.523022Z",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 3,
+  "save_step_count": 3,
+  "files_touched": [
+    ".changeset/calm-dolphins-visit.md",
+    "docs/public/accessibility/results.json",
+    "formats/components/scripts/audit-fingerprints.ts",
+    "formats/components/src/components/button/button.css",
+    "formats/components/src/components/view/view.css",
+    "formats/components/tests/audit-fingerprints.test.ts",
+    "formats/components/tests/components/button.test.ts",
+    "formats/components/tests/components/view.test.ts"
+  ],
+  "agent": "Copilot CLI",
+  "model": "gpt-6-luna",
+  "turn_id": "a69155c9be58",
+  "checkpoint_transcript_start": 42133,
+  "transcript_lines_at_start": 42133,
+  "compact_transcript_start": 3741,
+  "token_usage": {
+    "input_tokens": 327,
+    "cache_creation_tokens": 409333,
+    "cache_read_tokens": 15279509,
+    "output_tokens": 127263,
+    "api_call_count": 109
+  },
+  "session_token_usage": {
+    "input_tokens": 11064,
+    "cache_creation_tokens": 6085063,
+    "cache_read_tokens": 540200167,
+    "output_tokens": 1058228,
+    "api_call_count": 3688
+  },
+  "redaction": {
+    "replacements": 215956,
+    "layers": {
+      "betterleaks": 29,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 6,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 530558,
+      "goredact": 0,
+      "key_context": 205,
+      "pii": 15,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 15,
+      "IP": 0,
+      "PHONE": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 40
+  }
+}

@@ -1,0 +1,13 @@
+<system_notification>
+Shell command "Refresh the stale component accessibility records" (shellId: 21656) has completed successfully.
+</system_notification>
+
+---
+
+status?
+
+---
+
+<system_notification>
+Shell command "Refresh component accessibility snapshots" (shellId: 21691) has completed successfully.
+</system_notification>
