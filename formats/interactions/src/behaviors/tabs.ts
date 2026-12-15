@@ -17,12 +17,14 @@ export function initTabs(host: HTMLElement, options: TabsOptions = {}): TabsHand
   };
   const tabs = (): HTMLButtonElement[] =>
     [...host.querySelectorAll<HTMLButtonElement>('[role="tab"]')].filter(owns);
+  const isDisabled = (tab: HTMLButtonElement): boolean =>
+    tab.matches(":disabled") || tab.getAttribute("aria-disabled") === "true";
 
   const setTabStop = (tab?: HTMLButtonElement): void => {
     for (const candidate of tabs()) {
       if (!originalTabIndices.has(candidate))
         originalTabIndices.set(candidate, candidate.getAttribute("tabindex"));
-      candidate.tabIndex = candidate === tab && !candidate.disabled ? 0 : -1;
+      candidate.tabIndex = candidate === tab && !isDisabled(candidate) ? 0 : -1;
     }
   };
 
@@ -55,20 +57,16 @@ export function initTabs(host: HTMLElement, options: TabsOptions = {}): TabsHand
 
   const onClick = (event: Event): void => {
     const tab = (event.target as Element | null)?.closest<HTMLButtonElement>('[role="tab"]');
-    if (tab && owns(tab) && !tab.disabled) select(tab);
-  };
-
-  const onKeyDown = (event: KeyboardEvent): void => {
-    const tab = (event.target as Element | null)?.closest<HTMLButtonElement>('[role="tab"]');
-    if (!tab || !owns(tab) || tab.disabled) return;
-
-    if (event.key === "Enter" || event.key === " ") {
+    if (!tab || !owns(tab)) return;
+    if (isDisabled(tab)) {
       event.preventDefault();
-      select(tab);
       return;
     }
+    select(tab);
+  };
 
-    const available = tabs().filter((candidate) => !candidate.disabled);
+  const navigate = (tab: HTMLButtonElement, event: KeyboardEvent): void => {
+    const available = tabs().filter((candidate) => !isDisabled(candidate));
     const index = available.indexOf(tab);
     const direction = getComputedStyle(tab).direction === "rtl" ? -1 : 1;
     const offsets = new Map([
@@ -95,16 +93,29 @@ export function initTabs(host: HTMLElement, options: TabsOptions = {}): TabsHand
     if (mode === "auto") select(next);
   };
 
+  const onKeyDown = (event: KeyboardEvent): void => {
+    const tab = (event.target as Element | null)?.closest<HTMLButtonElement>('[role="tab"]');
+    if (!tab || !owns(tab)) return;
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      if (!isDisabled(tab)) select(tab);
+      return;
+    }
+    if (!isDisabled(tab)) navigate(tab, event);
+  };
+
   const onFocusIn = (event: FocusEvent): void => {
     const tab = (event.target as Element | null)?.closest<HTMLButtonElement>('[role="tab"]');
-    if (tab && owns(tab) && !tab.disabled) setTabStop(tab);
+    if (tab && owns(tab) && !isDisabled(tab)) setTabStop(tab);
   };
   const onFocusOut = (event: FocusEvent): void => {
     const tab = (event.target as Element | null)?.closest<HTMLButtonElement>('[role="tab"]');
     if (!tab || !owns(tab)) return;
     const tablist = tab.closest('[role="tablist"]');
     if (event.relatedTarget instanceof Node && tablist?.contains(event.relatedTarget)) return;
-    setTabStop(tabs().find((tab) => !tab.disabled && tab.getAttribute("aria-selected") === "true"));
+    setTabStop(
+      tabs().find((tab) => !isDisabled(tab) && tab.getAttribute("aria-selected") === "true"),
+    );
   };
 
   host.addEventListener("click", onClick);
@@ -115,9 +126,9 @@ export function initTabs(host: HTMLElement, options: TabsOptions = {}): TabsHand
   const initial =
     tabs().find(
       (tab) =>
-        !tab.disabled &&
+        !isDisabled(tab) &&
         (tab.classList.contains("-selected") || tab.getAttribute("aria-selected") === "true"),
-    ) ?? tabs().find((tab) => !tab.disabled);
+    ) ?? tabs().find((tab) => !isDisabled(tab));
   if (initial) select(initial, false);
   else setTabStop();
 

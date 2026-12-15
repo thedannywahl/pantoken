@@ -255,6 +255,36 @@ test("ignores disabled tabs and events outside its tablist", () => {
   expect(tabs[1].getAttribute("aria-selected")).toBe("false");
 });
 
+test("ARIA-disabled tabs cannot be selected and are skipped by keyboard navigation", () => {
+  const { host, handle } = setup();
+  handle.cleanup();
+  const tabs = host.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+  tabs[0].setAttribute("aria-disabled", "true");
+  const third = document.createElement("button");
+  third.setAttribute("role", "tab");
+  third.setAttribute("aria-selected", "false");
+  tabs[1].after(third);
+  initTabs(host);
+  expect(tabs[1].getAttribute("aria-selected")).toBe("true");
+  expect([tabs[0].tabIndex, tabs[1].tabIndex, third.tabIndex]).toEqual([-1, 0, -1]);
+
+  const click = new MouseEvent("click", { bubbles: true, cancelable: true });
+  tabs[0].dispatchEvent(click);
+  expect(click.defaultPrevented).toBe(true);
+  expect(tabs[1].getAttribute("aria-selected")).toBe("true");
+  tabs[1].focus();
+  tabs[1].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+  expect(document.activeElement).toBe(third);
+  third.dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true }));
+  expect(document.activeElement).toBe(tabs[1]);
+  for (const key of ["Enter", " "]) {
+    const keydown = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+    tabs[0].dispatchEvent(keydown);
+    expect(keydown.defaultPrevented).toBe(true);
+  }
+  expect(tabs[1].getAttribute("aria-selected")).toBe("true");
+});
+
 test("cleanup removes tab listeners", () => {
   const { host, handle } = setup();
   const tabs = host.querySelectorAll<HTMLButtonElement>('[role="tab"]');

@@ -4,7 +4,7 @@
  * @selector .tab
  * @remarks a11y - Use `role="tab"` inside a `role="tablist"`, mirror `-selected` with `aria-selected`, point `aria-controls` at the panel, and mark a disabled tab with `aria-disabled` or the native `disabled`.
  * @modifier -selected — The active tab; same styling as `[aria-selected="true"]`.
- * @modifier -disabled — Non-interactive; same styling as `[aria-disabled="true"]`/`:disabled`.
+ * @modifier -disabled — Disabled styling only; also use `[aria-disabled="true"]` or `disabled`.
  * @cssstate [aria-selected="true"] — Marks the active tab.
  * @cssstate [aria-disabled="true"] — Styles a tab marked as unavailable with ARIA.
  * @cssstate :disabled — Styles a natively disabled tab.

@@ -76,6 +76,9 @@ Tabs use a roving tab stop and select on arrow navigation by default. Set `manua
 focus without selecting until Enter or Space. Leaving the tab list returns its tab stop to the
 selected tab. Arrow keys respect RTL; Home and End move to the first and last enabled tabs.
 Tabs inside a controlled panel belong to their nested tab set and don't change the parent set.
+Native-disabled and `aria-disabled="true"` tabs are skipped and can't be selected by this
+behavior. A `-disabled` class alone only changes styling; use a disabled attribute as well.
+Applications must also suppress any actions attached to ARIA-disabled tabs by their own listeners.
 
 ### Progressively enhanced tooltips
 
