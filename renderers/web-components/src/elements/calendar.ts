@@ -31,10 +31,14 @@ export const calendar: ElementDefinition = {
         connectedCallback(): void {
           this.paint();
         }
-        attributeChangedCallback(): void {
-          this.paint();
+        attributeChangedCallback(
+          _name: string,
+          previous: string | null,
+          next: string | null,
+        ): void {
+          if (previous !== next) this.paint();
         }
-        #shiftMonth(delta: number): void {
+        #shiftMonth(delta: number, preserveFocus: boolean): void {
           const base =
             parseIsoDate(this.getAttribute("view") ?? "") ??
             parseIsoDate(this.getAttribute("value") ?? "") ??
@@ -43,10 +47,18 @@ export const calendar: ElementDefinition = {
             "view",
             isoDate(new Date(base.getFullYear(), base.getMonth() + delta, 1)),
           );
+          if (preserveFocus) {
+            const command = delta < 0 ? "--calendar-prev" : "--calendar-next";
+            this.shadowRoot
+              ?.querySelector<HTMLButtonElement>(`button[command="${command}"]`)
+              ?.focus();
+          }
         }
-        #select(value: string): void {
+        #select(value: string, preserveFocus: boolean): void {
           this.setAttribute("value", value);
           this.setAttribute("view", value);
+          if (preserveFocus)
+            this.shadowRoot?.querySelector<HTMLButtonElement>("button.-selected")?.focus();
           this.dispatchEvent(
             new CustomEvent("change", { detail: { value }, bubbles: true, composed: true }),
           );
@@ -96,11 +108,12 @@ export const calendar: ElementDefinition = {
           const cal = root.getElementById("cal");
           if (cal) {
             ctx.onCommand(cal, (command, source) => {
-              if (command === "--calendar-prev") this.#shiftMonth(-1);
-              else if (command === "--calendar-next") this.#shiftMonth(1);
+              const preserveFocus = source !== null && root.activeElement === source;
+              if (command === "--calendar-prev") this.#shiftMonth(-1, preserveFocus);
+              else if (command === "--calendar-next") this.#shiftMonth(1, preserveFocus);
               else if (command === "--calendar-select") {
                 const value = source?.getAttribute("data-value");
-                if (value) this.#select(value);
+                if (value) this.#select(value, preserveFocus);
               }
             });
           }

@@ -80,6 +80,54 @@ test("clicking a day selects it: updates value/view and dispatches a composed `c
   expect(detail?.value).toBe("2026-07-15");
 });
 
+test("keeps keyboard focus on the selected day after repainting", () => {
+  const el = calendar(`value="2026-07-08"`);
+  const root = el.shadowRoot as ShadowRoot;
+  const day = root.querySelector<HTMLButtonElement>('button[data-value="2026-07-15"]')!;
+  day.focus();
+  day.click();
+  expect(root.activeElement?.getAttribute("data-value")).toBe("2026-07-15");
+});
+
+test("keeps focus when selecting a day outside the visible month", () => {
+  const el = calendar(`value="2026-07-08"`);
+  const root = el.shadowRoot as ShadowRoot;
+  const day = root.querySelector<HTMLButtonElement>('button[data-value="2026-06-30"]')!;
+  day.focus();
+  day.click();
+  expect(el.getAttribute("view")).toBe("2026-06-30");
+  expect(root.activeElement?.getAttribute("data-value")).toBe("2026-06-30");
+});
+
+test.each(["--calendar-prev", "--calendar-next"])(
+  "keeps keyboard focus on %s after changing month",
+  (command) => {
+    const el = calendar(`value="2026-07-08"`);
+    const root = el.shadowRoot as ShadowRoot;
+    const button = root.querySelector<HTMLButtonElement>(`button[command="${command}"]`)!;
+    button.focus();
+    button.click();
+    expect(root.activeElement?.getAttribute("command")).toBe(command);
+  },
+);
+
+test("does not move focus into the calendar for a programmatic click", () => {
+  const el = calendar(`value="2026-07-08"`);
+  const outside = document.body.appendChild(document.createElement("button"));
+  outside.focus();
+  el.shadowRoot?.querySelector<HTMLButtonElement>('button[data-value="2026-07-15"]')?.click();
+  expect(document.activeElement).toBe(outside);
+});
+
+test("keeps focus when the current value is set again", () => {
+  const el = calendar(`value="2026-07-08"`);
+  const root = el.shadowRoot as ShadowRoot;
+  const day = root.querySelector<HTMLButtonElement>('button[data-value="2026-07-08"]')!;
+  day.focus();
+  el.setAttribute("value", "2026-07-08");
+  expect(root.activeElement).toBe(day);
+});
+
 // A calendar mounted with NO observed attributes paints exactly once (only connectedCallback, no
 // initial attributeChangedCallback), so the command click-fallback registers a single listener and
 // one click shifts one month. Its base month is today.

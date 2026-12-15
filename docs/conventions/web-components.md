@@ -104,7 +104,8 @@ A shared `onCommand(target, handler)` helper adds the `command` listener and, wh
 attributes. It listens on `target.getRootNode()` so it covers a light-DOM host (document) and the
 calendar grid (shadow root). Date helpers use **local** dates (avoid `toISOString` UTC shift).
 Calendar day buttons expose a locale-formatted full date, `aria-pressed` for selection, and
-`aria-current="date"` for today.
+`aria-current="date"` for today. Keyboard selection and month navigation keep focus in the calendar;
+the date input returns focus to its trigger after selection unless a change handler moved it.
 
 ## Universal spacing
 

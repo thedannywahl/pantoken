@@ -50,6 +50,29 @@ test("picking a day in the nested calendar commits, mirrors to the field, and em
   expect(detail?.value).toBe("2026-07-20");
 });
 
+test("returns focus to the calendar trigger after a keyboard selection", () => {
+  const { el, calendar } = dateInput(`value="2026-07-08"`);
+  const day = calendar.shadowRoot?.querySelector<HTMLButtonElement>(
+    'button[data-value="2026-07-15"]',
+  );
+  day?.focus();
+  day?.click();
+  expect(el.shadowRoot?.activeElement).toBe(el.shadowRoot?.querySelector(".trigger"));
+  expect(el.getAttribute("value")).toBe("2026-07-15");
+});
+
+test("does not override focus moved by a change handler", () => {
+  const { el, calendar } = dateInput(`value="2026-07-08"`);
+  const outside = document.body.appendChild(document.createElement("button"));
+  el.addEventListener("change", () => outside.focus());
+  const day = calendar.shadowRoot?.querySelector<HTMLButtonElement>(
+    'button[data-value="2026-07-15"]',
+  );
+  day?.focus();
+  day?.click();
+  expect(document.activeElement).toBe(outside);
+});
+
 test("typing a valid yyyy-mm-dd and committing on change updates value and calendar", () => {
   const { el, input, calendar } = dateInput();
   input.value = "2026-01-15";
