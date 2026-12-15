@@ -29,6 +29,11 @@ test("the localized tabs demo connects each tab to its own preserved panel", () 
     "utf8",
   );
   const hosts = [...document.querySelectorAll<HTMLElement>(".instui-tabs")];
+  for (const host of hosts) {
+    const list = host.querySelector<HTMLElement>('[role="tablist"]')!;
+    const labels = list.getAttribute("aria-labelledby")!.split(" ");
+    expect(labels.every((id) => list.querySelector(`#${id}`)?.textContent?.trim())).toBe(true);
+  }
   const handles = hosts.map((host) => initTabs(host));
   const first = hosts[0].querySelector<HTMLButtonElement>("#demo-overview")!;
   const details = hosts[0].querySelector<HTMLButtonElement>("#demo-details")!;
