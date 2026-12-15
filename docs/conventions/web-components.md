@@ -106,6 +106,8 @@ calendar grid (shadow root). Date helpers use **local** dates (avoid `toISOStrin
 Calendar day buttons expose a locale-formatted full date, `aria-pressed` for selection, and
 `aria-current="date"` for today. Keyboard selection and month navigation keep focus in the calendar;
 the date input returns focus to its trigger after selection unless a change handler moved it.
+Calendar weekday headers and dates follow the locale's first day of the week when the browser
+provides `Intl.Locale.getWeekInfo()` or the older `weekInfo` property; otherwise they start on Sunday.
 
 ## Universal spacing
 

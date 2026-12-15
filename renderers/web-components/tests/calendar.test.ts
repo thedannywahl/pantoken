@@ -53,6 +53,24 @@ test("uses the registered locale for full date labels", () => {
   );
 });
 
+test.each([
+  ["en-US", "2026-06-28", 28],
+  ["hu-HU", "2026-06-29", 29],
+  ["ar-EG", "2026-06-27", 27],
+])(
+  "aligns %s weekday headers and calendar dates to the locale's first day",
+  (locale, first, day) => {
+    const prefix = `week-${locale.toLowerCase()}`;
+    register(undefined, { prefix, locale, only: ["calendar"] });
+    document.body.innerHTML = `<${prefix}-calendar value="2026-07-08"></${prefix}-calendar>`;
+    const root = document.querySelector(`${prefix}-calendar`)!.shadowRoot!;
+    expect(root.querySelector("button.day")?.getAttribute("data-value")).toBe(first);
+    expect(root.querySelector(".weekday")?.textContent).toBe(
+      new Intl.DateTimeFormat(locale, { weekday: "short" }).format(new Date(2026, 5, day)),
+    );
+  },
+);
+
 test("days outside the visible month get -outside-month", () => {
   const el = calendar(`value="2026-07-08"`);
   // July 1 2026 is a Wednesday, so there are leading June days flagged -outside-month.
