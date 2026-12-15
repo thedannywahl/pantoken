@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-15 03:01+0000\n"
+"PO-Revision-Date: 2026-12-15 15:19+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -4684,6 +4684,8 @@ msgstr ""
 #: css/modal.md
 #: css/number-input.md
 #: css/segmented-control.md
+#: css/tabs.md
+#: css/tabs.tab.md
 #: css/tag.md
 #: css/toggle-details.md
 #, no-c-format
@@ -10104,7 +10106,7 @@ msgstr ""
 #: css/tabs.tab.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Non-interactive; same styling as `[aria-disabled=\"true\"]`/`:disabled`."
+msgid "Disabled styling only; also use `[aria-disabled=\"true\"]` or `disabled`."
 msgstr ""
 
 #: css/tabs.tab.md
@@ -22973,6 +22975,12 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Text direction for the isolated document's `<html>` (default `\"ltr\"`) — a srcdoc never inherits it from the embedding page."
+msgstr ""
+
+#: tools/demo/src/interfaces/ExampleSrcdocOptions.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Language tag for the isolated document's `<html>`, when known."
 msgstr ""
 
 #: tools/demo/src/interfaces/LiveExampleOptions.md
