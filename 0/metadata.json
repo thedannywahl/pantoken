@@ -1,0 +1,70 @@
+{
+  "cli_version": "0.14.0",
+  "checkpoint_id": "01M9VSZVWYKBGKMS08KP34CKPB",
+  "session_id": "6e40b40f-028a-44c4-8f9f-efbb26fe9034",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-15T02:55:01.57883Z",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "formats/css/vite.config.ts",
+    "formats/interactions/src/behaviors/progress-circle.ts",
+    "formats/scope/tests/scope.test.ts",
+    "platforms/wordpress/scripts/check-host.ts",
+    "renderers/angular/scripts/check-compatibility.ts",
+    "renderers/angular/vite.config.ts",
+    "renderers/react-markdown/scripts/check-compatibility.ts",
+    "renderers/react-markdown/vite.config.ts",
+    "renderers/react/vite.config.ts",
+    "renderers/svelte/vite.config.ts",
+    "renderers/tinymce/oxide/src/less/theme/components/ai-chat/ai-chat.less",
+    "renderers/vue/vite.config.ts",
+    "renderers/web-components/vite.config.ts"
+  ],
+  "agent": "Copilot CLI",
+  "model": "gpt-6.1-terra",
+  "turn_id": "5b07e993e0d2",
+  "checkpoint_transcript_start": 27847,
+  "transcript_lines_at_start": 27847,
+  "compact_transcript_start": 2531,
+  "token_usage": {
+    "input_tokens": 84,
+    "cache_creation_tokens": 289976,
+    "cache_read_tokens": 4223348,
+    "output_tokens": 6768,
+    "api_call_count": 28
+  },
+  "session_token_usage": {
+    "input_tokens": 7305,
+    "cache_creation_tokens": 3772938,
+    "cache_read_tokens": 358655115,
+    "output_tokens": 549461,
+    "api_call_count": 2435
+  },
+  "redaction": {
+    "replacements": 101328,
+    "layers": {
+      "betterleaks": 29,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 6,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 261055,
+      "goredact": 0,
+      "key_context": 205,
+      "pii": 12,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 12,
+      "IP": 0,
+      "PHONE": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 29
+  }
+}
