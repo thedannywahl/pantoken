@@ -1,0 +1,79 @@
+{
+  "cli_version": "0.14.0",
+  "checkpoint_id": "01M9X9GPCGHZ3RMMXXGN9GGXEP",
+  "session_id": "6e40b40f-028a-44c4-8f9f-efbb26fe9034",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-15T16:45:36.534855Z",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "docs/.vitepress/i18n.ts",
+    "docs/edge/src/index.ts",
+    "formats/components/src/lib/aliases.ts",
+    "formats/components/src/lib/define.ts",
+    "formats/components/src/lib/helpers.ts",
+    "packages/core/src/resolve.ts",
+    "packages/scaffold-base/src/wrapper-context.ts",
+    "platforms/email/src/email-html.ts",
+    "renderers/pendo/src/layers.ts",
+    "renderers/tinymce/src/codemirror/autocomplete.ts",
+    "renderers/tinymce/src/codemirror/lint.ts",
+    "renderers/tinymce/src/lib/component-modifier-toolbar.ts",
+    "renderers/tinymce/src/lib/icon-picker-dom.ts",
+    "renderers/tinymce/src/lib/logo-picker-dom.ts",
+    "renderers/tinymce/src/lib/tile-picker-dom.ts",
+    "renderers/web-components/src/a2ui-contracts.ts",
+    "renderers/web-components/src/locale-bundle.ts",
+    "tools/i18n-engine/src/ai-translate.ts",
+    "tools/translation-adapters/src/compatibility-markdown.ts",
+    "tools/translation-adapters/src/shim.ts",
+    "tools/upstream-diff/lib.ts",
+    "tools/upstream-diff/lifecycle.ts"
+  ],
+  "agent": "Copilot CLI",
+  "model": "gpt-6.1-terra",
+  "turn_id": "808589cde6e4",
+  "checkpoint_transcript_start": 38415,
+  "transcript_lines_at_start": 38415,
+  "compact_transcript_start": 3456,
+  "token_usage": {
+    "input_tokens": 168,
+    "cache_creation_tokens": 212455,
+    "cache_read_tokens": 6751131,
+    "output_tokens": 20345,
+    "api_call_count": 56
+  },
+  "session_token_usage": {
+    "input_tokens": 10083,
+    "cache_creation_tokens": 5274508,
+    "cache_read_tokens": 496018455,
+    "output_tokens": 769234,
+    "api_call_count": 3361
+  },
+  "redaction": {
+    "replacements": 142421,
+    "layers": {
+      "betterleaks": 29,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 6,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 361700,
+      "goredact": 0,
+      "key_context": 205,
+      "pii": 15,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 15,
+      "IP": 0,
+      "PHONE": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 37
+  }
+}

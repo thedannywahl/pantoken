@@ -1,0 +1,70 @@
+{
+  "cli_version": "0.14.0",
+  "checkpoint_id": "01M9X9GPCGHZ3RMMXXGN9GGXEP",
+  "strategy": "manual-commit",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "docs/.vitepress/i18n.ts",
+    "docs/edge/src/index.ts",
+    "formats/components/src/lib/aliases.ts",
+    "formats/components/src/lib/define.ts",
+    "formats/components/src/lib/helpers.ts",
+    "packages/core/src/resolve.ts",
+    "packages/scaffold-base/src/wrapper-context.ts",
+    "platforms/email/src/email-html.ts",
+    "renderers/pendo/src/layers.ts",
+    "renderers/tinymce/src/codemirror/autocomplete.ts",
+    "renderers/tinymce/src/codemirror/lint.ts",
+    "renderers/tinymce/src/lib/component-modifier-toolbar.ts",
+    "renderers/tinymce/src/lib/icon-picker-dom.ts",
+    "renderers/tinymce/src/lib/logo-picker-dom.ts",
+    "renderers/tinymce/src/lib/tile-picker-dom.ts",
+    "renderers/web-components/src/a2ui-contracts.ts",
+    "renderers/web-components/src/locale-bundle.ts",
+    "tools/i18n-engine/src/ai-translate.ts",
+    "tools/translation-adapters/src/compatibility-markdown.ts",
+    "tools/translation-adapters/src/shim.ts",
+    "tools/upstream-diff/lib.ts",
+    "tools/upstream-diff/lifecycle.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 168,
+    "cache_creation_tokens": 212455,
+    "cache_read_tokens": 6751131,
+    "output_tokens": 20345,
+    "api_call_count": 56
+  },
+  "redaction": {
+    "replacements": 142421,
+    "layers": {
+      "betterleaks": 29,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 6,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 361700,
+      "goredact": 0,
+      "key_context": 205,
+      "pii": 15,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 15,
+      "IP": 0,
+      "PHONE": 0
+    }
+  }
+}
