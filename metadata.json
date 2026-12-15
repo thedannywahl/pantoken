@@ -1,0 +1,93 @@
+{
+  "cli_version": "0.14.0",
+  "checkpoint_id": "01M9VYG69SWG9SZDG9WQFTRVET",
+  "strategy": "manual-commit",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "docs/ar/demos/calendar.html",
+    "docs/ca/demos/calendar.html",
+    "docs/cy/demos/calendar.html",
+    "docs/da/demos/calendar.html",
+    "docs/de/demos/calendar.html",
+    "docs/demos/calendar/index.html",
+    "docs/el/demos/calendar.html",
+    "docs/en-AU/demos/calendar.html",
+    "docs/en-CA/demos/calendar.html",
+    "docs/en-GB/demos/calendar.html",
+    "docs/es/demos/calendar.html",
+    "docs/fa/demos/calendar.html",
+    "docs/fi/demos/calendar.html",
+    "docs/fr-CA/demos/calendar.html",
+    "docs/fr/demos/calendar.html",
+    "docs/ga/demos/calendar.html",
+    "docs/he/demos/calendar.html",
+    "docs/hi/demos/calendar.html",
+    "docs/ht/demos/calendar.html",
+    "docs/hu/demos/calendar.html",
+    "docs/hy/demos/calendar.html",
+    "docs/id/demos/calendar.html",
+    "docs/is/demos/calendar.html",
+    "docs/it/demos/calendar.html",
+    "docs/ja/demos/calendar.html",
+    "docs/ko/demos/calendar.html",
+    "docs/mi/demos/calendar.html",
+    "docs/ms/demos/calendar.html",
+    "docs/nb/demos/calendar.html",
+    "docs/nl/demos/calendar.html",
+    "docs/nn/demos/calendar.html",
+    "docs/pl/demos/calendar.html",
+    "docs/pt-BR/demos/calendar.html",
+    "docs/pt/demos/calendar.html",
+    "docs/ru/demos/calendar.html",
+    "docs/se/demos/calendar.html",
+    "docs/sl/demos/calendar.html",
+    "docs/sv/demos/calendar.html",
+    "docs/th/demos/calendar.html",
+    "docs/tr/demos/calendar.html",
+    "docs/uk/demos/calendar.html",
+    "docs/vi/demos/calendar.html",
+    "docs/zh-Hans/demos/calendar.html",
+    "docs/zh-Hant/demos/calendar.html",
+    "formats/components/tests/remediation-demos.test.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 111,
+    "cache_creation_tokens": 30671,
+    "cache_read_tokens": 5802738,
+    "output_tokens": 9338,
+    "api_call_count": 37
+  },
+  "redaction": {
+    "replacements": 122350,
+    "layers": {
+      "betterleaks": 29,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 6,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 317130,
+      "goredact": 0,
+      "key_context": 205,
+      "pii": 15,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 15,
+      "IP": 0,
+      "PHONE": 0
+    }
+  }
+}
