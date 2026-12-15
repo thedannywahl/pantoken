@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-09 21:56+0000\n"
+"PO-Revision-Date: 2026-12-15 03:01+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -793,7 +793,6 @@ msgstr ""
 #: css/alert.md
 #: css/alert.md
 #: css/alert.md
-#: css/alert.md
 #: css/avatar.md
 #: css/avatar.md
 #: css/badge.md
@@ -802,7 +801,6 @@ msgstr ""
 #: css/banner.md
 #: css/base.md
 #: css/base.md
-#: css/billboard.md
 #: css/billboard.md
 #: css/billboard.md
 #: css/breadcrumb.link.md
@@ -871,7 +869,6 @@ msgstr ""
 #: css/input-group.md
 #: css/layout.md
 #: css/layout.md
-#: css/link.md
 #: css/link.md
 #: css/link.md
 #: css/link.md
@@ -1025,7 +1022,6 @@ msgstr ""
 #: css/alert.md
 #: css/alert.md
 #: css/alert.md
-#: css/alert.md
 #: css/avatar.md
 #: css/avatar.md
 #: css/badge.md
@@ -1034,7 +1030,6 @@ msgstr ""
 #: css/banner.md
 #: css/base.md
 #: css/base.md
-#: css/billboard.md
 #: css/billboard.md
 #: css/billboard.md
 #: css/breadcrumb.link.md
@@ -1103,7 +1098,6 @@ msgstr ""
 #: css/input-group.md
 #: css/layout.md
 #: css/layout.md
-#: css/link.md
 #: css/link.md
 #: css/link.md
 #: css/link.md
@@ -1257,7 +1251,6 @@ msgstr ""
 #: css/alert.md
 #: css/alert.md
 #: css/alert.md
-#: css/alert.md
 #: css/avatar.md
 #: css/avatar.md
 #: css/badge.md
@@ -1266,7 +1259,6 @@ msgstr ""
 #: css/banner.md
 #: css/base.md
 #: css/base.md
-#: css/billboard.md
 #: css/billboard.md
 #: css/billboard.md
 #: css/breadcrumb.link.md
@@ -1335,7 +1327,6 @@ msgstr ""
 #: css/input-group.md
 #: css/layout.md
 #: css/layout.md
-#: css/link.md
 #: css/link.md
 #: css/link.md
 #: css/link.md
@@ -1489,7 +1480,6 @@ msgstr ""
 #: css/alert.md
 #: css/alert.md
 #: css/alert.md
-#: css/alert.md
 #: css/avatar.md
 #: css/avatar.md
 #: css/badge.md
@@ -1498,7 +1488,6 @@ msgstr ""
 #: css/banner.md
 #: css/base.md
 #: css/base.md
-#: css/billboard.md
 #: css/billboard.md
 #: css/billboard.md
 #: css/breadcrumb.link.md
@@ -1567,7 +1556,6 @@ msgstr ""
 #: css/input-group.md
 #: css/layout.md
 #: css/layout.md
-#: css/link.md
 #: css/link.md
 #: css/link.md
 #: css/link.md
@@ -2084,41 +2072,225 @@ msgid "WCAG 2.2 1.4.10"
 msgstr ""
 
 #: css/agent-shell.md
+#: css/agent-shell.md
+#: css/ai-gradient.md
+#: css/ai-gradient.md
+#: css/alert.md
+#: css/alert.md
 #: css/alert.md
 #: css/alert.md
 #: css/avatar.md
+#: css/avatar.md
+#: css/badge.md
+#: css/badge.md
+#: css/banner.md
+#: css/banner.md
+#: css/base.md
+#: css/base.md
 #: css/billboard.md
+#: css/billboard.md
+#: css/breadcrumb.link.md
+#: css/breadcrumb.link.md
+#: css/breadcrumb.md
+#: css/breadcrumb.md
 #: css/button-set.md
 #: css/button-set.md
 #: css/button.md
+#: css/button.md
+#: css/button.md
+#: css/button.md
+#: css/byline.md
+#: css/byline.md
+#: css/byline.md
+#: css/calendar.day.md
+#: css/calendar.day.md
+#: css/calendar.md
+#: css/calendar.md
+#: css/card.md
+#: css/card.md
 #: css/checkbox.md
+#: css/checkbox.md
+#: css/close-button.md
+#: css/close-button.md
+#: css/context-view.md
+#: css/context-view.md
+#: css/cursor.md
+#: css/cursor.md
+#: css/drawer-layout.content.md
+#: css/drawer-layout.content.md
+#: css/drawer-layout.md
+#: css/drawer-layout.md
+#: css/drawer-layout.tray.md
+#: css/drawer-layout.tray.md
+#: css/file-drop.md
+#: css/file-drop.md
+#: css/form-field-group.md
+#: css/form-field-group.md
+#: css/form-field-messages.md
+#: css/form-field-messages.md
+#: css/form-field.md
+#: css/form-field.md
+#: css/form-field.md
+#: css/form-field.md
+#: css/form-field.md
+#: css/gap.md
+#: css/gap.md
+#: css/global-nav-bar.item.md
+#: css/global-nav-bar.item.md
+#: css/global-nav-bar.md
+#: css/global-nav-bar.md
+#: css/heading.md
+#: css/heading.md
+#: css/icon.md
+#: css/icon.md
+#: css/img.md
+#: css/img.md
+#: css/in-place-edit.md
+#: css/in-place-edit.md
+#: css/input-group.md
+#: css/input-group.md
+#: css/layout.md
+#: css/layout.md
 #: css/link.md
 #: css/link.md
+#: css/link.md
+#: css/link.md
+#: css/list.item.md
+#: css/list.item.md
+#: css/list.md
+#: css/list.md
+#: css/logo.md
+#: css/logo.md
+#: css/mask.md
+#: css/mask.md
+#: css/maskglobal.md
+#: css/maskglobal.md
+#: css/menu.group.md
+#: css/menu.group.md
+#: css/menu.item.md
+#: css/menu.item.md
+#: css/menu.md
+#: css/menu.md
+#: css/menu.md
+#: css/menu.md
+#: css/menu.separator.md
+#: css/menu.separator.md
+#: css/metric.md
+#: css/metric.md
+#: css/modal.body.md
+#: css/modal.body.md
+#: css/modal.footer.md
+#: css/modal.footer.md
+#: css/modal.header.md
+#: css/modal.header.md
 #: css/modal.md
+#: css/modal.md
+#: css/modal.md
+#: css/modal.md
+#: css/number-input.md
+#: css/number-input.md
+#: css/overflow.md
+#: css/overflow.md
+#: css/pagination.md
+#: css/pagination.md
+#: css/pagination.page.md
+#: css/pagination.page.md
+#: css/pill.md
+#: css/pill.md
+#: css/popover.md
+#: css/popover.md
+#: css/position.md
+#: css/position.md
+#: css/progress-circle.md
+#: css/progress-circle.md
 #: css/progress.md
+#: css/progress.md
+#: css/progress.md
+#: css/prose.md
+#: css/prose.md
+#: css/radio-input-group.md
 #: css/radio-input-group.md
 #: css/radio.md
+#: css/radio.md
+#: css/range-input.md
+#: css/range-input.md
+#: css/rating.md
+#: css/rating.md
+#: css/responsive.md
+#: css/responsive.md
+#: css/screen-reader-content.md
+#: css/screen-reader-content.md
 #: css/segmented-control.md
+#: css/segmented-control.md
+#: css/side-nav-bar.item.md
+#: css/side-nav-bar.item.md
+#: css/side-nav-bar.md
+#: css/side-nav-bar.md
+#: css/simple-select.md
+#: css/simple-select.md
+#: css/skeleton-loader.md
+#: css/skeleton-loader.md
+#: css/spacing.md
+#: css/spacing.md
+#: css/spinner.md
+#: css/spinner.md
+#: css/stacking.md
+#: css/stacking.md
+#: css/table.body.md
+#: css/table.body.md
+#: css/table.cell.md
+#: css/table.cell.md
+#: css/table.col-header.md
+#: css/table.col-header.md
+#: css/table.head.md
+#: css/table.head.md
+#: css/table.md
+#: css/table.md
+#: css/table.row-header.md
+#: css/table.row-header.md
+#: css/table.row.md
+#: css/table.row.md
 #: css/tabs.md
+#: css/tabs.md
+#: css/tabs.md
+#: css/tabs.md
+#: css/tabs.panel.md
+#: css/tabs.panel.md
+#: css/tabs.tab.md
+#: css/tabs.tab.md
+#: css/tag.md
+#: css/tag.md
 #: css/text-area.md
+#: css/text-area.md
+#: css/text-input.md
+#: css/text-input.md
+#: css/text.md
+#: css/text.md
+#: css/toggle-details.md
+#: css/toggle-details.md
+#: css/toggle-details.md
+#: css/toggle-details.md
+#: css/toggle-group.md
+#: css/toggle-group.md
+#: css/tooltip.md
+#: css/tooltip.md
+#: css/tooltip.md
+#: css/tooltip.md
+#: css/transition.md
+#: css/transition.md
 #: css/tray.md
+#: css/tray.md
+#: css/tree-browser.md
+#: css/tree-browser.md
+#: css/truncate.md
 #: css/truncate.md
 #: css/view.md
+#: css/view.md
+#: css/visual-debug.md
+#: css/visual-debug.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Fail"
-msgstr ""
-
-#: css/agent-shell.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "In a 320px window, the page scrolls sideways (it is 336px wide in a 320px window), and one element reaches past the right edge: "
-msgstr ""
-
-#: css/agent-shell.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " ends at 336px. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
+msgid "Pass"
 msgstr ""
 
 #: css/agent-shell.md
@@ -2325,230 +2497,6 @@ msgstr ""
 #, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "WCAG 2.2 1.4.12"
-msgstr ""
-
-#: css/agent-shell.md
-#: css/agent-shell.md
-#: css/ai-gradient.md
-#: css/ai-gradient.md
-#: css/alert.md
-#: css/alert.md
-#: css/alert.md
-#: css/alert.md
-#: css/alert.md
-#: css/avatar.md
-#: css/avatar.md
-#: css/badge.md
-#: css/badge.md
-#: css/banner.md
-#: css/banner.md
-#: css/base.md
-#: css/base.md
-#: css/billboard.md
-#: css/billboard.md
-#: css/breadcrumb.link.md
-#: css/breadcrumb.link.md
-#: css/breadcrumb.md
-#: css/breadcrumb.md
-#: css/button-set.md
-#: css/button-set.md
-#: css/button.md
-#: css/button.md
-#: css/button.md
-#: css/button.md
-#: css/byline.md
-#: css/byline.md
-#: css/byline.md
-#: css/calendar.day.md
-#: css/calendar.day.md
-#: css/calendar.md
-#: css/calendar.md
-#: css/card.md
-#: css/card.md
-#: css/checkbox.md
-#: css/checkbox.md
-#: css/close-button.md
-#: css/close-button.md
-#: css/context-view.md
-#: css/context-view.md
-#: css/cursor.md
-#: css/cursor.md
-#: css/drawer-layout.content.md
-#: css/drawer-layout.content.md
-#: css/drawer-layout.md
-#: css/drawer-layout.md
-#: css/drawer-layout.tray.md
-#: css/drawer-layout.tray.md
-#: css/file-drop.md
-#: css/file-drop.md
-#: css/form-field-group.md
-#: css/form-field-group.md
-#: css/form-field-messages.md
-#: css/form-field-messages.md
-#: css/form-field.md
-#: css/form-field.md
-#: css/form-field.md
-#: css/form-field.md
-#: css/form-field.md
-#: css/gap.md
-#: css/gap.md
-#: css/global-nav-bar.item.md
-#: css/global-nav-bar.item.md
-#: css/global-nav-bar.md
-#: css/global-nav-bar.md
-#: css/heading.md
-#: css/heading.md
-#: css/icon.md
-#: css/icon.md
-#: css/img.md
-#: css/img.md
-#: css/in-place-edit.md
-#: css/in-place-edit.md
-#: css/input-group.md
-#: css/input-group.md
-#: css/layout.md
-#: css/layout.md
-#: css/link.md
-#: css/link.md
-#: css/link.md
-#: css/link.md
-#: css/link.md
-#: css/list.item.md
-#: css/list.item.md
-#: css/list.md
-#: css/list.md
-#: css/logo.md
-#: css/logo.md
-#: css/mask.md
-#: css/mask.md
-#: css/maskglobal.md
-#: css/maskglobal.md
-#: css/menu.group.md
-#: css/menu.group.md
-#: css/menu.item.md
-#: css/menu.item.md
-#: css/menu.md
-#: css/menu.md
-#: css/menu.md
-#: css/menu.md
-#: css/menu.separator.md
-#: css/menu.separator.md
-#: css/metric.md
-#: css/metric.md
-#: css/modal.body.md
-#: css/modal.body.md
-#: css/modal.footer.md
-#: css/modal.footer.md
-#: css/modal.header.md
-#: css/modal.header.md
-#: css/modal.md
-#: css/modal.md
-#: css/modal.md
-#: css/modal.md
-#: css/number-input.md
-#: css/number-input.md
-#: css/overflow.md
-#: css/overflow.md
-#: css/pagination.md
-#: css/pagination.md
-#: css/pagination.page.md
-#: css/pagination.page.md
-#: css/pill.md
-#: css/pill.md
-#: css/popover.md
-#: css/popover.md
-#: css/position.md
-#: css/position.md
-#: css/progress-circle.md
-#: css/progress-circle.md
-#: css/progress.md
-#: css/progress.md
-#: css/progress.md
-#: css/prose.md
-#: css/prose.md
-#: css/radio-input-group.md
-#: css/radio-input-group.md
-#: css/radio.md
-#: css/radio.md
-#: css/range-input.md
-#: css/range-input.md
-#: css/rating.md
-#: css/rating.md
-#: css/responsive.md
-#: css/responsive.md
-#: css/screen-reader-content.md
-#: css/screen-reader-content.md
-#: css/segmented-control.md
-#: css/segmented-control.md
-#: css/side-nav-bar.item.md
-#: css/side-nav-bar.item.md
-#: css/side-nav-bar.md
-#: css/side-nav-bar.md
-#: css/simple-select.md
-#: css/simple-select.md
-#: css/skeleton-loader.md
-#: css/skeleton-loader.md
-#: css/spacing.md
-#: css/spacing.md
-#: css/spinner.md
-#: css/spinner.md
-#: css/stacking.md
-#: css/stacking.md
-#: css/table.body.md
-#: css/table.body.md
-#: css/table.cell.md
-#: css/table.cell.md
-#: css/table.col-header.md
-#: css/table.col-header.md
-#: css/table.head.md
-#: css/table.head.md
-#: css/table.md
-#: css/table.md
-#: css/table.row-header.md
-#: css/table.row-header.md
-#: css/table.row.md
-#: css/table.row.md
-#: css/tabs.md
-#: css/tabs.md
-#: css/tabs.md
-#: css/tabs.md
-#: css/tabs.panel.md
-#: css/tabs.panel.md
-#: css/tabs.tab.md
-#: css/tabs.tab.md
-#: css/tag.md
-#: css/tag.md
-#: css/text-area.md
-#: css/text-area.md
-#: css/text-input.md
-#: css/text-input.md
-#: css/text.md
-#: css/text.md
-#: css/toggle-details.md
-#: css/toggle-details.md
-#: css/toggle-details.md
-#: css/toggle-details.md
-#: css/toggle-group.md
-#: css/toggle-group.md
-#: css/tooltip.md
-#: css/tooltip.md
-#: css/tooltip.md
-#: css/tooltip.md
-#: css/transition.md
-#: css/transition.md
-#: css/tray.md
-#: css/tray.md
-#: css/tree-browser.md
-#: css/tree-browser.md
-#: css/truncate.md
-#: css/truncate.md
-#: css/view.md
-#: css/view.md
-#: css/visual-debug.md
-#: css/visual-debug.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Pass"
 msgstr ""
 
 #: css/agent-shell.md
@@ -2907,15 +2855,18 @@ msgid "A transparent border framed by the shared AI gradient."
 msgstr ""
 
 #: css/ai-gradient.md
-#: css/alert.md
-#: css/billboard.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Pair the background with `.--text-inverse` for the supplied themes, verify contrast for custom themes, and don't use the AI treatment as the only sign that content came from an AI."
+msgstr ""
+
+#: css/ai-gradient.md
 #: css/button-set.md
 #: css/button.md
 #: css/byline.md
 #: css/form-field.md
 #: css/heading.md
 #: css/input-group.md
-#: css/link.md
 #: css/maskglobal.md
 #: css/progress.md
 #: css/simple-select.md
@@ -2925,14 +2876,12 @@ msgid "Rules (axe-core)"
 msgstr ""
 
 #: css/ai-gradient.md
-#: css/alert.md
 #: css/button-set.md
 #: css/button.md
 #: css/byline.md
 #: css/form-field.md
 #: css/heading.md
 #: css/input-group.md
-#: css/link.md
 #: css/maskglobal.md
 #: css/progress.md
 #: css/simple-select.md
@@ -2942,7 +2891,6 @@ msgid "color-contrast"
 msgstr ""
 
 #: css/ai-gradient.md
-#: css/alert.md
 #: css/alert.md
 #: css/alert.md
 #: css/button-set.md
@@ -2958,11 +2906,7 @@ msgstr ""
 #: css/heading.md
 #: css/input-group.md
 #: css/link.md
-#: css/link.md
 #: css/maskglobal.md
-#: css/menu.group.md
-#: css/menu.item.md
-#: css/menu.md
 #: css/menu.md
 #: css/modal.body.md
 #: css/modal.footer.md
@@ -2971,15 +2915,12 @@ msgstr ""
 #: css/modal.md
 #: css/popover.md
 #: css/progress.md
-#: css/progress.md
 #: css/radio-input-group.md
 #: css/radio.md
 #: css/segmented-control.md
 #: css/simple-select.md
 #: css/tabs.md
 #: css/toggle-details.md
-#: css/toggle-group.md
-#: css/tooltip.md
 #: css/tooltip.md
 #: css/tray.md
 #, no-c-format, pantoken-verbatim
@@ -3053,7 +2994,6 @@ msgstr ""
 #: css/alert.md
 #: css/button-set.md
 #: css/button.md
-#: css/plugins/custom-components/banner.md
 #: renderers/web-components/src/variables/modal.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -3135,7 +3075,7 @@ msgstr ""
 #: css/alert.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Use base text color instead of on-color (high-contrast)."
+msgid "Use base text color instead of on-color; check contrast against the chosen surface."
 msgstr ""
 
 #: css/alert.md
@@ -3184,22 +3124,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "For an important message, add `role=\"alert\"` or an `aria-live` region so assistive tech announces it; the dismiss control is a labelled close button (the `.instui-close-button` in the example carries `aria-label=\"Close\"`)."
-msgstr ""
-
-#: css/alert.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Rebrand (light), Canvas, Canvas High Contrast:"
-msgstr ""
-
-#: css/alert.md
-#: css/byline.md
-#: css/form-field.md
-#: css/link.md
-#: css/progress.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " Elements must meet minimum color contrast ratio thresholds"
 msgstr ""
 
 #: css/alert.md
@@ -3325,102 +3249,18 @@ msgstr ""
 #: css/context-view.md
 #: css/drawer-layout.md
 #: css/drawer-layout.tray.md
-#: css/menu.group.md
-#: css/menu.md
 #: css/modal.body.md
 #: css/modal.footer.md
 #: css/modal.header.md
 #: css/modal.md
 #: css/popover.md
-#: css/progress.md
 #: css/radio-input-group.md
 #: css/radio.md
 #: css/segmented-control.md
-#: css/toggle-group.md
 #: css/tray.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "less-contrast-stays-readable"
-msgstr ""
-
-#: css/alert.md
-#: css/button-set.md
-#: css/button.md
-#: css/checkbox.md
-#: css/link.md
-#: css/radio-input-group.md
-#: css/radio.md
-#: css/segmented-control.md
-#: css/text-area.md
-#: css/view.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Rebrand (light):"
-msgstr ""
-
-#: css/alert.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Your session expires soon.\" at 2.74:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr ""
-
-#: css/alert.md
-#: css/checkbox.md
-#: css/link.md
-#: css/link.md
-#: css/radio-input-group.md
-#: css/radio.md
-#: css/text-area.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Canvas:"
-msgstr ""
-
-#: css/alert.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Your session expires soon.\" at 2.77:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr ""
-
-#: css/alert.md
-#: css/link.md
-#: css/radio-input-group.md
-#: css/radio.md
-#: css/text-area.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Canvas High Contrast:"
-msgstr ""
-
-#: css/alert.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Your session expires soon.\" at 1.48:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr ""
-
-#: css/alert.md
-#: css/button-set.md
-#: css/button.md
-#: css/file-drop.md
-#: css/menu.group.md
-#: css/menu.item.md
-#: css/menu.md
-#: css/number-input.md
-#: css/progress.md
-#: css/segmented-control.md
-#: css/tag.md
-#: css/toggle-details.md
-#: css/toggle-group.md
-#: css/tooltip.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Not applicable"
-msgstr ""
-
-#: css/alert.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Your session expires soon.\" at 2.74:1 (needs 4.5:1)."
 msgstr ""
 
 #: css/alert.md
@@ -3437,6 +3277,7 @@ msgstr ""
 #: css/menu.item.md
 #: css/menu.md
 #: css/menu.separator.md
+#: css/modal.body.md
 #: css/modal.md
 #: css/progress-circle.md
 #: css/progress.md
@@ -3470,6 +3311,7 @@ msgstr ""
 #: css/menu.item.md
 #: css/menu.md
 #: css/menu.separator.md
+#: css/modal.body.md
 #: css/modal.md
 #: css/progress-circle.md
 #: css/progress.md
@@ -3999,6 +3841,32 @@ msgid "All 18 measured pieces of text pass with more contrast. one other piece c
 msgstr ""
 
 #: css/avatar.md
+#: css/button-set.md
+#: css/button.md
+#: css/checkbox.md
+#: css/link.md
+#: css/progress.md
+#: css/radio-input-group.md
+#: css/radio.md
+#: css/segmented-control.md
+#: css/table.body.md
+#: css/table.cell.md
+#: css/table.col-header.md
+#: css/table.head.md
+#: css/table.md
+#: css/table.row-header.md
+#: css/table.row.md
+#: css/tabs.md
+#: css/text-area.md
+#: css/tray.md
+#: css/truncate.md
+#: css/view.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Fail"
+msgstr ""
+
+#: css/avatar.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "With line height 1.5, letter spacing 0.12em, word spacing 0.16em, and paragraph spacing 2em, text in six elements gets cut off: "
@@ -4161,6 +4029,12 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "- [pill](/api/css/pill.md) — The inline label-chip counterpart."
+msgstr ""
+
+#: css/banner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "`.instui-banner` · <span class=\"instui-pill -color-warning pantoken-doc-tag\">beta</span>"
 msgstr ""
 
 #: css/banner.md
@@ -4393,24 +4267,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Render the `.heading` as a real heading element. A `-clickable` billboard only gains hover styling, so give it `tabindex=\"0\"`, an appropriate role, and a keyboard handler."
-msgstr ""
-
-#: css/billboard.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "label-content-name-mismatch"
-msgstr ""
-
-#: css/billboard.md
-#, no-c-format, pantoken-verbatim
-msgctxt "docs.api:prose"
-msgid "WCAG 2.2 2.5.3"
-msgstr ""
-
-#: css/billboard.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Elements must have their visible text as part of their accessible name"
 msgstr ""
 
 #: css/billboard.md
@@ -4660,7 +4516,7 @@ msgstr ""
 #: css/button-set.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Lay every unmodified child out full-width."
+msgid "Expand unmodified children to share the available row width."
 msgstr ""
 
 #: css/button-set.md
@@ -4728,25 +4584,21 @@ msgstr ""
 #: css/button-set.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Give icon-only buttons an accessible name. Half-width triggers are narrow targets (16px, 20px, or 24px at the standard sizes); ensure sufficient target spacing or use a full-width square button for touch interfaces."
+msgid "Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Give icon-only buttons an accessible name. Half-width triggers have a 24px minimum width; check the resulting target size when overriding button dimensions."
 msgstr ""
 
 #: css/button-set.md
+#: css/button.md
+#: css/checkbox.md
+#: css/link.md
+#: css/radio-input-group.md
+#: css/radio.md
+#: css/segmented-control.md
+#: css/text-area.md
+#: css/view.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "target-size"
-msgstr ""
-
-#: css/button-set.md
-#, no-c-format, pantoken-verbatim
-msgctxt "docs.api:prose"
-msgid "WCAG 2.2 2.5.8"
-msgstr ""
-
-#: css/button-set.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "All touch targets must be 24px large, or leave sufficient space"
+msgid "Rebrand (light):"
 msgstr ""
 
 #: css/button-set.md
@@ -4781,6 +4633,13 @@ msgstr ""
 #: css/form-field.md
 #: css/progress.md
 #: css/progress.md
+#: css/table.body.md
+#: css/table.cell.md
+#: css/table.col-header.md
+#: css/table.head.md
+#: css/table.md
+#: css/table.row-header.md
+#: css/table.row.md
 #: css/view.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -4820,15 +4679,16 @@ msgid "WCAG 2.2 1.4.3, 1.4.11"
 msgstr ""
 
 #: css/button-set.md
+#: css/button.md
+#: css/file-drop.md
+#: css/modal.md
+#: css/number-input.md
+#: css/segmented-control.md
+#: css/tag.md
+#: css/toggle-details.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "In a 320px window, the page scrolls sideways (it is 592px wide in a 320px window), and one element reaches past the right edge: "
-msgstr ""
-
-#: css/button-set.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " ends at 592px. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
+msgid "Not applicable"
 msgstr ""
 
 #: css/button-set.md
@@ -4989,13 +4849,19 @@ msgstr ""
 #: css/button.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Drive the `-toggle` variant's pressed state with `aria-pressed`, and mark a disabled button with `aria-disabled` (or the native `disabled`)."
+msgid "Drive the `-toggle` variant's pressed state with `aria-pressed`. Prefer native `disabled` for unavailable buttons. `aria-disabled=\"true\"` only communicates and styles the state: it doesn't prevent activation or form submission. If using it to keep a control focusable, the application must suppress every activation and related action."
 msgstr ""
 
 #: css/button.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid " With forced colors on, the focus indicator is weak: only 58 of 299 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 108."
+msgid " With forced colors on, the focus indicator is weak: only 96 of 417 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 122."
+msgstr ""
+
+#: css/button.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 59 of 299 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 110."
 msgstr ""
 
 #: css/button.md
@@ -5165,6 +5031,14 @@ msgctxt "docs.api:prose"
 msgid "Give an informative hero image alt text and mark a decorative one with an empty `alt` or `aria-hidden=\"true\"`. Use a real heading element for the `.title` when it belongs in the document outline."
 msgstr ""
 
+#: css/byline.md
+#: css/form-field.md
+#: css/progress.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid " Elements must meet minimum color contrast ratio thresholds"
+msgstr ""
+
 #: css/calendar.day.md
 #: css/index.md
 #, no-c-format
@@ -5199,7 +5073,7 @@ msgstr ""
 #: css/calendar.day.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Mirror `-selected` with `aria-selected` and mark today with `aria-current=\"date\"`; give each day a full-date accessible name, since the day number alone is ambiguous."
+msgid "Mark today with `aria-current=\"date\"` and give each day a full-date accessible name, since the day number alone is ambiguous. For static table cells, include the selected state in the accessible name. For an interactive ARIA grid, use `aria-selected` on the gridcell and provide the required grid keyboard behavior."
 msgstr ""
 
 #: css/calendar.md
@@ -5284,7 +5158,7 @@ msgstr ""
 #: css/calendar.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Expose the grid with `role=\"table\"` and a descriptive `aria-label`, and give each navigation button its own `aria-label`."
+msgid "Expose a static grid as a named table with rows, column headers, and cells. Give each day a full-date accessible name, identify today with `aria-current=\"date\"`, and include the selected state in its name. Give each navigation button its own `aria-label`."
 msgstr ""
 
 #: css/callout.md
@@ -5325,7 +5199,6 @@ msgid "- Ensure the alert role is properly applied (role=\"alert\" or role=\"sta
 msgstr ""
 
 #: css/card.md
-#: css/plugins/custom-components/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "`.instui-card` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
@@ -5333,64 +5206,54 @@ msgstr ""
 
 #: css/card.md
 #: css/index.md
-#: css/index.md
-#: css/plugins/custom-components/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A surface container that accepts arbitrary content."
 msgstr ""
 
 #: css/card.md
-#: css/plugins/custom-components/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "**Source:** [card.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/card/card.css)"
 msgstr ""
 
 #: css/card.md
-#: css/plugins/custom-components/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "@import \"@pantoken/components/components.css\";"
 msgstr ""
 
 #: css/card.md
-#: css/plugins/custom-components/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Container card -nocard"
 msgstr ""
 
 #: css/card.md
-#: css/plugins/custom-components/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "First section"
 msgstr ""
 
 #: css/card.md
-#: css/plugins/custom-components/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Second section"
 msgstr ""
 
 #: css/card.md
-#: css/plugins/custom-components/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Standard content card; children are unstyled. Default when no variant is set."
 msgstr ""
 
 #: css/card.md
-#: css/plugins/custom-components/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Border-only surface for a card inside a base card."
 msgstr ""
 
 #: css/card.md
-#: css/plugins/custom-components/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Use `<article>` as the card element when the card is a self-contained unit of content;\n  use `<section>` when grouped within a larger landmark. In `-variant-container`, prefer\n  `<section>` elements as direct children so each bordered region carries semantic meaning."
@@ -5521,7 +5384,7 @@ msgstr ""
 #: css/checkbox.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Wrap the native `<input type=\"checkbox\">` and its visible text in a `<label>` to supply its accessible name. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for the mixed state. `-readonly` is styling only since checkboxes have no native readonly attribute."
+msgid "Wrap the native `<input type=\"checkbox\">` and its visible text in a `<label>` to supply its accessible name. For `-variant-toggle`, add `role=\"switch\"` to the input; switches don't support a mixed state. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for a mixed checkbox. `-readonly` is styling only since checkboxes have no native readonly attribute."
 msgstr ""
 
 #: css/checkbox.md
@@ -5534,6 +5397,16 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled unchecked checkbox\" at 3.15:1 (needs 4.5:1)."
+msgstr ""
+
+#: css/checkbox.md
+#: css/link.md
+#: css/radio-input-group.md
+#: css/radio.md
+#: css/text-area.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Canvas:"
 msgstr ""
 
 #: css/checkbox.md
@@ -6620,14 +6493,6 @@ msgctxt "docs.api:prose"
 msgid "- Ensure the title is in an `<h1>` tag for semantic structure\n- If using background images, provide sufficient color contrast for text\n- Avoid autoplay on video or animation that could distract from content"
 msgstr ""
 
-#: css/hero.md
-#: css/rubric-note.md
-#: css/testimonial.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "- card"
-msgstr ""
-
 #: css/icon.md
 #: css/index.md
 #, no-c-format
@@ -6730,13 +6595,13 @@ msgstr ""
 #: css/in-place-edit.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Shown inline but not editable (no hover/focus affordance)."
+msgid "Shown inline but not editable."
 msgstr ""
 
 #: css/in-place-edit.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Give the editable element `role=\"textbox\"` and an accessible name (`aria-label`)."
+msgid "Give the editable element `role=\"textbox\"` and an accessible name (`aria-label`). A readonly textbox also needs `aria-readonly=\"true\"` and `tabindex=\"0\"`."
 msgstr ""
 
 #: css/in-place-edit.md
@@ -6749,13 +6614,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "The CSS API reference covers pantoken's class-based component layer: components, utilities, global rules, and declarations built on the token system."
-msgstr ""
-
-#: css/index.md
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A dismissible, iconed message surface for page-level or in-context announcements."
 msgstr ""
 
 #: css/index.md
@@ -7379,31 +7237,40 @@ msgstr ""
 #: css/link.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Mark a disabled link with `aria-disabled=\"true\"`."
+msgid "Mark a disabled link with `aria-disabled=\"true\"`. Check inverse link contrast against the actual background; not every brand or accent background is dark enough."
 msgstr ""
 
 #: css/link.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, two pieces of text fall below the minimum contrast. The worst is \"Settings unavailable\" at 2.74:1 (needs 4.5:1)."
+msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Settings unavailable\" at 2.74:1 (needs 4.5:1)."
 msgstr ""
 
 #: css/link.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, two pieces of text fall below the minimum contrast. The worst is \"Settings unavailable on brand\" at 1.84:1 (needs 4.5:1)."
+msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Settings unavailable\" at 3.15:1 (needs 4.5:1)."
 msgstr ""
 
 #: css/link.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, three pieces of text fall below the minimum contrast. The worst is \"Settings unavailable on brand\" at 2.76:1 (needs 4.5:1)."
+msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Settings unavailable\" at 3.02:1 (needs 4.5:1)."
+msgstr ""
+
+#: css/link.md
+#: css/radio-input-group.md
+#: css/radio.md
+#: css/text-area.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Canvas High Contrast:"
 msgstr ""
 
 #: css/link.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Settings unavailable on brand\" at 2.84:1 (needs 4.5:1)."
+msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Settings unavailable on a dark backgroun\" at 4.08:1 (needs 4.5:1)."
 msgstr ""
 
 #: css/link.md
@@ -7583,16 +7450,6 @@ msgctxt "docs.api:prose"
 msgid "Wrap the grouped items in an element with `role=\"group\"` and point `aria-labelledby` at the group heading so assistive technology announces the group name."
 msgstr ""
 
-#: css/menu.group.md
-#: css/menu.item.md
-#: css/progress.md
-#: css/toggle-group.md
-#: css/tooltip.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "dark-mode-contrast"
-msgstr ""
-
 #: css/menu.item.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -7645,18 +7502,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Checked actions use `menuitemcheckbox` or `menuitemradio` with `aria-checked`; applications update that state on activation. Pair `-disabled` with `aria-disabled=\"true\"` or native `disabled`, not the CSS class alone. Opt-in menu navigation keeps ARIA-disabled items reachable but prevents their activation."
-msgstr ""
-
-#: css/menu.item.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Rebrand (light), Rebrand (dark):"
-msgstr ""
-
-#: css/menu.item.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " All five measured pieces of text pass in dark mode. one other piece can't be reduced to one color. \"Archive\" can't be measured because an element behind it is partly transparent."
 msgstr ""
 
 #: css/menu.item.md
@@ -7825,7 +7670,7 @@ msgstr ""
 #: css/modal.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;div class=\"header\" id=\"details-title\">&lt;strong>More information&lt;/strong>&lt;/div>\n  &lt;div class=\"body\">This example shows the large modal surface.&lt;/div>\n&lt;/dialog>"
+msgid "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\">&lt;strong>More information&lt;/strong>&lt;/h2>\n  &lt;div class=\"body\">This example shows the large modal surface.&lt;/div>\n&lt;/dialog>"
 msgstr ""
 
 #: css/modal.md
@@ -7897,13 +7742,13 @@ msgstr ""
 #: css/modal.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "escape-closes"
+msgid "dark-mode-contrast"
 msgstr ""
 
 #: css/modal.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "The dialog stayed open after Escape."
+msgid "escape-closes"
 msgstr ""
 
 #: css/modal.md
@@ -8307,90 +8152,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "- [badge](/api/css/badge.md) — A badge is the count or notification counterpart.\n- [tag](/api/css/tag.md) — A tag is the removable, form-oriented counterpart."
-msgstr ""
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "**Source:** [banner.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/custom-components/src/components/banner/banner.css)"
-msgstr ""
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "@import \"@pantoken/plugin-custom-components/custom-components.css\";"
-msgstr ""
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "New feature"
-msgstr ""
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "This is a violet banner with a custom icon."
-msgstr ""
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "OK"
-msgstr ""
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Sea-tinted background and icon swatch."
-msgstr ""
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Violet-tinted background and icon swatch."
-msgstr ""
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Tighter padding and gap."
-msgstr ""
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Roomier padding and gap (default)."
-msgstr ""
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The row container for banner action buttons."
-msgstr ""
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Draws the banner's status glyph over the swatch."
-msgstr ""
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Draws the icon's background swatch."
-msgstr ""
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Add `role=\"status\"` (or `role=\"alert\"` for urgent messages) so assistive tech announces the\n  banner; mark a decorative icon `aria-hidden=\"true\"` and give the close button an `aria-label`."
-msgstr ""
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "- [alert](/api/css/alert.md) — A non-dismissible, status-coloured counterpart for inline messages.\n- [close&#45;button](/api/css/close-button.md) — The dismiss control a banner may include."
 msgstr ""
 
 #: css/plugins/visual-debug.md
@@ -9730,7 +9491,7 @@ msgstr ""
 #: css/segmented-control.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Use a labelled fieldset and one shared radio name with a checked default. Native radios\n  announce their checked state; overflow buttons need labels describing their scroll direction."
+msgid "Use a fieldset with a visible legend and one shared radio name with a checked default. Native radios\n  announce their checked state; overflow buttons need labels describing their scroll direction."
 msgstr ""
 
 #: css/segmented-control.md
@@ -10048,6 +9809,42 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Use a native `<tbody>` so row and cell relationships are exposed. The parent's `-layout-stacked` changes `display`, which can drop table semantics in some browsers, so add explicit table roles when you use it."
+msgstr ""
+
+#: css/table.body.md
+#: css/table.cell.md
+#: css/table.col-header.md
+#: css/table.head.md
+#: css/table.md
+#: css/table.row-header.md
+#: css/table.row.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
+msgstr ""
+
+#: css/table.body.md
+#: css/table.cell.md
+#: css/table.col-header.md
+#: css/table.head.md
+#: css/table.md
+#: css/table.row-header.md
+#: css/table.row.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid " ends at 327px; "
+msgstr ""
+
+#: css/table.body.md
+#: css/table.cell.md
+#: css/table.col-header.md
+#: css/table.head.md
+#: css/table.md
+#: css/table.row-header.md
+#: css/table.row.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
 msgstr ""
 
 #: css/table.cell.md
@@ -11527,6 +11324,12 @@ msgstr ""
 #: css/view.md
 #, no-c-format
 msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 124 of 1108 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 131."
+msgstr ""
+
+#: css/view.md
+#, no-c-format
+msgctxt "docs.api:prose"
 msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Notes unavailable\" at 1.98:1 (needs 4.5:1)."
 msgstr ""
 
@@ -11708,12 +11511,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "- Map the main content area to a &lt;main> landmark with a skip-nav link so keyboard users can bypass GlobalNav\n- Give ContentTabList role=\"navigation\" with a distinct aria-label such as \"Page navigation\" — separate from GlobalNav's landmark\n- Give TrailingContentArea role=\"complementary\" with a descriptive aria-label that reflects its content, such as \"Student details\"\n- Give each UtilityPanel a distinct aria-label: \"AI assistant\", \"Notifications\", or \"Filters\"\n- When a UtilityPanel opens, move focus into the panel; when it closes, return focus to the trigger that opened it"
-msgstr ""
-
-#: css/wrapper.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "- card\n- [agent&#45;shell](/api/css/agent-shell.md)\n- [breadcrumb](/api/css/breadcrumb.md)\n- [tabs](/api/css/tabs.md)\n- [button](/api/css/button.md)\n- [heading](/api/css/heading.md)"
 msgstr ""
 
 #: design/figma/src/functions/toFigmaColor.md
@@ -13542,7 +13339,7 @@ msgstr ""
 #: formats/interactions/src/functions/initInPlaceEdit.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Wire a contenteditable field for click-to-edit commit/revert behaviour.\nEnter commits, Escape reverts; blur also commits if the value changed.\nFires a bubbling `change` CustomEvent with `detail.value` on commit.\nThe optional input type configures the editing hint only; consumers validate committed values."
+msgid "Wire a contenteditable field for click-to-edit commit/revert behaviour.\nEnter commits, Escape reverts; blur also commits if the value changed.\nFires a bubbling `change` CustomEvent with `detail.value` on commit.\nThe optional input type configures the editing hint only; consumers validate committed values.\nReturns a cleanup function that removes the editing listeners."
 msgstr ""
 
 #: formats/interactions/src/functions/initInPlaceEdit.md
@@ -13982,6 +13779,12 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Controls the listeners installed by [initTabs](../functions/initTabs.md)."
+msgstr ""
+
+#: formats/interactions/src/interfaces/TabsOptions.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Controls whether moving focus selects a tab."
 msgstr ""
 
 #: formats/interactions/src/interfaces/TooltipHandle.md
@@ -17405,12 +17208,6 @@ msgctxt "docs.api:prose"
 msgid "Build the AI gradient utility CSS as a global modifier layer for custom surfaces.\nThe selectors intentionally stay on the bare `--*` modifier form, so they can be reused anywhere\nwithout being tied to the shared InstUI component contract."
 msgstr ""
 
-#: plugins/pantoken/custom-components/src/functions/bannerRules.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Build the banner layout CSS (doc comment + rules), substituting `prefix` for the `pfx-` sentinel.\nDefaults to `\"instui-\"` for the shipped stylesheet; pass `\"\"` for an unprefixed build."
-msgstr ""
-
 #: plugins/pantoken/custom-components/src/functions/breakpointDeclarations.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -17421,12 +17218,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Build the button-set layout CSS (doc comment + rules), substituting `prefix` for the `pfx-`\nsentinel. Defaults to `\"instui-\"` for the shipped stylesheet; pass `\"\"` for an unprefixed build."
-msgstr ""
-
-#: plugins/pantoken/custom-components/src/functions/cardRules.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Import `cardCss` from `@pantoken/components` instead."
 msgstr ""
 
 #: plugins/pantoken/custom-components/src/functions/customComponents.md
@@ -22486,7 +22277,7 @@ msgstr ""
 #: renderers/web-components/src/variables/inPlaceEdit.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`<instui-in-place-edit>` — a click-to-edit field. `value` shows as text; on click/focus it becomes\neditable, Enter or blur commits (and fires a bubbling `change` event with `detail.value`), and\nEscape reverts to the pre-edit value. `readonly` disables editing. An external `value` change\nreflects into the field while it isn't being edited. `input-type` accepts `text`, `number`,\n`email`, `url`, `tel`, or `search` as a non-validating editing hint."
+msgid "`<instui-in-place-edit>` — a click-to-edit field. `value` shows as text; on click/focus it becomes\neditable, Enter or blur commits (and fires a bubbling `change` event with `detail.value`), and\nEscape reverts to the pre-edit value. `readonly` disables editing. An external `value` change\nreflects into the field while it isn't being edited. Name the field with `aria-label` on the host.\n`input-type` accepts `text`, `number`,\n`email`, `url`, `tel`, or `search` as a non-validating editing hint."
 msgstr ""
 
 #: renderers/web-components/src/variables/inputGroup.md
@@ -22798,7 +22589,7 @@ msgstr ""
 #: renderers/web-components/src/variables/tabs.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`<instui-tabs>` — a light-DOM tabbed panel set. It keeps the existing `.instui-tabs` CSS contract\nintact while adding selection, panel visibility, and keyboard behavior through the shared tabs\ninteraction. Load `@pantoken/components/components.css` for the tab visuals."
+msgid "`<instui-tabs>` — a light-DOM tabbed panel set. It keeps the existing `.instui-tabs` CSS contract\nintact while adding selection, panel visibility, and keyboard behavior through the shared tabs\ninteraction. Load `@pantoken/components/components.css` for the tab visuals.\nAdd `manual-activation` to move focus with arrow keys without selecting until Enter or Space."
 msgstr ""
 
 #: renderers/web-components/src/variables/tabs.md
