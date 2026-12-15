@@ -1,16 +1,6 @@
-document.querySelectorAll("[data-tabs]").forEach((root) => {
-  const tabs = root.querySelectorAll(".tab");
-  const panel = root.querySelector(".panel");
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      if (tab.hasAttribute("disabled")) return;
-      tabs.forEach((t) => {
-        t.classList.remove("-selected");
-        t.setAttribute("aria-selected", "false");
-      });
-      tab.classList.add("-selected");
-      tab.setAttribute("aria-selected", "true");
-      panel.textContent = `The ${tab.dataset.panel} tab's content shows here.`;
-    });
-  });
+const interactions = document.createElement("script");
+interactions.src = new URL("../demos-assets/interactions.iife.js", document.baseURI).href;
+interactions.addEventListener("error", () => {
+  console.error("Failed to load the tabs interaction bundle.");
 });
+document.body.append(interactions);

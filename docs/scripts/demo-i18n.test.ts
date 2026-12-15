@@ -80,3 +80,12 @@ test("localized calendar demos reuse reviewed month-navigation labels and includ
     }
   }
 });
+
+test("localized tabs demos stage the shared interaction loader", () => {
+  const root = join(import.meta.dirname, "../..");
+  const demo = loadDemoI18n(join(root, "docs/demos/tabs"));
+  for (const locale of NON_ROOT_LOCALES) {
+    const path = join(root, "docs", locale, "demos/tabs.js");
+    expect(readFileSync(path, "utf8"), locale).toBe(demo.assets["script.js"]);
+  }
+});

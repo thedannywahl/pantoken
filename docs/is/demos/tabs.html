@@ -1,31 +1,181 @@
 <div class="instui-card" style="display: flex; flex-direction: column; gap: 24px">
   <!-- Default variant: underline tabs -->
-  <div class="instui-tabs" data-tabs>
+  <div class="instui-tabs">
     <div class="list" role="tablist" aria-label="Default tabs">
-      <button class="tab -selected" role="tab" aria-selected="true" data-panel="Overview">
+      <button
+        id="demo-overview"
+        type="button"
+        class="tab -selected"
+        role="tab"
+        aria-selected="true"
+        aria-controls="demo-overview-panel"
+        tabindex="0"
+      >
         Yfirlit
       </button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="Details">Details</button>
-      <button class="tab -disabled" role="tab" aria-disabled="true" disabled data-panel="Disabled">
+      <button
+        id="demo-details"
+        type="button"
+        class="tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="demo-details-panel"
+        tabindex="-1"
+      >
+        Details
+      </button>
+      <button
+        id="demo-disabled"
+        type="button"
+        class="tab -disabled"
+        role="tab"
+        aria-selected="false"
+        aria-controls="demo-disabled-panel"
+        tabindex="-1"
+        disabled
+      >
         Disabled
       </button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="History">History</button>
+      <button
+        id="demo-history"
+        type="button"
+        class="tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="demo-history-panel"
+        tabindex="-1"
+      >
+        History
+      </button>
     </div>
-    <div class="panel" role="tabpanel">The Overview tab's content shows here.</div>
+    <div
+      id="demo-overview-panel"
+      class="panel"
+      role="tabpanel"
+      aria-labelledby="demo-overview"
+      tabindex="0"
+    >
+      The Overview tab's content shows here.
+    </div>
+    <div
+      id="demo-details-panel"
+      class="panel"
+      role="tabpanel"
+      aria-labelledby="demo-details"
+      tabindex="0"
+      hidden
+    >
+      Details
+    </div>
+    <div
+      id="demo-disabled-panel"
+      class="panel"
+      role="tabpanel"
+      aria-labelledby="demo-disabled"
+      tabindex="0"
+      hidden
+    >
+      Disabled
+    </div>
+    <div
+      id="demo-history-panel"
+      class="panel"
+      role="tabpanel"
+      aria-labelledby="demo-history"
+      tabindex="0"
+      hidden
+    >
+      History
+    </div>
   </div>
 
   <!-- Secondary variant: connected "folder" tabs (variant on the container) -->
-  <div class="instui-tabs -variant-secondary" data-tabs>
+  <div class="instui-tabs -variant-secondary">
     <div class="list" role="tablist" aria-label="Secondary tabs">
-      <button class="tab" role="tab" aria-selected="false" data-panel="First">First tab</button>
-      <button class="tab -disabled" role="tab" aria-disabled="true" disabled data-panel="Disabled">
+      <button
+        id="demo-first"
+        type="button"
+        class="tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="demo-first-panel"
+        tabindex="-1"
+      >
+        First tab
+      </button>
+      <button
+        id="demo-secondary-disabled"
+        type="button"
+        class="tab -disabled"
+        role="tab"
+        aria-selected="false"
+        aria-controls="demo-secondary-disabled-panel"
+        tabindex="-1"
+        disabled
+      >
         Disabled
       </button>
-      <button class="tab -selected" role="tab" aria-selected="true" data-panel="Third">
+      <button
+        id="demo-third"
+        type="button"
+        class="tab -selected"
+        role="tab"
+        aria-selected="true"
+        aria-controls="demo-third-panel"
+        tabindex="0"
+      >
         Third tab
       </button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="Fourth">Fourth tab</button>
+      <button
+        id="demo-fourth"
+        type="button"
+        class="tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="demo-fourth-panel"
+        tabindex="-1"
+      >
+        Fourth tab
+      </button>
     </div>
-    <div class="panel" role="tabpanel">The Third tab's content shows here.</div>
+    <div
+      id="demo-first-panel"
+      class="panel"
+      role="tabpanel"
+      aria-labelledby="demo-first"
+      tabindex="0"
+      hidden
+    >
+      First tab
+    </div>
+    <div
+      id="demo-secondary-disabled-panel"
+      class="panel"
+      role="tabpanel"
+      aria-labelledby="demo-secondary-disabled"
+      tabindex="0"
+      hidden
+    >
+      Disabled
+    </div>
+    <div
+      id="demo-third-panel"
+      class="panel"
+      role="tabpanel"
+      aria-labelledby="demo-third"
+      tabindex="0"
+    >
+      The Third tab's content shows here.
+    </div>
+    <div
+      id="demo-fourth-panel"
+      class="panel"
+      role="tabpanel"
+      aria-labelledby="demo-fourth"
+      tabindex="0"
+      hidden
+    >
+      Fourth tab
+    </div>
   </div>
 </div>

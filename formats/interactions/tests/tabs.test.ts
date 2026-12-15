@@ -1,5 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, expect, test } from "vite-plus/test";
+import { resolve } from "node:path";
+import { readFileSync } from "node:fs";
 import { initTabs } from "../src/behaviors/tabs.ts";
 
 afterEach(() => {
@@ -20,6 +22,35 @@ function setup() {
   const handle = initTabs(host);
   return { host, handle };
 }
+
+test("the localized tabs demo connects each tab to its own preserved panel", () => {
+  document.body.innerHTML = readFileSync(
+    resolve(import.meta.dirname, "../../../docs/hu/demos/tabs.html"),
+    "utf8",
+  );
+  const hosts = [...document.querySelectorAll<HTMLElement>(".instui-tabs")];
+  const handles = hosts.map((host) => initTabs(host));
+  const first = hosts[0].querySelector<HTMLButtonElement>("#demo-overview")!;
+  const details = hosts[0].querySelector<HTMLButtonElement>("#demo-details")!;
+  const history = hosts[0].querySelector<HTMLButtonElement>("#demo-history")!;
+  const detailsPanel = document.getElementById(details.getAttribute("aria-controls")!)!;
+  detailsPanel.textContent = "Localized details";
+  const third = hosts[1].querySelector<HTMLButtonElement>("#demo-third")!;
+
+  first.focus();
+  first.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+  expect(document.activeElement).toBe(details);
+  expect(details.getAttribute("aria-selected")).toBe("true");
+  expect(detailsPanel.hidden).toBe(false);
+  expect(detailsPanel.textContent?.trim()).toBe("Localized details");
+  expect(detailsPanel.getAttribute("aria-labelledby")).toBe(details.id);
+  expect(third.getAttribute("aria-selected")).toBe("true");
+  details.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+  expect(document.activeElement).toBe(history);
+  expect(detailsPanel.hidden).toBe(true);
+  expect(detailsPanel.textContent?.trim()).toBe("Localized details");
+  handles.forEach((handle) => handle.cleanup());
+});
 
 test("selects a tab and hides the other controlled panel", () => {
   const { host } = setup();
