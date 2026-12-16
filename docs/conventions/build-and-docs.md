@@ -37,7 +37,9 @@ file version, then downloads the PNGs. `--variables` adds a request for local an
 variables and their modes; Figma requires the `file_variables:read` scope and full membership in an
 Enterprise organization for this endpoint. Variable data is current at its request time, not
 version-pinned. A 403 or 429 stops the capture without retrying; honor Figma's rate limits. A failed
-run may leave partial files and won't write `capture.json`; choose a fresh destination to retry.
+run may leave partial files and won't write `capture.json`; choose a fresh destination to retry. The
+CLI reports each capture stage and displays Figma's error message when available, with the token and
+URLs redacted. Review any diagnostic output before sharing it.
 
 Snapshots can contain private designs and must be stored and shared according to their owner's
 policy. Component IDs may differ across copies, and snapshots can't replace theme/mode review,

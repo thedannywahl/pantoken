@@ -185,7 +185,7 @@ Security-relevant entry points include:
 
 | T-26 | A localized catalog page is replaced between validation and writing. | Staging opens files without following symlinks, rejects non-regular files, validates the generated-page marker, and writes through the same descriptor. | [`docs/scripts/stage-catalog-locales.ts`](docs/scripts/stage-catalog-locales.ts), [`docs/scripts/catalog-i18n.test.ts`](docs/scripts/catalog-i18n.test.ts) |
 
-| T-27 | A Figma capture leaks credentials to an image host or overwrites existing evidence. | The capture sends its token only to the fixed Figma API origin, refuses redirects, permits only HTTPS Figma or AWS image hosts without authentication headers, and creates a new restricted output directory and exclusive files. | [`scripts/capture-figma.ts`](scripts/capture-figma.ts), [`scripts/capture-figma.test.ts`](scripts/capture-figma.test.ts) |
+| T-27 | A Figma capture leaks credentials or overwrites existing evidence. | The capture sends its token only to the fixed Figma API origin, refuses redirects, permits only HTTPS Figma or AWS image hosts without authentication headers, and creates a new restricted output directory and exclusive files. Diagnostics bound error bodies and redact the token and URLs. | [`scripts/capture-figma.ts`](scripts/capture-figma.ts), [`scripts/capture-figma.test.ts`](scripts/capture-figma.test.ts) |
 
 | T-28 | A Figma token in a local environment file is exposed or accidentally committed. | The capture script rejects plaintext `FIGMA_TOKEN` entries in dotenvx files; the documented setup encrypts the token. Environment files and dotenvx key files are Git-ignored, with only the placeholder example allowed. Inherited environment variables take precedence; external secret-store integrations are disabled. | [`.gitignore`](.gitignore), [`scripts/capture-figma.ts`](scripts/capture-figma.ts), [`scripts/capture-figma.test.ts`](scripts/capture-figma.test.ts) |
 
@@ -476,7 +476,8 @@ The following risks remain or are deliberately outside the security claim:
   and the Figma or AWS services are trusted; snapshots aren't sanitized or independently attested.
   The ignored dotenvx key file can decrypt the encrypted token and must be protected separately; other
   env values aren't checked for encryption. Env files must be trusted: dotenvx can execute command
-  substitutions in their contents.
+  substitutions in their contents. Diagnostics may contain other Figma response details and require
+  review before sharing.
 
 - **Generated-value localization.** Placeholder validation checks binding integrity, not translation
   quality or source safety. Bindings contain trusted repository Markdown and URLs; substitution

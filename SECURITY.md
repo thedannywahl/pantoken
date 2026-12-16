@@ -28,7 +28,9 @@ pantoken is a design-token transformation and distribution system. It converts I
   refuses redirects, and writes evidence into a newly created, owner-restricted directory. Captures
   can contain private design data; contributors must protect them and follow the file owner's sharing
   policy. The script accepts rendered image URLs only from HTTPS Figma or AWS hosts and doesn't send
-  the token to image hosts. It isn't a sanitizer or an authorization boundary.
+  the token to image hosts. Error diagnostics redact the token and URLs, but may contain other Figma
+  response details and should be reviewed before sharing. The script isn't a sanitizer or an
+  authorization boundary.
   The capture CLI rejects plaintext `FIGMA_TOKEN` entries in dotenvx files, and the documented setup
   encrypts the token. The ignored `.env.keys` file contains the decryption key and must be protected
   separately; other environment variables aren't checked for encryption. Dotenvx can execute command

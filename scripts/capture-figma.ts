@@ -15,6 +15,7 @@ interface CaptureOptions {
   token: string;
   images?: string[];
   variables?: boolean;
+  onProgress?: (message: string) => void;
 }
 
 /**
@@ -71,21 +72,101 @@ async function writeJson(path: string, value: unknown): Promise<void> {
   });
 }
 
+function safeDetail(message: string, token: string): string {
+  return message
+    .replaceAll(token, "[redacted]")
+    .replace(/https?:\/\/\S+/giu, "[URL redacted]")
+    .replace(/\p{C}+/gu, " ")
+    .replace(/\s+/gu, " ")
+    .trim()
+    .slice(0, 500);
+}
+
+function errorMessage(data: unknown): string | undefined {
+  if (typeof data === "string") return data;
+  if (!isObject(data)) return undefined;
+  for (const key of ["err", "message", "error"]) {
+    if (typeof data[key] === "string" && data[key]) return data[key];
+  }
+  if (isObject(data.error) && typeof data.error.message === "string") return data.error.message;
+  return undefined;
+}
+
+async function readErrorBody(response: Response): Promise<{ text: string; truncated: boolean }> {
+  if (!response.body) return { text: "", truncated: false };
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  const limit = 16_384;
+  let text = "";
+  let bytes = 0;
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) return { text: text + decoder.decode(), truncated: false };
+    const remaining = limit - bytes;
+    text += decoder.decode(value.subarray(0, remaining), { stream: true });
+    bytes += value.byteLength;
+    if (bytes >= limit) {
+      await reader.cancel();
+      return { text: text + decoder.decode(), truncated: true };
+    }
+  }
+}
+
 async function api(path: string, token: string): Promise<JsonObject> {
-  const response = await fetch(`https://api.figma.com/v1/${path}`, {
-    headers: { "X-Figma-Token": token },
-    redirect: "error",
-    signal: AbortSignal.timeout(120_000),
-  });
+  const endpoint = path.split("?")[0];
+  let response: Response;
+  try {
+    response = await fetch(`https://api.figma.com/v1/${path}`, {
+      headers: { "X-Figma-Token": token },
+      redirect: "error",
+      signal: AbortSignal.timeout(120_000),
+    });
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    throw new Error(`Figma API ${endpoint} request failed: ${safeDetail(detail, token)}`);
+  }
   if (!response.ok) {
     const retry = response.headers.get("retry-after");
-    throw new Error(
-      `Figma API ${path.split("?")[0]}: HTTP ${response.status}${retry ? ` (Retry-After: ${retry})` : ""}`,
-    );
+    const status = `Figma API ${endpoint}: HTTP ${response.status}${retry ? ` (Retry-After: ${safeDetail(retry, token)})` : ""}`;
+    let body: { text: string; truncated: boolean };
+    try {
+      body = await readErrorBody(response);
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      throw new Error(`${status} (could not read error response: ${safeDetail(detail, token)})`);
+    }
+    let detail: string | undefined;
+    if (body.truncated) {
+      detail = "error response reached the 16 KiB limit";
+    } else if (body.text) {
+      try {
+        const parsed: unknown = JSON.parse(body.text);
+        detail = errorMessage(parsed) ?? "no error message in JSON response";
+      } catch (error) {
+        if (!(error instanceof SyntaxError)) throw error;
+        const contentType = response.headers.get("content-type")?.toLowerCase() ?? "";
+        detail =
+          contentType.includes("text/plain") || contentType.includes("application/json")
+            ? body.text
+            : "error response is not JSON or plain text";
+      }
+    }
+    throw new Error(`${status}${detail ? `: ${safeDetail(detail, token)}` : ""}`);
   }
-  const data: unknown = await response.json();
+  let data: unknown;
+  try {
+    data = await response.json();
+  } catch (error) {
+    if (error instanceof SyntaxError)
+      throw new Error(`Figma API ${endpoint} returned invalid JSON`);
+    const detail = error instanceof Error ? error.message : String(error);
+    throw new Error(`Figma API ${endpoint} response failed: ${safeDetail(detail, token)}`);
+  }
   if (!isObject(data) || data.error || data.err) {
-    throw new Error(`Figma API ${path.split("?")[0]} returned an invalid or error response`);
+    const detail = errorMessage(data);
+    throw new Error(
+      `Figma API ${endpoint} returned an invalid or error response${detail ? `: ${safeDetail(detail, token)}` : ""}`,
+    );
   }
   return data;
 }
@@ -104,6 +185,7 @@ function validate(options: CaptureOptions): void {
 
 async function saveImages(options: CaptureOptions, ids: string[], version: string): Promise<void> {
   const query = new URLSearchParams({ ids: ids.join(","), format: "png", version });
+  options.onProgress?.(`Requesting renders for ${ids.length} node(s)`);
   const result = await api(`images/${options.fileKey}?${query}`, options.token);
   if (!isObject(result.images)) throw new Error("Figma image response has no images map");
 
@@ -120,7 +202,16 @@ async function saveImages(options: CaptureOptions, ids: string[], version: strin
     ) {
       throw new Error(`Figma returned an untrusted image URL for node ${id}`);
     }
-    const response = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(30_000) });
+    options.onProgress?.(`Downloading image for node ${id}`);
+    let response: Response;
+    try {
+      response = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(30_000) });
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      throw new Error(
+        `Figma image for node ${id} request failed: ${safeDetail(detail, options.token)}`,
+      );
+    }
     if (!response.ok) throw new Error(`Figma image for node ${id}: HTTP ${response.status}`);
     const bytes = new Uint8Array(await response.arrayBuffer());
     const signature = [137, 80, 78, 71, 13, 10, 26, 10];
@@ -131,6 +222,7 @@ async function saveImages(options: CaptureOptions, ids: string[], version: strin
       flag: "wx",
       mode: 0o600,
     });
+    options.onProgress?.(`Saved image for node ${id}`);
   }
 }
 
@@ -141,7 +233,19 @@ async function saveImages(options: CaptureOptions, ids: string[], version: strin
  */
 export async function captureFigma(options: CaptureOptions): Promise<void> {
   validate(options);
-  await mkdir(options.output, { mode: 0o700 });
+  options.onProgress?.(`Creating output directory ${options.output}`);
+  try {
+    await mkdir(options.output, { mode: 0o700 });
+  } catch (error) {
+    if (error instanceof Error && "code" in error && error.code === "EEXIST") {
+      throw new Error(
+        `Output directory already exists: ${options.output}. Choose a fresh destination.`,
+      );
+    }
+    throw error;
+  }
+  options.onProgress?.(`Created output directory ${options.output}`);
+  options.onProgress?.("Fetching Figma file");
   const file = await api(`files/${options.fileKey}`, options.token);
   if (!isObject(file.document)) throw new Error("Figma file response has no document");
   if (options.images?.length && typeof file.version !== "string") {
@@ -155,11 +259,15 @@ export async function captureFigma(options: CaptureOptions): Promise<void> {
     linkAccess: _access,
     ...design
   } = file;
+  options.onProgress?.("Writing design.json");
   await writeJson(join(options.output, "design.json"), design);
+  options.onProgress?.("Saved design.json");
   if (options.variables) {
+    options.onProgress?.("Fetching variables");
     const variables = await api(`files/${options.fileKey}/variables/local`, options.token);
     if (!isObject(variables.meta)) throw new Error("Figma variables response has no metadata");
     await writeJson(join(options.output, "variables.json"), variables.meta);
+    options.onProgress?.("Saved variables.json");
   }
   if (options.images?.length && typeof version === "string") {
     await saveImages(options, options.images, version);
@@ -172,6 +280,7 @@ export async function captureFigma(options: CaptureOptions): Promise<void> {
     images: options.images ?? [],
     variables: options.variables ?? false,
   });
+  options.onProgress?.("Saved capture.json");
 }
 
 runAsMain(import.meta.url, async () => {
@@ -190,6 +299,7 @@ runAsMain(import.meta.url, async () => {
     );
     return;
   }
+  console.error("[figma] Loading environment");
   loadFigmaEnvironment([
     fileURLToPath(new URL("../.env.local", import.meta.url)),
     fileURLToPath(new URL("../.env", import.meta.url)),
@@ -200,6 +310,7 @@ runAsMain(import.meta.url, async () => {
     token: process.env.FIGMA_TOKEN ?? "",
     ...(values.images === undefined ? {} : { images: values.images.split(",") }),
     variables: values.variables,
+    onProgress: (message) => console.error(`[figma] ${message}`),
   });
   console.log(`Captured Figma evidence in ${values.output}`);
 });

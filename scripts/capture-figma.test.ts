@@ -115,7 +115,7 @@ test("the CLI loads the local token when capturing a file", async () => {
   );
   const { FIGMA_TOKEN: _token, ...env } = process.env;
   const output = join(parent, "capture");
-  await promisify(execFile)(
+  const { stderr } = await promisify(execFile)(
     process.execPath,
     [
       "--import",
@@ -129,10 +129,37 @@ test("the CLI loads the local token when capturing a file", async () => {
     { env },
   );
   expect(JSON.parse(await readFile(join(output, "design.json"), "utf8"))).toEqual({ document: {} });
+  expect(stderr).toContain("[figma] Fetching Figma file");
+  expect(stderr).toContain("[figma] Saved capture.json");
+  expect(stderr).not.toContain("local-token");
+
+  await writeFile(
+    join(parent, "mock-fetch.mjs"),
+    `globalThis.fetch = async () => Response.json({ err: "File is too large" }, { status: 400 });\n`,
+  );
+  await expect(
+    promisify(execFile)(
+      process.execPath,
+      [
+        "--import",
+        join(parent, "mock-fetch.mjs"),
+        join(scripts, "capture-figma.ts"),
+        "--file-key",
+        fileKey,
+        "--output",
+        join(parent, "failed-capture"),
+      ],
+      { env },
+    ),
+  ).rejects.toMatchObject({
+    code: 1,
+    stderr: expect.stringContaining("HTTP 400: File is too large"),
+  });
 });
 
 test("captures stable library data, optional variables, and selected images without exposing the token", async () => {
   const output = await destination();
+  const onProgress = vi.fn<(message: string) => void>();
   const fetcher = vi
     .fn<typeof fetch>()
     .mockResolvedValueOnce(
@@ -151,7 +178,7 @@ test("captures stable library data, optional variables, and selected images with
     .mockResolvedValueOnce(new Response(png));
   vi.stubGlobal("fetch", fetcher);
 
-  await captureFigma({ fileKey, output, token, variables: true, images: ["1:2"] });
+  await captureFigma({ fileKey, output, token, variables: true, images: ["1:2"], onProgress });
 
   expect(await readFile(join(output, "design.json"), "utf8")).toBe(
     '{\n  "document": {\n    "a": 1,\n    "z": 2\n  },\n  "name": "Library"\n}\n',
@@ -168,6 +195,75 @@ test("captures stable library data, optional variables, and selected images with
   expect(fetcher.mock.calls[2]?.[0]).toEqual(expect.stringContaining("version=123"));
   expect(fetcher.mock.calls[0]?.[1]?.headers).toEqual({ "X-Figma-Token": token });
   expect(fetcher.mock.calls[3]?.[1]?.headers).toBeUndefined();
+  expect(onProgress.mock.calls.map(([message]) => message)).toEqual([
+    `Creating output directory ${output}`,
+    `Created output directory ${output}`,
+    "Fetching Figma file",
+    "Writing design.json",
+    "Saved design.json",
+    "Fetching variables",
+    "Saved variables.json",
+    "Requesting renders for 1 node(s)",
+    "Downloading image for node 1:2",
+    "Saved image for node 1:2",
+    "Saved capture.json",
+  ]);
+});
+
+test("reports Figma error details without exposing credentials or URLs", async () => {
+  const output = await destination();
+  const fetcher = vi
+    .fn<typeof fetch>()
+    .mockResolvedValue(
+      Response.json(
+        { err: `Invalid request: ${token}, see https://example.com/?signature=secret` },
+        { status: 400 },
+      ),
+    );
+  const onProgress = vi.fn<(message: string) => void>();
+  vi.stubGlobal("fetch", fetcher);
+  await expect(captureFigma({ fileKey, output, token, onProgress })).rejects.toThrow(
+    "HTTP 400: Invalid request: [redacted], see [URL redacted]",
+  );
+  expect(onProgress).toHaveBeenLastCalledWith("Fetching Figma file");
+  expect(fetcher).toHaveBeenCalledTimes(1);
+});
+
+test("reports plain text errors, malformed JSON, and bounded oversized errors", async () => {
+  const cases: Array<[Response, string]> = [
+    [new Response("File is too large", { status: 400 }), "HTTP 400: File is too large"],
+    [
+      new Response("File is too large", {
+        status: 400,
+        headers: { "content-type": "application/json" },
+      }),
+      "HTTP 400: File is too large",
+    ],
+    [new Response("{bad", { status: 200 }), "returned invalid JSON"],
+    [
+      new Response("x".repeat(20_000), { status: 400 }),
+      "HTTP 400: error response reached the 16 KiB limit",
+    ],
+    [Response.json({ err: "No access" }), "returned an invalid or error response: No access"],
+  ];
+  for (const [response, expected] of cases) {
+    const output = await destination();
+    vi.stubGlobal("fetch", vi.fn<typeof fetch>().mockResolvedValue(response));
+    await expect(captureFigma({ fileKey, output, token })).rejects.toThrow(expected);
+  }
+});
+
+test("reports network failures without exposing the request URL", async () => {
+  const output = await destination();
+  vi.stubGlobal(
+    "fetch",
+    vi
+      .fn<typeof fetch>()
+      .mockRejectedValue(new Error(`failed https://example.com/?token=${token}`)),
+  );
+  await expect(captureFigma({ fileKey, output, token })).rejects.toThrow(
+    "request failed: failed [URL redacted]",
+  );
 });
 
 test("stops on rate limits without retrying", async () => {
@@ -235,7 +331,9 @@ test("never overwrites an existing destination", async () => {
   await writeFile(original, "keep");
   const fetcher = vi.fn<typeof fetch>();
   vi.stubGlobal("fetch", fetcher);
-  await expect(captureFigma({ fileKey, output: parent, token })).rejects.toThrow();
+  await expect(captureFigma({ fileKey, output: parent, token })).rejects.toThrow(
+    "Output directory already exists",
+  );
   expect(await readFile(original, "utf8")).toBe("keep");
   expect(fetcher).not.toHaveBeenCalled();
 });
