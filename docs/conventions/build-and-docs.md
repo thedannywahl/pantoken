@@ -51,6 +51,12 @@ URLs redacted. Review any diagnostic output before sharing it.
 Snapshots can contain private designs and must be stored and shared according to their owner's
 policy. Component IDs may differ across copies, and snapshots can't replace theme/mode review,
 interaction testing, or visual comparisons. Images are accepted only from HTTPS Figma or AWS hosts.
+The API capture is the Figma evidence workflow; it doesn't require MCP. Inspect `boundVariables`
+in the captured node tree against `variables.json`, including aliases and collection modes. The
+captured version applies to the file and PNGs, not the variables request. An absent mode binding or
+a matching color doesn't prove the active mode. Capture component guides separately or inspect them
+in Figma; the script doesn't reproduce an interaction or motion timeline. Record missing evidence
+and don't claim parity for unverified details.
 
 ## Catalog browser localization
 

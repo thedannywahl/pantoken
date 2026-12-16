@@ -28,10 +28,10 @@ Applies to every agent persona below.
   add a changeset for test-only, internal-only, or docs-only changes, unless the docs-only change
   documents a behavior change made in the same PR; that behavior change requires a changeset.
 
-## Figma MCP integration
+## Figma design evidence
 
 Apply this section to Figma-driven work. pantoken adapts upstream contracts into multiple outputs;
-MCP-generated code is design evidence, not the implementation format.
+the read-only API capture is design evidence, not the implementation format.
 
 ### Sources of truth
 
@@ -89,34 +89,36 @@ Neither a design label nor a token family alone proves that a target is a standa
 
 ### Required flow
 
-1. Run `get_design_context` for the exact node and variant. If the response is truncated, use
-   `get_metadata` to narrow the node map, then fetch only the required nodes again. If
-   `get_design_context` fails or the Figma MCP server is unavailable, report the error and node ID;
-   do not infer the design from memory or other sources, and stop until the user confirms how to
-   proceed.
-   2a. Run `get_screenshot` for the matching variant before visual implementation or asset downloads.
-   If `get_screenshot` fails or returns an error, report the error and the node ID, do not infer
-   the visual from the design context alone, and stop until the user confirms how to proceed.
-   2b. If no screenshot exists for the requested variant, stop, report the missing variant with its
-   node ID, and ask the user which variant to use before implementing.
-   2c. Read each `● GUIDES` page whose title names the target component. List the pages read in the
-   PR description. If no page matches, report that and stop until the user confirms how to proceed.
-   2d. Run `get_variable_defs` for every variable used by the target node before comparing tokens in
-   step 3, and record the returned binding for each one. If it fails or returns no binding for
-   a used variable, report the error and the node ID, do not infer the token value from the design
-   context or screenshot, and stop until the user confirms how to proceed.
-2. Compare the target's semantic aliases, theme/mode, and values with the version-matched upstream
+1. Capture the exact node and variant with `scripts/capture-figma.ts`, using `--nodes`, `--images`,
+   and `--variables`. Follow [Figma design evidence](docs/conventions/build-and-docs.md#figma-design-evidence)
+   for credentials, permissions, rate limits, output handling, and version limitations. Narrow the
+   node selection if the response is too large; don't claim a filtered capture covers the library.
+2. Inspect the captured node tree and matching PNG. Resolve used `boundVariables` and their aliases
+   through the captured variable definitions, and record their modes and any missing definitions.
+   Record the file version and capture time; the variable response isn't version-pinned. Don't
+   infer the active mode from a matching color or the collection default.
+3. Read each matching `● GUIDES` page from a targeted capture or the Figma UI and list the pages
+   read in the PR description. If none matches, use the matching component page and record that
+   the guide is missing. Capture other states and interaction or motion evidence as needed; the
+   REST capture doesn't itself establish interaction behavior or a complete animation timeline.
+4. Report missing nodes, images, bindings, modes, and source/version disagreements explicitly. Use
+   manually inspected evidence where available, and ask the user how to proceed when a missing
+   fact is necessary for the proposed change; don't claim parity for unverified facts.
+5. Compare the target's semantic aliases, theme/mode, and values with the version-matched upstream
    tokens and current IR. Surface missing evidence and version or binding drift instead of guessing.
-3. Verify the component's ownership and InstUI stability as described above, then choose the
-   existing output layer below. Reuse its components, tokens, utilities, and helpers;
-   don't copy generated JSX, Tailwind classes, or absolute positioning as a mandated architecture.
-   5a. Compare theme, mode, size, variant, and state against the screenshot.
-   5b. Test keyboard and focus behavior.
-   5c. Test with the integrated automa11y tool using Guidepup as a virtual screen reader, and record
-   the report. If the tool cannot be run, record the check as not tested and state that in the PR
-   description.
-   5d. Confirm user preferences (reduced motion, color scheme, font size) are respected.
-   5e. Record a pass/fail result for each WCAG 2.2 success criterion listed for the component in `docs/conventions/authoring.md`, plus 2.1.1 Keyboard, 2.4.7 Focus Visible, 1.4.3 Contrast (Minimum), and 1.4.11 Non-text Contrast for any interactive element. Mark a criterion as not applicable only with a stated reason.
+6. Verify the component's ownership and InstUI stability as described above, then choose the
+   existing output layer below. Reuse its components, tokens, utilities, and helpers; don't treat
+   generated code or absolute positioning as a mandated architecture.
+   - Compare theme, mode, size, variant, and state against the screenshot.
+   - Test keyboard and focus behavior.
+   - Test with the integrated automa11y tool using Guidepup as a virtual screen reader, and record
+     the report. If the tool cannot be run, record the check as not tested and state that in the PR
+     description.
+   - Confirm user preferences (reduced motion, color scheme, font size) are respected.
+   - Record a pass/fail result for each WCAG 2.2 success criterion listed for the component in
+     `docs/conventions/authoring.md`, plus 2.1.1 Keyboard, 2.4.7 Focus Visible, 1.4.3 Contrast
+     (Minimum), and 1.4.11 Non-text Contrast for any interactive element. Mark a criterion as not
+     applicable only with a stated reason.
 
 ### Downstream implementation
 
@@ -131,7 +133,7 @@ Neither a design label nor a token family alone proves that a target is a standa
 - **Behavior and renderers:** reuse [interactions](docs/conventions/interactions.md) and respect
   [web-component shadow boundaries](docs/conventions/web-components.md). Keep browser runtime graphs
   Node-free and framework wrappers consistent with their existing APIs. Don't add upstream React
-  dependencies to wrappers merely because MCP returned React code.
+  dependencies to wrappers merely to reproduce design evidence.
 - **Other targets:** retain each target's existing conventions and tests. A Figma change doesn't
   require implementing every output. The [Figma Variables exporter](design/figma/README.md) is an
   IR-to-Figma output, not a reverse-import pipeline.
@@ -141,12 +143,11 @@ Neither a design label nor a token family alone proves that a target is a standa
 - Use an existing pantoken glyph or icon API when one matches the Figma icon. Download an asset
   only when it is a raster or illustrative image with no glyph equivalent. If neither applies,
   report the unmatched icon instead of copying the Figma SVG or adding a new icon dependency.
-- Retrieve needed assets through MCP's provided endpoint after fetching context and screenshots.
-  Use supplied localhost URLs for retrieval/preview, not permanent production references. Don't
-  substitute placeholders; persist required assets through the target's normal asset workflow and
-  retain attribution required by the asset's license or the Figma file's terms: copy the license
-  name and source URL into the asset's directory README or the docs credits page. Report unavailable
-  assets explicitly.
+- Retrieve needed assets through Figma's API or the Figma UI after capturing the relevant node and
+  image. Don't substitute placeholders or treat a rendered node screenshot as an original asset;
+  persist required assets through the target's normal asset workflow and retain attribution
+  required by the asset's license or the Figma file's terms: copy the license name and source URL
+  into the asset's directory README or the docs credits page. Report unavailable assets explicitly.
 - The Figma URL isn't a filesystem destination. Write implementation files into the owning repo
   package. Editing or syncing the upstream Figma file requires an explicit user request.
 

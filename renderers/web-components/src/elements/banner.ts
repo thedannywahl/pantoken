@@ -37,6 +37,6 @@ export const banner: ElementDefinition = {
           `</div>`
         );
       },
-      { display: "block" },
+      { display: "block", hideEmptySlots: ["icon", "close-button"] },
     ),
 };

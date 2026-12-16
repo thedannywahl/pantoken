@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-16 14:35+0000\n"
+"PO-Revision-Date: 2026-12-16 22:07+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -11510,6 +11510,7 @@ msgstr ""
 #: renderers/web-components/src/functions/formatList.md
 #: renderers/web-components/src/functions/registerLocalized.md
 #: renderers/web-components/src/interfaces/LocaleSet.md
+#: renderers/web-components/src/interfaces/RegisterContext.md
 #, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "readonly `string`[]"

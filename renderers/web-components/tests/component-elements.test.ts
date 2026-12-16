@@ -126,6 +126,35 @@ test("banner maps attributes to modifiers and exposes its named slots", () => {
   expect(defaultStyled.classList.contains("-theme-sea")).toBe(true);
 });
 
+test("banner hides empty optional slots and updates them without repainting content", () => {
+  const banner = document.createElement("instui-banner");
+  banner.innerHTML = '<span slot="heading">Heading</span>';
+  document.body.append(banner);
+  const root = banner.shadowRoot!;
+  const icon = root.querySelector<HTMLSlotElement>('slot[name="icon"]')!;
+  const close = root.querySelector<HTMLSlotElement>('slot[name="close-button"]')!;
+  const heading = root.querySelector('slot[name="heading"]')!;
+  expect(icon.parentElement?.hidden).toBe(true);
+  expect(close.parentElement?.hidden).toBe(true);
+
+  const child = document.createElement("span");
+  child.slot = "icon";
+  banner.append(child);
+  icon.dispatchEvent(new Event("slotchange"));
+  expect(icon.parentElement?.hidden).toBe(false);
+  expect(root.querySelector('slot[name="heading"]')).toBe(heading);
+
+  child.slot = "close-button";
+  icon.dispatchEvent(new Event("slotchange"));
+  close.dispatchEvent(new Event("slotchange"));
+  expect(icon.parentElement?.hidden).toBe(true);
+  expect(close.parentElement?.hidden).toBe(false);
+
+  child.remove();
+  close.dispatchEvent(new Event("slotchange"));
+  expect(close.parentElement?.hidden).toBe(true);
+});
+
 test("text input reports value changes and preserves the native control on model updates", () => {
   const field = document.createElement("instui-text-input");
   field.textContent = "Name";

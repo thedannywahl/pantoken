@@ -11,7 +11,7 @@ Figma library provides visual evidence and is expected to share that upstream to
 versions, bindings, and modes can drift. Report discrepancies and ask before changing public
 contracts; don't hide differences with invented tokens or hardcoded values. For library navigation,
 MCP retrieval, output ownership, and visual validation, follow the
-[Figma workflow in AGENTS.md](../../AGENTS.md#figma-mcp-integration).
+[Figma workflow in AGENTS.md](../../AGENTS.md#figma-design-evidence).
 
 Real components represented in Instructure design tokens belong in `formats/components`; the
 custom-components plugin is for genuinely custom components. A token family or Figma status alone
