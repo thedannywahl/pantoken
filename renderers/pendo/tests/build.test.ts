@@ -61,6 +61,7 @@ test("selected survey ratings use the same primary colors as guide buttons", () 
   for (const property of ["background", "border-color", "color"]) {
     expect(declaration(selected, property)).toBe(declaration(primary, property));
   }
+  expect(declaration(selected, "text-decoration")).toBe("underline");
 });
 
 test("italic text and disabled links retain their text states", () => {
@@ -120,17 +121,70 @@ test("forced colors preserve survey radio selections", () => {
       rule.parent.params === "(forced-colors: active)" &&
       rule.selector.includes("._pendo-multi-choice-poll-select-border input.pendo-radio"),
   );
-  const rating = findRule(
+  expect(declaration(normalRadio, "appearance")).toBe("auto");
+});
+
+test("survey radios use the current component hover and disabled states", () => {
+  const radioRule = (rule: Rule) =>
+    rule.parent?.type === "rule" &&
+    rule.parent.selector.includes("._pendo-multi-choice-poll-select-border input.pendo-radio");
+  const hover = findRule(inputsCss, (rule) => rule.selector === "&:hover" && radioRule(rule));
+  const disabled = findRule(inputsCss, (rule) => rule.selector === "&:disabled" && radioRule(rule));
+  expect(declaration(hover, "border-color")).toBe(
+    "var(--instui-component-radio-input-border-hover-color)",
+  );
+  expect(declaration(disabled, "background-color")).toBe(
+    "var(--instui-component-radio-input-background-disabled-color)",
+  );
+  expect(declaration(disabled, "border-color")).toBe(
+    "var(--instui-component-radio-input-border-disabled-color)",
+  );
+  expect(declaration(disabled, "cursor")).toBe("not-allowed");
+  const contrast = findRule(
+    buildPendoCss(),
+    (rule) =>
+      rule.parent?.type === "atrule" &&
+      rule.parent.params === "(prefers-contrast: more)" &&
+      rule.selector.includes("input.pendo-radio:disabled"),
+  );
+  expect(findDeclaration(contrast, "color")?.value).toBe("CanvasText");
+  expect(findDeclaration(contrast, "color")?.important).toBe(true);
+});
+
+test("PMF radio groups are excluded from generic rating-scale styles", () => {
+  const scaleRules: Rule[] = [];
+  postcss.parse(inputsCss).walkRules((rule) => {
+    if (rule.selector.includes(':not([id*="survey-single-choice"]')) scaleRules.push(rule);
+  });
+  expect(scaleRules.length).toBeGreaterThan(0);
+  for (const rule of scaleRules) {
+    expect(rule.selector).toContain(
+      ':not([id*="survey-single-choice"], [id*="survey-pmf-answers"])',
+    );
+  }
+  const rows = findRule(
     inputsCss,
+    (rule) =>
+      rule.selector.includes('[id*="survey-pmf-answers"]') &&
+      rule.selector.includes("span:has(.pendo-radio)"),
+  );
+  expect(declaration(rows, "min-height")).toBe("24px");
+});
+
+test("forced colors preserve masked select indicators", () => {
+  const indicators = findRule(
+    buildPendoCss(),
     (rule) =>
       rule.parent?.type === "atrule" &&
       rule.parent.params === "(forced-colors: active)" &&
-      rule.selector.includes(
-        'input.pendo-radio:checked + label.pendo-radio[class*="_pendo-nps-poll-"]',
-      ),
+      rule.selector.includes("select._pendo-multi-choice-poll-select option:checked::after"),
   );
-  expect(declaration(normalRadio, "appearance")).toBe("auto");
-  expect(declaration(rating, "text-decoration")).toBe("underline");
+  expect(indicators.selector).toContain(
+    '._pendo-multi-choice-poll-select-border[id^="pendo-select-container-"]',
+  );
+  expect(findDeclaration(indicators, "background-color")?.value).toBe("CanvasText");
+  expect(findDeclaration(indicators, "background-color")?.important).toBe(true);
+  expect(findDeclaration(indicators, "forced-color-adjust")?.value).toBe("none");
 });
 
 test.each([

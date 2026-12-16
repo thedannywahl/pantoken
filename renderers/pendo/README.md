@@ -47,8 +47,10 @@ pantoken generate pendo --out ./pendo --theme canvas --no-scope --no-important
 Writes `global.css`.
 
 The stylesheet styles disabled buttons and links, including those marked with `aria-disabled="true"`,
-and natively disabled selects and text areas. ARIA alone doesn't prevent activation; Pendo or the
-host application must block the action.
+and natively disabled selects, text areas, and survey radios. ARIA alone doesn't prevent activation;
+Pendo or the host application must block the action. Select indicators and radio selections remain
+visible in forced-colour mode. Selected rating buttons are also underlined so their state doesn't
+rely on colour alone.
 
 The first preserved comment starts with a package coordinate such as
 `/*! @pantoken/pendo@0.3.13` and contains the Lucide and Feather notices for the bundled glyphs.
