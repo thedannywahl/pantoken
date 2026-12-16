@@ -34,7 +34,7 @@
  * @property --max {@syntax "<number>"} — The maximum progress value (default `100`).
  * @property --value-max {@syntax "<number>"} — @alias {@link --max} The maximum progress value (default `100`).
  * @property --pantoken-progress-fill {@syntax "<color>"} — The native value part and `.bar` fill; the -color-* modifiers set it.
- * @remarks a11y - Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values.
+ * @remarks a11y - Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values. In `prefers-contrast: more`, inverse value labels use system colors.
  * @remarks compat - Scopes the meter part rules with the `@scope` at-rule; browsers without `@scope` support ignore those scoped rules.
  * @example canvas-rce,docs -
  * ### Nested label
@@ -76,7 +76,7 @@
  * <div><label>Storage used <progress class="pfx-progress -color-warning -size-lg" value="85" max="100">85%</progress></label></div>
  * <div><label>Failed transfers <progress class="pfx-progress -color-danger" value="20" max="100">20%</progress></label></div>
  * <div><label>Starting upload <progress class="pfx-progress" value="0" max="100">0%</progress></label></div>
- * <div><label>Finding files <progress class="pfx-progress">Working</progress></label></div>
+ * <div><label>Finding files <progress class="pfx-progress"></progress></label></div>
  * <label for="audit-storage-used">Storage quota</label>
  * <meter id="audit-storage-used" class="pfx-progress -color-warning" min="20" value="40" max="60">40 of 60</meter>
  * <div class="--bg-inverse --text-inverse --p-md">
@@ -291,6 +291,24 @@
     display: flex;
     align-items: center;
     justify-content: flex-start;
+  }
+
+  @media (prefers-contrast: more) {
+    &.-color-inverse > .value,
+    & > .value.-color-inverse,
+    &.-color-primary-inverse > .value,
+    & > .value.-color-primary-inverse {
+      color: CanvasText;
+      background: Canvas;
+      -webkit-text-fill-color: currentColor;
+    }
+
+    &.-color-inverse:is(progress, meter),
+    &.-color-primary-inverse:is(progress, meter) {
+      color: CanvasText;
+      background: Canvas;
+      -webkit-text-fill-color: currentColor;
+    }
   }
 
   /* Mount/value transition — the interactions layer toggles `-should-animate` on value changes. */

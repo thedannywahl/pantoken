@@ -31,7 +31,7 @@
  * @modifier -without-background — Default every unmodified child to no fill.
  * @modifier -without-border — Default every unmodified child to no border.
  * @modifier -display-block — Expand unmodified children to share the available row width.
- * @remarks a11y - Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Pressed buttons also underline their labels as a non-color cue. Give icon-only buttons an accessible name. Half-width triggers have a 24px minimum width; check the resulting target size when overriding button dimensions.
+ * @remarks a11y - Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Pressed buttons also underline their labels as a non-color cue. Give icon-only buttons an accessible name. Half-width triggers have a 24px minimum width; check the resulting target size when overriding button dimensions. Disabled buttons use system colors with `prefers-contrast: more`.
  * @structure
  * .pfx-button-set {
  *   @component button:one-or-more {}
@@ -670,5 +670,14 @@
   .pfx-button-set.pfx-button-set.-toggle > .pfx-button[aria-pressed="true"],
   .pfx-button-set.pfx-button-set > .pfx-button.-toggle[aria-pressed="true"] {
     border-style: double;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .pfx-button-set.pfx-button-set > .pfx-button.pfx-button:is(:disabled, [aria-disabled="true"]) {
+    background: Canvas;
+    border-color: CanvasText;
+    color: CanvasText;
+    -webkit-text-fill-color: currentColor;
   }
 }

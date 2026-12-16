@@ -85,3 +85,10 @@ test("checkbox is a custom-appearance control with sizes, error and readonly sta
   expect(css).toContain(".instui-checkbox.-label-placement-top");
   expect(css).toContain("row-reverse");
 });
+
+test("disabled checkbox labels use system text color with more contrast", () => {
+  const css = checkboxCss({ prefix: "instui" });
+  expect(css).toContain("@media (prefers-contrast: more)");
+  expect(css).toContain(".instui-checkbox:has(input:disabled)");
+  expect(css).toContain("color: CanvasText;");
+});

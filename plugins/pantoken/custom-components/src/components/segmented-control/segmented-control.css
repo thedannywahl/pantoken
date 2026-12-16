@@ -23,7 +23,8 @@
  *   }
  * }
  * @remarks a11y - Use a fieldset with a visible legend and one shared radio name with a checked default. Native radios
- *   announce their checked state; overflow buttons need labels describing their scroll direction.
+ *   announce their checked state; overflow buttons need labels describing their scroll direction. In
+ *   `prefers-contrast: less`, segment labels retain readable system colors and the selected segment is underlined.
  * @example canvas-rce -
  * ```html
  * <fieldset class="pfx-segmented-control">

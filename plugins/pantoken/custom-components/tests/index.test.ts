@@ -87,7 +87,7 @@ test("segmented control arrow-padding-lg variant applies padding to arrow icons"
 
 test("segmented control keeps the track focus outline inside its clipping boundary", () => {
   expect(segmentedControlRules()).toMatch(
-    /> \.viewport > \.track > label:has\(input:focus-visible\)\s*\{\s*outline-offset:\s*calc\(-1 \* var\(--instui-focus-outline-width\)\)/u,
+    /> \.viewport > \.track > label:has\(input:focus\)\s*\{\s*outline-offset:\s*calc\(-1 \* var\(--instui-focus-outline-width\)\)/u,
   );
   expect(segmentedControlRules()).toMatch(
     /> \.viewport > \.track > label:has\(input:checked:focus-visible\)\s*\{\s*outline-color:\s*currentColor/u,
@@ -98,6 +98,19 @@ test("segmented control preserves a selected-state cue in forced colors", () => 
   expect(segmentedControlRules()).toMatch(
     /&:has\(input:checked\)\s*\{[^}]*@media \(forced-colors: active\)\s*\{\s*text-decoration: underline/u,
   );
+});
+
+test("segmented control keeps selected text readable in less-contrast mode and focus visible in forced colors", () => {
+  const css = segmentedControlRules();
+  expect(css).toContain("@media (prefers-contrast: less)");
+  expect(css).toContain("color: CanvasText;");
+  expect(css).toContain("-webkit-text-fill-color: currentColor;");
+  expect(css).toContain("background: Canvas;");
+  expect(css).toContain("> label:has(input:checked:disabled)");
+  expect(css).toContain("> .viewport > .track > label:has(input:checked:disabled)");
+  expect(css).toContain("label:has(input:focus)");
+  expect(css).toContain("outline: var(--instui-focus-outline-width) solid Highlight;");
+  expect(css).toContain("outline-color: Highlight;");
 });
 
 test("segmented control references only upstream or shared elevation/focus tokens", () => {
@@ -201,6 +214,17 @@ test("button-set preserves pressed toggle borders in forced colors", () => {
   expect(css).toMatch(
     /@media \(forced-colors: active\) \{\s*\.instui-button-set\.instui-button-set\.-toggle > \.instui-button,\s*\.instui-button-set\.instui-button-set > \.instui-button\.-toggle \{\s*border: 3px solid currentColor;\s*\}\s*\.instui-button-set\.instui-button-set\.-toggle > \.instui-button\[aria-pressed="true"\],\s*\.instui-button-set\.instui-button-set > \.instui-button\.-toggle\[aria-pressed="true"\] \{\s*border-style: double;/u,
   );
+});
+
+test("button-set disabled buttons use readable system colors with more contrast", () => {
+  const css = buttonSetRules("instui-");
+  expect(css).toContain("@media (prefers-contrast: more)");
+  expect(css).toContain(
+    '.instui-button-set.instui-button-set > .instui-button.instui-button:is(:disabled, [aria-disabled="true"])',
+  );
+  expect(css).toContain("background: Canvas;");
+  expect(css).toContain("border-color: CanvasText;");
+  expect(css).toContain("color: CanvasText;");
 });
 
 test("button-set provides a non-color pressed cue for group-default toggles", () => {

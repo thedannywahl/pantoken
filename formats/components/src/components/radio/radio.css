@@ -15,7 +15,7 @@
  * @property --pantoken-rt-fill {@syntax "<color>"} — The toggle's selected fill colour; the -context-* modifiers set it.
  * @cssstate checked
  * @cssstate disabled
- * @remarks a11y - A native `<input type="radio">` drives `:checked` and `:disabled`; `-readonly` is styling only, since radios have no native readonly attribute.
+ * @remarks a11y - A native `<input type="radio">` drives `:checked` and `:disabled`; `-readonly` is styling only, since radios have no native readonly attribute. Disabled choices stay readable under `prefers-contrast: more` and `less`; selected disabled toggles retain an underline cue.
  * @example canvas-rce,docs -
  * ```html
  * <label class="pfx-radio"><input type="radio" name="r" checked> Option A</label>
@@ -292,5 +292,28 @@
     height: var(--instui-component-radio-input-toggle-large-height);
     font-size: var(--instui-component-radio-input-toggle-large-font-size);
     padding-inline: 1rem;
+  }
+
+  @media (prefers-contrast: more), (prefers-contrast: less) {
+    :scope:not(.-variant-toggle):not(.-toggle):has(input:disabled),
+    :scope:not(.-variant-toggle):not(.-toggle):has(input:disabled):hover {
+      color: CanvasText;
+      -webkit-text-fill-color: currentColor;
+    }
+
+    :scope:is(.-variant-toggle, .-toggle):has(input:disabled),
+    :scope:is(.-variant-toggle, .-toggle):has(input:checked:disabled) {
+      opacity: 1;
+      background: Canvas;
+      color: CanvasText;
+      -webkit-text-fill-color: currentColor;
+      box-shadow: none;
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+
+    :scope:is(.-variant-toggle, .-toggle):has(input:checked:disabled) {
+      text-decoration: underline;
+    }
   }
 }

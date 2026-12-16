@@ -41,3 +41,15 @@ test("radio has a variant=toggle segmented-button form with context colours and 
   // Readonly (standard form).
   expect(css).toContain("var(--instui-component-radio-input-label-readonly-color)");
 });
+
+test("disabled radios retain readable labels and selected toggles under contrast preferences", () => {
+  const css = radioCss({ prefix: "instui" });
+  expect(css).toContain("@media (prefers-contrast: more), (prefers-contrast: less)");
+  expect(css).toContain(":scope:not(.-variant-toggle):not(.-toggle):has(input:disabled)");
+  expect(css).toContain(":scope:is(.-variant-toggle, .-toggle):has(input:checked:disabled)");
+  expect(css).toContain(":scope:not(.-variant-toggle):not(.-toggle):has(input:disabled):hover");
+  expect(css).toContain("color: CanvasText;");
+  expect(css).toContain("background: Canvas;");
+  expect(css).toContain("-webkit-text-fill-color: currentColor;");
+  expect(css).toContain("text-decoration: underline;");
+});

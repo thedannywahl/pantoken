@@ -21,7 +21,7 @@
  * @cssstate checked
  * @cssstate indeterminate
  * @cssstate disabled
- * @remarks a11y - Wrap the native `<input type="checkbox">` and its visible text in a `<label>` to supply its accessible name. For `-variant-toggle`, add `role="switch"` to the input; switches don't support a mixed state. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for a mixed checkbox. `-readonly` is styling only since checkboxes have no native readonly attribute.
+ * @remarks a11y - Wrap the native `<input type="checkbox">` and its visible text in a `<label>` to supply its accessible name. For `-variant-toggle`, add `role="switch"` to the input; switches don't support a mixed state. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for a mixed checkbox. `-readonly` is styling only since checkboxes have no native readonly attribute. Disabled label text uses `CanvasText` when `prefers-contrast: more` is set.
  * @example canvas-rce,docs -
  * ```html
  * <label class="pfx-checkbox --display-block --mb-sm">
@@ -290,5 +290,11 @@
   mask: var(--instui-icon-check) center / 58% no-repeat;
   @media (forced-colors: active) {
     background: currentColor;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .pfx-checkbox:has(input:disabled) {
+    color: CanvasText;
   }
 }

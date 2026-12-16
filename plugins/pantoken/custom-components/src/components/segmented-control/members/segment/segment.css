@@ -51,6 +51,17 @@
       &:has(input:focus-visible) {
         outline: var(--instui-focus-outline-width) solid var(--instui-focus-outline-color);
         outline-offset: var(--instui-focus-outline-offset);
+
+        @media (forced-colors: active) {
+          outline-color: Highlight;
+        }
+      }
+
+      &:has(input:focus) {
+        @media (forced-colors: active) {
+          outline: var(--instui-focus-outline-width) solid Highlight;
+          outline-offset: var(--instui-focus-outline-offset);
+        }
       }
 
       &:not(:has(input:checked)):hover {
@@ -87,12 +98,59 @@
       }
     }
 
-    > .viewport > .track > label:has(input:focus-visible) {
+    > .viewport > .track > label:has(input:focus) {
       outline-offset: calc(-1 * var(--instui-focus-outline-width));
     }
 
     > .viewport > .track > label:has(input:checked:focus-visible) {
       outline-color: currentColor;
+
+      @media (forced-colors: active) {
+        outline-color: Highlight;
+      }
+    }
+
+    @media (prefers-contrast: less) {
+      > label,
+      > .viewport > .track > label {
+        color: CanvasText;
+        -webkit-text-fill-color: currentColor;
+        background: Canvas;
+        box-shadow: none;
+      }
+
+      > label:has(input:checked),
+      > .viewport > .track > label:has(input:checked) {
+        color: CanvasText;
+        background: Canvas;
+        box-shadow: none;
+        text-decoration: underline;
+      }
+
+      > label:has(input:checked):is(:hover, :active),
+      > .viewport > .track > label:has(input:checked):is(:hover, :active),
+      > label:not(:has(input:checked)):is(:hover, :active),
+      > .viewport > .track > label:not(:has(input:checked)):is(:hover, :active) {
+        color: CanvasText;
+        background: Canvas;
+        box-shadow: none;
+      }
+
+      > label:has(input:disabled),
+      > .viewport > .track > label:has(input:disabled),
+      > label:has(input:checked:disabled),
+      > .viewport > .track > label:has(input:checked:disabled),
+      > label:has(input:disabled):is(:hover, :active),
+      > .viewport > .track > label:has(input:disabled):is(:hover, :active) {
+        color: CanvasText;
+        background: Canvas;
+        box-shadow: none;
+      }
+
+      > label:has(input:checked:disabled),
+      > .viewport > .track > label:has(input:checked:disabled) {
+        text-decoration: underline;
+      }
     }
   }
 }

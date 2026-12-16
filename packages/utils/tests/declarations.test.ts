@@ -57,6 +57,7 @@ test("forced colors remove the resting outline and restore keyboard and focus-wi
     const forced = rules.slice(rules.indexOf("@media (forced-colors: active)"));
     expect(forced).toContain(`:where(${selector}) { outline-style: none; }`);
     expect(forced).toContain(`:where(${selector}):where(:focus-visible),`);
+    expect(forced).toContain(":where(.-focus-within):where(:focus-within) {");
     expect(forced).toContain(
       ":where(.-focus-within):where(:focus-within) { outline-style: var(--instui-focus-outline-style); }",
     );
