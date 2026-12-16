@@ -106,7 +106,8 @@ test("banner maps attributes to modifiers and exposes its named slots", () => {
   const fallback = document.createElement("instui-banner");
   fallback.setAttribute("size", "unknown");
   fallback.setAttribute("theme", "unknown");
-  document.body.append(banner, fallback);
+  const defaultBanner = document.createElement("instui-banner");
+  document.body.append(banner, fallback, defaultBanner);
 
   const root = banner.shadowRoot!;
   const styled = root.querySelector('[part="banner"]')!;
@@ -119,6 +120,10 @@ test("banner maps attributes to modifiers and exposes its named slots", () => {
   const fallbackStyled = fallback.shadowRoot!.querySelector('[part="banner"]')!;
   expect(fallbackStyled.classList.contains("-size-relaxed")).toBe(true);
   expect(fallbackStyled.classList.contains("-theme-sea")).toBe(true);
+
+  const defaultStyled = defaultBanner.shadowRoot!.querySelector('[part="banner"]')!;
+  expect(defaultStyled.classList.contains("-size-relaxed")).toBe(true);
+  expect(defaultStyled.classList.contains("-theme-sea")).toBe(true);
 });
 
 test("text input reports value changes and preserves the native control on model updates", () => {
