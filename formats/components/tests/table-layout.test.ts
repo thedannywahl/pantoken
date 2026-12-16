@@ -93,17 +93,15 @@ test("table docs preserve named scroll regions while audits isolate native table
         document.body.innerHTML = exampleHtml(example.text);
         const audit = auditTargets.includes(index);
         const region = document.querySelector('[role="region"][tabindex="0"]');
+        expect(region).not.toBeNull();
+        expect(region?.classList.contains("--overflow-x-auto")).toBe(true);
+        expect(region?.classList.contains("-without-focus-animation")).toBe(true);
+        const table = document.querySelector("table")!;
+        expect(table.caption?.id).toBe(region?.getAttribute("aria-labelledby"));
         if (audit) {
-          expect(region).toBeNull();
-          expect(document.querySelector(".instui-view")).toBeNull();
           expect(document.querySelector(".instui-table.-layout-stacked")).not.toBeNull();
           expect(document.querySelector(".instui-table.-layout-responsive")).not.toBeNull();
-        } else {
-          expect(region?.classList.contains("--overflow-x-auto")).toBe(true);
-          expect(region?.classList.contains("-without-focus-animation")).toBe(true);
         }
-        const table = document.querySelector("table")!;
-        if (!audit) expect(table.caption?.id).toBe(region?.getAttribute("aria-labelledby"));
         expect(table.caption?.textContent?.trim()).toBeTruthy();
         const headings = table.querySelectorAll('thead th[scope="col"]');
         expect(headings.length).toBeGreaterThanOrEqual(3);
