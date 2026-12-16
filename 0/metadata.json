@@ -1,0 +1,79 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01M9ZMKF7RRSX4GG970F5ZBKG9",
+  "session_id": "6e40b40f-028a-44c4-8f9f-efbb26fe9034",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-16T14:37:52.171919Z",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 1,
+  "save_step_count": 1,
+  "files_touched": [
+    ".changeset/gold-carrots-rhyme.md",
+    ".changeset/whole-laws-smell.md",
+    "ai/pantoken-ai/skills/create-pantoken-mockup/SKILL.md",
+    "docs/conventions/interactions.md",
+    "formats/interactions/README.md",
+    "formats/interactions/component-capabilities.json",
+    "formats/interactions/scripts/generate-components.ts",
+    "formats/interactions/src/behaviors/spinner.ts",
+    "formats/interactions/src/components/spinner.ts",
+    "formats/interactions/src/index.ts",
+    "formats/interactions/tests/spinner.test.ts",
+    "l10n/docs.api.pot",
+    "packages/scaffold/skills/create-pantoken-mockup/SKILL.md",
+    "renderers/web-components/src/elements/spinner.ts",
+    "renderers/web-components/tests/simple-elements.test.ts"
+  ],
+  "agent": "Copilot CLI",
+  "model": "gpt-6-luna",
+  "turn_id": "c9ca83b6507e",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 225,
+    "cache_creation_tokens": 133149,
+    "cache_read_tokens": 9250968,
+    "output_tokens": 17447,
+    "api_call_count": 75
+  },
+  "session_token_usage": {
+    "input_tokens": 15381,
+    "cache_creation_tokens": 9940464,
+    "cache_read_tokens": 738699579,
+    "output_tokens": 2228180,
+    "api_call_count": 5127,
+    "subagent_tokens": {
+      "input_tokens": 9,
+      "cache_creation_tokens": 8127,
+      "cache_read_tokens": 11560,
+      "output_tokens": 330,
+      "api_call_count": 3
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 463565,
+    "layers": {
+      "betterleaks": 30,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 6,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 1013670,
+      "goredact": 0,
+      "key_context": 205,
+      "pii": 34,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 34,
+      "IP": 0,
+      "PHONE": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 43
+  }
+}

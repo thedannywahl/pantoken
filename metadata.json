@@ -1,0 +1,63 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01M9ZMKF7RRSX4GG970F5ZBKG9",
+  "strategy": "manual-commit",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".changeset/gold-carrots-rhyme.md",
+    ".changeset/whole-laws-smell.md",
+    "ai/pantoken-ai/skills/create-pantoken-mockup/SKILL.md",
+    "docs/conventions/interactions.md",
+    "formats/interactions/README.md",
+    "formats/interactions/component-capabilities.json",
+    "formats/interactions/scripts/generate-components.ts",
+    "formats/interactions/src/behaviors/spinner.ts",
+    "formats/interactions/src/components/spinner.ts",
+    "formats/interactions/src/index.ts",
+    "formats/interactions/tests/spinner.test.ts",
+    "l10n/docs.api.pot",
+    "packages/scaffold/skills/create-pantoken-mockup/SKILL.md",
+    "renderers/web-components/src/elements/spinner.ts",
+    "renderers/web-components/tests/simple-elements.test.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 225,
+    "cache_creation_tokens": 133149,
+    "cache_read_tokens": 9250968,
+    "output_tokens": 17447,
+    "api_call_count": 75
+  },
+  "redaction": {
+    "replacements": 463565,
+    "layers": {
+      "betterleaks": 30,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 6,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 1013670,
+      "goredact": 0,
+      "key_context": 205,
+      "pii": 34,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 34,
+      "IP": 0,
+      "PHONE": 0
+    }
+  }
+}
