@@ -50,6 +50,9 @@ option.
   removes the alert after its exit transition
 - **ProgressCircle mount animation**: Reads `--animation-delay` as milliseconds and releases the
   `-should-animate` state so the shared CSS transition can draw the requested value
+- **Spinner phase**: Synchronizes running spinner rotations, including dynamically inserted
+  spinners, to the document timeline. Without JavaScript, each spinner still animates independently.
+  `initSpinner(element)` offers the same behavior for a specific element and returns a cleanup handle.
 
 ## Per-component Bundles
 
@@ -58,6 +61,7 @@ option.
 - `button.iife.js` — `.instui-button` (includes command routing)
 - `calendar.iife.js` — `.instui-calendar` (includes command routing)
 - `progress-circle.iife.js` — `.instui-progress-circle` (mount-animation timing)
+- `spinner.iife.js` — `.instui-spinner` (optional rotation synchronization)
 - ...and more (see all in `/dist/`)
 
 Pick and combine only the components you need for minimal bundle size.

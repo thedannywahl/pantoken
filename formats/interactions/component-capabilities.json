@@ -275,9 +275,10 @@
     },
     {
       "name": "spinner",
-      "type": "css-only",
+      "type": "both",
       "needsIcons": true,
-      "css": "https://cdn.jsdelivr.net/npm/@pantoken/components/dist/spinner.css"
+      "css": "https://cdn.jsdelivr.net/npm/@pantoken/components/dist/spinner.css",
+      "js": "https://cdn.jsdelivr.net/npm/@pantoken/interactions/dist/spinner.iife.js"
     },
     {
       "name": "table",

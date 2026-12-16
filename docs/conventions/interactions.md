@@ -72,6 +72,14 @@ The behavior doesn't intercept native popover dismissal or force focus back to t
 
 ## Shared helpers
 
+### Spinner animation phase
+
+Load `spinner.iife.js` (or the combined IIFE) to synchronize CSS spinners, including ones inserted
+later, to the document timeline. Without JavaScript, each spinner still animates independently.
+`initSpinner(element)` provides the same behavior for a specific element and returns a cleanup
+handle; web components use it inside their shadow roots. Synchronization only affects the running,
+infinite spinner rotation, leaving paused animations, other timelines, and reduced motion alone.
+
 ### Tab selection notifications
 
 `initTabs(host)` emits a bubbling `change` event with `detail.index` when pointer or keyboard

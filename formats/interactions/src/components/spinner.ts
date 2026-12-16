@@ -1,18 +1,28 @@
 /* c8 ignore file */ // side-effect module, tested via behavior functions and IIFE bundles
-// Per-component interaction entry point for spinner
-
+import { syncSpinner } from "../behaviors/spinner.js";
 import { applySpacing } from "../shared/index.js";
 import { sel } from "../shared/prefix.js";
 
-// Initialize on page load
-function initspinner() {
-  for (const el of document.querySelectorAll(sel(".pfx-spinner"))) {
-    applySpacing(el as HTMLElement);
+function initSpinnerElements(): void {
+  for (const element of document.querySelectorAll<HTMLElement>(sel(".pfx-spinner"))) {
+    applySpacing(element);
+    syncSpinner(element);
   }
 }
 
+document.addEventListener("animationstart", (event) => {
+  const target = event.target;
+  if (
+    target instanceof Element &&
+    target.matches(sel(".pfx-spinner")) &&
+    event.animationName === "pantoken-spinner-rotate"
+  ) {
+    syncSpinner(target);
+  }
+});
+
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initspinner);
+  document.addEventListener("DOMContentLoaded", initSpinnerElements);
 } else {
-  initspinner();
+  initSpinnerElements();
 }

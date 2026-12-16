@@ -50,7 +50,8 @@ workflow; it is for package-managed projects.
    `@pantoken/interactions/dist/<name>.iife.js` after the markup and include entries from `requires`
    first. Do not load the aggregate interaction bundle unless many interactive components need it.
    Tabs select on arrow navigation by default; add `manual-activation` to the tabs host to require
-   Enter or Space to select the focused tab.
+   Enter or Space to select the focused tab. Spinner JavaScript synchronizes animation phases;
+   spinners remain usable without it and respect reduced motion.
 8. Use `var(--instui-*)` for custom styling and never invent token names.
 
 For a disposable preview, a major-version CDN pin is acceptable. Use exact versions for an artifact

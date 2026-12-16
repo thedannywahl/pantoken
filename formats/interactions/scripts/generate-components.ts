@@ -63,6 +63,7 @@ const BEHAVIORAL_COMPONENTS = new Set([
   "tray",
   "skeleton-loader",
   "segmented-control",
+  "spinner",
 ]);
 
 // Components that require command event handling

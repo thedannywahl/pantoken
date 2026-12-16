@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-16 12:58+0000\n"
+"PO-Revision-Date: 2026-12-16 14:35+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -9360,6 +9360,12 @@ msgstr ""
 #: css/spinner.md
 #, no-c-format
 msgctxt "docs.api:prose"
+msgid "<!-- pantoken-value-scope:css%2Fspinner.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
+msgstr ""
+
+#: css/spinner.md
+#, no-c-format
+msgctxt "docs.api:prose"
 msgid "Rotating AI-gradient star."
 msgstr ""
 
@@ -12973,6 +12979,12 @@ msgctxt "docs.api:prose"
 msgid "Bind the parent content region to SSR-provided status and error announcements."
 msgstr ""
 
+#: formats/interactions/src/functions/initSpinner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Keep a spinner synchronized when its CSS animation starts or restarts."
+msgstr ""
+
 #: formats/interactions/src/functions/initTabs.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -13043,6 +13055,12 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Mirror the host's invoker attributes onto its inner `<button>`'s IDL properties, resolving ids\nagainst the host's root so a shadow-DOM button can drive a light-DOM `[popover]`/command target."
+msgstr ""
+
+#: formats/interactions/src/functions/syncSpinner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Synchronize a spinner's running, infinite CSS rotation to its document's timeline."
 msgstr ""
 
 #: formats/interactions/src/functions/syncTruncateAutoLines.md
