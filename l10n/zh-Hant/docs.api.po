@@ -22939,6 +22939,12 @@ msgctxt "docs.api:prose"
 msgid "<!-- pantoken-value-scope:css%2Favatar.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
 msgstr "<!-- pantoken-value-scope:css%2Favatar.md -->\n此元件的 CSS 可獨立呈現並運作；與 {{ptk_code_0}} 配對可新增互動行為。請參閱下方的 [修飾子表格]({{ptk_code_1}})。"
 
+#: css/spinner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "<!-- pantoken-value-scope:css%2Fspinner.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
+msgstr "<!-- pantoken-value-scope:css%2Fspinner.md -->\n此元件的 CSS 可獨立呈現並運作；與 {{ptk_code_0}} 配對可新增互動行為。請參閱下方的 [修飾子表格]({{ptk_code_1}})。"
+
 #: css/close-button.md
 #, no-c-format
 msgctxt "docs.api:prose"

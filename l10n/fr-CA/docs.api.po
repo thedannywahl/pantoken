@@ -1616,6 +1616,12 @@ msgctxt "docs.api:prose"
 msgid "<!-- pantoken-value-scope:css%2Favatar.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
 msgstr "<!-- pantoken-value-scope:css%2Favatar.md -->\nLe CSS de ce composant rend et fonctionne de façon autonome ; associez-le à {{ptk_code_0}} pour ajouter le comportement interactif. Voir le [tableau des modificateurs ci‑dessous]({{ptk_code_1}})."
 
+#: css/spinner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "<!-- pantoken-value-scope:css%2Fspinner.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
+msgstr "<!-- pantoken-value-scope:css%2Fspinner.md -->\nLe CSS de ce composant rend et fonctionne de façon autonome ; associez-le à {{ptk_code_0}} pour ajouter le comportement interactif. Voir le [tableau des modificateurs ci‑dessous]({{ptk_code_1}})."
+
 #: css/close-button.md
 #, no-c-format
 msgctxt "docs.api:prose"

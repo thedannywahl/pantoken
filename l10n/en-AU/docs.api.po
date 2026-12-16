@@ -1616,6 +1616,12 @@ msgctxt "docs.api:prose"
 msgid "<!-- pantoken-value-scope:css%2Favatar.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
 msgstr "<!-- pantoken-value-scope:css%2Favatar.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
 
+#: css/spinner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "<!-- pantoken-value-scope:css%2Fspinner.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
+msgstr "<!-- pantoken-value-scope:css%2Fspinner.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
+
 #: css/close-button.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -12769,6 +12775,18 @@ msgstr "- CSS: `host === dialog` (the dialog itself carries the id and open attr
 msgctxt "docs.api:prose"
 msgid "Release a ProgressCircle's mount-animation modifier after its configured delay."
 msgstr "Release a ProgressCircle's mount-animation modifier after its configured delay."
+
+#: formats/interactions/src/functions/initSpinner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Keep a spinner synchronized when its CSS animation starts or restarts."
+msgstr "Keep a spinner synchronized when its CSS animation starts or restarts."
+
+#: formats/interactions/src/functions/syncSpinner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Synchronize a spinner's running, infinite CSS rotation to its document's timeline."
+msgstr "Synchronize a spinner's running, infinite CSS rotation to its document's timeline."
 
 #: formats/interactions/src/functions/initProgressCircle.md
 #, no-c-format

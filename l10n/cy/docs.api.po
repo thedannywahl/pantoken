@@ -22943,6 +22943,12 @@ msgctxt "docs.api:prose"
 msgid "<!-- pantoken-value-scope:css%2Favatar.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
 msgstr "<!-- pantoken-value-scope:css%2Favatar.md -->\nMae CSS y cydran hwn yn rendro ac yn gweithio ar ei ben ei hun; paru ag {{ptk_code_0}} i ychwanegu’r ymddygiad rhyngweithiol. Gweler y [tabl modifier isod]({{ptk_code_1}})."
 
+#: css/spinner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "<!-- pantoken-value-scope:css%2Fspinner.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
+msgstr "<!-- pantoken-value-scope:css%2Fspinner.md -->\nMae CSS y cydran hwn yn rendro ac yn gweithio ar ei ben ei hun; paru ag {{ptk_code_0}} i ychwanegu’r ymddygiad rhyngweithiol. Gweler y [tabl modifier isod]({{ptk_code_1}})."
+
 #: css/close-button.md
 #, no-c-format
 msgctxt "docs.api:prose"
