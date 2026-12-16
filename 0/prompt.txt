@@ -1,0 +1,7 @@
+<system_notification>
+Shell command "Refresh localized documentation catalogs" (shellId: 22263) has completed successfully.
+</system_notification>
+
+---
+
+instui 11.7.12 was released, go through the release notes and then upgrade and implement any changes necessary.
