@@ -474,11 +474,12 @@ async function fetchUpstreamInventory(
       throw new Error("Invalid InstUI package export map");
     const [major, minor] = version.split(".");
     const key = `./v${major}_${minor}`;
+    const componentPath = `es/v${major}_${minor}.js`;
     if (!(key in manifest.exports)) throw new Error(`Missing InstUI export ${key}`);
     const entry: unknown = (manifest.exports as Record<string, unknown>)[key];
-    if (!isRecord(entry) || entry.import !== `./es/v${major}_${minor}.js`)
+    if (!isRecord(entry) || entry.import !== `./${componentPath}`)
       throw new Error(`Invalid InstUI import target for ${key}`);
-    const parsed = await parseUpstreamExports(await read(entry.import.slice(2)));
+    const parsed = await parseUpstreamExports(await read(componentPath));
     if (!parsed.names.length)
       throw new Error(
         "No explicit InstUI component exports found; manual inventory review required",
