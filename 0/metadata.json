@@ -41,7 +41,7 @@
     "subagent_tokens_complete": true
   },
   "redaction": {
-    "replacements": 482107,
+    "replacements": 482109,
     "layers": {
       "betterleaks": 30,
       "connection_string": 0,
@@ -49,7 +49,7 @@
       "credential_value": 6,
       "credentialed_uri": 0,
       "custom": 0,
-      "entropy": 1060505,
+      "entropy": 1060675,
       "goredact": 0,
       "key_context": 205,
       "pii": 57,
