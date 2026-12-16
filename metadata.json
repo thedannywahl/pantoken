@@ -1,0 +1,57 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01M9ZFCDK8JD6E0VNEW5KV6P6J",
+  "strategy": "manual-commit",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".changeset/table-overflow-a11y-example.md",
+    "formats/components/src/components/table/members/body/body.css",
+    "formats/components/src/components/table/members/cell/cell.css",
+    "formats/components/src/components/table/members/col-header/col-header.css",
+    "formats/components/src/components/table/members/head/head.css",
+    "formats/components/src/components/table/members/row-header/row-header.css",
+    "formats/components/src/components/table/members/row/row.css",
+    "formats/components/src/components/table/table.css",
+    "formats/components/tests/table-layout.test.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 750,
+    "cache_creation_tokens": 581558,
+    "cache_read_tokens": 34092897,
+    "output_tokens": 157627,
+    "api_call_count": 250
+  },
+  "redaction": {
+    "replacements": 457593,
+    "layers": {
+      "betterleaks": 30,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 6,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 999124,
+      "goredact": 0,
+      "key_context": 205,
+      "pii": 22,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 22,
+      "IP": 0,
+      "PHONE": 0
+    }
+  }
+}
