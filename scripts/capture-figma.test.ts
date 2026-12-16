@@ -108,9 +108,10 @@ test("the CLI loads the local token when capturing a file", async () => {
   await setEncryptedToken(join(parent, ".env.local"), "local-token");
   await writeFile(
     join(parent, "mock-fetch.mjs"),
-    `globalThis.fetch = async (_url, options) => {
+    `globalThis.fetch = async (url, options) => {
       if (options.headers["X-Figma-Token"] !== "local-token") throw new Error("Wrong token");
-      return Response.json({ document: {} });
+      if (new URL(url).searchParams.get("ids") !== "1:2,3:4") throw new Error("Wrong filter");
+      return Response.json({ document: { children: [{ id: "1:2" }, { id: "3:4" }] } });
     };\n`,
   );
   const { FIGMA_TOKEN: _token, ...env } = process.env;
@@ -125,11 +126,15 @@ test("the CLI loads the local token when capturing a file", async () => {
       fileKey,
       "--output",
       output,
+      "--nodes",
+      "1:2,3:4",
     ],
     { env },
   );
-  expect(JSON.parse(await readFile(join(output, "design.json"), "utf8"))).toEqual({ document: {} });
-  expect(stderr).toContain("[figma] Fetching Figma file");
+  expect(JSON.parse(await readFile(join(output, "design.json"), "utf8"))).toEqual({
+    document: { children: [{ id: "1:2" }, { id: "3:4" }] },
+  });
+  expect(stderr).toContain("[figma] Fetching Figma file filtered to 2 node(s)");
   expect(stderr).toContain("[figma] Saved capture.json");
   expect(stderr).not.toContain("local-token");
 
@@ -155,6 +160,45 @@ test("the CLI loads the local token when capturing a file", async () => {
     code: 1,
     stderr: expect.stringContaining("HTTP 400: File is too large"),
   });
+});
+
+test("records a node-filtered capture and requests only the selected IDs", async () => {
+  const output = await destination();
+  const nodes = ["10843:12955", "32177:2504"];
+  const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
+    Response.json({
+      version: "123",
+      document: { id: "0:0", children: [{ id: nodes[0] }, { id: nodes[1] }] },
+    }),
+  );
+  vi.stubGlobal("fetch", fetcher);
+
+  await captureFigma({ fileKey, output, token, nodes });
+
+  const request = fetcher.mock.calls[0]?.[0];
+  if (typeof request !== "string") throw new Error("Expected a Figma API URL");
+  const url = new URL(request);
+  expect(url.pathname).toBe(`/v1/files/${fileKey}`);
+  expect(url.searchParams.get("ids")).toBe(nodes.join(","));
+  expect(JSON.parse(await readFile(join(output, "capture.json"), "utf8"))).toMatchObject({
+    nodes,
+    version: "123",
+  });
+  expect(fetcher).toHaveBeenCalledTimes(1);
+});
+
+test("rejects a filtered response that omits a requested node", async () => {
+  const output = await destination();
+  vi.stubGlobal(
+    "fetch",
+    vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(Response.json({ document: { children: [{ id: "1:2" }] } })),
+  );
+  await expect(captureFigma({ fileKey, output, token, nodes: ["1:2", "3:4"] })).rejects.toThrow(
+    "Figma file response did not include requested nodes: 3:4",
+  );
+  await expect(readFile(join(output, "capture.json"))).rejects.toThrow();
 });
 
 test("captures stable library data, optional variables, and selected images without exposing the token", async () => {
@@ -189,9 +233,13 @@ test("captures stable library data, optional variables, and selected images with
     lastModified: "2026-01-01",
     images: ["1:2"],
   });
+  expect(JSON.parse(await readFile(join(output, "capture.json"), "utf8"))).not.toHaveProperty(
+    "nodes",
+  );
   expect(await readFile(join(output, "variables.json"), "utf8")).toContain('"a": 1');
   expect(await readFile(join(output, "1%3A2.png"))).toEqual(Buffer.from(png));
   expect(fetcher).toHaveBeenCalledTimes(4);
+  expect(fetcher.mock.calls[0]?.[0]).toBe(`https://api.figma.com/v1/files/${fileKey}`);
   expect(fetcher.mock.calls[2]?.[0]).toEqual(expect.stringContaining("version=123"));
   expect(fetcher.mock.calls[0]?.[1]?.headers).toEqual({ "X-Figma-Token": token });
   expect(fetcher.mock.calls[3]?.[1]?.headers).toBeUndefined();
@@ -345,5 +393,10 @@ test("rejects invalid IDs before making requests", async () => {
   await expect(captureFigma({ fileKey, output, token, images: ["../1:2"] })).rejects.toThrow(
     "Image node IDs must be unique",
   );
+  for (const nodes of [[], ["../1:2"], ["1:2", "1:2"]]) {
+    await expect(captureFigma({ fileKey, output, token, nodes })).rejects.toThrow(
+      "Capture node IDs must be unique",
+    );
+  }
   expect(fetcher).not.toHaveBeenCalled();
 });

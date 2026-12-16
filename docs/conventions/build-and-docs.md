@@ -27,10 +27,17 @@ you trust. The capture CLI disables dotenvx's external secret-store integrations
 
 ```sh
 vpx scripts/capture-figma.ts --file-key FILE_KEY --output /path/to/new-capture
+vpx scripts/capture-figma.ts --file-key FILE_KEY --output /path/to/filtered-capture \
+  --nodes 10843:12955,32177:2504 --images 10843:12955,32177:2504
 vpx scripts/capture-figma.ts --file-key FILE_KEY --output /path/to/another-capture \
   --images 10843:12955,32177:2504 --variables
 git --no-pager diff --no-index /path/to/old/design.json /path/to/new/design.json
 ```
+
+`--nodes` limits the file request to the selected nodes. Figma also includes their ancestors,
+top-level pages, and sometimes dependencies; this is a partial capture, not a whole-library snapshot.
+The requested node IDs are recorded in `capture.json`. Use it when an unfiltered file request is too
+large. Filtering may still exceed Figma's response limit; reduce the selection if needed.
 
 `--images` adds a single Figma image-render request for the selected nodes, pinned to the captured
 file version, then downloads the PNGs. `--variables` adds a request for local and used remote

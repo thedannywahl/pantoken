@@ -13,6 +13,7 @@ interface CaptureOptions {
   fileKey: string;
   output: string;
   token: string;
+  nodes?: string[];
   images?: string[];
   variables?: boolean;
   onProgress?: (message: string) => void;
@@ -175,11 +176,39 @@ function validate(options: CaptureOptions): void {
   if (!/^[a-zA-Z0-9]{22,128}$/u.test(options.fileKey)) throw new Error("Invalid Figma file key");
   if (!options.output) throw new Error("An output directory is required");
   if (!options.token.trim()) throw new Error("Set FIGMA_TOKEN in .env.local or your environment");
-  if (
-    options.images?.some((id) => !/^I?\d+:\d+(?:;\d+:\d+)*$/u.test(id)) ||
-    (options.images && new Set(options.images).size !== options.images.length)
-  ) {
-    throw new Error("Image node IDs must be unique Figma node IDs, such as 10843:12955");
+  for (const [label, ids] of [
+    ["Capture", options.nodes],
+    ["Image", options.images],
+  ] as const) {
+    if (
+      ids &&
+      (ids.length === 0 ||
+        ids.some((id) => !/^I?\d+:\d+(?:;\d+:\d+)*$/u.test(id)) ||
+        new Set(ids).size !== ids.length)
+    ) {
+      throw new Error(`${label} node IDs must be unique Figma node IDs, such as 10843:12955`);
+    }
+  }
+}
+
+function validateCapturedNodes(document: JsonObject, ids: string[]): void {
+  const missing = new Set(ids);
+  const pending = [document];
+  while (pending.length && missing.size) {
+    const node = pending.pop();
+    if (!node) break;
+    if (typeof node.id === "string") missing.delete(node.id);
+    if (Array.isArray(node.children)) {
+      for (const child of node.children) {
+        if (!isObject(child)) throw new Error("Figma file response has an invalid child node");
+        pending.push(child);
+      }
+    }
+  }
+  if (missing.size) {
+    throw new Error(
+      `Figma file response did not include requested nodes: ${[...missing].join(", ")}`,
+    );
   }
 }
 
@@ -245,9 +274,15 @@ export async function captureFigma(options: CaptureOptions): Promise<void> {
     throw error;
   }
   options.onProgress?.(`Created output directory ${options.output}`);
-  options.onProgress?.("Fetching Figma file");
-  const file = await api(`files/${options.fileKey}`, options.token);
+  const query = options.nodes ? `?${new URLSearchParams({ ids: options.nodes.join(",") })}` : "";
+  options.onProgress?.(
+    options.nodes
+      ? `Fetching Figma file filtered to ${options.nodes.length} node(s)`
+      : "Fetching Figma file",
+  );
+  const file = await api(`files/${options.fileKey}${query}`, options.token);
   if (!isObject(file.document)) throw new Error("Figma file response has no document");
+  if (options.nodes) validateCapturedNodes(file.document, options.nodes);
   if (options.images?.length && typeof file.version !== "string") {
     throw new Error("Figma file response has no version for rendering images");
   }
@@ -277,6 +312,7 @@ export async function captureFigma(options: CaptureOptions): Promise<void> {
     version,
     lastModified,
     capturedAt: new Date().toISOString(),
+    ...(options.nodes ? { nodes: options.nodes } : {}),
     images: options.images ?? [],
     variables: options.variables ?? false,
   });
@@ -288,6 +324,7 @@ runAsMain(import.meta.url, async () => {
     options: {
       "file-key": { type: "string" },
       output: { type: "string" },
+      nodes: { type: "string" },
       images: { type: "string" },
       variables: { type: "boolean", default: false },
       help: { type: "boolean", short: "h" },
@@ -295,7 +332,7 @@ runAsMain(import.meta.url, async () => {
   });
   if (values.help) {
     console.log(
-      "Usage: vpx scripts/capture-figma.ts --file-key KEY --output NEW_DIRECTORY [--images ID,ID] [--variables]",
+      "Usage: vpx scripts/capture-figma.ts --file-key KEY --output NEW_DIRECTORY [--nodes ID,ID] [--images ID,ID] [--variables]",
     );
     return;
   }
@@ -308,6 +345,7 @@ runAsMain(import.meta.url, async () => {
     fileKey: values["file-key"] ?? "",
     output: values.output ?? "",
     token: process.env.FIGMA_TOKEN ?? "",
+    ...(values.nodes === undefined ? {} : { nodes: values.nodes.split(",") }),
     ...(values.images === undefined ? {} : { images: values.images.split(",") }),
     variables: values.variables,
     onProgress: (message) => console.error(`[figma] ${message}`),

@@ -142,8 +142,8 @@ Security-relevant entry points include:
 - Docs-supplied iframe locale tags and browser session drafts restored by the Canvas theme editor.
 - URLs handled by the local Vite development file server.
 - Vendored script fonts and their upstream licenses used by the social-card renderer.
-- Figma API responses, caller-selected capture destinations, rendered-image URLs, and trusted local
-  dotenvx files consumed by the contributor design-evidence script.
+- Figma API responses, caller-selected capture destinations and node IDs, rendered-image URLs, and
+  trusted local dotenvx files consumed by the contributor design-evidence script.
 - CDN provider/version/package/path values passed to `@pantoken/cdn`'s URL builders (consumed by
   `@pantoken/canvas-theme-editor`'s `buildTheme` and, in future, the docs CDN picker).
 - A brand hex color passed to `@pantoken/plugin-custom-theme-colors` (`custom`, `customColorCss`),
@@ -185,7 +185,7 @@ Security-relevant entry points include:
 
 | T-26 | A localized catalog page is replaced between validation and writing. | Staging opens files without following symlinks, rejects non-regular files, validates the generated-page marker, and writes through the same descriptor. | [`docs/scripts/stage-catalog-locales.ts`](docs/scripts/stage-catalog-locales.ts), [`docs/scripts/catalog-i18n.test.ts`](docs/scripts/catalog-i18n.test.ts) |
 
-| T-27 | A Figma capture leaks credentials or overwrites existing evidence. | The capture sends its token only to the fixed Figma API origin, refuses redirects, permits only HTTPS Figma or AWS image hosts without authentication headers, and creates a new restricted output directory and exclusive files. Diagnostics bound error bodies and redact the token and URLs. | [`scripts/capture-figma.ts`](scripts/capture-figma.ts), [`scripts/capture-figma.test.ts`](scripts/capture-figma.test.ts) |
+| T-27 | A Figma capture leaks credentials or overwrites existing evidence. | The capture sends its token only to the fixed Figma API origin, validates node IDs, refuses redirects, permits only HTTPS Figma or AWS image hosts without authentication headers, and creates a new restricted output directory and exclusive files. Diagnostics bound error bodies and redact the token and URLs. | [`scripts/capture-figma.ts`](scripts/capture-figma.ts), [`scripts/capture-figma.test.ts`](scripts/capture-figma.test.ts) |
 
 | T-28 | A Figma token in a local environment file is exposed or accidentally committed. | The capture script rejects plaintext `FIGMA_TOKEN` entries in dotenvx files; the documented setup encrypts the token. Environment files and dotenvx key files are Git-ignored, with only the placeholder example allowed. Inherited environment variables take precedence; external secret-store integrations are disabled. | [`.gitignore`](.gitignore), [`scripts/capture-figma.ts`](scripts/capture-figma.ts), [`scripts/capture-figma.test.ts`](scripts/capture-figma.test.ts) |
 
