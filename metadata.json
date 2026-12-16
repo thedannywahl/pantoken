@@ -1,0 +1,60 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01MA0GR31XVG2VWYGAF91XWBX7",
+  "strategy": "manual-commit",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 15,
+  "files_touched": [
+    ".changeset/whole-poems-pick.md",
+    "AGENTS.md",
+    "docs/conventions/authoring.md",
+    "docs/conventions/build-and-docs.md",
+    "docs/demos/banner/index.html",
+    "formats/components/src/components/banner/banner.css",
+    "formats/components/tests/components/banner.test.ts",
+    "l10n/docs.api.pot",
+    "renderers/web-components/src/elements/banner.ts",
+    "renderers/web-components/src/lib/context.ts",
+    "renderers/web-components/src/lib/register-context.ts",
+    "renderers/web-components/tests/component-elements.test.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 552,
+    "cache_creation_tokens": 761364,
+    "cache_read_tokens": 25138167,
+    "output_tokens": 69473,
+    "api_call_count": 184
+  },
+  "redaction": {
+    "replacements": 499799,
+    "layers": {
+      "betterleaks": 42,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 93,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 1101465,
+      "goredact": 4,
+      "key_context": 205,
+      "pii": 62,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 62,
+      "IP": 0,
+      "PHONE": 0
+    }
+  }
+}
