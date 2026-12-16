@@ -47,6 +47,7 @@
 }
 
 ._pendo-open-text-poll-input {
+  box-sizing: border-box;
   border-radius: var(--instui-component-text-area-border-radius);
   border-width: var(--instui-component-text-area-border-width);
   border-style: var(--pendo-input-border-style);
@@ -63,6 +64,7 @@
   letter-spacing: normal;
   font-style: normal;
   margin: var(--pendo-space-0);
+  resize: vertical;
   background-color: var(--instui-component-text-area-background-color);
   color: var(--instui-component-text-area-text-color);
   border-color: var(--instui-component-text-area-border-color);
@@ -75,6 +77,13 @@
   &:focus {
     background-color: var(--instui-component-text-area-background-color);
     border-color: var(--instui-component-text-area-border-color);
+  }
+
+  &:disabled {
+    background-color: var(--instui-component-text-area-background-disabled-color);
+    border-color: var(--instui-component-text-area-border-disabled-color);
+    color: var(--instui-component-text-area-text-disabled-color);
+    cursor: not-allowed;
   }
 
   &::placeholder {
@@ -168,6 +177,13 @@ select._pendo-multi-choice-poll-select {
 
   &:focus {
     background-color: var(--instui-component-text-input-background-color);
+  }
+
+  &:disabled {
+    background-color: var(--instui-component-text-input-background-disabled-color);
+    border-color: var(--instui-component-text-input-border-disabled-color);
+    color: var(--instui-component-text-input-text-disabled-color);
+    cursor: not-allowed;
   }
 }
 
@@ -509,20 +525,43 @@ input.pendo-radio:checked + label.pendo-radio[class*="_pendo-nps-poll-"],
   input.pendo-radio:checked
   + label.pendo-radio,
 .pendo-survey-wrapper > :not([id*="survey-single-choice"]) input[type="radio"]:checked + label {
-  background: var(--instui-component-base-button-primary-background);
-  border-color: var(--instui-component-base-button-primary-border-color);
-  color: var(--instui-component-base-button-primary-color);
+  background: var(--instui-color-background-interactive-action-primary-base);
+  border-color: var(--instui-color-stroke-interactive-action-primary-base);
+  color: var(--instui-color-text-interactive-action-primary-base);
 
   &:hover {
-    background: var(--instui-component-base-button-primary-hover-background);
-    border-color: var(--instui-component-base-button-primary-hover-border-color);
-    color: var(--instui-component-base-button-primary-hover-text-color);
+    background: var(--instui-color-background-interactive-action-primary-hover);
+    border-color: var(--instui-color-stroke-interactive-action-primary-hover);
   }
 
   &:active {
-    background: var(--instui-component-base-button-primary-active-background);
-    border-color: var(--instui-component-base-button-primary-active-border-color);
-    color: var(--instui-component-base-button-primary-active-text-color);
+    background: var(--instui-color-background-interactive-action-primary-active);
+    border-color: var(--instui-color-stroke-interactive-action-primary-active);
+  }
+}
+
+@media (forced-colors: active) {
+  ._pendo-multi-choice-poll-select-border input.pendo-radio,
+  :is(:scope, [class*="instui"])._pendo-guide-walkthrough_:not(
+      [data-layout="tooltipBlank"],
+      [data-layout="lightboxBlank"]
+    )
+    :is([id*="survey-pmf-answers"], [id*="survey-single-choice"])
+    input.pendo-radio {
+    appearance: auto;
+    -webkit-appearance: auto;
+  }
+
+  input.pendo-radio:checked + label.pendo-radio[class*="_pendo-number-scale-poll-"],
+  input.pendo-radio:checked + label.pendo-radio[class*="_pendo-nps-poll-"],
+  .pendo-survey-wrapper
+    > :not([id*="survey-single-choice"])
+    input.pendo-radio:checked
+    + label.pendo-radio,
+  .pendo-survey-wrapper > :not([id*="survey-single-choice"]) input[type="radio"]:checked + label {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.15em;
   }
 }
 

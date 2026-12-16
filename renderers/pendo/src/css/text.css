@@ -36,6 +36,7 @@
 ._pendo-text-italic {
   font-family: var(--instui-component-text-content-important-font-family);
   font-weight: var(--instui-component-text-content-important-font-weight);
+  font-style: italic;
   line-height: var(--instui-component-text-content-important-line-height);
 }
 
@@ -105,8 +106,9 @@ h3._pendo-simple-text {
     color: var(--instui-component-link-text-hover-color);
   }
 
-  &:disabled {
+  &:is(:disabled, [aria-disabled="true"]) {
     color: var(--instui-component-link-text-disabled-color);
+    cursor: not-allowed;
   }
 }
 

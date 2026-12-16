@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pendo guide stylesheet examples</title>
+    <link rel="stylesheet" href="/renderers/pendo/generated/global.css" />
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+
+      body {
+        color: CanvasText;
+        background: Canvas;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Pendo guide stylesheet examples</h1>
+      <section class="instui-popover _pendo-step-container" data-layout="tooltipBlank">
+        <div class="_pendo-step-container-size">
+          <div class="_pendo-step-container-styles" role="dialog" aria-labelledby="popover-title">
+            <button type="button" class="_pendo-close-guide" aria-label="Close guide"></button>
+            <h2 id="popover-title" class="_pendo-simple-text">Getting started</h2>
+            <p class="_pendo-simple-text">
+              Read the <a class="_pendo-text-link" href="#survey">guide</a> and
+              <em class="_pendo-text-italic">choose an option</em>.
+            </p>
+            <button class="_pendo-button _pendo-button-primaryButton" type="button">
+              Continue
+            </button>
+            <button
+              class="_pendo-button _pendo-button-secondaryButton"
+              type="button"
+              aria-disabled="true"
+            >
+              Later
+            </button>
+            <button
+              class="_pendo-button _pendo-button-tertiaryButton"
+              type="button"
+              aria-disabled="true"
+            >
+              Skip
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="instui-alert-info _pendo-step-container" data-layout="lightboxBlank">
+        <div class="_pendo-step-container-size">
+          <div class="_pendo-step-container-styles">
+            <button type="button" class="_pendo-close-guide" aria-label="Close notice"></button>
+            <h2 class="_pendo-simple-text">Your changes are ready</h2>
+            <p class="_pendo-simple-text">Review them before publishing.</p>
+          </div>
+        </div>
+      </section>
+      <section class="instui-banner _pendo-step-container" data-layout="lightboxBlank">
+        <div class="_pendo-step-container-size">
+          <div class="_pendo-step-container-styles">
+            <button
+              type="button"
+              class="_pendo-close-guide"
+              aria-label="Close announcement"
+            ></button>
+            <h2 class="_pendo-simple-text">An announcement</h2>
+            <p class="_pendo-simple-text">New resources are available.</p>
+          </div>
+        </div>
+      </section>
+      <section id="survey" class="instui _pendo-step-container _pendo-guide-walkthrough_">
+        <div class="_pendo-step-container-size">
+          <div class="_pendo-step-container-styles">
+            <h2 class="_pendo-simple-text">Quick survey</h2>
+            <label for="feedback">Tell us more</label>
+            <textarea id="feedback" class="_pendo-open-text-poll-input"></textarea>
+            <label for="choice">Choose an answer</label>
+            <div id="pendo-select-container-example" class="_pendo-multi-choice-poll-select-border">
+              <select id="choice" class="_pendo-multi-choice-poll-select">
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+            </div>
+            <div class="pendo-survey-wrapper">
+              <div id="survey-single-choice-example" role="radiogroup" aria-label="Select one">
+                <span>
+                  <input id="single-yes" class="pendo-radio" type="radio" name="single" checked />
+                  <label class="pendo-radio" for="single-yes">Yes</label>
+                </span>
+                <span>
+                  <input id="single-no" class="pendo-radio" type="radio" name="single" />
+                  <label class="pendo-radio" for="single-no">No</label>
+                </span>
+              </div>
+            </div>
+            <div class="_pendo-number-scale-poll-wrapper">
+              <div role="radiogroup" aria-label="Rating">
+                <span
+                  ><input id="rating-1" class="pendo-radio" type="radio" name="rating" /><label
+                    class="pendo-radio _pendo-number-scale-poll-label"
+                    for="rating-1"
+                    >1</label
+                  ></span
+                >
+                <span
+                  ><input
+                    id="rating-2"
+                    class="pendo-radio"
+                    type="radio"
+                    name="rating"
+                    checked
+                  /><label class="pendo-radio _pendo-number-scale-poll-label" for="rating-2"
+                    >2</label
+                  ></span
+                >
+              </div>
+            </div>
+            <button type="button" class="_pendo-button _pendo-button-primaryButton">Submit</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

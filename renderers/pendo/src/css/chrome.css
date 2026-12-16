@@ -119,6 +119,13 @@ hr {
   }
 }
 
+@media (forced-colors: active) {
+  ._pendo-close-guide::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
+
 [data-layout="lightboxBlank"] ._pendo-close-guide {
   inset-block-start: var(--instui-component-alert-close-button-margin-top);
   inset-inline-end: var(--instui-component-alert-close-button-margin-right);

@@ -46,6 +46,10 @@ pantoken generate pendo --out ./pendo --theme canvas --no-scope --no-important
 
 Writes `global.css`.
 
+The stylesheet styles disabled buttons and links, including those marked with `aria-disabled="true"`,
+and natively disabled selects and text areas. ARIA alone doesn't prevent activation; Pendo or the
+host application must block the action.
+
 The first preserved comment starts with a package coordinate such as
 `/*! @pantoken/pendo@0.3.13` and contains the Lucide and Feather notices for the bundled glyphs.
 
@@ -101,6 +105,10 @@ full-width one renders relaxed.
 - **Focus ring** — `focusOutlineDeclarations()` + `focusOutlineRules()` from [`@pantoken/components`](../../formats/components) build the animated ring for the plain focusables (`._pendo-button`, `._pendo-close-guide`, `._pendo-text-link`) in a last-declared `instui.focusOutline` layer. (The ring used to be a standalone plugin; it now ships in `@pantoken/components`, which also bakes it into `base.css`.) Components with custom focus behavior (select/textarea background resets, the radio and number-scale sibling outlines, the card's `:focus-visible` reset) keep their own rules, referencing the `--instui-focus-outline-*` tokens.
 
 Every `var(--instui-*)` the ported CSS references resolves against pantoken's token layer — a test asserts full coverage.
+
+For local checks, `tests/fixtures/accessibility.html` loads `generated/global.css` from a server
+rooted at the workspace. Run `vp run @pantoken/pendo#embed` and `vp run @pantoken/pendo#generate`
+first. The fixture exercises representative markup, not Pendo's runtime.
 
 ## Not included yet
 

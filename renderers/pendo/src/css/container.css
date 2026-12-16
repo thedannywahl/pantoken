@@ -139,7 +139,8 @@
   /* Overlay Guides */
   &[data-layout="tooltipBlank"] {
     ._pendo-step-container-styles {
-      width: var(--pendo-overlay-width);
+      box-sizing: border-box;
+      width: min(var(--pendo-overlay-width), 100%);
       padding: var(--instui-component-shared-tokens-spacing-padding-card-sm);
     }
   }
@@ -325,7 +326,7 @@
 
 /* ─── Embedded alert ─── */
 
-:scope[class*="instui-alert"][data-layout="lightboxBlank"] {
+:is(:scope[class*="instui-alert"], [class*="instui-alert"])[data-layout="lightboxBlank"] {
   /* Four elevated colour variants — Pendo does not support inline/no-shadow alerts. */
   &,
   &[class*="-info"] {
@@ -411,5 +412,18 @@
 
   ._pendo-close-guide {
     color: var(--_alert-icon-color);
+  }
+}
+
+@media (forced-colors: active) {
+  :is(:scope, [class*="instui"]):not([class*="instui-alert"]):is(
+      [data-layout="lightboxBlank"],
+      [class*="instui-banner"]
+    )
+    ._pendo-step-container-styles::after,
+  :is(:scope[class*="instui-alert"], [class*="instui-alert"])[data-layout="lightboxBlank"]
+    ._pendo-step-container-styles::after {
+    forced-color-adjust: none;
+    background: CanvasText;
   }
 }
