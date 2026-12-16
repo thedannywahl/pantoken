@@ -28,6 +28,7 @@
     "@commitlint/config-conventional": "catalog:",
     "@cssdoc/cli": "catalog:",
     "@dotenvx/dotenvx": "catalog:",
+    "@dotenvx/primitives": "catalog:",
     "@instructure/ui": "catalog:",
     "@manypkg/cli": "catalog:",
     "@vitest/coverage-v8": "catalog:",

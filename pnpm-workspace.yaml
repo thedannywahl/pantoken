@@ -175,6 +175,7 @@ catalog:
   foundation-sites: ^6.9.0
   sass: ^1.108.2
   "@dotenvx/dotenvx": ^2.38.2
+  "@dotenvx/primitives": ^3.3.1
 catalogs:
   a2ui-conformance:
     "@a2ui/angular": 0.14.0

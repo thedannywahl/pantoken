@@ -1,8 +1,10 @@
+import { readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import dotenvx from "@dotenvx/dotenvx";
+import primitives from "@dotenvx/primitives";
 import { runAsMain } from "./release/cli.ts";
 
 type JsonObject = Record<string, unknown>;
@@ -16,12 +18,25 @@ interface CaptureOptions {
 }
 
 /**
- * Load trusted dotenvx files for a Figma capture without overriding inherited values.
+ * Load trusted dotenvx files with encrypted Figma tokens, without overriding inherited values.
  *
  * @param paths - Environment files in precedence order.
  * @param processEnv - Optional environment to populate instead of `process.env`.
  */
 export function loadFigmaEnvironment(paths: string[], processEnv?: Record<string, string>): void {
+  for (const path of paths) {
+    let source: string;
+    try {
+      source = readFileSync(path, "utf8");
+    } catch (error) {
+      if (error instanceof Error && "code" in error && error.code === "ENOENT") continue;
+      throw error;
+    }
+    const values = primitives.scan(source).parsed.FIGMA_TOKEN ?? [];
+    if (values.some((value) => !primitives.encrypted(value))) {
+      throw new Error(`FIGMA_TOKEN in ${path} must be encrypted with dotenvx`);
+    }
+  }
   dotenvx.config({
     path: paths,
     processEnv,

@@ -4,14 +4,26 @@
 
 The read-only capture script saves a complete Figma file as key-sorted `design.json`, with volatile
 file metadata in `capture.json` so snapshots of the same file can be diffed. It uses a new output
-directory and never overwrites an existing one. Copy `.env.example` to `.env.local` at the repository
-root and set `FIGMA_TOKEN` there with the `file_content:read` scope. The capture CLI loads it with
-dotenvx; inherited environment variables take precedence, followed by `.env.local` and then `.env`.
-All are optional, but a token is required. Don't paste a token into a chat or commit it.
+directory and never overwrites an existing one. From the repository root, store a token with the
+`file_content:read` scope using dotenvx's masked prompt:
 
-The env files are Git-ignored, not automatically encrypted. Protect them as secrets. Dotenvx can
-expand variables and execute command substitutions from these files, so only load files you trust.
-The capture CLI disables dotenvx's external secret-store integrations.
+```sh
+vp exec dotenvx set FIGMA_TOKEN -f .env.local --no-armor --no-native --no-1password --no-bitwarden
+```
+
+Don't pass the token as a command argument, paste it into a chat, or commit it. Dotenvx encrypts the
+value in `.env.local` and stores its private key in `.env.keys`. Both files are Git-ignored. Protect
+the private key: anyone with both files can decrypt the token. Alternatively, keep the key outside
+the checkout and provide `DOTENV_PRIVATE_KEY_LOCAL` through a trusted environment.
+
+If `.env.local` already contains a plaintext token, encrypt it in place with
+`vp exec dotenvx encrypt -f .env.local --no-armor --no-native --no-1password --no-bitwarden`.
+The capture CLI rejects plaintext `FIGMA_TOKEN` entries in `.env.local` and `.env`; other variables
+aren't checked for encryption. Inherited environment variables take precedence, followed by
+`.env.local` and then `.env`. The files are optional, but a token is required.
+
+Dotenvx can expand variables and execute command substitutions from env files, so only load files
+you trust. The capture CLI disables dotenvx's external secret-store integrations.
 
 ```sh
 vpx scripts/capture-figma.ts --file-key FILE_KEY --output /path/to/new-capture

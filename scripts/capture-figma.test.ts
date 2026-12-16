@@ -10,9 +10,10 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { promisify } from "node:util";
+import { parseEnv, promisify } from "node:util";
+import dotenvx from "@dotenvx/dotenvx";
 import { afterEach, expect, test, vi } from "vite-plus/test";
 import { captureFigma, loadFigmaEnvironment } from "./capture-figma.ts";
 
@@ -27,6 +28,20 @@ async function destination(): Promise<string> {
   return join(parent, "capture");
 }
 
+async function setEncryptedToken(path: string, value: string): Promise<void> {
+  const result = await dotenvx.set("FIGMA_TOKEN", value, {
+    path,
+    envKeysFile: join(dirname(path), ".env.keys"),
+    noArmor: true,
+    noNative: true,
+    no1Password: true,
+    noBitwarden: true,
+  });
+  for (const entry of result.processedEnvs) {
+    if (entry.error) throw entry.error;
+  }
+}
+
 afterEach(async () => {
   vi.unstubAllGlobals();
   for (const dir of temporary.splice(0)) await rm(dir, { recursive: true, force: true });
@@ -37,25 +52,39 @@ test("loads local environment files without overriding inherited values", async 
   temporary.push(parent);
   const local = join(parent, ".env.local");
   const base = join(parent, ".env");
-  await writeFile(local, "FIGMA_TOKEN=local-token\nLOCAL_ONLY=local\n");
-  await writeFile(base, "FIGMA_TOKEN=base-token\nBASE_ONLY=base\n");
+  await setEncryptedToken(local, "local-token");
+  await setEncryptedToken(base, "base-token");
 
   const env = { FIGMA_TOKEN: "inherited-token" };
   loadFigmaEnvironment([local, base], env);
-  expect(env).toEqual({ FIGMA_TOKEN: "inherited-token", LOCAL_ONLY: "local", BASE_ONLY: "base" });
+  expect(env.FIGMA_TOKEN).toBe("inherited-token");
 
   const fileEnv: Record<string, string> = {};
   loadFigmaEnvironment([local, base], fileEnv);
   expect(fileEnv.FIGMA_TOKEN).toBe("local-token");
 });
 
-test("allows absent environment files but surfaces decryption errors", async () => {
+test("allows absent files and rejects plaintext, duplicate, or undecryptable tokens", async () => {
   const parent = await mkdtemp(join(tmpdir(), "pantoken-figma-env-"));
   temporary.push(parent);
   const envFile = join(parent, ".env.local");
   expect(() => loadFigmaEnvironment([envFile], {})).not.toThrow();
+  await writeFile(envFile, "FIGMA_TOKEN=plain-token\n");
+  expect(() => loadFigmaEnvironment([envFile], {})).toThrow("must be encrypted");
   await writeFile(envFile, "FIGMA_TOKEN=encrypted:invalid\n");
   expect(() => loadFigmaEnvironment([envFile], {})).toThrow();
+  await setEncryptedToken(envFile, "local-token");
+  const encrypted = await readFile(envFile, "utf8");
+  await writeFile(envFile, `${encrypted}\nFIGMA_TOKEN=plain-token\n`);
+  expect(() => loadFigmaEnvironment([envFile], {})).toThrow("must be encrypted");
+  await writeFile(envFile, encrypted);
+  const key = parseEnv(await readFile(join(parent, ".env.keys"), "utf8")).DOTENV_PRIVATE_KEY_LOCAL;
+  if (!key) throw new Error("Missing test decryption key");
+  await rm(join(parent, ".env.keys"));
+  expect(() => loadFigmaEnvironment([envFile], {})).toThrow();
+  const env: Record<string, string> = { DOTENV_PRIVATE_KEY_LOCAL: key };
+  loadFigmaEnvironment([envFile], env);
+  expect(env.FIGMA_TOKEN).toBe("local-token");
 });
 
 test("the CLI loads the local token when capturing a file", async () => {
@@ -76,7 +105,7 @@ test("the CLI loads the local token when capturing a file", async () => {
     join(parent, "node_modules"),
   );
   await writeFile(join(parent, "package.json"), '{"type":"module"}');
-  await writeFile(join(parent, ".env.local"), "FIGMA_TOKEN=local-token\n");
+  await setEncryptedToken(join(parent, ".env.local"), "local-token");
   await writeFile(
     join(parent, "mock-fetch.mjs"),
     `globalThis.fetch = async (_url, options) => {

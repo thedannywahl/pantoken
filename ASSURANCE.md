@@ -187,7 +187,7 @@ Security-relevant entry points include:
 
 | T-27 | A Figma capture leaks credentials to an image host or overwrites existing evidence. | The capture sends its token only to the fixed Figma API origin, refuses redirects, permits only HTTPS Figma or AWS image hosts without authentication headers, and creates a new restricted output directory and exclusive files. | [`scripts/capture-figma.ts`](scripts/capture-figma.ts), [`scripts/capture-figma.test.ts`](scripts/capture-figma.test.ts) |
 
-| T-28 | A Figma token in a local environment file is accidentally committed. | Environment files and dotenvx key files are Git-ignored, with only the placeholder example allowed. Inherited environment variables take precedence; the capture script disables external secret-store integrations. | [`.gitignore`](.gitignore), [`.env.example`](.env.example), [`scripts/capture-figma.test.ts`](scripts/capture-figma.test.ts) |
+| T-28 | A Figma token in a local environment file is exposed or accidentally committed. | The capture script rejects plaintext `FIGMA_TOKEN` entries in dotenvx files; the documented setup encrypts the token. Environment files and dotenvx key files are Git-ignored, with only the placeholder example allowed. Inherited environment variables take precedence; external secret-store integrations are disabled. | [`.gitignore`](.gitignore), [`scripts/capture-figma.ts`](scripts/capture-figma.ts), [`scripts/capture-figma.test.ts`](scripts/capture-figma.test.ts) |
 
 ## Trust boundaries
 
@@ -474,7 +474,8 @@ The following risks remain or are deliberately outside the security claim:
 - **Figma captures.** File data and images may contain confidential design content and remain the
   contributor's responsibility to protect and share appropriately. Destination ancestor directories
   and the Figma or AWS services are trusted; snapshots aren't sanitized or independently attested.
-  Local dotenvx files aren't automatically encrypted and must be trusted: dotenvx can execute command
+  The ignored dotenvx key file can decrypt the encrypted token and must be protected separately; other
+  env values aren't checked for encryption. Env files must be trusted: dotenvx can execute command
   substitutions in their contents.
 
 - **Generated-value localization.** Placeholder validation checks binding integrity, not translation
