@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-16 04:26+0000\n"
+"PO-Revision-Date: 2026-12-16 11:31+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -36174,3 +36174,57 @@ msgstr "Sèvi ak yon fieldset ak yon legend vizib ak yon non radio pataje ak yon
 msgctxt "docs.api:prose"
 msgid "All three measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
 msgstr "Tout twa moso tèks ki mezire yo gen plis kontrast. yon lòt moso pa ka redwi a yon sèl koulè. \"Billing\" pa ka mezire paske yon eleman dèyè l yo patiyelman transparan."
+
+msgctxt "docs.api:prose"
+msgid "Disabled styling only; also use `[aria-disabled=\"true\"]` or `disabled`."
+msgstr "Estil dezaktive sèlman; epi itilize `[aria-disabled=\"true\"]` oswa `disabled`."
+
+msgctxt "docs.api:prose"
+msgid "Associate the field with a visible `<label>`, use `aria-invalid` and `disabled` for state, and explain errors in text, not border color alone. Disabled text areas use system colors when `prefers-contrast: more` is set."
+msgstr "Asosye jaden an avèk yon vizib `<label>`, sèvi `aria-invalid` ak `disabled` pou eta, epi eksplike erè nan tèks, pa sèlman koulè fwontyè. Zòn tèks ki sispann itilize koulè sistèm lè `prefers-contrast: more` mete."
+
+msgctxt "docs.api:prose"
+msgid "<!-- pantoken-value-scope:css%2Ftray.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
+msgstr "<!-- pantoken-value-scope:css%2Ftray.md -->\nCSS konpozan sa a render epi li travay pou kont li; apè li avèk {{ptk_code_0}} pou ajoute konpòtman entèaktif la. Gade [tablo modifikatè anba]({{ptk_code_1}})."
+
+msgctxt "docs.api:prose"
+msgid "The tray is a dialog or popover surface, so name it with `aria-label` or `aria-labelledby`, and its close control carries an `aria-label` (the `.instui-close-button` in the example uses `aria-label=\"Close\"`). When the interaction bundle is loaded, focus moves into an opened popover tray; it remains free to leave, and the tray closes only if the next focus target would be obscured."
+msgstr "Trey la se yon dyalòg oswa sifas popove, se konsa nonmen li avèk `aria-label` oswa `aria-labelledby`, epi kontwòl fèmen li gen `aria-label` (la `.instui-close-button` nan egzanp lan itilize `aria-label=\"Close\"`). Lè pakèt entèaksyon an chaje, fòk deplase nan yon trey popove ki ouvè; li rete lib kite, epi trey la fèmen sèlman si tib fòk pwochen an ta dwe kache."
+
+msgctxt "docs.api:prose"
+msgid "Wire a contenteditable field for click-to-edit commit/revert behaviour.\nEnter commits, Escape reverts; blur also commits if the value changed.\nFires a bubbling `change` CustomEvent with `detail.value` on commit.\nThe optional input type configures the editing hint only; consumers validate committed values.\nReturns a cleanup function that removes the editing listeners."
+msgstr "Konekte yon jaden contenteditable pou konportal klik-pou-edite commit/revert.\nAntre commits, Escape revert; blur tou komit si valè a chanje.\nJete yon bubbling `change` CustomEvent ak `detail.value` sou commit.\nKalite enput opsyonèl la konfigire siyal edisyon a; konsomate valide valè ki komite.\nRetounen yon fonksyon netwayaj ki retire koute-edite yo."
+
+msgctxt "docs.api:prose"
+msgid "Move focus into an open tray and dismiss it if traversal would hide the next focus target."
+msgstr "Mete fokis andedan yon tray louvri epi fèmen li si navigasyon an ta vin kache sib fokis pwochen an."
+
+msgctxt "docs.api:prose"
+msgid "Controls whether moving focus selects a tab."
+msgstr "Kontwole si deplasman fòkis chwazi yon tab."
+
+msgctxt "docs.api:prose"
+msgid "`<instui-in-place-edit>` — a click-to-edit field. `value` shows as text; on click/focus it becomes\neditable, Enter or blur commits (and fires a bubbling `change` event with `detail.value`), and\nEscape reverts to the pre-edit value. `readonly` disables editing. An external `value` change\nreflects into the field while it isn't being edited. Name the field with `aria-label` on the host.\n`input-type` accepts `text`, `number`,\n`email`, `url`, `tel`, or `search` as a non-validating editing hint."
+msgstr "`<instui-in-place-edit>` — yon jaden klike-pou-modifye. `value` afiche kòm tèks; sou klik/fokis li vin\neditable, Antre oswa blur commits (epi li jwen yon bubbling `change` evènman avèk `detail.value`), epi\nEscape retounen nan valè pre-edit. `readonly` deaktive edisyon. Yon ekstèn `value` chanjman\nreflete nan jaden an pandan y ap edite. Non jaden an avèk `aria-label` sou host la.\n`input-type` aksepte `text`, `number`,\n`email`, `url`, `tel`, oswa `search` kòm yon editing hint ki pa valide."
+
+msgctxt "docs.api:prose"
+msgid "`<instui-tabs>` — a light-DOM tabbed panel set. It keeps the existing `.instui-tabs` CSS contract\nintact while adding selection, panel visibility, and keyboard behavior through the shared tabs\ninteraction. Load `@pantoken/components/components.css` for the tab visuals.\nAdd `manual-activation` to move focus with arrow keys without selecting until Enter or Space."
+msgstr "`<instui-tabs>` — yon seri panèl tab light-DOM. Li kenbe egzistan an `.instui-tabs` kontrak CSS\nrete entèk pandan ajoute seleksyon, vizibilite panèl, ak konpòtman klavye atravè tab yo ki konpartaje\nentèraksyon. Chaje `@pantoken/components/components.css` pou vizèl tab yo.\nAjoute `manual-activation` pou deplase fókis la ak kle flèch san chwazi jiskaske Enter oswa Space."
+
+msgctxt "docs.api:prose"
+msgid "Language tag for the isolated document's `<html>`, when known."
+msgstr "Etikèt lang pou dokiman izole a `<html>`, lè li konnen."
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "TabsOptions"
+msgstr "TabsOptions"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initTray"
+msgstr "initTray"
+
+msgctxt "docs.api:prose"
+msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
+msgstr "Tout 12 mòso tèks mezire yo pase avèk plis kontrast. Yon lòt mòso pa ka redwi a yon sèl koulè. \"Sam Kim\" pa ka mezire paske gen yon imaj background oswa gradyan dèyè l."

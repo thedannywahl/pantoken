@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-07 19:50+0000\n"
+"PO-Revision-Date: 2026-12-16 11:52+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -6214,10 +6214,10 @@ msgid "Build the banner layout CSS (doc comment + rules), substituting `prefix` 
 msgstr "Створити CSS макета банера (коментар документа + правила), підставляючи `prefix` замість сигнальної мітки `pfx-`.\nЗа замовчуванням `\"instui-\"` для поставленого стилю; передайте `\"\"` для збірки без префіксів."
 
 #: plugins/pantoken/custom-components/src/functions/breakpointDeclarations.md
-#, fuzzy, no-c-format
+#, no-c-format
 msgctxt "docs.api:prose"
 msgid "The extra-small viewport breakpoint, below InstUI's 30em `sm` breakpoint."
-msgstr "Ховати, коли вікно перегляду дорівнює або менше за брейкпойнт `sm` (`20em`)."
+msgstr "Контрольна точка надзвичайно малого вікна перегляду, нижче контрольної точки 30em InstUI `sm`."
 
 #: plugins/pantoken/custom-components/src/functions/buttonSetRules.md
 #, no-c-format
@@ -32960,3 +32960,177 @@ msgstr "Plugins"
 msgctxt "docs.api:text"
 msgid "Boilerplates"
 msgstr "Шаблони"
+
+msgctxt "docs.api:prose"
+msgid "Pair the background with `.--text-inverse` for the supplied themes, verify contrast for custom themes, and don't use the AI treatment as the only sign that content came from an AI."
+msgstr "Поєднайте фон з `.--text-inverse` для наданих тем, перевірте контрастність для користувацьких тем і не використовуйте обробку AI як єдину ознаку того, що вміст створено AI."
+
+msgctxt "docs.api:prose"
+msgid "Use base text color instead of on-color; check contrast against the chosen surface."
+msgstr "Використовуйте базовий колір тексту замість on-color; перевірте контраст для вибраної поверхні."
+
+msgctxt "docs.api:prose"
+msgid "Expand unmodified children to share the available row width."
+msgstr "Розгорніть незмінені дочірні елементи для розподілу доступної ширини рядка."
+
+msgctxt "docs.api:prose"
+msgid "Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Pressed buttons also underline their labels as a non-color cue. Give icon-only buttons an accessible name. Half-width triggers have a 24px minimum width; check the resulting target size when overriding button dimensions. Disabled buttons use system colors with `prefers-contrast: more`."
+msgstr "Використовуйте помічену групу для пов'язаних дій; коли кнопки представляють вибір перемикача, висвітліть кожен стан за допомогою aria-pressed. Натиснуті кнопки також підкреслюють свої мітки як невербальний сигнал. Дайте кнопкам, що містять лише іконку, доступне ім'я. Тригери половинної ширини мають мінімальну ширину 24px; перевірте результуючий розмір цілі при зміні розмірів кнопки. Вимкнені кнопки використовують системні кольори з `prefers-contrast: more`."
+
+msgctxt "docs.api:prose"
+msgid "All 31 measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Draft\" can't be measured because a background image or gradient sits behind it."
+msgstr "Усі 31 виміряна частина тексту проходить з більшим контрастом. два інші частини не можна звести до одного кольору. \"Draft\" неможливо виміряти, тому що за ним знаходиться фонове зображення чи градієнт."
+
+msgctxt "docs.api:prose"
+msgid "Drive the `-toggle` variant's pressed state with `aria-pressed`; pressed toggles also underline their label as a non-color cue. Prefer native `disabled` for unavailable buttons. In `prefers-contrast: more`, disabled buttons use system colors to keep their labels readable. `aria-disabled=\"true\"` only communicates and styles the state: it doesn't prevent activation or form submission. If using it to keep a control focusable, the application must suppress every activation and related action."
+msgstr "Керуйте станом натиснення варіанту `-toggle` за допомогою `aria-pressed`; натиснені перемикачі також підкреслюють свої мітки як невколірний сигнал. Надавайте перевагу вбудованому `disabled` для недоступних кнопок. У `prefers-contrast: more` вимкнені кнопки використовують системні кольори, щоб їхні мітки залишалися читаними. `aria-disabled=\"true\"` лише повідомляє про стан і стилізує його: він не запобігає активації або відправці форми. Якщо ви використовуєте його для збереження фокусу елемента керування, додаток повинен придушити кожну активацію та пов'язану дію."
+
+msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 96 of 417 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 122."
+msgstr " При примусових кольорах індикатор фокусу є слабким: лише 96 з 417 змінених пікселів мають співвідношення 3:1 до їхнього незаціленого кольору, а достатньо для підрахунку близько половини периметра елемента керування, 122."
+
+msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 59 of 299 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 110."
+msgstr " При примусових кольорах індикатор фокусу є слабким: лише 59 з 299 змінених пікселів мають співвідношення 3:1 до їхнього незаціленого кольору, а достатньо для підрахунку близько половини периметра елемента керування, 110."
+
+msgctxt "docs.api:prose"
+msgid "All 24 measured pieces of text pass with more contrast. three other pieces can't be reduced to one color. \"Summarize notes\" can't be measured because a background image or gradient sits behind it."
+msgstr "Усі 24 виміряні фрагменти тексту проходять з більшим контрастом. три інші фрагменти не можна звести до одного кольору. \"Підсумовування нотаток\" не можна виміряти, оскільки позаду нього знаходиться фонове зображення чи градієнт."
+
+msgctxt "docs.api:prose"
+msgid "Mark today with `aria-current=\"date\"` and give each day a full-date accessible name, since the day number alone is ambiguous. For static table cells, include the selected state in the accessible name. For an interactive ARIA grid, use `aria-selected` on the gridcell and provide the required grid keyboard behavior."
+msgstr "Позначте сьогодні з `aria-current=\"date\"` та надайте кожному дню повну дату з доступною назвою, оскільки номер дня самостійно є неоднозначним. Для статичних комірок таблиці включіть вибраний стан у доступну назву. Для інтерактивної сітки ARIA використовуйте `aria-selected` на комірці сітки та надайте необхідну поведінку клавіатури сітки."
+
+msgctxt "docs.api:prose"
+msgid "Expose a static grid as a named table with rows, column headers, and cells. Give each day a full-date accessible name, identify today with `aria-current=\"date\"`, and include the selected state in its name. Give each navigation button its own `aria-label`."
+msgstr "Виставте статичну сітку як іменовану таблицю з рядками, заголовками стовпців та комірками. Надайте кожному дню повнодатну доступну назву, виділіть сьогодні за допомогою `aria-current=\"date\"`, та включіть вибраний стан у його назву. Надайте кожній кнопці навігації свої `aria-label`."
+
+msgctxt "docs.api:prose"
+msgid "Wrap the native `<input type=\"checkbox\">` and its visible text in a `<label>` to supply its accessible name. For `-variant-toggle`, add `role=\"switch\"` to the input; switches don't support a mixed state. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for a mixed checkbox. `-readonly` is styling only since checkboxes have no native readonly attribute. Disabled label text uses `CanvasText` when `prefers-contrast: more` is set."
+msgstr "Обгорніть вхідний елемент `<input type=\"checkbox\">` та його видимий текст у `<label>`, щоб надати йому доступне ім'я. Для `-variant-toggle`, додайте `role=\"switch\"` до вхідного елемента; перемикачі не підтримують змішаний стан. Вхідний елемент керує `:checked`, `:indeterminate` та `:disabled`; встановіть `el.indeterminate = true` у JavaScript для змішаного поля. `-readonly` — це тільки стилізація, оскільки поля не мають вбудованого атрибута readonly. Текст відключеної мітки використовує `CanvasText`, коли `prefers-contrast: more` встановлено."
+
+msgctxt "docs.api:prose"
+msgid "Shown inline but not editable."
+msgstr "Показується вбудовано, але не придатна для редагування."
+
+msgctxt "docs.api:prose"
+msgid "Give the editable element `role=\"textbox\"` and an accessible name (`aria-label`). A readonly textbox also needs `aria-readonly=\"true\"` and `tabindex=\"0\"`."
+msgstr "Дайте редактивному елементу `role=\"textbox\"` і доступне ім'я (`aria-label`). Текстове поле, яке лише читається, також потребує `aria-readonly=\"true\"` і `tabindex=\"0\"`."
+
+msgctxt "docs.api:prose"
+msgid "Mark a disabled link with `aria-disabled=\"true\"`. Check inverse link contrast against the actual background; not every brand or accent background is dark enough. With `prefers-contrast: more`, disabled links use `CanvasText` on a `Canvas` surface."
+msgstr "Позначте вимкнене посилання з `aria-disabled=\"true\"`. Перевірте контраст оберненого посилання на фоні; не кожне тло бренду чи акцента досить темне. З `prefers-contrast: more`, вимкнені посилання використовують `CanvasText` на `Canvas` тлі."
+
+msgctxt "docs.api:prose"
+msgid "A contained spinner honors reduced motion without hiding the overlay or loading indicator. Keep its status role and meaningful loading label. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading the content beneath it."
+msgstr "Вміщений спінер поважає налаштування зменшеної анімації без приховування оверлею і індикатора завантаження. Збережіть його роль статусу та змістовну мітку завантаження. Напівпрозора завіса знижує контраст прикритого тексту; використовуйте непрозору поверхню, якщо користувачам потрібно продовжити читання вмісту під нею."
+
+msgctxt "docs.api:prose"
+msgid "A mask covers content visually but doesn't block assistive tech or the keyboard: make the covered region `inert` (or mark it `aria-busy`), keep the mask's own message as real text, and don't hide the focus indicator behind it. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading that content."
+msgstr "Маска закриває вміст візуально, але не блокує допоміжні технології чи клавіатуру: зробіть закритий регіон `inert` (або позначте його `aria-busy`), збережіть власне повідомлення маски як реальний текст і не приховуйте індикатор фокуса за нею. Напівпрозора завіса зменшує контрастність закритого тексту; використовуйте непрозору поверхню, якщо користувачам потрібно продовжувати читати цей вміст."
+
+msgctxt "docs.api:prose"
+msgid "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\">&lt;strong>More information&lt;/strong>&lt;/h2>\n  &lt;div class=\"body\">This example shows the large modal surface.&lt;/div>\n&lt;/dialog>"
+msgstr "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\">&lt;strong>Більше інформації&lt;/strong>&lt;/h2>\n  &lt;div class=\"body\">Цей приклад показує велику модальну поверхню.&lt;/div>\n&lt;/dialog>"
+
+msgctxt "docs.api:prose"
+msgid "Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values. In `prefers-contrast: more`, inverse value labels use system colors."
+msgstr "Використовуйте рідні `<progress>` для діапазону завершення завдань на основі нуля і `<meter>` коли мінімум ненульовий. Надайте будь-якому елементу доступне ім'я, вклавши його в `<label>` або пов'язавши окремий `<label>` через відповідні `for` і `id` значення. У `prefers-contrast: more`, обернені мітки значень використовують системні кольори."
+
+msgctxt "docs.api:prose"
+msgid "A native `<input type=\"radio\">` drives `:checked` and `:disabled`; `-readonly` is styling only, since radios have no native readonly attribute. Disabled choices stay readable under `prefers-contrast: more` and `less`; selected disabled toggles retain an underline cue."
+msgstr "Вроджене `<input type=\"radio\">` керує `:checked` та `:disabled`; `-readonly` це лише стилізація, оскільки радіокнопки не мають вродженого атрибута readonly. Вимкнені варіанти залишаються читаними під `prefers-contrast: more` та `less`; вибрані вимкнені перемикачі утримують підкреслену ознаку."
+
+msgctxt "docs.api:prose"
+msgid "Rebrand (light), Canvas:"
+msgstr "Перебрендування (light), Canvas:"
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " З prefers-contrast: less, п'ять шматків тексту падають нижче мінімального контрасту. Найгірший — \"Disabled selected\" на 1:1 (потрібно 4.5:1). М'ягший контраст прийнятний лише доки текст залишається читаним."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " З prefers-contrast: less, один шматок тексту падає нижче мінімального контрасту. Найгірший — \"Disabled selected\" на 1:1 (потрібно 4.5:1). М'ягший контраст прийнятний лише доки текст залишається читаним."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " З prefers-contrast: more, п'ять шматків тексту падають нижче мінімального контрасту. Найгірший — \"Disabled selected\" на 1:1 (потрібно 4.5:1)."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " З prefers-contrast: more, один шматок тексту падає нижче мінімального контрасту. Найгірший — \"Disabled selected\" на 1:1 (потрібно 4.5:1)."
+
+msgctxt "docs.api:prose"
+msgid "Use a fieldset with a visible legend and one shared radio name with a checked default. Native radios\n  announce their checked state; overflow buttons need labels describing their scroll direction. In\n  `prefers-contrast: less`, segment labels retain readable system colors and the selected segment is underlined."
+msgstr "Використовуйте fieldset з видимою легендою та одним спільним іменем для групи радіокнопок з позначеним за замовчуванням. Вбудовані радіокнопки\n  оголошують їхній перевірений стан; кнопки переповнення потребують мітки, що описують напрямок прокручування. У\n  `prefers-contrast: less`, мітки сегмента зберігають читаємі системні кольори, а вибраний сегмент підкреслено."
+
+msgctxt "docs.api:prose"
+msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
+msgstr " У вікні 320px сторінка прокручується вбічно (вона має ширину 327px у вікні 320px), і 12 елементів виходять за праву межу: "
+
+msgctxt "docs.api:prose"
+msgid " ends at 327px; "
+msgstr " закінчується на 327px; "
+
+msgctxt "docs.api:prose"
+msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
+msgstr " закінчується на 327px; thead закінчується на 326px; і ще 5. WCAG 1.4.10 Reflow (рівень AA) робить виключення для двовимірного вмісту, такого як таблиці даних і карти, тому людина повинна судити, чи це стосується."
+
+msgctxt "docs.api:prose"
+msgid "All three measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
+msgstr "Усі три виміряні фрагменти тексту мають кращу контрастність. один інший фрагмент не можна зменшити до одного кольору. \"Billing\" не можна виміряти, оскільки елемент позаду нього частково прозорий."
+
+msgctxt "docs.api:prose"
+msgid "Disabled styling only; also use `[aria-disabled=\"true\"]` or `disabled`."
+msgstr "Тільки стилізація для вимкнених; також використовуйте `[aria-disabled=\"true\"]` або `disabled`."
+
+msgctxt "docs.api:prose"
+msgid "Associate the field with a visible `<label>`, use `aria-invalid` and `disabled` for state, and explain errors in text, not border color alone. Disabled text areas use system colors when `prefers-contrast: more` is set."
+msgstr "Пов'яжіть поле з видимим `<label>`, використовуйте `aria-invalid` та `disabled` для стану та поясніть помилки в тексті, а не лише кольором межі. Відключені текстові поля використовують системні кольори, коли `prefers-contrast: more` встановлено."
+
+msgctxt "docs.api:prose"
+msgid "<!-- pantoken-value-scope:css%2Ftray.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
+msgstr "<!-- pantoken-value-scope:css%2Ftray.md -->\nЦей компонент CSS рендериться і працює самостійно; спаруйте його з {{ptk_code_0}} щоб додати інтерактивну поведінку. Див. [таблицю модифікаторів нижче]({{ptk_code_1}})."
+
+msgctxt "docs.api:prose"
+msgid "The tray is a dialog or popover surface, so name it with `aria-label` or `aria-labelledby`, and its close control carries an `aria-label` (the `.instui-close-button` in the example uses `aria-label=\"Close\"`). When the interaction bundle is loaded, focus moves into an opened popover tray; it remains free to leave, and the tray closes only if the next focus target would be obscured."
+msgstr "Лоток - це діалогова або спливаюча поверхня, тому назвіть його `aria-label` або `aria-labelledby`, і його елемент закриття несе `aria-label` (те `.instui-close-button` у прикладі використовує `aria-label=\"Close\"`). Коли завантажується пакет взаємодій, фокус переміщується в відкритий спливаючий лоток; він залишається вільним для виходу, і лоток закривається лише якщо наступна мета фокусу буде закрита."
+
+msgctxt "docs.api:prose"
+msgid "Wire a contenteditable field for click-to-edit commit/revert behaviour.\nEnter commits, Escape reverts; blur also commits if the value changed.\nFires a bubbling `change` CustomEvent with `detail.value` on commit.\nThe optional input type configures the editing hint only; consumers validate committed values.\nReturns a cleanup function that removes the editing listeners."
+msgstr "Підключіть поле contenteditable для редагування з клацанням та фіксування/скасування.\nEnter підтверджує, Escape скасовує; втрата фокусу також підтверджує, якщо значення змінилось.\nГенерує всередину bubbling `change` CustomEvent з `detail.value` при фіксуванні.\nНеобов'язковий тип входу налаштовує тільки підказку редагування; споживачі перевіряють фіксовані значення.\nПовертає функцію для видалення слухачів редагування."
+
+msgctxt "docs.api:prose"
+msgid "Move focus into an open tray and dismiss it if traversal would hide the next focus target."
+msgstr "Перемістити фокус у відкритий лоток і закрити його, якщо навігація приховуватиме наступну ціль фокусу."
+
+msgctxt "docs.api:prose"
+msgid "Controls whether moving focus selects a tab."
+msgstr "Контролює, чи буде вибрана вкладка при переміщенні фокусу."
+
+msgctxt "docs.api:prose"
+msgid "`<instui-in-place-edit>` — a click-to-edit field. `value` shows as text; on click/focus it becomes\neditable, Enter or blur commits (and fires a bubbling `change` event with `detail.value`), and\nEscape reverts to the pre-edit value. `readonly` disables editing. An external `value` change\nreflects into the field while it isn't being edited. Name the field with `aria-label` on the host.\n`input-type` accepts `text`, `number`,\n`email`, `url`, `tel`, or `search` as a non-validating editing hint."
+msgstr "`<instui-in-place-edit>` — поле редагування за клацанням. `value` відображається як текст; при клацанні/фокусі це стає\nредагованим, Enter або розмиття фіксує (і запускає вспливаючу `change` подію з `detail.value`), і\nEscape повертає попереднє значення. `readonly` вимикає редагування. Зовнішня `value` зміна\nвідбивається в полі, поки воно не редагується. Назвіть поле `aria-label` на хості.\n`input-type` приймає `text`, `number`,\n`email`, `url`, `tel`, або `search` як підказка редагування без перевірки."
+
+msgctxt "docs.api:prose"
+msgid "`<instui-tabs>` — a light-DOM tabbed panel set. It keeps the existing `.instui-tabs` CSS contract\nintact while adding selection, panel visibility, and keyboard behavior through the shared tabs\ninteraction. Load `@pantoken/components/components.css` for the tab visuals.\nAdd `manual-activation` to move focus with arrow keys without selecting until Enter or Space."
+msgstr "`<instui-tabs>` — набір вкладок із світло-DOM. Він зберігає існуючий `.instui-tabs` CSS контракт\nнезмінним при додаванні виділення, видимості панелі та поведінки клавіатури через спільні вкладки\nвзаємодія. Завантажте `@pantoken/components/components.css` для оформлення вкладок.\nДодайте `manual-activation` щоб перемістити фокус клавішами зі стрілками без вибору до натиску Enter або Space."
+
+msgctxt "docs.api:prose"
+msgid "Language tag for the isolated document's `<html>`, when known."
+msgstr "Мовний тег ізольованого документа `<html>`, якщо відомо."
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "TabsOptions"
+msgstr "TabsOptions"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initTray"
+msgstr "initTray"
+
+msgctxt "docs.api:prose"
+msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
+msgstr "Усі 12 виміряних текстових частин проходять з більшим контрастом. Одна інша частина не може бути зменшена до одного кольору. \"Sam Kim\" не може бути виміряна, тому що позаду неї розташоване фонове зображення або градієнт."

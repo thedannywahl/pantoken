@@ -188,57 +188,77 @@ const classifyJsCallout = (lines: string[]): Segment | undefined => {
   return { kind: "callout", marker: lines[0], alertLine: lines[1], label, note };
 };
 
+type BlockClassifier = (lines: string[], text: string, first: string) => Segment | undefined;
+
+const classifyGeneratedValues: BlockClassifier = (lines, text, first) => {
+  if (first !== GENERATED_VALUES_MARKER) return undefined;
+  if (lines.length === 1) return { kind: "preserve", text };
+  return { kind: "prose", text: lines.slice(1).join("\n"), generatedValues: true };
+};
+
+// Preserve tables whose parsed grid can't rebuild byte-for-byte, rather than silently normalizing them.
+const classifyTable: BlockClassifier = (lines, text, first) => {
+  if (lines.length < 2 || !first.trimStart().startsWith("|") || !isSeparatorRow(lines[1]))
+    return undefined;
+  const rows = lines.map(parseRow);
+  if (rows.map(rebuildRow).join("\n") !== text) return { kind: "preserve", text };
+  const descCols = rows[0]
+    .map((header, index) => (/^(description|summary)$/i.test(header) ? index : -1))
+    .filter((index) => index >= 0);
+  return { kind: "table", rows, rawRows: lines, headerRow: 0, separatorRow: 1, descCols };
+};
+
+const classifyGroupMetadata: BlockClassifier = (lines, text) => {
+  if (lines.length !== 1) return undefined;
+  const match = /^\*\*Group:\*\* (.+) · (\*\*Source:\*\* \[[^\]]+\]\([^)]+\))$/u.exec(text);
+  if (!match) return undefined;
+  const [, group, source] = match;
+  if (!GLOSSARY_TERMS.some(({ kind, term }) => kind === "line" && term === group)) return undefined;
+  return { kind: "groupMetadata", group, source };
+};
+
+const classifyAuditTable: BlockClassifier = (_lines, text) => {
+  if (!text.includes('class="pantoken-a11y-table"')) return undefined;
+  return { kind: "audit", body: segmentDemoHtml(text) };
+};
+
+// Headings and stability-badge pills use the deterministic glossary, which leaves unknown identifiers unchanged.
+const classifyMarkup: BlockClassifier = (_lines, text, first) => {
+  if (text.includes("pantoken-doc-tag")) return { kind: "glossary", text };
+  if (/^#{1,6}\s/.test(first)) return { kind: "glossary", text };
+  if (!first.trimStart().startsWith("<")) return undefined;
+  return { kind: "preserve", text };
+};
+
+const classifyPreservedBlock: BlockClassifier = (_lines, text, first) => {
+  if (
+    first.trimStart().startsWith(">") ||
+    isBreadcrumb(first) ||
+    isFlagOnly(text) ||
+    !hasProseWords(text)
+  )
+    return { kind: "preserve", text };
+  return undefined;
+};
+
+const blockClassifiers: readonly BlockClassifier[] = [
+  classifyGeneratedValues,
+  classifyTable,
+  classifyJsCallout,
+  classifyGroupMetadata,
+  classifyAuditTable,
+  classifyMarkup,
+  classifyPreservedBlock,
+];
+
 /** Classify a run of consecutive non-blank, non-fenced lines. */
 const classifyBlock = (lines: string[]): Segment => {
   const text = lines.join("\n");
   const first = lines[0];
-  if (first === GENERATED_VALUES_MARKER && lines.length === 1) return { kind: "preserve", text };
-  if (first === GENERATED_VALUES_MARKER)
-    return { kind: "prose", text: lines.slice(1).join("\n"), generatedValues: true };
-
-  // Table: header row + separator. Only translate cells when the grid rebuilds exactly to the source,
-  // so anything with unexpected spacing/escaping is preserved whole rather than silently reformatted.
-  if (lines.length >= 2 && first.trimStart().startsWith("|") && isSeparatorRow(lines[1])) {
-    const rows = lines.map(parseRow);
-    if (rows.map(rebuildRow).join("\n") === text) {
-      const descCols = rows[0]
-        .map((header, index) => (/^(description|summary)$/i.test(header) ? index : -1))
-        .filter((index) => index >= 0);
-      return { kind: "table", rows, rawRows: lines, headerRow: 0, separatorRow: 1, descCols };
-    }
-    return { kind: "preserve", text };
+  for (const classify of blockClassifiers) {
+    const segment = classify(lines, text, first);
+    if (segment !== undefined) return segment;
   }
-
-  const callout = classifyJsCallout(lines);
-  if (callout) return callout;
-
-  const groupMetadata =
-    lines.length === 1
-      ? /^\*\*Group:\*\* (.+) · (\*\*Source:\*\* \[[^\]]+\]\([^)]+\))$/u.exec(text)
-      : null;
-  if (
-    groupMetadata &&
-    GLOSSARY_TERMS.some(({ kind, term }) => kind === "line" && term === groupMetadata[1])
-  ) {
-    return { kind: "groupMetadata", group: groupMetadata[1], source: groupMetadata[2] };
-  }
-
-  if (text.includes('class="pantoken-a11y-table"'))
-    return { kind: "audit", body: segmentDemoHtml(text) };
-
-  // Headings and stability-badge pills → deterministic glossary. The glossary no-ops on identifiers
-  // (`### options?`) and on words it doesn't know, so routing every heading here is safe.
-  if (/^#{1,6}\s/.test(first)) return { kind: "glossary", text };
-  if (first.trimStart().startsWith("<")) {
-    return { kind: text.includes("pantoken-doc-tag") ? "glossary" : "preserve", text };
-  }
-
-  // Signatures/blockquotes, breadcrumbs, and lines that are only links/code/type expressions.
-  if (first.trimStart().startsWith(">")) return { kind: "preserve", text };
-  if (isBreadcrumb(first)) return { kind: "preserve", text };
-  if (isFlagOnly(text)) return { kind: "preserve", text };
-  if (!hasProseWords(text)) return { kind: "preserve", text };
-
   return { kind: "prose", text };
 };
 

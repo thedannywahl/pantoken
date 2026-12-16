@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-07 19:46+0000\n"
+"PO-Revision-Date: 2026-12-16 11:45+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -29905,17 +29905,17 @@ msgstr "Кнопка «просмотр в полноэкранном режим
 #~ msgid "Dismiss strategy:\n- `<dialog>` → `dialog.close()`\n- `[popover]` → `el.hidePopover()`\n- `.instui-alert` or `.instui-banner` → cancelable `dismiss` event, then fade out and remove\n- `[data-dismissible]` or `[open]` → remove open attr + fire bubbling `close`"
 #~ msgstr "Стратегия закрытия:\n- `<dialog>` → `dialog.close()`\n- `[popover]` → `el.hidePopover()`\n- `.instui-alert` or `.instui-banner` → отменяемое `dismiss` событие, затем плавно скрыть и удалить\n- `[data-dismissible]` или `[open]` → удалить атрибут open + вызвать всплывающее `close`"
 
-#~ msgctxt "docs.api:prose"
-#~ msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
-#~ msgstr " В окне шириной 320px страница прокручивается по горизонтали (её ширина составляет 327px в окне шириной 320px), а 12 элементов выходят за правый край: "
+msgctxt "docs.api:prose"
+msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
+msgstr " В окне 320px страница прокручивается в сторону (в окне 320px она имеет ширину 327px), и 12 элементов выступают за правый край: "
 
-#~ msgctxt "docs.api:prose"
-#~ msgid " ends at 327px; "
-#~ msgstr " заканчивается на 327px; "
+msgctxt "docs.api:prose"
+msgid " ends at 327px; "
+msgstr " заканчивается в 327px; "
 
-#~ msgctxt "docs.api:prose"
-#~ msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
-#~ msgstr " заканчивается на 327px; thead заканчивается на 326px; и ещё 5 элементов. WCAG 1.4.10 «Перекомпоновка» (уровень AA) допускает исключения для двумерного контента, например таблиц данных и карт, поэтому следует оценить, применимо ли это исключение."
+msgctxt "docs.api:prose"
+msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
+msgstr " заканчивается в 327px; thead заканчивается в 326px; и еще 5. WCAG 1.4.10 Reflow (level AA) освобождает двухмерный контент, такой как таблицы данных и карты, поэтому человек должен решить, применяется ли это."
 
 #, pantoken-verbatim
 msgctxt "docs.api:prose"
@@ -36068,3 +36068,165 @@ msgstr "Plugins"
 msgctxt "docs.api:text"
 msgid "Boilerplates"
 msgstr "Шаблоны"
+
+msgctxt "docs.api:prose"
+msgid "Pair the background with `.--text-inverse` for the supplied themes, verify contrast for custom themes, and don't use the AI treatment as the only sign that content came from an AI."
+msgstr "Объедините фон с `.--text-inverse` для предоставленных тем, проверьте контрастность для пользовательских тем и не используйте обработку ИИ в качестве единственного признака того, что содержимое создано ИИ."
+
+msgctxt "docs.api:prose"
+msgid "Use base text color instead of on-color; check contrast against the chosen surface."
+msgstr "Используйте основной цвет текста вместо on-color; проверьте контраст для выбранной поверхности."
+
+msgctxt "docs.api:prose"
+msgid "Expand unmodified children to share the available row width."
+msgstr "Разверните неизменённые дочерние элементы, чтобы поделить доступную ширину строки."
+
+msgctxt "docs.api:prose"
+msgid "Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Pressed buttons also underline their labels as a non-color cue. Give icon-only buttons an accessible name. Half-width triggers have a 24px minimum width; check the resulting target size when overriding button dimensions. Disabled buttons use system colors with `prefers-contrast: more`."
+msgstr "Используйте группу с меткой для связанных действий; когда кнопки представляют выбор переключения, раскройте каждое состояние с помощью aria-pressed. Нажатые кнопки также подчёркивают свои метки как неколорный сигнал. Дайте кнопкам только с иконкой доступное имя. Триггеры половинной ширины имеют минимальную ширину 24px; проверьте полученный размер цели при переопределении размеров кнопки. Отключённые кнопки используют системные цвета с `prefers-contrast: more`."
+
+msgctxt "docs.api:prose"
+msgid "All 31 measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Draft\" can't be measured because a background image or gradient sits behind it."
+msgstr "Все 31 элемент текста проходит с большей контрастностью. два других элемента не могут быть сведены к одному цвету. \"Draft\" не может быть измерен, потому что за ним находится фоновое изображение или градиент."
+
+msgctxt "docs.api:prose"
+msgid "Drive the `-toggle` variant's pressed state with `aria-pressed`; pressed toggles also underline their label as a non-color cue. Prefer native `disabled` for unavailable buttons. In `prefers-contrast: more`, disabled buttons use system colors to keep their labels readable. `aria-disabled=\"true\"` only communicates and styles the state: it doesn't prevent activation or form submission. If using it to keep a control focusable, the application must suppress every activation and related action."
+msgstr "Управляйте `-toggle` нажатым состоянием варианта с `aria-pressed`; нажатые переключатели также подчеркивают их метку как не-цветовой сигнал. Предпочитайте встроенную `disabled` для недоступных кнопок. В `prefers-contrast: more`, отключенные кнопки используют системные цвета, чтобы их метки оставались читаемыми. `aria-disabled=\"true\"` только сообщает состояние и стилизирует его: это не предотвращает активацию или отправку формы. Если использовать это, чтобы элемент управления оставался фокусируемым, приложение должно подавить любую активацию и связанные действия."
+
+msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 96 of 417 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 122."
+msgstr " При включенных принудительных цветах индикатор фокуса слабый: только 96 из 417 измененных пикселей достигают контрастности 3:1 по сравнению с их не сфокусированным цветом, и достаточное количество составляет примерно половину периметра элемента управления, 122."
+
+msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 59 of 299 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 110."
+msgstr " При включенных принудительных цветах индикатор фокуса слабый: только 59 из 299 измененных пикселей достигают контрастности 3:1 по сравнению с их не сфокусированным цветом, и достаточное количество составляет примерно половину периметра элемента управления, 110."
+
+msgctxt "docs.api:prose"
+msgid "All 24 measured pieces of text pass with more contrast. three other pieces can't be reduced to one color. \"Summarize notes\" can't be measured because a background image or gradient sits behind it."
+msgstr "Все 24 измеренных фрагмента текста проходят с большей контрастностью. Три других фрагмента не могут быть сведены к одному цвету. \"Summarize notes\" невозможно измерить, потому что фоновое изображение или градиент находятся позади него."
+
+msgctxt "docs.api:prose"
+msgid "Mark today with `aria-current=\"date\"` and give each day a full-date accessible name, since the day number alone is ambiguous. For static table cells, include the selected state in the accessible name. For an interactive ARIA grid, use `aria-selected` on the gridcell and provide the required grid keyboard behavior."
+msgstr "Отметьте текущий день с помощью `aria-current=\"date\"` и дайте каждому дню полное доступное имя даты, так как один номер дня неоднозначен. Для статических ячеек таблицы включите состояние выбора в доступное имя. Для интерактивной ARIA сетки используйте `aria-selected` на gridcell и предоставьте требуемое поведение клавиатуры сетки."
+
+msgctxt "docs.api:prose"
+msgid "Expose a static grid as a named table with rows, column headers, and cells. Give each day a full-date accessible name, identify today with `aria-current=\"date\"`, and include the selected state in its name. Give each navigation button its own `aria-label`."
+msgstr "Откройте статическую сетку как именованную таблицу со строками, заголовками столбцов и ячейками. Дайте каждому дню полное доступное имя даты, определите сегодня с помощью `aria-current=\"date\"`, и включите состояние выделения в его имя. Дайте каждой кнопке навигации собственный `aria-label`."
+
+msgctxt "docs.api:prose"
+msgid "Wrap the native `<input type=\"checkbox\">` and its visible text in a `<label>` to supply its accessible name. For `-variant-toggle`, add `role=\"switch\"` to the input; switches don't support a mixed state. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for a mixed checkbox. `-readonly` is styling only since checkboxes have no native readonly attribute. Disabled label text uses `CanvasText` when `prefers-contrast: more` is set."
+msgstr "Оберните собственный `<input type=\"checkbox\">` и его видимый текст в `<label>` для предоставления его доступного имени. Для `-variant-toggle`, добавьте `role=\"switch\"` к входу; переключатели не поддерживают смешанное состояние. Вход управляет `:checked`, `:indeterminate` и `:disabled`; установите `el.indeterminate = true` в JavaScript для смешанного флажка. `-readonly` это только стилизация, так как флажки не имеют собственного атрибута readonly. Отключённый текст метки использует `CanvasText` когда `prefers-contrast: more` установлен."
+
+msgctxt "docs.api:prose"
+msgid "Shown inline but not editable."
+msgstr "Отображается встроенно, но не редактируется."
+
+msgctxt "docs.api:prose"
+msgid "Give the editable element `role=\"textbox\"` and an accessible name (`aria-label`). A readonly textbox also needs `aria-readonly=\"true\"` and `tabindex=\"0\"`."
+msgstr "Дайте редактируемому элементу `role=\"textbox\"` и доступное имя (`aria-label`). Текстовое поле только для чтения также требует `aria-readonly=\"true\"` и `tabindex=\"0\"`."
+
+msgctxt "docs.api:prose"
+msgid "Mark a disabled link with `aria-disabled=\"true\"`. Check inverse link contrast against the actual background; not every brand or accent background is dark enough. With `prefers-contrast: more`, disabled links use `CanvasText` on a `Canvas` surface."
+msgstr "Отметьте отключённую ссылку с помощью `aria-disabled=\"true\"`. Проверьте контрастность обратной ссылки на фактическом фоне; не каждый фон бренда или акцента достаточно тёмный. Используя `prefers-contrast: more`, отключённые ссылки используют `CanvasText` на `Canvas` поверхности."
+
+msgctxt "docs.api:prose"
+msgid "A contained spinner honors reduced motion without hiding the overlay or loading indicator. Keep its status role and meaningful loading label. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading the content beneath it."
+msgstr "Компактный спиннер учитывает уменьшение движения, не скрывая наложение или индикатор загрузки. Сохраняйте его роль статуса и осмысленную метку загрузки. Полупрозрачный экран снижает контрастность для закрытого текста; используйте непрозрачную поверхность, если пользователи должны продолжать читать содержимое под ним."
+
+msgctxt "docs.api:prose"
+msgid "A mask covers content visually but doesn't block assistive tech or the keyboard: make the covered region `inert` (or mark it `aria-busy`), keep the mask's own message as real text, and don't hide the focus indicator behind it. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading that content."
+msgstr "Маска визуально скрывает содержимое, но не блокирует вспомогательные технологии и клавиатуру: сделайте закрытую область `inert` (или отметьте ее `aria-busy`), оставьте собственное сообщение маски как реальный текст и не скрывайте индикатор фокуса позади нее. Полупрозрачный слой снижает контрастность закрытого текста; используйте непрозрачную поверхность, если пользователи должны продолжать читать это содержимое."
+
+msgctxt "docs.api:prose"
+msgid "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\">&lt;strong>More information&lt;/strong>&lt;/h2>\n  &lt;div class=\"body\">This example shows the large modal surface.&lt;/div>\n&lt;/dialog>"
+msgstr "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\"&gt;\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\"&gt;&lt;strong&gt;Дополнительная информация&lt;/strong&gt;&lt;/h2&gt;\n  &lt;div class=\"body\"&gt;Этот пример показывает большую модальную поверхность.&lt;/div&gt;\n&lt;/dialog&gt;"
+
+msgctxt "docs.api:prose"
+msgid "Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values. In `prefers-contrast: more`, inverse value labels use system colors."
+msgstr "Используйте встроенный `<progress>` для диапазона завершения задач с нулевой базой и `<meter>` когда минимум ненулевой. Присвойте элементу доступное имя, поместив его в `<label>` или связав отдельный `<label>` через совпадение `for` и `id` значения. В `prefers-contrast: more`, метки обратных значений используют системные цвета."
+
+msgctxt "docs.api:prose"
+msgid "A native `<input type=\"radio\">` drives `:checked` and `:disabled`; `-readonly` is styling only, since radios have no native readonly attribute. Disabled choices stay readable under `prefers-contrast: more` and `less`; selected disabled toggles retain an underline cue."
+msgstr "Встроенный `<input type=\"radio\">` управляет `:checked` и `:disabled`; `-readonly` — только стилизация, так как переключатели не имеют встроенного атрибута readonly. Отключенные варианты остаются читаемыми под `prefers-contrast: more` и `less`; выбранные отключенные переключатели сохраняют визуальный сигнал подчеркивания."
+
+msgctxt "docs.api:prose"
+msgid "Rebrand (light), Canvas:"
+msgstr "Перебрендирование (light), Canvas:"
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " При prefers-contrast: less пять фрагментов текста не соответствуют минимальному контрасту. Наихудший случай — «Disabled selected» при соотношении 1:1 (требуется 4.5:1). Более мягкий контраст приемлем только если текст остаётся читаемым."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " При prefers-contrast: less один фрагмент текста не соответствует минимальному контрасту. Наихудший случай — «Disabled selected» при соотношении 1:1 (требуется 4.5:1). Более мягкий контраст приемлем только если текст остаётся читаемым."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " При prefers-contrast: more пять фрагментов текста не соответствуют минимальному контрасту. Наихудший случай — «Disabled selected» при соотношении 1:1 (требуется 4.5:1)."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " При prefers-contrast: more один фрагмент текста не соответствует минимальному контрасту. Наихудший случай — «Disabled selected» при соотношении 1:1 (требуется 4.5:1)."
+
+msgctxt "docs.api:prose"
+msgid "Use a fieldset with a visible legend and one shared radio name with a checked default. Native radios\n  announce their checked state; overflow buttons need labels describing their scroll direction. In\n  `prefers-contrast: less`, segment labels retain readable system colors and the selected segment is underlined."
+msgstr "Используйте элемент fieldset с видимым элементом legend и одним общим именем radio с установленным по умолчанию значением. Встроенные радиокнопки\n  объявляют свое отмеченное состояние; кнопки переполнения нуждаются в метках, описывающих направление прокрутки. В\n  `prefers-contrast: less`, метки сегментов сохраняют читаемые системные цвета, а выбранный сегмент подчеркнут."
+
+msgctxt "docs.api:prose"
+msgid "All three measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
+msgstr "Все три измеренных фрагмента текста соответствуют требованиям контрастности. Один другой элемент не может быть сведён к одному цвету. \"Billing\" не может быть измерен, так как элемент позади него частично прозрачен."
+
+msgctxt "docs.api:prose"
+msgid "Disabled styling only; also use `[aria-disabled=\"true\"]` or `disabled`."
+msgstr "Отключенное стилизирование только; также используйте `[aria-disabled=\"true\"]` или `disabled`."
+
+msgctxt "docs.api:prose"
+msgid "Associate the field with a visible `<label>`, use `aria-invalid` and `disabled` for state, and explain errors in text, not border color alone. Disabled text areas use system colors when `prefers-contrast: more` is set."
+msgstr "Свяжите поле с видимым `<label>`, используйте `aria-invalid` и `disabled` для состояния и объясняйте ошибки в тексте, а не только цветом границы. Отключенные текстовые области используют системные цвета, когда `prefers-contrast: more` установлено."
+
+msgctxt "docs.api:prose"
+msgid "<!-- pantoken-value-scope:css%2Ftray.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
+msgstr "<!-- pantoken-value-scope:css%2Ftray.md -->\nCSS этого компонента рендерится и работает самостоятельно; используйте его вместе с {{ptk_code_0}}, чтобы добавить интерактивное поведение. См. [таблицу модификаторов ниже]({{ptk_code_1}})."
+
+msgctxt "docs.api:prose"
+msgid "The tray is a dialog or popover surface, so name it with `aria-label` or `aria-labelledby`, and its close control carries an `aria-label` (the `.instui-close-button` in the example uses `aria-label=\"Close\"`). When the interaction bundle is loaded, focus moves into an opened popover tray; it remains free to leave, and the tray closes only if the next focus target would be obscured."
+msgstr "Поддон — это диалог или всплывающая поверхность, поэтому назовите его `aria-label` или `aria-labelledby`, и его элемент управления закрытием имеет `aria-label` (этот `.instui-close-button` в примере использует `aria-label=\"Close\"`). Когда пакет взаимодействия загружается, фокус перемещается в открытый всплывающий поддон; он остается свободным для выхода, и поддон закрывается только если следующая цель фокуса будет скрыта."
+
+msgctxt "docs.api:prose"
+msgid "Wire a contenteditable field for click-to-edit commit/revert behaviour.\nEnter commits, Escape reverts; blur also commits if the value changed.\nFires a bubbling `change` CustomEvent with `detail.value` on commit.\nThe optional input type configures the editing hint only; consumers validate committed values.\nReturns a cleanup function that removes the editing listeners."
+msgstr "Подключите редактируемое поле для поведения подтверждения/отмены при щелчке.\nEnter подтверждает, Escape отменяет; размытие также подтверждает, если значение изменилось.\nГенерирует всплывающее `change` CustomEvent с `detail.value` при подтверждении.\nНеобязательный тип input настраивает только подсказку редактирования; потребители проверяют подтвержденные значения.\nВозвращает функцию очистки, которая удаляет прослушиватели редактирования."
+
+msgctxt "docs.api:prose"
+msgid "Move focus into an open tray and dismiss it if traversal would hide the next focus target."
+msgstr "Переместить фокус в открытую панель и закрыть её, если переход скроет следующую цель фокуса."
+
+msgctxt "docs.api:prose"
+msgid "Controls whether moving focus selects a tab."
+msgstr "Контролирует, выбирается ли вкладка при перемещении фокуса."
+
+msgctxt "docs.api:prose"
+msgid "`<instui-in-place-edit>` — a click-to-edit field. `value` shows as text; on click/focus it becomes\neditable, Enter or blur commits (and fires a bubbling `change` event with `detail.value`), and\nEscape reverts to the pre-edit value. `readonly` disables editing. An external `value` change\nreflects into the field while it isn't being edited. Name the field with `aria-label` on the host.\n`input-type` accepts `text`, `number`,\n`email`, `url`, `tel`, or `search` as a non-validating editing hint."
+msgstr "`<instui-in-place-edit>` — поле «нажми-редактируй». `value` отображается как текст; при клике/фокусе становится\nредактируемым, Enter или потеря фокуса применяют (и запускают всплывающее событие `change` событие с `detail.value`), и\nEscape отменяет редактирование. `readonly` отключает редактирование. Внешнее `value` изменение\nотражается в поле, пока оно не редактируется. Назовите поле с помощью `aria-label` на хосте.\n`input-type` принимает `text`, `number`,\n`email`, `url`, `tel`, или `search` как подсказку редактирования без проверки."
+
+msgctxt "docs.api:prose"
+msgid "`<instui-tabs>` — a light-DOM tabbed panel set. It keeps the existing `.instui-tabs` CSS contract\nintact while adding selection, panel visibility, and keyboard behavior through the shared tabs\ninteraction. Load `@pantoken/components/components.css` for the tab visuals.\nAdd `manual-activation` to move focus with arrow keys without selecting until Enter or Space."
+msgstr "`<instui-tabs>` — набор панелей light-DOM с вкладками. Он сохраняет существующий `.instui-tabs` контракт CSS\nнетронутым, добавляя выбор, видимость панели и поведение при работе с клавиатурой через общие вкладки\nвзаимодействие. Загрузите `@pantoken/components/components.css` для визуалов вкладок.\nДобавьте `manual-activation` для перемещения фокуса клавишами со стрелками без выбора до нажатия Enter или Space."
+
+msgctxt "docs.api:prose"
+msgid "Language tag for the isolated document's `<html>`, when known."
+msgstr "Тег языка для изолированного документа `<html>`, если известен."
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "TabsOptions"
+msgstr "TabsOptions"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initTray"
+msgstr "initTray"
+
+msgctxt "docs.api:prose"
+msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
+msgstr "Все 12 измеренных текстовых элементов прошли с большей контрастностью. один другой элемент не может быть сведен к одному цвету. \"Sam Kim\" не может быть измерен, потому что позади него находится фоновое изображение или градиент."

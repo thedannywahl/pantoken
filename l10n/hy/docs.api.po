@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-07 19:30+0000\n"
+"PO-Revision-Date: 2026-12-16 11:21+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -26658,17 +26658,17 @@ msgstr "Շարժական «դիտել ամբողջ էկրանում» կոճակ
 #~ msgid "Dismiss strategy:\n- `<dialog>` → `dialog.close()`\n- `[popover]` → `el.hidePopover()`\n- `.instui-alert` or `.instui-banner` → cancelable `dismiss` event, then fade out and remove\n- `[data-dismissible]` or `[open]` → remove open attr + fire bubbling `close`"
 #~ msgstr "Dismiss strategy:\n- `<dialog>` → `dialog.close()`\n- `[popover]` → `el.hidePopover()`\n- `.instui-alert` կամ `.instui-banner` → հնարավոր է չեղարկել `dismiss` իրադարձությունը, ապա աստիճանաբար թափանցիկ դարձնել և դուրս հանել\n- `[data-dismissible]` կամ `[open]` → հեռացնել open հատկանիշը + արձակել բխող `close`"
 
-#~ msgctxt "docs.api:prose"
-#~ msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
-#~ msgstr " 320px լայնությամբ պատուհանում էջը հորիզոնական ոլորվում է (320px լայնությամբ պատուհանում այն 327px լայնություն ունի), և 12 տարրեր դուրս են գալիս աջ եզրից՝ "
+msgctxt "docs.api:prose"
+msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
+msgstr " 320px պատուհանում էջը հորիզոնական կցատկվում է (այն 327px լայն է 320px պատուհանում), և 12 տարրեր դուրս են ձգվում աջ եզրից: "
 
-#~ msgctxt "docs.api:prose"
-#~ msgid " ends at 327px; "
-#~ msgstr " ավարտվում է 327px-ում; "
+msgctxt "docs.api:prose"
+msgid " ends at 327px; "
+msgstr " ավարտվում է 327px-ում; "
 
-#~ msgctxt "docs.api:prose"
-#~ msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
-#~ msgstr " ավարտվում է 327px-ում; thead-ն ավարտվում է 326px-ում; և ևս 5 տարր։ WCAG 1.4.10 Reflow (մակարդակ AA)-ը բացառություն է սահմանում երկչափ բովանդակության, օրինակ՝ տվյալների աղյուսակների և քարտեզների համար, ուստի պետք է գնահատել՝ արդյոք դա կիրառելի է։"
+msgctxt "docs.api:prose"
+msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
+msgstr " ավարտվում է 327px-ում; thead ավարտվում է 326px-ում; և ևս 5-ը: WCAG 1.4.10 Reflow (level AA) բացառում է երկչափ բովանդակությունը, ինչպես տվյալների աղյուսակներ և քարտեզներ, այնպես որ մարդ պետք է որոշի արդյոք դա կիրառելի է."
 
 #, pantoken-verbatim
 msgctxt "docs.api:prose"
@@ -32824,3 +32824,157 @@ msgstr "տվեք հոսթ տարրին `role=\"img\"` և `aria-label`՝ արտա
 msgctxt "docs.api:prose"
 msgid "**Group:** Plugins · **Source:** [generate.ts](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/visual-debug/scripts/generate.ts)"
 msgstr "**Խումբ։** Plugins · **Աղբյուր։** [generate.ts](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/visual-debug/scripts/generate.ts)"
+
+msgctxt "docs.api:prose"
+msgid "Pair the background with `.--text-inverse` for the supplied themes, verify contrast for custom themes, and don't use the AI treatment as the only sign that content came from an AI."
+msgstr "Ֆոնը համատեղեք `.--text-inverse` մատակարար թեմաների համար, հաստատեք հակադրությունը հատուկ թեմաների համար, և մի օգտագործեք AI վերամբերմունքը որպես միակ նշան, որ բովանդակությունը ստացվել է AI-ից:"
+
+msgctxt "docs.api:prose"
+msgid "Use base text color instead of on-color; check contrast against the chosen surface."
+msgstr "Օգտագործեք բազային տեքստի գույն on-color-ի փոխարեն; ստուգեք հակադրությունը ընտրված մակերեսի նկատմամբ:"
+
+msgctxt "docs.api:prose"
+msgid "Expand unmodified children to share the available row width."
+msgstr "Ընդլայնել անփոփոխ երեխաները հասանելի տողի լայնությունը բաժանելու համար:"
+
+msgctxt "docs.api:prose"
+msgid "Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Pressed buttons also underline their labels as a non-color cue. Give icon-only buttons an accessible name. Half-width triggers have a 24px minimum width; check the resulting target size when overriding button dimensions. Disabled buttons use system colors with `prefers-contrast: more`."
+msgstr "Հարակցված գործողությունների համար օգտագործեք պիտակավորված խումբ; երբ կոճակները ներկայացնում են վերջանցման ընտրություն, բացահայտեք յուրաքանչյուր վիճակ aria-pressed-ի հետ: Սեղմված կոճակները նաև ընդգծում են իրենց պիտակները որպես ոչ գույնային ակնարկ: Միայն պատկերանշանից բաղկացած կոճակներին տվեք մատչելի անուն: Կես լայնության ձգան ունի 24px նվազագույն լայնություն; ստուգեք ստացված թիրախային չափը կոճակի չափերը փոխելիս: Անջատված կոճակները օգտագործում են համակարգի գույներ՝ `prefers-contrast: more`:"
+
+msgctxt "docs.api:prose"
+msgid "All 31 measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Draft\" can't be measured because a background image or gradient sits behind it."
+msgstr "Բոլոր 31 չափված տեքստերը անցնում են ավելի շատ հակադրությամբ: երկու այլ կտորներ չեն կարող կրճատվել մեկ գույնի: \"Draft\"-ը չի կարող չափվել, քանի որ դրա հետևում նստած է ֆոն պատկեր կամ գրադիենտ:"
+
+msgctxt "docs.api:prose"
+msgid "Mark today with `aria-current=\"date\"` and give each day a full-date accessible name, since the day number alone is ambiguous. For static table cells, include the selected state in the accessible name. For an interactive ARIA grid, use `aria-selected` on the gridcell and provide the required grid keyboard behavior."
+msgstr "Նշեք այսօրը `aria-current=\"date\"` և յուրաքանչյուր օրին տվեք ամբողջ ամսաթիվի հասանելի անուն, քանի որ միայն օրվա համարը անորոշ է: Ստատիկ աղյուսակային բջիջների համար ընդգրկեք ընտրված վիճակը հասանելի անունում: Ինտերակտիվ ARIA ցանցի համար օգտագործեք `aria-selected` gridcell-ի վրա և տրամադրեք ցանցի պահանջվող ստ键բորդային վարքը:"
+
+msgctxt "docs.api:prose"
+msgid "Expose a static grid as a named table with rows, column headers, and cells. Give each day a full-date accessible name, identify today with `aria-current=\"date\"`, and include the selected state in its name. Give each navigation button its own `aria-label`."
+msgstr "Ցուցադրեք ստատիկ ցանցը որպես անունով աղյուսակ տողերով, սյունակի վերնագրերով և բջիջներով: Յուրաքանչյուր օրին տվեք լրիվ ամսաթվի հասանելի անուն, որոշեք այսօրը `aria-current=\"date\"`-ով, և ներառեք ընտրված վիճակը դրա անվան մեջ: Յուրաքանչյուր նավիգացիոն կոճակին տվեք իր սեփական `aria-label`:"
+
+msgctxt "docs.api:prose"
+msgid "Shown inline but not editable."
+msgstr "Հայտնվում է տողում, բայց չի խմբագրվում:"
+
+msgctxt "docs.api:prose"
+msgid "Give the editable element `role=\"textbox\"` and an accessible name (`aria-label`). A readonly textbox also needs `aria-readonly=\"true\"` and `tabindex=\"0\"`."
+msgstr "Տվեք խմբագրելի տարրին `role=\"textbox\"` և մատչելի անուն (`aria-label`). Միայն կարդալի տեքստային դաշտը նույնպես պետք է `aria-readonly=\"true\"` և `tabindex=\"0\"`."
+
+msgctxt "docs.api:prose"
+msgid "Mark a disabled link with `aria-disabled=\"true\"`. Check inverse link contrast against the actual background; not every brand or accent background is dark enough. With `prefers-contrast: more`, disabled links use `CanvasText` on a `Canvas` surface."
+msgstr "Նշեք անջատված հղումը `aria-disabled=\"true\"`. Ստուգեք հետադարձ հղման հակադրումը իրական ֆոնի դեմ; ոչ բոլոր ապրանքանիշային կամ շեշտային ֆոն են բավականաչափ մութ. Հետ `prefers-contrast: more`, անջատված հղումները օգտագործում են `CanvasText` վրա `Canvas` մակերեսի."
+
+msgctxt "docs.api:prose"
+msgid "A contained spinner honors reduced motion without hiding the overlay or loading indicator. Keep its status role and meaningful loading label. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading the content beneath it."
+msgstr "Պարունակված բեռնման միջակը պահպանում է շարժման կրճատումը՝ առանց վերծածկ կամ բեռնման ցուցիչ թաքցնելու։ Պահպանեք դրա վիճակի դերը և նշանակալի բեռնման պիտակը։ Թափանցիկ վերծածկը նվազեցնում է հակադրությունը ծածկված տեքստի համար. օգտագործեք անթափանցիկ մակերես, եթե օգտվողները պետք է շարունակեն կարդալ դրա տակ գտնվող բովանդակությունը։"
+
+msgctxt "docs.api:prose"
+msgid "A mask covers content visually but doesn't block assistive tech or the keyboard: make the covered region `inert` (or mark it `aria-busy`), keep the mask's own message as real text, and don't hide the focus indicator behind it. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading that content."
+msgstr "Մակը ծածկում է բովանդակությունը տեսողականորեն, բայց չի արգելափակում մատչելիության տեխնոլոգիաները կամ ստեղնաշարը. ծածկված տարածքը դարձեք `inert` (կամ այն նշեք `aria-busy`), պահեք մակի հաղորդագրությունը որպես իրական տեքստ, և մի թաքցրեք ֆոկուսի ցուցանիշը դրա ետևում: Թափանցիկ շերտը նվազեցնում է ծածկված տեքստի հակադրությունը; օգտագործեք անթափանցիկ մակերես, եթե օգտվողները պետք է շարունակեն կարդալ այդ բովանդակությունը:"
+
+msgctxt "docs.api:prose"
+msgid "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\">&lt;strong>More information&lt;/strong>&lt;/h2>\n  &lt;div class=\"body\">This example shows the large modal surface.&lt;/div>\n&lt;/dialog>"
+msgstr "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\">&lt;strong>Ավելի շատ տեղեկատվություն&lt;/strong>&lt;/h2>\n  &lt;div class=\"body\">Այս օրինակը ցույց է տալիս մեծ մոդալ մակերեսը:&lt;/div>\n&lt;/dialog>"
+
+msgctxt "docs.api:prose"
+msgid "Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values. In `prefers-contrast: more`, inverse value labels use system colors."
+msgstr "Օգտագործեք native `<progress>` զրոյական հիմքի վրա հիմնված առաջադրանքի ավարտման շարակցության համար և `<meter>` երբ նվազագույնը ոչ-զրո է: Ապահովեք որևէ տարրի մատչելի անունը՝ այն մտցնելով `<label>` կամ առանձին համադրել `<label>` համապատասխան `for` և `id` արժեքներ: Մեջ `prefers-contrast: more`, հակադարձ արժեքի պիտակներ օգտագործում են համակարգային գույներ:"
+
+msgctxt "docs.api:prose"
+msgid "A native `<input type=\"radio\">` drives `:checked` and `:disabled`; `-readonly` is styling only, since radios have no native readonly attribute. Disabled choices stay readable under `prefers-contrast: more` and `less`; selected disabled toggles retain an underline cue."
+msgstr "Բնական `<input type=\"radio\">` կառավարում է `:checked` և `:disabled`; `-readonly` միայն ոճավորում է, քանի որ ռադիոներն չունեն բնական readonly հատկանիշ: Անջատված ընտրանքները ընթեռնելի են մնում `prefers-contrast: more` և `less`-ի ներքո; ընտրված անջատված փոխանջատիչներն պահպանում են ստորագծի հուշ:"
+
+msgctxt "docs.api:prose"
+msgid "Rebrand (light), Canvas:"
+msgstr "Վերապիտակ (light), Canvas:"
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " prefers-contrast: less-ի դեպքում տեքստի հինգ հատ ընկնում են նվազական հակադրության չափից ցածր: Ամենավատն է \"Disabled selected\" 1:1-ում (պետք է 4.5:1). Մեղմ հակադրությունը ընդունելի է միայն այն դեպքում, երբ տեքստը մնում է ընթեռնելի:"
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " prefers-contrast: less-ի դեպքում տեքստի մեկ հատ ընկնում է նվազական հակադրության չափից ցածր: Ամենավատն է \"Disabled selected\" 1:1-ում (պետք է 4.5:1). Մեղմ հակադրությունը ընդունելի է միայն այն դեպքում, երբ տեքստը մնում է ընթեռնելի:"
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " prefers-contrast: more-ի դեպքում տեքստի հինգ հատ ընկնում են նվազական հակադրության չափից ցածր: Ամենավատն է \"Disabled selected\" 1:1-ում (պետք է 4.5:1)."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " prefers-contrast: more-ի դեպքում տեքստի մեկ հատ ընկնում է նվազական հակադրության չափից ցածր: Ամենավատն է \"Disabled selected\" 1:1-ում (պետք է 4.5:1)."
+
+msgctxt "docs.api:prose"
+msgid "Use a fieldset with a visible legend and one shared radio name with a checked default. Native radios\n  announce their checked state; overflow buttons need labels describing their scroll direction. In\n  `prefers-contrast: less`, segment labels retain readable system colors and the selected segment is underlined."
+msgstr "Օգտագործեք fieldset հստակ վերնագրով և մեկ բաժանված radio անունով և նախանշված լռելյալ ընտրությամբ: Բնեղ radio կոճակներ\n  հայտարարում են իրենց ընտրված վիճակը; overflow կոճակներին անհրաժեշտ են պիտակներ, որոնք նկարագրում են նրանց scroll ուղղությունը: Մեջ\n  `prefers-contrast: less`, հատվածների պիտակները պահպանում են ընթերցելի համակարգային գույներ և ընտրված հատվածը ընդգծված է:"
+
+msgctxt "docs.api:prose"
+msgid "All three measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
+msgstr "Չափված տեքստի բոլոր երեք հատվածները անցել են ավելի բարձր հակադրությամբ: Մեկ այլ հատված չի կարող կրճատվել մեկ գույնի: \"Billing\"-ը չի կարող չափվել, քանի որ դրա հետևում գտնվող տարրը մասամբ թափանցիկ է:"
+
+msgctxt "docs.api:prose"
+msgid "Disabled styling only; also use `[aria-disabled=\"true\"]` or `disabled`."
+msgstr "Միայն անջատված ոճ; նաև օգտագործել `[aria-disabled=\"true\"]` կամ `disabled`."
+
+msgctxt "docs.api:prose"
+msgid "Associate the field with a visible `<label>`, use `aria-invalid` and `disabled` for state, and explain errors in text, not border color alone. Disabled text areas use system colors when `prefers-contrast: more` is set."
+msgstr "Կապել դաշտը տեսանելի `<label>`-ի հետ, օգտագործել `aria-invalid`-ը և `disabled`-ը վիճակի համար, և բացատրել սխալները տեքստում, ոչ միայն սահմանի գույնով: Կասեցված տեքստային դաշտերը օգտագործում են համակարգի գույներ, երբ `prefers-contrast: more` կարգավորված է:"
+
+msgctxt "docs.api:prose"
+msgid "Wire a contenteditable field for click-to-edit commit/revert behaviour.\nEnter commits, Escape reverts; blur also commits if the value changed.\nFires a bubbling `change` CustomEvent with `detail.value` on commit.\nThe optional input type configures the editing hint only; consumers validate committed values.\nReturns a cleanup function that removes the editing listeners."
+msgstr "Կցել contenteditable դաշտ՝ սեղմել-թարմացման տեղադրել/չեղարկել վարքի համար.\nEnter տեղադրում է փոփոխություններ, Escape չեղարկում է; blur-ը նույնպես տեղադրում է փոփոխություններ, եթե արժեքը փոխվել է.\nԲեր բուբլինգ `change` CustomEvent-ը `detail.value` կատարման ժամանակ.\nԸնտրովի input տեսակը կազմաձևում է միայն թարմացման հուշումը; սպառողները վավերացնում են կատարված արժեքները.\nՎերադարձնում է մաքրման ֆունկցիա, որն հեռացնում է թարմացման լսուչներ."
+
+msgctxt "docs.api:prose"
+msgid "Move focus into an open tray and dismiss it if traversal would hide the next focus target."
+msgstr "Տեղափոխել ֆոկուսը բաց դրամարկի մեջ և փակել այն, եթե շարժումը կթաքցնի հաջորդ ֆոկուսի թիրախը:"
+
+msgctxt "docs.api:prose"
+msgid "Controls whether moving focus selects a tab."
+msgstr "Հսկում է, թե արդյո՞ք ֆոկուսի շարժումը ընտրում է ներդիր:"
+
+msgctxt "docs.api:prose"
+msgid "`<instui-in-place-edit>` — a click-to-edit field. `value` shows as text; on click/focus it becomes\neditable, Enter or blur commits (and fires a bubbling `change` event with `detail.value`), and\nEscape reverts to the pre-edit value. `readonly` disables editing. An external `value` change\nreflects into the field while it isn't being edited. Name the field with `aria-label` on the host.\n`input-type` accepts `text`, `number`,\n`email`, `url`, `tel`, or `search` as a non-validating editing hint."
+msgstr "`<instui-in-place-edit>` — կլիկ-խմբագրել դաշտ: `value` ցուցադրվում է որպես տեքստ; կլիկ/ֆոկուսի ժամանակ դառնում է\nխմբագրվածո, Enter կամ blur commits (և կրակում բաբլինգ `change` իրադարձություն `detail.value`), և\nEscape վերադառնում է խմբագրման պես արժեքին: `readonly` անաբել խմբագրումը: Արտաքին `value` փոփոխություն\nարտացոլվում է դաշտի մեջ, մինչ այն խմբագրվածո չէ: Անվանեք դաշտը `aria-label` հյուսակի վրա:\n`input-type` ընդունում է `text`, `number`,\n`email`, `url`, `tel`, կամ `search` որպես ոչ վավերական խմբագրման հուշում:"
+
+msgctxt "docs.api:prose"
+msgid "`<instui-tabs>` — a light-DOM tabbed panel set. It keeps the existing `.instui-tabs` CSS contract\nintact while adding selection, panel visibility, and keyboard behavior through the shared tabs\ninteraction. Load `@pantoken/components/components.css` for the tab visuals.\nAdd `manual-activation` to move focus with arrow keys without selecting until Enter or Space."
+msgstr "`<instui-tabs>` — light-DOM ներդրված վահանակների հավաք: Այն պահպանում է գոյության `.instui-tabs` CSS պայմանավորվածություն\nանփոփոխ՝ միաժամանակ ավելացնելով ընտրություն, վահանակի տեսանելիությունը և ստեղնատախտային վարքը ընդհանուր վահանակի միջոցով\nփոխազդեցություն: Բեռնել `@pantoken/components/components.css` վահանակի տեսքի համար.\nԱվելացրեք `manual-activation` ֆոկուսը տեղափոխել սլաք ստեղներով՝ առանց ընտրության՝ մինչև Enter կամ Space:"
+
+msgctxt "docs.api:prose"
+msgid "Language tag for the isolated document's `<html>`, when known."
+msgstr "Մեկուսացված փաստաթղթի լեզվական պիտակ `<html>`, երբ հայտնի է."
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "TabsOptions"
+msgstr "TabsOptions"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initTray"
+msgstr "initTray"
+
+msgctxt "docs.api:prose"
+msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
+msgstr "Բոլոր 12 չափված տեքստային հատվածներն անցել են ավելի բարձր հակադրությամբ: Մեկ այլ հատված չի կարող կրճատվել մեկ գույնի: \"Sam Kim\" չի կարող չափվել, քանի որ դրա հետևում ֆոնային պատկեր կամ գրադիենտ կա:"
+
+msgctxt "docs.api:prose"
+msgid "Drive the `-toggle` variant's pressed state with `aria-pressed`; pressed toggles also underline their label as a non-color cue. Prefer native `disabled` for unavailable buttons. In `prefers-contrast: more`, disabled buttons use system colors to keep their labels readable. `aria-disabled=\"true\"` only communicates and styles the state: it doesn't prevent activation or form submission. If using it to keep a control focusable, the application must suppress every activation and related action."
+msgstr "Ուղղեք `-toggle` տարբերակի սեղմված վիճակը `aria-pressed`-ի հետ; սեղմված բազմացումները նաև ընդգծում են իրենց պիտակը որպես ոչ գույն ազդանշան: Նախընտրեք հանդիսային `disabled` անհասանելի կոճակների համար: `prefers-contrast: more`-ում, անջատված կոճակները օգտագործում են համակարգի գույներ՝ նրանց պիտակները ընթեռնելի պահելու համար: `aria-disabled=\"true\"` միայն հաղորդում և ձևավորում է վիճակը՝ այն չի կանխազգուշացնում ակտիվացումը կամ ձևի ներկայացումը: Եթե այն օգտագործում եք վերահսկումը շեղված պահելու համար, հավելվածը պետք է հետ մղի յուրաքանչյուր ակտիվացում և կապված գործողություն:"
+
+msgctxt "docs.api:prose"
+msgid "All 24 measured pieces of text pass with more contrast. three other pieces can't be reduced to one color. \"Summarize notes\" can't be measured because a background image or gradient sits behind it."
+msgstr "Բոլոր 24 չափված տեքստային կտորները մեծ հակադրությամբ են անցել: Երեք այլ կտորներ չեն կարող կրճատվել մեկ գույնի: \"Ամփոփել նշումները\" չի կարող չափվել, քանի որ դրա հետևում կա ֆոնային պատկեր կամ գրադիեն:"
+
+msgctxt "docs.api:prose"
+msgid "Wrap the native `<input type=\"checkbox\">` and its visible text in a `<label>` to supply its accessible name. For `-variant-toggle`, add `role=\"switch\"` to the input; switches don't support a mixed state. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for a mixed checkbox. `-readonly` is styling only since checkboxes have no native readonly attribute. Disabled label text uses `CanvasText` when `prefers-contrast: more` is set."
+msgstr "Փաղատել ընդհանուր `<input type=\"checkbox\">` և նրա տեսանելի տեքստը `<label>` մեջ՝ ապահովելու համար դրա հասանելի անունը: Համար `-variant-toggle`, ավելացրեք `role=\"switch\"` մուտքին; անջատիչները չեն աջակցում խառը վիճակ: Մուտքը վերահսկում է `:checked`, `:indeterminate`, և `:disabled`; սահմանել `el.indeterminate = true` JavaScript-ում խառը վանդակի համար: `-readonly` միայն ոճավորման համար է, քանի որ վանդակները չունեն ծնողական readonly հատկանիշ: Անջատված պիտակի տեքստը օգտագործում է `CanvasText` երբ `prefers-contrast: more` դրված է:"
+
+msgctxt "docs.api:prose"
+msgid "<!-- pantoken-value-scope:css%2Ftray.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
+msgstr "<!-- pantoken-value-scope:css%2Ftray.md -->\nԱյս բաղադրիչի CSS-ը ինքնուրույն հատկազատ և աշխատում է; դրանով զուգակցեք {{ptk_code_0}} ինտերակտիվ վարքածածանց ավելացնելու համար: Տեսեք [փոփոխիչ աղյուսակ ստորև]({{ptk_code_1}})."
+
+msgctxt "docs.api:prose"
+msgid "The tray is a dialog or popover surface, so name it with `aria-label` or `aria-labelledby`, and its close control carries an `aria-label` (the `.instui-close-button` in the example uses `aria-label=\"Close\"`). When the interaction bundle is loaded, focus moves into an opened popover tray; it remains free to leave, and the tray closes only if the next focus target would be obscured."
+msgstr "Տրեյը երկխոսման կամ կպչուն մակերես է, այնպես որ անվանեք այն `aria-label` կամ `aria-labelledby`, և դրա փակման վերահսկումը կրում է `aria-label` (այն `.instui-close-button` օրինակում օգտագործում է `aria-label=\"Close\"`). Երբ ինտերակցիայի փաղ բեռնվում է, ֆոկուսը շարժվում է բացված կպչուն տրեյի մեջ; այն մնում է ազատ հեռանալու համար, և տրեյը փակվում է միայն այն դեպքում, եթե հաջորդ ֆոկուս թիրախը վահանված կլինի:"

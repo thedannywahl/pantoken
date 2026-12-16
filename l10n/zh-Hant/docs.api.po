@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-07 19:49+0000\n"
+"PO-Revision-Date: 2026-12-16 11:50+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -32953,3 +32953,177 @@ msgstr "為主機元素指定 `role=\"img\"`，並指定一個 `aria-label` 來�
 msgctxt "docs.api:prose"
 msgid "- [number&#45;input](/api/css/number-input.md) — The typed numeric-entry counterpart."
 msgstr "- [number&#45;input](/api/css/number-input.md) — 具類型的數字輸入對應元件。"
+
+msgctxt "docs.api:prose"
+msgid "Pair the background with `.--text-inverse` for the supplied themes, verify contrast for custom themes, and don't use the AI treatment as the only sign that content came from an AI."
+msgstr "針對提供的主題，將背景與 `.--text-inverse` 配對、驗證自訂主題的對比度，並不要使用 AI 處理作為內容來自 AI 的唯一標誌。"
+
+msgctxt "docs.api:prose"
+msgid "Use base text color instead of on-color; check contrast against the chosen surface."
+msgstr "使用基本文字顏色而不是 on-color；檢查對所選表面的對比度。"
+
+msgctxt "docs.api:prose"
+msgid "Expand unmodified children to share the available row width."
+msgstr "展開未修改的子項目以共用可用的列寬。"
+
+msgctxt "docs.api:prose"
+msgid "Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Pressed buttons also underline their labels as a non-color cue. Give icon-only buttons an accessible name. Half-width triggers have a 24px minimum width; check the resulting target size when overriding button dimensions. Disabled buttons use system colors with `prefers-contrast: more`."
+msgstr "為相關操作使用標記的群組；當按鈕代表切換選擇時，使用 aria-pressed 公開各個狀態。按下的按鈕也會為其標籤加上下劃線作為非色彩提示。為純圖示按鈕提供可訪問的名稱。半寬觸發器的最小寬度為 24px；在覆寫按鈕尺寸時檢查生成的目標大小。停用的按鈕使用系統顏色搭配 `prefers-contrast: more`。"
+
+msgctxt "docs.api:prose"
+msgid "All 31 measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Draft\" can't be measured because a background image or gradient sits behind it."
+msgstr "所有 31 個測量的文字片段都通過更高的對比度。另外兩個片段無法簡化為單一顏色。由於背景有圖片或漸層，「Draft」無法測量。"
+
+msgctxt "docs.api:prose"
+msgid "Drive the `-toggle` variant's pressed state with `aria-pressed`; pressed toggles also underline their label as a non-color cue. Prefer native `disabled` for unavailable buttons. In `prefers-contrast: more`, disabled buttons use system colors to keep their labels readable. `aria-disabled=\"true\"` only communicates and styles the state: it doesn't prevent activation or form submission. If using it to keep a control focusable, the application must suppress every activation and related action."
+msgstr "透過 `aria-pressed` 驅動 `-toggle` 變體的按下狀態；按下的切換也會為其標籤加下劃線作為非顏色提示。對於不可用的按鈕，優先使用原生 `disabled`。在 `prefers-contrast: more` 中，禁用的按鈕使用系統顏色以保持其標籤可讀。`aria-disabled=\"true\"` 僅傳達並設置狀態樣式：它不會防止激活或表單提交。如果使用它來保持控制可聚焦，應用程序必須抑制每次激活和相關操作。"
+
+msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 96 of 417 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 122."
+msgstr " 在強制顏色開啟時，焦點指示器較弱：只有 417 個變化像素中的 96 個達到與其未聚焦顏色的 3:1 對比，足以計數的大約是控件周長的一半，122。"
+
+msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 59 of 299 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 110."
+msgstr " 在強制顏色開啟時，焦點指示器較弱：只有 299 個變化像素中的 59 個達到與其未聚焦顏色的 3:1 對比，足以計數的大約是控件周長的一半，110。"
+
+msgctxt "docs.api:prose"
+msgid "All 24 measured pieces of text pass with more contrast. three other pieces can't be reduced to one color. \"Summarize notes\" can't be measured because a background image or gradient sits behind it."
+msgstr "所有 24 個測量的文本片段以更高的對比度通過。另外三個片段無法簡化為一種顏色。\"總結備註\" 無法測量，因為背後有背景圖像或漸變。"
+
+msgctxt "docs.api:prose"
+msgid "Mark today with `aria-current=\"date\"` and give each day a full-date accessible name, since the day number alone is ambiguous. For static table cells, include the selected state in the accessible name. For an interactive ARIA grid, use `aria-selected` on the gridcell and provide the required grid keyboard behavior."
+msgstr "以 `aria-current=\"date\"` 標記今天，並為每一天提供完整日期的無障礙名稱，因為單獨的日期編號會造成歧義。對於靜態表格儲存格，在無障礙名稱中包含選定狀態。對於互動式 ARIA 網格，在 gridcell 上使用 `aria-selected`，並提供所需的網格鍵盤行為。"
+
+msgctxt "docs.api:prose"
+msgid "Expose a static grid as a named table with rows, column headers, and cells. Give each day a full-date accessible name, identify today with `aria-current=\"date\"`, and include the selected state in its name. Give each navigation button its own `aria-label`."
+msgstr "將靜態網格公開為具有行、列標題和儲存格的命名表格。為每一天指定完整日期的無障礙名稱，以 `aria-current=\"date\"` 標識今天，並在其名稱中包含選定的狀態。為每個導覽按鈕提供自己的 `aria-label`。"
+
+msgctxt "docs.api:prose"
+msgid "Wrap the native `<input type=\"checkbox\">` and its visible text in a `<label>` to supply its accessible name. For `-variant-toggle`, add `role=\"switch\"` to the input; switches don't support a mixed state. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for a mixed checkbox. `-readonly` is styling only since checkboxes have no native readonly attribute. Disabled label text uses `CanvasText` when `prefers-contrast: more` is set."
+msgstr "將原生的 `<input type=\"checkbox\">` 及其可見文字包裝在 `<label>` 中以提供其無障礙名稱。對於 `-variant-toggle`，將 `role=\"switch\"` 添加到輸入；開關不支持混合狀態。輸入驅動 `:checked`、`:indeterminate` 和 `:disabled`；在 JavaScript 中為混合核取方塊設定 `el.indeterminate = true`。`-readonly` 僅用於樣式，因為核取方塊沒有原生的 readonly 屬性。停用的標籤文字使用 `CanvasText` 當 `prefers-contrast: more` 被設定時。"
+
+msgctxt "docs.api:prose"
+msgid "Shown inline but not editable."
+msgstr "顯示內嵌但不可編輯。"
+
+msgctxt "docs.api:prose"
+msgid "Give the editable element `role=\"textbox\"` and an accessible name (`aria-label`). A readonly textbox also needs `aria-readonly=\"true\"` and `tabindex=\"0\"`."
+msgstr "給予可編輯的元素 `role=\"textbox\"` 和無障礙名稱 (`aria-label`)。唯讀文字方塊也需要 `aria-readonly=\"true\"` 和 `tabindex=\"0\"`。"
+
+msgctxt "docs.api:prose"
+msgid "Mark a disabled link with `aria-disabled=\"true\"`. Check inverse link contrast against the actual background; not every brand or accent background is dark enough. With `prefers-contrast: more`, disabled links use `CanvasText` on a `Canvas` surface."
+msgstr "用`aria-disabled=\"true\"`標記停用的連結。檢查反向連結對比度是否針對實際背景；不是每個品牌或強調背景都夠深。搭配`prefers-contrast: more`，停用的連結在`Canvas`表面使用`CanvasText`。"
+
+msgctxt "docs.api:prose"
+msgid "A contained spinner honors reduced motion without hiding the overlay or loading indicator. Keep its status role and meaningful loading label. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading the content beneath it."
+msgstr "包含的加載轉輪應尊重減少動作設定，不隱藏疊加層或加載指標。保持其狀態角色和有意義的加載標籤。半透明遮罩會降低被覆蓋文本的對比度；若使用者必須繼續閱讀其下方的內容，請使用不透明表面。"
+
+msgctxt "docs.api:prose"
+msgid "A mask covers content visually but doesn't block assistive tech or the keyboard: make the covered region `inert` (or mark it `aria-busy`), keep the mask's own message as real text, and don't hide the focus indicator behind it. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading that content."
+msgstr "遮罩在視覺上覆蓋內容，但不會阻止輔助技術或鍵盤：使覆蓋的區域 `inert` (或將其標記為 `aria-busy`)，將遮罩自己的訊息保留為真實文字，不要將焦點指示器隱藏在後面。半透明的覆蓋層會降低覆蓋文字的對比度；如果使用者必須繼續閱讀該內容，請使用不透明的表面。"
+
+msgctxt "docs.api:prose"
+msgid "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\">&lt;strong>More information&lt;/strong>&lt;/h2>\n  &lt;div class=\"body\">This example shows the large modal surface.&lt;/div>\n&lt;/dialog>"
+msgstr "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\">&lt;strong>更多資訊&lt;/strong>&lt;/h2>\n  &lt;div class=\"body\">此範例顯示大型模態表面。&lt;/div>\n&lt;/dialog>"
+
+msgctxt "docs.api:prose"
+msgid "Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values. In `prefers-contrast: more`, inverse value labels use system colors."
+msgstr "使用原生 `<progress>` 用於零基任務完成範圍，以及 `<meter>` 當最小值非零時。為任一元素提供可存取的名稱，通過將其嵌套在 `<label>` 中或通過匹配 `for` 和 `id` 值關聯一個獨立的 `<label>`。在 `prefers-contrast: more` 中，反向值標籤使用系統顏色。"
+
+msgctxt "docs.api:prose"
+msgid "A native `<input type=\"radio\">` drives `:checked` and `:disabled`; `-readonly` is styling only, since radios have no native readonly attribute. Disabled choices stay readable under `prefers-contrast: more` and `less`; selected disabled toggles retain an underline cue."
+msgstr "一個原生的 `<input type=\"radio\">` 驅動著 `:checked` 和 `:disabled`；`-readonly` 只用於樣式，因為單選按鈕沒有原生的 readonly 屬性。禁用的選項在 `prefers-contrast: more` 和 `less` 下保持可讀；已選的禁用切換開關保留下劃線提示。"
+
+msgctxt "docs.api:prose"
+msgid "Rebrand (light), Canvas:"
+msgstr "重新品牌化 (light)、Canvas:"
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " 當 prefers-contrast: less 時，五段文本低於最小對比度。最糟的是「Disabled selected」在 1:1（需要 4.5:1)。軟性對比度只要在文本保持可讀的情況下就可以。"
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " 當 prefers-contrast: less 時，一段文本低於最小對比度。最糟的是「Disabled selected」在 1:1（需要 4.5:1)。軟性對比度只要在文本保持可讀的情況下就可以。"
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " 當 prefers-contrast: more 時，五段文本低於最小對比度。最糟的是「Disabled selected」在 1:1（需要 4.5:1)。"
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " 當 prefers-contrast: more 時，一段文本低於最小對比度。最糟的是「Disabled selected」在 1:1（需要 4.5:1)。"
+
+msgctxt "docs.api:prose"
+msgid "Use a fieldset with a visible legend and one shared radio name with a checked default. Native radios\n  announce their checked state; overflow buttons need labels describing their scroll direction. In\n  `prefers-contrast: less`, segment labels retain readable system colors and the selected segment is underlined."
+msgstr "使用具有可見圖例和一個共享單選按鈕名稱的 fieldset，帶有選中的預設值。原生單選按鈕\n  宣布其選中狀態；溢出按鈕需要標籤描述其滾動方向。在\n  `prefers-contrast: less`中，段標籤保留可讀的系統顏色，被選定的段帶下劃線。"
+
+msgctxt "docs.api:prose"
+msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
+msgstr " 在 320px 視窗中,頁面會橫向捲動(在 320px 視窗中寬度為 327px),12 個元素超出右邊界: "
+
+msgctxt "docs.api:prose"
+msgid " ends at 327px; "
+msgstr " 結束於 327px; "
+
+msgctxt "docs.api:prose"
+msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
+msgstr " 結束於 327px; thead 結束於 326px; 還有 5 個. WCAG 1.4.10 Reflow (AA 級) 豁免二維內容,如資料表和地圖,因此應判斷是否適用."
+
+msgctxt "docs.api:prose"
+msgid "All three measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
+msgstr "測量的三個文字部分都以更高對比度通過。另一個部分無法縮減為單一顏色。\"Billing\"無法測量，因為其後面的元素部分透明。"
+
+msgctxt "docs.api:prose"
+msgid "Disabled styling only; also use `[aria-disabled=\"true\"]` or `disabled`."
+msgstr "僅禁用樣式;也可使用 `[aria-disabled=\"true\"]` 或 `disabled`。"
+
+msgctxt "docs.api:prose"
+msgid "Associate the field with a visible `<label>`, use `aria-invalid` and `disabled` for state, and explain errors in text, not border color alone. Disabled text areas use system colors when `prefers-contrast: more` is set."
+msgstr "將該欄位與可見的 `<label>` 關聯，使用 `aria-invalid` 及 `disabled` 表示狀態，並用文本解釋錯誤，而不僅僅是邊框顏色。停用的文本區域在 `prefers-contrast: more` 設定時使用系統顏色。"
+
+msgctxt "docs.api:prose"
+msgid "<!-- pantoken-value-scope:css%2Ftray.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
+msgstr "<!-- pantoken-value-scope:css%2Ftray.md -->\n此元件的 CSS 會自行渲染並運作；將其與 {{ptk_code_0}} 搭配以新增互動行為。請參閱 [修飾符表格如下]({{ptk_code_1}})。"
+
+msgctxt "docs.api:prose"
+msgid "The tray is a dialog or popover surface, so name it with `aria-label` or `aria-labelledby`, and its close control carries an `aria-label` (the `.instui-close-button` in the example uses `aria-label=\"Close\"`). When the interaction bundle is loaded, focus moves into an opened popover tray; it remains free to leave, and the tray closes only if the next focus target would be obscured."
+msgstr "抽屜是對話框或彈出窗口表面，因此請使用 `aria-label` 或 `aria-labelledby`，且其關閉控制項帶有 `aria-label`（該 `.instui-close-button` 在範例中使用 `aria-label=\"Close\"`))。載入互動套件時，焦點會移入開啟的彈出窗口抽屜；焦點可以自由離開，只有當下一個焦點目標會被遮蔽時，抽屜才會關閉。"
+
+msgctxt "docs.api:prose"
+msgid "Wire a contenteditable field for click-to-edit commit/revert behaviour.\nEnter commits, Escape reverts; blur also commits if the value changed.\nFires a bubbling `change` CustomEvent with `detail.value` on commit.\nThe optional input type configures the editing hint only; consumers validate committed values.\nReturns a cleanup function that removes the editing listeners."
+msgstr "為 contenteditable 欄位配置點擊編輯提交/復原行為.\n按 Enter 提交，按 Escape 復原；失焦時若值已更改也會提交.\n觸發冒泡的 `change` CustomEvent，其中 `detail.value` 在提交時.\n可選的 input type 僅配置編輯提示；使用者驗證提交的值.\n返回一個移除編輯監聽器的清理函式."
+
+msgctxt "docs.api:prose"
+msgid "Move focus into an open tray and dismiss it if traversal would hide the next focus target."
+msgstr "將焦點移入開啟的托盤，若導覽會隱藏下一個焦點目標，則關閉該托盤。"
+
+msgctxt "docs.api:prose"
+msgid "Controls whether moving focus selects a tab."
+msgstr "控制移動焦點時是否會選擇標籤頁。"
+
+msgctxt "docs.api:prose"
+msgid "`<instui-in-place-edit>` — a click-to-edit field. `value` shows as text; on click/focus it becomes\neditable, Enter or blur commits (and fires a bubbling `change` event with `detail.value`), and\nEscape reverts to the pre-edit value. `readonly` disables editing. An external `value` change\nreflects into the field while it isn't being edited. Name the field with `aria-label` on the host.\n`input-type` accepts `text`, `number`,\n`email`, `url`, `tel`, or `search` as a non-validating editing hint."
+msgstr "`<instui-in-place-edit>`_ — 一個點擊以編輯的欄位。 `value` 顯示為文字；點擊/聚焦時變成\n可編輯，Enter 或 blur 提交（並觸發一個冒泡的 `change` 事件，具有 `detail.value`)，且\nEscape 恢復為編輯前的值。 `readonly` 禁用編輯。外部 `value` 變更\n反映到欄位中，當它未被編輯時。使用 `aria-label` 在主機上命名欄位。\n`input-type` 接受 `text`，`number`，\n`email`，`url`，`tel`、或 `search` 作為非驗證的編輯提示。"
+
+msgctxt "docs.api:prose"
+msgid "`<instui-tabs>` — a light-DOM tabbed panel set. It keeps the existing `.instui-tabs` CSS contract\nintact while adding selection, panel visibility, and keyboard behavior through the shared tabs\ninteraction. Load `@pantoken/components/components.css` for the tab visuals.\nAdd `manual-activation` to move focus with arrow keys without selecting until Enter or Space."
+msgstr "`<instui-tabs>` — 一個輕DOM標籤式面板集。它保持現有的`.instui-tabs`CSS約定\n完整，同時透過共享標籤\n交互新增選擇、面板可見性和鍵盤行為。加載`@pantoken/components/components.css`以取得標籤視覺效果。\n新增`manual-activation`以透過箭頭鍵移動焦點而無需選擇，直到按Enter或Space。"
+
+msgctxt "docs.api:prose"
+msgid "Language tag for the isolated document's `<html>`, when known."
+msgstr "隔離文件的語言標籤 `<html>`，若已知。"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "TabsOptions"
+msgstr "TabsOptions"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initTray"
+msgstr "initTray"
+
+msgctxt "docs.api:prose"
+msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
+msgstr "全部 12 個測量的文本片段都以更高對比度通過。另一個片段無法化簡為單一顏色。「Sam Kim」無法測量，因為其背後有背景圖像或漸變效果。"

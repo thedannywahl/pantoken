@@ -163,6 +163,15 @@ describe("classification", () => {
     expect(find(typedoc, "pantoken-doc-tag").kind).toBe("glossary");
   });
 
+  test("stability badges after CSS selectors are glossary metadata", () => {
+    const source =
+      '`.instui-banner` · <span class="instui-pill -color-warning pantoken-doc-tag">beta</span>';
+    const segments = segmentMarkdown(source);
+    expect(find(segments, "pantoken-doc-tag").kind).toBe("glossary");
+    expect(collectUnits(segments)).toEqual([{ text: source, kind: "glossary" }]);
+    expect(reassemble(segments, identity)).toBe(source);
+  });
+
   test("fenced code, signatures, breadcrumbs, and type lines are preserved", () => {
     expect(find(typedoc, "> **withPantoken**").kind).toBe("preserve");
     expect(find(typedoc, "[pantoken](../../../../index.md)").kind).toBe("preserve");

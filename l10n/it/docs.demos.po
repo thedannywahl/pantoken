@@ -672,6 +672,18 @@ msgctxt "docs.demos:byline:text7"
 msgid "constrains the max width."
 msgstr "constrains the max width."
 
+#: docs/demos/calendar/i18n.json#prevMonth
+#, no-c-format
+msgctxt "docs.demos:calendar:prevMonth"
+msgid "Previous month"
+msgstr "Mese precedente"
+
+#: docs/demos/calendar/i18n.json#nextMonth
+#, no-c-format
+msgctxt "docs.demos:calendar:nextMonth"
+msgid "Next month"
+msgstr "Mese successivo"
+
 #: docs/demos/calendar/i18n.json#text1
 #, no-c-format
 msgctxt "docs.demos:calendar:text1"
@@ -3731,15 +3743,3 @@ msgstr "Spacing, color, and token utilities still layer onto a View — e.g."
 msgctxt "docs.demos:view:text10"
 msgid "bg-accent-blue surface with on-color text."
 msgstr "bg-accent-blue surface with on-color text."
-
-#: docs/demos/calendar/i18n.json#prevMonth
-#, no-c-format
-msgctxt "docs.demos:calendar:prevMonth"
-msgid "Previous month"
-msgstr "Mese precedente"
-
-#: docs/demos/calendar/i18n.json#nextMonth
-#, no-c-format
-msgctxt "docs.demos:calendar:nextMonth"
-msgid "Next month"
-msgstr "Mese successivo"

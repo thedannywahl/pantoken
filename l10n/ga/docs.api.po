@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-16 03:36+0000\n"
+"PO-Revision-Date: 2026-12-16 11:29+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -29925,17 +29925,17 @@ msgstr "Give the spinner role=\"status\" and aria-label sa Ghaeilge?"
 #~ msgid "Dismiss strategy:\n- `<dialog>` → `dialog.close()`\n- `[popover]` → `el.hidePopover()`\n- `.instui-alert` or `.instui-banner` → cancelable `dismiss` event, then fade out and remove\n- `[data-dismissible]` or `[open]` → remove open attr + fire bubbling `close`"
 #~ msgstr "Straitéis diúltaithe:\n- `<dialog>` → `dialog.close()`\n- `[popover]` → `el.hidePopover()`\n- `.instui-alert` nó `.instui-banner` → imeacht inábaltaithe le cealú `dismiss` ócáid, ansin doiléiriú agus bainéil/ sracadh agus bain\n- `[data-dismissible]` nó `[open]` → bain an t-aiste oscailte + sruthlaigh `close`"
 
-#~ msgctxt "docs.api:prose"
-#~ msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
-#~ msgstr " I bhfuinneog 320px, scrollaíonn an leathanach go cliathánach (tá sé 327px ar leithead i bhfuinneog 320px), agus síneann 12 eilimint thar an imeall ar dheis: "
+msgctxt "docs.api:prose"
+msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
+msgstr " I bhfuinneog 320px, scrollaíonn an leathanach go taobh (tá sé 327px ar leithid ann i bhfuinneog 320px), agus 12 eilimint a shroichint thar an imeall dheis: "
 
-#~ msgctxt "docs.api:prose"
-#~ msgid " ends at 327px; "
-#~ msgstr " críochnaíonn sé ag 327px; "
+msgctxt "docs.api:prose"
+msgid " ends at 327px; "
+msgstr " críochnaíonn ag 327px; "
 
-#~ msgctxt "docs.api:prose"
-#~ msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
-#~ msgstr " críochnaíonn sé ag 327px; críochnaíonn thead ag 326px; agus 5 cinn eile. Díolmhaíonn WCAG 1.4.10 Athshreabhadh (leibhéal AA) ábhar déthoiseach ar nós táblaí sonraí agus léarscáileanna, mar sin ba cheart do dhuine breithniú an mbaineann sé sin leis."
+msgctxt "docs.api:prose"
+msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
+msgstr " críochnaíonn ag 327px; críochnaíonn thead ag 326px; agus 5 eile. WCAG 1.4.10 Reflow (leibhéal AA) faoina bhraistint ábhar déthoiseach ar nós táblaí sonraí agus léarscáileanna, agus ba cheart do dhuine a bhreithiúnú an a bhaineann sé."
 
 #, pantoken-verbatim
 msgctxt "docs.api:prose"
@@ -36144,3 +36144,109 @@ msgstr "Taispeáinte ar líne ach nach sofhillithe."
 msgctxt "docs.api:prose"
 msgid "Give the editable element `role=\"textbox\"` and an accessible name (`aria-label`). A readonly textbox also needs `aria-readonly=\"true\"` and `tabindex=\"0\"`."
 msgstr "Tabhair an eilimint in-eagarthóir `role=\"textbox\"` agus ainm inrochtana (`aria-label`). Éilíonn bosca téacs inléite `aria-readonly=\"true\"` agus `tabindex=\"0\"` freisin."
+
+msgctxt "docs.api:prose"
+msgid "Mark a disabled link with `aria-disabled=\"true\"`. Check inverse link contrast against the actual background; not every brand or accent background is dark enough. With `prefers-contrast: more`, disabled links use `CanvasText` on a `Canvas` surface."
+msgstr "Marcáil nasc lagtha le `aria-disabled=\"true\"`. Seiceáil an codarsnacht nasc inbhéartaithe i gcoinne an fhondo iarbhír; nach bhfuil gach branda ná cúlra béime dorcha go leor. Le `prefers-contrast: more`, úsáideann nascanna lagtha `CanvasText` ar `Canvas` dromchla."
+
+msgctxt "docs.api:prose"
+msgid "A contained spinner honors reduced motion without hiding the overlay or loading indicator. Keep its status role and meaningful loading label. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading the content beneath it."
+msgstr "Tugann spinnéir bhreisithe urramh don ghluaiseacht laghdaithe gan an fhorchluichín nó an tuar árachais a cheilt. Coinnigh a ról stádas agus lipéad luchmhair bhriathartha. Laghdaíonn an scéimh thrédhearcach an codarsnacht do théacs fúdaithe; bain úsáid as dromchla neamdhréachta má bhíonn ar úsáideoirí an t-ábhar taobh thíos a bheith ag léamh i gcónaí."
+
+msgctxt "docs.api:prose"
+msgid "A mask covers content visually but doesn't block assistive tech or the keyboard: make the covered region `inert` (or mark it `aria-busy`), keep the mask's own message as real text, and don't hide the focus indicator behind it. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading that content."
+msgstr "Cuimsiríonn fallas ábhar ar bhealach radharcach ach ní bhaineann sé do fhóirithint thaisc ná don mhéarchlár: déan an réigiún clúdaithe `inert` (nó marcáil air `aria-busy`), coinnigh teachtaireachd an fhallas féin mar théacs fíor, agus ná folaigh an t-iniúchóir fócais taobh thiar de. Laghdaíonn an criathar trédealraitheach an gealadh ar théacs clúdaithe; úsáid dromchla neamhsoiléir má bhíonn ar úsáideoirí a bheith ag léamh ar aghaidh."
+
+msgctxt "docs.api:prose"
+msgid "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\">&lt;strong>More information&lt;/strong>&lt;/h2>\n  &lt;div class=\"body\">This example shows the large modal surface.&lt;/div>\n&lt;/dialog>"
+msgstr "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\">&lt;strong>Faisnéis bhreise&lt;/strong>&lt;/h2>\n  &lt;div class=\"body\">Léiríonn an sampla seo an dromchla modail mór.&lt;/div>\n&lt;/dialog>"
+
+msgctxt "docs.api:prose"
+msgid "Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values. In `prefers-contrast: more`, inverse value labels use system colors."
+msgstr "Úsáid native `<progress>` do raon críochú taisc bhunaithe ar nialas agus `<meter>` nuair a bhíonn an íosmhéid neamh-nialas. Tabhair ainm inrochtana ar aon eilimint trí a neadú ann `<label>` nó trí bhaint le deighilte `<label>` trí bhualadh `for` agus `id` luachanna. I `prefers-contrast: more`, úsáideann na lipéid luachanna inbhéartaithe dathanna an chórais."
+
+msgctxt "docs.api:prose"
+msgid "A native `<input type=\"radio\">` drives `:checked` and `:disabled`; `-readonly` is styling only, since radios have no native readonly attribute. Disabled choices stay readable under `prefers-contrast: more` and `less`; selected disabled toggles retain an underline cue."
+msgstr "Dúchasach `<input type=\"radio\">` a thiomáineann `:checked` agus `:disabled`; `-readonly` is stíliú amháin, ó nach bhfuil readonly nádúrtha ar raidió. Fanann na roghnanna fada ar fáil inléite faoi `prefers-contrast: more` agus `less`; coinnítear toggleanna roghnaithe agus fada ar fáil ag taispeáint líne bhreise."
+
+msgctxt "docs.api:prose"
+msgid "Rebrand (light), Canvas:"
+msgstr "Atbhrandáil (light), Canvas:"
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " Le prefers-contrast: less, tuittean cúig phíosa de théacs faoi an íoschontrasta. Is é an ceann is measa ná \"Disabled selected\" ag 1:1 (de dhíth 4.5:1). Tá contrasta níos bog oscailte fad agus atá an téacs inléite."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " Le prefers-contrast: less, tuittean píosa amháin de théacs faoi an íoschontrasta. Is é an ceann is measa ná \"Disabled selected\" ag 1:1 (de dhíth 4.5:1). Tá contrasta níos bog oscailte fad agus atá an téacs inléite."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " Le prefers-contrast: more, tuittean cúig phíosa de théacs faoi an íoschontrasta. Is é an ceann is measa ná \"Disabled selected\" ag 1:1 (de dhíth 4.5:1)."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " Le prefers-contrast: more, tuittean píosa amháin de théacs faoi an íoschontrasta. Is é an ceann is measa ná \"Disabled selected\" ag 1:1 (de dhíth 4.5:1)."
+
+msgctxt "docs.api:prose"
+msgid "Use a fieldset with a visible legend and one shared radio name with a checked default. Native radios\n  announce their checked state; overflow buttons need labels describing their scroll direction. In\n  `prefers-contrast: less`, segment labels retain readable system colors and the selected segment is underlined."
+msgstr "Úsáid fieldset le legend infheicthe agus ainm raidió amháin roinnte agus réamhroghnú seicilte. Fógraíonn raidióanna dúchais\n  a staid seicilte; caithfidh lipéid a bheith ar chnaipí foluain a chuireann síos ar a treo scrollála. In\n  `prefers-contrast: less`, coimeádann lipéid fhighnéaracha dathanna córais inléite agus bíonn líne faoi an fhighnéar roghnaithe."
+
+msgctxt "docs.api:prose"
+msgid "All three measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
+msgstr "Éiríonn an triúr phíosa téacs arna dtomhais slán le níos mó codarsnachta. ní féidir píosa eile amháin a laghdú go dath amháin. Ní féidir \"Billíochán\" a thomhas toisc go bhfuil eilimint taobh thiar air atá páirt-soiléir."
+
+msgctxt "docs.api:prose"
+msgid "Disabled styling only; also use `[aria-disabled=\"true\"]` or `disabled`."
+msgstr "Stíliú díchumasaithe amháin; úsáid freisin `[aria-disabled=\"true\"]` nó `disabled`."
+
+msgctxt "docs.api:prose"
+msgid "Associate the field with a visible `<label>`, use `aria-invalid` and `disabled` for state, and explain errors in text, not border color alone. Disabled text areas use system colors when `prefers-contrast: more` is set."
+msgstr "Ceangail an réimse le radhairc `<label>`, úsáid `aria-invalid` agus `disabled` do staid, agus mínígh earráidí i dtéacs, ní dath an imlíne amháin. Úsáideann réimsí téacs gan feidhm dathanna an chórais nuair a bhíonn `prefers-contrast: more` socraithe."
+
+msgctxt "docs.api:prose"
+msgid "<!-- pantoken-value-scope:css%2Ftray.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
+msgstr "<!-- pantoken-value-scope:css%2Ftray.md -->\nTugann CSS an chomhpháirt seo dúlra agus oibríonn sé ar a chuid féin; cuir i bpéire le {{ptk_code_0}} chun an iompar idirghníomhach a chur leis. Féach ar an [tábla modhnóra thíos]({{ptk_code_1}})."
+
+msgctxt "docs.api:prose"
+msgid "The tray is a dialog or popover surface, so name it with `aria-label` or `aria-labelledby`, and its close control carries an `aria-label` (the `.instui-close-button` in the example uses `aria-label=\"Close\"`). When the interaction bundle is loaded, focus moves into an opened popover tray; it remains free to leave, and the tray closes only if the next focus target would be obscured."
+msgstr "Is dromchla fógraí nó pop-suas an tray, mar sin ainmnígh é le `aria-label` nó `aria-labelledby`, agus tugann a rialú dúnta an `aria-label` (an `.instui-close-button` sa sampla a úsáideann `aria-label=\"Close\"`). Nuair a bhíonn an bundle idirghníomhachta ualaithe, bogann an fócas isteach i dtray pop-suas oscailte; is féidir leis fágáil gan srian, agus dúnann an tray ach amháin má bheadh an sprioc fócas eile i bhfolach."
+
+msgctxt "docs.api:prose"
+msgid "Wire a contenteditable field for click-to-edit commit/revert behaviour.\nEnter commits, Escape reverts; blur also commits if the value changed.\nFires a bubbling `change` CustomEvent with `detail.value` on commit.\nThe optional input type configures the editing hint only; consumers validate committed values.\nReturns a cleanup function that removes the editing listeners."
+msgstr "Leag amach réimse contenteditable do iompar clicaráil-chun-dheilbhiú/aisghairm.\nIontráil tiomantais, Escape aisghairmeanna; tiomantaíonn soilbhir freisin má bhí an luach athraithe.\nFhairsíonn drithlioch `change` CustomEvent le `detail.value` ar tiomantú.\nCumraíonn an cineál ionchur roghnach an gealadh eagrúcháin amháin; bailíonn tomhaltóirí luachanna tiomantaithe.\nFilleann feidhm ghlantacháin ar ais a bhhaineann na héisteoirí eagrúcháin."
+
+msgctxt "docs.api:prose"
+msgid "Move focus into an open tray and dismiss it if traversal would hide the next focus target."
+msgstr "Bog an fócas isteach i ngréine ar oscailte agus deasaigh é má chuirfeadh an trasnú i bhfolach an sprioc fócais eile."
+
+msgctxt "docs.api:prose"
+msgid "Controls whether moving focus selects a tab."
+msgstr "Rialálann sé an dtriallann gluaiseacht an fhócais taba a roghnú."
+
+msgctxt "docs.api:prose"
+msgid "`<instui-in-place-edit>` — a click-to-edit field. `value` shows as text; on click/focus it becomes\neditable, Enter or blur commits (and fires a bubbling `change` event with `detail.value`), and\nEscape reverts to the pre-edit value. `readonly` disables editing. An external `value` change\nreflects into the field while it isn't being edited. Name the field with `aria-label` on the host.\n`input-type` accepts `text`, `number`,\n`email`, `url`, `tel`, or `search` as a non-validating editing hint."
+msgstr "`<instui-in-place-edit>` — réimse geal-do-bhreiseáin. `value` taispeáint mar théacs; ar chliceáil/fócas bíonn sé\nináirithe, iontráil nó doiléireacht a dhéanann tiomáint (agus dóighean a bhreoslathaí `change` imeall le `detail.value`), agus\nÉalú ag foluain ar an réamh-luach. `readonly` díchumasú an bhreiseáin. Athrú seachtrach `value` athrú\nléirithe isteach sa réimse agus nach bhfuil sé á bhreiseáin. Ainmneoidh an réimse le `aria-label` ar an óstach.\n`input-type` glacann `text`, `number`,\n`email`, `url`, `tel`, nó `search` mar leid neamh-dhílomhain bhreiseáin."
+
+msgctxt "docs.api:prose"
+msgid "`<instui-tabs>` — a light-DOM tabbed panel set. It keeps the existing `.instui-tabs` CSS contract\nintact while adding selection, panel visibility, and keyboard behavior through the shared tabs\ninteraction. Load `@pantoken/components/components.css` for the tab visuals.\nAdd `manual-activation` to move focus with arrow keys without selecting until Enter or Space."
+msgstr "`<instui-tabs>` — sraith phanéal tabshéideach light-DOM. Coinníonn sé an `.instui-tabs` conradh CSS\nslán agus ag cur leis roghnú, infheictheacht phanéil, agus iompar méarchláir tríd an idirghníomhú thabh roinnte\nidirghníomhú. Lódáil `@pantoken/components/components.css` do na físiúcháin thabh.\nCuir `manual-activation` chun fócas a bhogadh le heochracha saighde gan roghnú go dtí Enter nó Spás."
+
+msgctxt "docs.api:prose"
+msgid "Language tag for the isolated document's `<html>`, when known."
+msgstr "Clib teanga don doiciméad leithlithe `<html>`, nuair a bhíonn a fhios ann."
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "TabsOptions"
+msgstr "TabsOptions"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initTray"
+msgstr "initTray"
+
+msgctxt "docs.api:prose"
+msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
+msgstr "Gach 12 phíosa de théacs arna dtomhas a bheidh ar bharr le níos mó chontraste. Ní féidir piosa eile a laghdú go dath amháin. Ní féidir \"Sam Kim\" a thomhas toisc go bhfuil íomhá chúlra nó grádán taobh thiar de."

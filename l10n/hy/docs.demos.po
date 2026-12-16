@@ -673,6 +673,18 @@ msgctxt "docs.demos:byline:text7"
 msgid "constrains the max width."
 msgstr "սահմանափակում է առավելագույն լայնությունը։"
 
+#: docs/demos/calendar/i18n.json#prevMonth
+#, no-c-format
+msgctxt "docs.demos:calendar:prevMonth"
+msgid "Previous month"
+msgstr "Նախորդ ամիս"
+
+#: docs/demos/calendar/i18n.json#nextMonth
+#, no-c-format
+msgctxt "docs.demos:calendar:nextMonth"
+msgid "Next month"
+msgstr "Հաջորդ ամիս"
+
 #: docs/demos/calendar/i18n.json#text1
 #, no-c-format
 msgctxt "docs.demos:calendar:text1"
@@ -3739,15 +3751,3 @@ msgstr ""
 msgctxt "docs.demos:view:text10"
 msgid "bg-accent-blue surface with on-color text."
 msgstr "bg-accent-blue մակերես՝ on-color տեքստով։"
-
-#: docs/demos/calendar/i18n.json#prevMonth
-#, no-c-format
-msgctxt "docs.demos:calendar:prevMonth"
-msgid "Previous month"
-msgstr "Նախորդ ամիս"
-
-#: docs/demos/calendar/i18n.json#nextMonth
-#, no-c-format
-msgctxt "docs.demos:calendar:nextMonth"
-msgid "Next month"
-msgstr "Հաջորդ ամիս"

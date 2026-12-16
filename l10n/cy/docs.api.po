@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-07 19:50+0000\n"
+"PO-Revision-Date: 2026-12-16 11:52+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -32959,3 +32959,177 @@ msgstr "Plugins"
 msgctxt "docs.api:text"
 msgid "Boilerplates"
 msgstr "Templedi"
+
+msgctxt "docs.api:prose"
+msgid "Pair the background with `.--text-inverse` for the supplied themes, verify contrast for custom themes, and don't use the AI treatment as the only sign that content came from an AI."
+msgstr "Paru'r cefndir gyda `.--text-inverse` ar gyfer y themâu a gyflenwyd, gwirio'r cyferbyniad ar gyfer themâu personol, a pheidio â defnyddio'r triniaeth AI fel yr unig arwydd bod cynnwys wedi dod gan AI."
+
+msgctxt "docs.api:prose"
+msgid "Use base text color instead of on-color; check contrast against the chosen surface."
+msgstr "Defnyddiwch liw testun sylfaenol yn lle on-color; gwiriwch y contrast yn erbyn yr wyneb a ddewiswyd."
+
+msgctxt "docs.api:prose"
+msgid "Expand unmodified children to share the available row width."
+msgstr "Ehangu plant heb eu haddasu i rannu'r lled rhes."
+
+msgctxt "docs.api:prose"
+msgid "Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Pressed buttons also underline their labels as a non-color cue. Give icon-only buttons an accessible name. Half-width triggers have a 24px minimum width; check the resulting target size when overriding button dimensions. Disabled buttons use system colors with `prefers-contrast: more`."
+msgstr "Defnyddiwch grŵp wedi'i labelu ar gyfer gweithredoedd cysylltiedig; pan fydd botymau'n cynrychioli dewis toglo, datgelwch pob cyflwr gyda aria-pressed. Mae botymau gwasgedig hefyd yn tanlinellu eu labeli fel clw nad yw'n lliw. Rhowch enw hygyrch i fotymau eiconau yn unig. Mae trigeradau hanner-lled â lled isafswm o 24px; gwiriwch y maint targed canlyniadol wrth or-ysgrifennu dimensiynau botymau. Mae botymau anabl yn defnyddio lliwiau system gyda `prefers-contrast: more`."
+
+msgctxt "docs.api:prose"
+msgid "All 31 measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Draft\" can't be measured because a background image or gradient sits behind it."
+msgstr "Mae'r holl 31 darn o destun a fesurwyd yn pasio gyda mwy o gyferbyniad. nid oes modd lleihau dau ddarn arall i un lliw. \"Draft\" ni ellir ei fesur oherwydd bod delwedd gefndir neu raddiant y tu ôl iddi."
+
+msgctxt "docs.api:prose"
+msgid "Drive the `-toggle` variant's pressed state with `aria-pressed`; pressed toggles also underline their label as a non-color cue. Prefer native `disabled` for unavailable buttons. In `prefers-contrast: more`, disabled buttons use system colors to keep their labels readable. `aria-disabled=\"true\"` only communicates and styles the state: it doesn't prevent activation or form submission. If using it to keep a control focusable, the application must suppress every activation and related action."
+msgstr "Rheoli'r `-toggle` cyflwr gwasgu'r amrywiad gyda `aria-pressed`; mae togls gwasgu hefyd yn tanlinellu eu label fel arwydd di-liw. Ffafra'n frodorol `disabled` ar gyfer botymau nad ydynt ar gael. Yn `prefers-contrast: more`, mae botymau anabl yn defnyddio lliwiau system i gadw eu labeli yn ddarllenadwy. `aria-disabled=\"true\"` yn unig yn cyfathrebu ac yn ystylo'r cyflwr: nid yw'n atal actifadu na chyflwyno ffurflen. Os yn ei ddefnyddio i gadw rheolaeth yn ganolbwyntio, rhaid i'r rhaglen atal pob actifadu a gweithred gysylltiedig."
+
+msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 96 of 417 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 122."
+msgstr " Gyda lliwiau gorfodol ymlaen, mae'r arwydd ffocws yn wan: dim ond 96 o 417 picsel wedi'u newid sy'n cyrraedd 3:1 yn erbyn eu lliw heb ffocws, ac mae digon i'w gyfrif tua hanner perimedr y rheolaeth, 122."
+
+msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 59 of 299 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 110."
+msgstr " Gyda lliwiau gorfodol ymlaen, mae'r arwydd ffocws yn wan: dim ond 59 o 299 picsel wedi'u newid sy'n cyrraedd 3:1 yn erbyn eu lliw heb ffocws, ac mae digon i'w gyfrif tua hanner perimedr y rheolaeth, 110."
+
+msgctxt "docs.api:prose"
+msgid "All 24 measured pieces of text pass with more contrast. three other pieces can't be reduced to one color. \"Summarize notes\" can't be measured because a background image or gradient sits behind it."
+msgstr "Mae pob 24 darn o destun wedi'u mesur yn pasio gyda mwy o gyferbyniad. Tri darn arall na ellir eu lleihau i un lliw. Nid oes modd mesur \"Summarize notes\" oherwydd bod delwedd gefndir neu raddfa tu ôl iddi."
+
+msgctxt "docs.api:prose"
+msgid "Mark today with `aria-current=\"date\"` and give each day a full-date accessible name, since the day number alone is ambiguous. For static table cells, include the selected state in the accessible name. For an interactive ARIA grid, use `aria-selected` on the gridcell and provide the required grid keyboard behavior."
+msgstr "Marciwch heddiw gyda `aria-current=\"date\"` a rhowch enw hygyrch dyddiad llawn i bob diwrnod, gan fod y rhif diwrnod yn unig yn aneglur. Ar gyfer cellau bwrdd statig, cynhwyswch y cyflwr dethol yn yr enw hygyrch. Ar gyfer grid ARIA rhyngweithiol, defnyddiwch `aria-selected` ar y gridcell a darparu'r ymddygiad bysellfwrdd grid sydd ei angen."
+
+msgctxt "docs.api:prose"
+msgid "Expose a static grid as a named table with rows, column headers, and cells. Give each day a full-date accessible name, identify today with `aria-current=\"date\"`, and include the selected state in its name. Give each navigation button its own `aria-label`."
+msgstr "Datgelu grid statig fel tabl â enw gyda rhesi, pennadau colofn, a chelloedd. Rhowch enw hygyrch dyddiad llawn i bob dydd, nodi heddiw gyda `aria-current=\"date\"`, ac felly nodi'r cyflwr a ddewiswyd yn ei enw. Rhowch i bob botwm llywio ei botum ei hun `aria-label`."
+
+msgctxt "docs.api:prose"
+msgid "Wrap the native `<input type=\"checkbox\">` and its visible text in a `<label>` to supply its accessible name. For `-variant-toggle`, add `role=\"switch\"` to the input; switches don't support a mixed state. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for a mixed checkbox. `-readonly` is styling only since checkboxes have no native readonly attribute. Disabled label text uses `CanvasText` when `prefers-contrast: more` is set."
+msgstr "Lapio'r brodorol `<input type=\"checkbox\">` a'i destun gweladwy mewn `<label>` i ddarparu ei enw hygyrch. Ar gyfer `-variant-toggle`, ychwanegu `role=\"switch\"` i'r mewnbwn; nid yw switshys yn cefnogi cyflwr cymysg. Mae'r mewnbwn yn gyrru `:checked`, `:indeterminate`, a `:disabled`; gosod `el.indeterminate = true` mewn JavaScript ar gyfer blwch ticio cymysg. `-readonly` dim ond styli yn unig gan nad oes gan focsys ticio priodwedd readonly. Mae testun label anablu yn defnyddio `CanvasText` pan `prefers-contrast: more` wedi'i osod."
+
+msgctxt "docs.api:prose"
+msgid "Shown inline but not editable."
+msgstr "Dangosir yn llinell ond nid yn anadwy."
+
+msgctxt "docs.api:prose"
+msgid "Give the editable element `role=\"textbox\"` and an accessible name (`aria-label`). A readonly textbox also needs `aria-readonly=\"true\"` and `tabindex=\"0\"`."
+msgstr "Rhowch i'r elfen anadwy `role=\"textbox\"` ac enw hygyrch (`aria-label`). Mae angen i flwch testun darllen-yn-unig hefyd `aria-readonly=\"true\"` ac `tabindex=\"0\"`."
+
+msgctxt "docs.api:prose"
+msgid "Mark a disabled link with `aria-disabled=\"true\"`. Check inverse link contrast against the actual background; not every brand or accent background is dark enough. With `prefers-contrast: more`, disabled links use `CanvasText` on a `Canvas` surface."
+msgstr "Marciwch ddolen anoblu gyda `aria-disabled=\"true\"`. Gwiriwch gymesuredd y ddolen wrthblyg yn erbyn y cefndir gwirioneddol; nid yw pob cefndir brand na chefndir acen yn ddigon tywyll. Gyda `prefers-contrast: more`, mae dolenni anoblu'n defnyddio `CanvasText` ar `Canvas` arwyneb."
+
+msgctxt "docs.api:prose"
+msgid "A contained spinner honors reduced motion without hiding the overlay or loading indicator. Keep its status role and meaningful loading label. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading the content beneath it."
+msgstr "Mae troellwr wedi'i gynnwys yn parchu symudiad gellir ei leihau heb guddio'r haen drosol na'r dangosydd llwytho. Cadwch ei rôl statws a'i labeli llwytho ystyrlon. Mae'r haen dryloyw yn gostwng y cymhariaeth ar gyfer testun sy'n gorchudd; defnyddiwch arwyneb afloyw os oes rhaid i ddefnyddwyr barhau i ddarllen y cynnwys oddi tano."
+
+msgctxt "docs.api:prose"
+msgid "A mask covers content visually but doesn't block assistive tech or the keyboard: make the covered region `inert` (or mark it `aria-busy`), keep the mask's own message as real text, and don't hide the focus indicator behind it. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading that content."
+msgstr "Mae mwgwd yn cuddio'r cynnwys yn weledol ond nid yw'n rhwystro technoleg gynorthwyol na'r bysellfwrdd: gwneud y rhanbarth mwgwd `inert` (neu ei farcio `aria-busy`), cadw neges ei hun y mwgwd fel testun go iawn, ac na chuddiwch yr ystyriaeth ffocws y tu ôl iddo. Mae'r sgrin hanner-drylwg yn lleihau'r cyferbyniad ar gyfer testun mwgwd; defnyddiwch arwyneb andrylwg os oes angen i ddefnyddwyr barhau i ddarllen y cynnwys hwnnw."
+
+msgctxt "docs.api:prose"
+msgid "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\">&lt;strong>More information&lt;/strong>&lt;/h2>\n  &lt;div class=\"body\">This example shows the large modal surface.&lt;/div>\n&lt;/dialog>"
+msgstr "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\"&gt;\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\"&gt;&lt;strong&gt;Mwy o Wybodaeth&lt;/strong&gt;&lt;/h2&gt;\n  &lt;div class=\"body\"&gt;Mae'r enghraifft hon yn dangos yr arwyneb modd mawr.&lt;/div&gt;\n&lt;/dialog&gt;"
+
+msgctxt "docs.api:prose"
+msgid "Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values. In `prefers-contrast: more`, inverse value labels use system colors."
+msgstr "Defnyddiwch drefnol `<progress>` ar gyfer ystod cwblhau tasgau seiliedig ar sero a `<meter>` pan nad yw'r lleiafswm yn sero. Rhowch enw hygyrch i'r naill elfen na'r llall drwy'i nythu ynddo `<label>` neu drwy gysylltu `<label>` trwy gyfatebu `for` a `id` gwerthoedd. Yn `prefers-contrast: more`, mae labeli gwerth gwrthdro yn defnyddio lliwiau'r system."
+
+msgctxt "docs.api:prose"
+msgid "A native `<input type=\"radio\">` drives `:checked` and `:disabled`; `-readonly` is styling only, since radios have no native readonly attribute. Disabled choices stay readable under `prefers-contrast: more` and `less`; selected disabled toggles retain an underline cue."
+msgstr "Mae elfent frodorol `<input type=\"radio\">` yn gyrru `:checked` ac `:disabled`; mae `-readonly` yn stylau yn unig, gan nad oes gan radios dim priodoledd readonly frodorol. Mae dewisiadau anabl yn aros yn ddarllenawy o dan `prefers-contrast: more` ac `less`; mae togls anabl a ddewiswyd yn cadw awgrym tanlinellu."
+
+msgctxt "docs.api:prose"
+msgid "Rebrand (light), Canvas:"
+msgstr "Ailfrandio (golau), Canvas:"
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " Gyda prefers-contrast: llai, mae pump darn o destun yn mynd islaw'r cyferbyniad lleiaf. Y gwaethaf yw \"Disabled selected\" ar 1:1 (mae angen 4.5:1). Mae cyferbyniad meddal yn iawn dim ond tra bod testun yn aros yn ddarllenawy."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " Gyda prefers-contrast: llai, mae un darn o destun yn mynd islaw'r cyferbyniad lleiaf. Y gwaethaf yw \"Disabled selected\" ar 1:1 (mae angen 4.5:1). Mae cyferbyniad meddal yn iawn dim ond tra bod testun yn aros yn ddarllenawy."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " Gyda prefers-contrast: mwy, mae pump darn o destun yn mynd islaw'r cyferbyniad lleiaf. Y gwaethaf yw \"Disabled selected\" ar 1:1 (mae angen 4.5:1)."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " Gyda prefers-contrast: mwy, mae un darn o destun yn mynd islaw'r cyferbyniad lleiaf. Y gwaethaf yw \"Disabled selected\" ar 1:1 (mae angen 4.5:1)."
+
+msgctxt "docs.api:prose"
+msgid "Use a fieldset with a visible legend and one shared radio name with a checked default. Native radios\n  announce their checked state; overflow buttons need labels describing their scroll direction. In\n  `prefers-contrast: less`, segment labels retain readable system colors and the selected segment is underlined."
+msgstr "Defnyddiwch set meysydd gyda chwedl weladwy ac enw radio a rennir gyda rhagosodiad wedi'i dicio. Radios brodorol\n  yn cyhoeddi eu cyflwr wedi'i dicio; mae botymau gorlif angen labeli sy'n disgrifio eu cyfeiriad sgrolio. Yn\n  `prefers-contrast: less`, mae labeli segment yn cadw lliwiau system darllenadwy a'r segment a ddewiswyd wedi'i danlinellu."
+
+msgctxt "docs.api:prose"
+msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
+msgstr " Mewn ffenestr 320px, mae'r dudalen yn sgrolio i'r ochr (mae'n 327px o led mewn ffenestr 320px), ac mae 12 elfennau yn mynd heibio i ymyl dde: "
+
+msgctxt "docs.api:prose"
+msgid " ends at 327px; "
+msgstr " yn gorffen yn 327px; "
+
+msgctxt "docs.api:prose"
+msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
+msgstr " yn gorffen yn 327px; thead yn gorffen yn 326px; ac 5 arall. WCAG 1.4.10 Reflow (level AA) yn eithrio cynnwys dau-ddimensiwn megis tablau data a mapiau, felly dylai person ystyried a yw hynny'n berthnasol."
+
+msgctxt "docs.api:prose"
+msgid "All three measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
+msgstr "Mae'r tri darn o destun a fesurir yn pasio gyda mwy o gyferbyniad. Ni all un darn arall gael ei leihau i un lliw. Ni ellir mesur \"Billing\" oherwydd bod elfen y tu ôl iddo yn rhannol dryloyw."
+
+msgctxt "docs.api:prose"
+msgid "Disabled styling only; also use `[aria-disabled=\"true\"]` or `disabled`."
+msgstr "Dim ond steiliau anablu; defnyddiwch hefyd `[aria-disabled=\"true\"]` neu `disabled`."
+
+msgctxt "docs.api:prose"
+msgid "Associate the field with a visible `<label>`, use `aria-invalid` and `disabled` for state, and explain errors in text, not border color alone. Disabled text areas use system colors when `prefers-contrast: more` is set."
+msgstr "Cysylltwch y maes â `<label>` weladwy, defnyddiwch `aria-invalid` a `disabled` ar gyfer cyflwr, ac esboniwch wallau mewn testun, nid lliw ymyl yn unig. Mae meysydd testun anweithredol yn defnyddio liwiau'r system pan fydd `prefers-contrast: more` wedi'i osod."
+
+msgctxt "docs.api:prose"
+msgid "<!-- pantoken-value-scope:css%2Ftray.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
+msgstr "<!-- pantoken-value-scope:css%2Ftray.md -->\nMae CSS y gydran hwn yn rendro ac yn gweithio ar ei ben ei hun; paru gyda {{ptk_code_0}} i ychwanegu'r ymddygiad rhyngweithiol. Gweler y [tabl addasu isod]({{ptk_code_1}})."
+
+msgctxt "docs.api:prose"
+msgid "The tray is a dialog or popover surface, so name it with `aria-label` or `aria-labelledby`, and its close control carries an `aria-label` (the `.instui-close-button` in the example uses `aria-label=\"Close\"`). When the interaction bundle is loaded, focus moves into an opened popover tray; it remains free to leave, and the tray closes only if the next focus target would be obscured."
+msgstr "Mae'r tray yn arwyneb deialog neu popover, felly rhowch enw iddo gyda `aria-label` neu `aria-labelledby`, ac mae ei reoliad cau yn cario `aria-label` (y `.instui-close-button` yn yr enghraifft yn defnyddio `aria-label=\"Close\"`). Pan lwythir y bwndel rhyngweithio, mae'r ffocws yn symud i'r popover tray agor; mae'n parhau'n rhydd i adael, ac mae'r tray yn cau dim ond os byddai'r tarbed ffocws nesaf yn cael ei guddio."
+
+msgctxt "docs.api:prose"
+msgid "Wire a contenteditable field for click-to-edit commit/revert behaviour.\nEnter commits, Escape reverts; blur also commits if the value changed.\nFires a bubbling `change` CustomEvent with `detail.value` on commit.\nThe optional input type configures the editing hint only; consumers validate committed values.\nReturns a cleanup function that removes the editing listeners."
+msgstr "Weirio maes contenteditable ar gyfer ymddygiad ymrwymo/dadwneud clician-i-olygu.\nEnter yn ymrwymo, Escape yn dadwneud; colli ffocws hefyd yn ymrwymo os newidiodd y gwerth.\nTanio CustomEvent chwydliadwy `change` gyda `detail.value` wrth ymrwymo.\nMae'r math mewnbwn dewisol yn ffurfweddu'r awgrym golygu yn unig; mae defnyddwyr yn dilysau gwerthoedd a ymrwymwyd.\nDychwelyd swyddogaeth lanhau sy'n tynnu'r gwrandawyr golygu."
+
+msgctxt "docs.api:prose"
+msgid "Move focus into an open tray and dismiss it if traversal would hide the next focus target."
+msgstr "Symudwch y ffocws i'r trawer agored a'i ddiddymu os byddai'r tramwyo yn cuddio'r targed ffocws nesaf."
+
+msgctxt "docs.api:prose"
+msgid "Controls whether moving focus selects a tab."
+msgstr "Rheola a yw symud y ffocws yn dewis tab."
+
+msgctxt "docs.api:prose"
+msgid "`<instui-in-place-edit>` — a click-to-edit field. `value` shows as text; on click/focus it becomes\neditable, Enter or blur commits (and fires a bubbling `change` event with `detail.value`), and\nEscape reverts to the pre-edit value. `readonly` disables editing. An external `value` change\nreflects into the field while it isn't being edited. Name the field with `aria-label` on the host.\n`input-type` accepts `text`, `number`,\n`email`, `url`, `tel`, or `search` as a non-validating editing hint."
+msgstr "`<instui-in-place-edit>` — maes cliciwch-i-olygu. `value` yn dangos fel testun; wrth glicio/canolbwyntio mae'n dod yn\ny gellir ei olygu, mae Enter neu ddatganoli yn claddu (ac mae'n tanio digwyddiad swigod `change` digwyddiad gyda `detail.value`), ac\nMae Escape yn dychwelyd i'r gwerth cyn-olygu. `readonly` yn analluogi golygu. Allanol `value` newid\nyn adlewyrchu i'r maes tra nad yw'n cael ei olygu. Enwi'r maes gyda `aria-label` ar yr allwedd.\n`input-type` yn derbyn `text`, `number`,\n`email`, `url`, `tel`, neu `search` fel awgrym golygu nad yw'n dilysu."
+
+msgctxt "docs.api:prose"
+msgid "`<instui-tabs>` — a light-DOM tabbed panel set. It keeps the existing `.instui-tabs` CSS contract\nintact while adding selection, panel visibility, and keyboard behavior through the shared tabs\ninteraction. Load `@pantoken/components/components.css` for the tab visuals.\nAdd `manual-activation` to move focus with arrow keys without selecting until Enter or Space."
+msgstr "`<instui-tabs>` — set o baneli tabog light-DOM. Mae'n cadw'r `.instui-tabs` CSS contract\nyn gyfan tra'n ychwanegu dewis, gwelededd panel, a hymddygiad bysellfwrdd trwy'r tabiau a rennir\nrhyngweithiad. Llwythwch `@pantoken/components/components.css` ar gyfer y delweddau tab.\nYchwanegwch `manual-activation` i symud y ffocws gyda'r allweddi saeth heb ddewis tan Rhowch neu Ofod."
+
+msgctxt "docs.api:prose"
+msgid "Language tag for the isolated document's `<html>`, when known."
+msgstr "Tag iaith ar gyfer y ddogfen ynysig `<html>`, pan yn hysbys."
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "TabsOptions"
+msgstr "TabsOptions"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initTray"
+msgstr "initTray"
+
+msgctxt "docs.api:prose"
+msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
+msgstr "Mae'r holl 12 darn testun a fesurwyd yn pasio gyda mwy o gontrast. Ni ellir un darn arall gael ei leihau i un lliw. Ni ellir \"Sam Kim\" ei fesur oherwydd mae delwedd gefndir neu raddiant y tu ôl iddi."

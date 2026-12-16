@@ -62,7 +62,7 @@ addLocaleVerbatimSource("Pastel", [
   "tr",
 ]);
 addLocaleVerbatimSource("Menu", ["da", "fr", "fr-CA", "id", "ms", "nl", "pl", "pt", "pt-BR"]);
-addLocaleVerbatimSource("Design", ["da", "nb", "pt", "pt-BR", "sv"]);
+addLocaleVerbatimSource("Design", ["da", "de", "nb", "pt", "pt-BR", "sv"]);
 addLocaleVerbatimSource("link", ["da", "de", "pt", "pt-BR"]);
 addLocaleVerbatimSource("Guides", ["fr", "fr-CA"]);
 addLocaleVerbatimSource("General", ["ca", "es"]);
@@ -124,6 +124,7 @@ addLocaleVerbatimSource(' ("Lee Harper"); ', [
 addLocaleVerbatimSource("@alias Alias for `--value`.", ["nb"]);
 addLocaleVerbatimSource("Action", ["fr", "fr-CA"]);
 addLocaleVerbatimSource("Actions", ["fr", "fr-CA"]);
+addLocaleVerbatimSource("Options", ["fr", "fr-CA"]);
 addLocaleVerbatimSource("Reading.pdf", ["ca", "ga", "is", "it", "mi", "ms", "tr"]);
 addLocaleVerbatimSource("Rubric.docx", ["ca", "ga", "is", "it", "mi", "ms", "tr"]);
 addLocaleVerbatimSource("Slides.pptx", ["ca", "ga", "is", "it", "mi", "ms", "pt-BR", "tr"]);

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-07 19:36+0000\n"
+"PO-Revision-Date: 2026-12-16 11:30+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -29905,17 +29905,17 @@ msgstr "Ένα κουμπί \"προβολή σε πλήρη οθόνη\" που
 #~ msgid "Dismiss strategy:\n- `<dialog>` → `dialog.close()`\n- `[popover]` → `el.hidePopover()`\n- `.instui-alert` or `.instui-banner` → cancelable `dismiss` event, then fade out and remove\n- `[data-dismissible]` or `[open]` → remove open attr + fire bubbling `close`"
 #~ msgstr "Στρατηγική απόρριψης:\n- `<dialog>` → `dialog.close()`\n- `[popover]` → `el.hidePopover()`\n- `.instui-alert` ή `.instui-banner` → ακυρώσιμο `dismiss` συμβάν, στη συνέχεια εξαφανίζεται σταδιακά και αφαιρείται\n- `[data-dismissible]` ή `[open]` → αφαίρεση του open attr + πυροδότηση bubbling `close`"
 
-#~ msgctxt "docs.api:prose"
-#~ msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
-#~ msgstr " Σε παράθυρο πλάτους 320px, η σελίδα κάνει οριζόντια κύλιση (έχει πλάτος 327px σε παράθυρο 320px), και 12 στοιχεία εκτείνονται πέρα από τη δεξιά άκρη: "
+msgctxt "docs.api:prose"
+msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
+msgstr " Σε ένα παράθυρο 320px, η σελίδα κάνει κύλιση προς τα πλάγια (είναι 327px ευρεία σε ένα παράθυρο 320px), και 12 στοιχεία φτάνουν πέρα από το δεξιό άκρο: "
 
-#~ msgctxt "docs.api:prose"
-#~ msgid " ends at 327px; "
-#~ msgstr " τελειώνει στα 327px· "
+msgctxt "docs.api:prose"
+msgid " ends at 327px; "
+msgstr " τελειώνει στα 327px; "
 
-#~ msgctxt "docs.api:prose"
-#~ msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
-#~ msgstr " τελειώνει στα 327px· το thead τελειώνει στα 326px· και 5 ακόμη. Το WCAG 1.4.10 Reflow (επίπεδο AA) εξαιρεί περιεχόμενο δύο διαστάσεων, όπως πίνακες δεδομένων και χάρτες, επομένως κάποιος θα πρέπει να κρίνει αν αυτό ισχύει."
+msgctxt "docs.api:prose"
+msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
+msgstr " τελειώνει στα 327px; thead τελειώνει στα 326px; και 5 ακόμη. WCAG 1.4.10 Reflow (level AA) εξαιρεί δισδιάστατο περιεχόμενο όπως πίνακες δεδομένων και χάρτες, επομένως θα πρέπει κάποιος να κρίνει αν ισχύει."
 
 #, pantoken-verbatim
 msgctxt "docs.api:prose"
@@ -36082,3 +36082,165 @@ msgstr "Πρότυπα"
 msgctxt "docs.api:prose"
 msgid "- [drawer&#45;layout&#46;content](/api/css/drawer-layout.content.md) — The primary pane that flexes alongside this member."
 msgstr "- [drawer&#45;layout&#46;content](/api/css/drawer-layout.content.md) — Το κύριο τμήμα που προσαρμόζεται δίπλα σε αυτό το μέλος."
+
+msgctxt "docs.api:prose"
+msgid "Pair the background with `.--text-inverse` for the supplied themes, verify contrast for custom themes, and don't use the AI treatment as the only sign that content came from an AI."
+msgstr "Συνδυάστε το φόντο με `.--text-inverse` για τα παρεχόμενα θέματα, επαληθεύστε την αντίθεση για προσαρμοσμένα θέματα, και μην χρησιμοποιείτε την AI μεταχείριση ως το μόνο σημάδι ότι το περιεχόμενο προήλθε από ένα AI."
+
+msgctxt "docs.api:prose"
+msgid "Use base text color instead of on-color; check contrast against the chosen surface."
+msgstr "Χρησιμοποιήστε χρώμα βάσης κειμένου αντί του on-color; ελέγχετε την αντίθεση έναντι της επιλεγμένης επιφάνειας."
+
+msgctxt "docs.api:prose"
+msgid "Expand unmodified children to share the available row width."
+msgstr "Αναπτύξτε τα μη τροποποιημένα θυγατρικά για να μοιράζονται το διαθέσιμο πλάτος σειράς."
+
+msgctxt "docs.api:prose"
+msgid "Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Pressed buttons also underline their labels as a non-color cue. Give icon-only buttons an accessible name. Half-width triggers have a 24px minimum width; check the resulting target size when overriding button dimensions. Disabled buttons use system colors with `prefers-contrast: more`."
+msgstr "Χρησιμοποιήστε μια ονοματισμένη ομάδα για σχετικές ενέργειες; όταν τα κουμπιά αντιπροσωπεύουν μια επιλογή εναλλαγής, εκθέστε κάθε κατάσταση με aria-pressed. Τα πατημένα κουμπιά επίσης υπογραμμίζουν τις ετικέτες τους ως μη-χρωματικό σήμα. Δώστε στα κουμπιά που περιέχουν μόνο εικόνα ένα προσβάσιμο όνομα. Τα ενεργοποιητές μισού πλάτους έχουν ελάχιστο πλάτος 24px; ελέγξτε το προκύπτον μέγεθος στόχου κατά την αντικατάσταση των διαστάσεων του κουμπιού. Τα απενεργοποιημένα κουμπιά χρησιμοποιούν χρώματα συστήματος με `prefers-contrast: more`."
+
+msgctxt "docs.api:prose"
+msgid "All 31 measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Draft\" can't be measured because a background image or gradient sits behind it."
+msgstr "Όλα τα 31 μετρημένα κομμάτια κειμένου περνούν με μεγαλύτερη αντίθεση. δύο άλλα κομμάτια δεν μπορούν να μειωθούν σε ένα χρώμα. \"Σχέδιο\" δεν μπορεί να μετρηθεί επειδή μια εικόνα φόντου ή διαβάθμιση βρίσκεται πίσω του."
+
+msgctxt "docs.api:prose"
+msgid "Drive the `-toggle` variant's pressed state with `aria-pressed`; pressed toggles also underline their label as a non-color cue. Prefer native `disabled` for unavailable buttons. In `prefers-contrast: more`, disabled buttons use system colors to keep their labels readable. `aria-disabled=\"true\"` only communicates and styles the state: it doesn't prevent activation or form submission. If using it to keep a control focusable, the application must suppress every activation and related action."
+msgstr "Οδηγήστε τη `-toggle` παραλλαγή κατάστασης pressed με `aria-pressed`; τα toggle pressed επίσης υπογραμμίζουν την ετικέτα τους ως ένδειξη χωρίς χρώμα. Προτιμήστε native `disabled` για μη διαθέσιμα κουμπιά. Στο `prefers-contrast: more`, τα απενεργοποιημένα κουμπιά χρησιμοποιούν χρώματα συστήματος για να διατηρούν τις ετικέτες τους αναγνώσιμες. `aria-disabled=\"true\"` επικοινωνεί και χρωματίζει μόνο την κατάσταση: δεν αποτρέπει την ενεργοποίηση ή την υποβολή φόρμας. Εάν το χρησιμοποιείτε για να διατηρείτε ένα χειριστήριο εστιασμένο, η εφαρμογή πρέπει να καταστείλει κάθε ενεργοποίηση και σχετική ενέργεια."
+
+msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 96 of 417 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 122."
+msgstr " Με αναγκαστικά χρώματα ενεργοποιημένα, ο δείκτης εστίασης είναι ασθενής: μόνο 96 από 417 αλλαγμένα pixel φτάνουν 3:1 έναντι του χρώματός τους χωρίς εστίαση, και αρκετά για να μετρηθούν είναι περίπου το ήμισυ της περιμέτρου του χειριστηρίου, 122."
+
+msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 59 of 299 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 110."
+msgstr " Με αναγκαστικά χρώματα ενεργοποιημένα, ο δείκτης εστίασης είναι ασθενής: μόνο 59 από 299 αλλαγμένα pixel φτάνουν 3:1 έναντι του χρώματός τους χωρίς εστίαση, και αρκετά για να μετρηθούν είναι περίπου το ήμισυ της περιμέτρου του χειριστηρίου, 110."
+
+msgctxt "docs.api:prose"
+msgid "All 24 measured pieces of text pass with more contrast. three other pieces can't be reduced to one color. \"Summarize notes\" can't be measured because a background image or gradient sits behind it."
+msgstr "Όλα τα 24 μετρημένα κομμάτια κειμένου περνούν με περισσότερη αντίθεση. Τρία άλλα κομμάτια δεν μπορούν να περιοριστούν σε ένα χρώμα. \"Summarize notes\" δεν μπορεί να μετρηθεί επειδή μια εικόνα φόντου ή διαβάθμιση βρίσκεται πίσω της."
+
+msgctxt "docs.api:prose"
+msgid "Mark today with `aria-current=\"date\"` and give each day a full-date accessible name, since the day number alone is ambiguous. For static table cells, include the selected state in the accessible name. For an interactive ARIA grid, use `aria-selected` on the gridcell and provide the required grid keyboard behavior."
+msgstr "Σημειώστε σήμερα με `aria-current=\"date\"` και δώστε σε κάθε ημέρα ένα πλήρες προσβάσιμο όνομα, καθώς ο αριθμός της ημέρας μόνος του είναι αμφίσημος. Για στατικά κελιά πίνακα, συμπεριλάβετε την επιλεγμένη κατάσταση στο προσβάσιμο όνομα. Για ένα διαδραστικό πλέγμα ARIA, χρησιμοποιήστε `aria-selected` στο gridcell και παρέχετε την απαιτούμενη συμπεριφορά πληκτρολογίου του πλέγματος."
+
+msgctxt "docs.api:prose"
+msgid "Expose a static grid as a named table with rows, column headers, and cells. Give each day a full-date accessible name, identify today with `aria-current=\"date\"`, and include the selected state in its name. Give each navigation button its own `aria-label`."
+msgstr "Εκθέστε ένα στατικό πλέγμα ως ονοματισμένο πίνακα με σειρές, κεφαλίδες στηλών και κελιά. Δώστε σε κάθε ημέρα ένα πλήρες όνομα ημερομηνίας προσβάσιμο, προσδιορίστε σήμερα με `aria-current=\"date\"`, και συμπεριλάβετε την επιλεγμένη κατάσταση στο όνομά του. Δώστε σε κάθε κουμπί περιήγησης το δικό του `aria-label`."
+
+msgctxt "docs.api:prose"
+msgid "Wrap the native `<input type=\"checkbox\">` and its visible text in a `<label>` to supply its accessible name. For `-variant-toggle`, add `role=\"switch\"` to the input; switches don't support a mixed state. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for a mixed checkbox. `-readonly` is styling only since checkboxes have no native readonly attribute. Disabled label text uses `CanvasText` when `prefers-contrast: more` is set."
+msgstr "Τυλίξτε το εγγενές `<input type=\"checkbox\">` και το ορατό κείμενό του σε ένα `<label>` για να δώσετε το προσβάσιμό του όνομα. Για `-variant-toggle`, προσθέστε `role=\"switch\"` στη είσοδο· οι διακόπτες δεν υποστηρίζουν μικτή κατάστασή. Η είσοδος χειρίζεται `:checked`, `:indeterminate`, και `:disabled`· ορίστε `el.indeterminate = true` στο JavaScript για ένα πλαίσιο ελέγχου με μικτή κατάστασή. `-readonly` είναι μόνο το στυλ, καθώς τα πλαίσια ελέγχου δεν έχουν εγγενές χαρακτηριστικό readonly. Το κείμενο της απενεργοποιημένης ετικέτας χρησιμοποιεί `CanvasText` όταν `prefers-contrast: more` έχει οριστεί."
+
+msgctxt "docs.api:prose"
+msgid "Shown inline but not editable."
+msgstr "Εμφανίζεται ενσωμάτωμα αλλά δεν είναι επεξεργάσιμο."
+
+msgctxt "docs.api:prose"
+msgid "Give the editable element `role=\"textbox\"` and an accessible name (`aria-label`). A readonly textbox also needs `aria-readonly=\"true\"` and `tabindex=\"0\"`."
+msgstr "Δώστε στο επεξεργάσιμο στοιχείο `role=\"textbox\"` και ένα προσιτό όνομα (`aria-label`). Ένα πεδίο κειμένου μόνο για ανάγνωση χρειάζεται επίσης `aria-readonly=\"true\"` και `tabindex=\"0\"`."
+
+msgctxt "docs.api:prose"
+msgid "Mark a disabled link with `aria-disabled=\"true\"`. Check inverse link contrast against the actual background; not every brand or accent background is dark enough. With `prefers-contrast: more`, disabled links use `CanvasText` on a `Canvas` surface."
+msgstr "Σημειώστε ένα απενεργοποιημένο σύνδεσμο με `aria-disabled=\"true\"`. Ελέγξτε την αντίστροφη αντίθεση συνδέσμου έναντι του πραγματικού φόντου; δεν είναι κάθε φόντο εμπορικής σήμανσης ή ενίσχυσης αρκετά σκούρο. Με `prefers-contrast: more`, οι απενεργοποιημένοι σύνδεσμοι χρησιμοποιούν `CanvasText` σε ένα `Canvas` επιφάνεια."
+
+msgctxt "docs.api:prose"
+msgid "A contained spinner honors reduced motion without hiding the overlay or loading indicator. Keep its status role and meaningful loading label. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading the content beneath it."
+msgstr "Ένας περιεχόμενος spinner σέβεται τη μειωμένη κίνηση χωρίς να αποκρύπτει την επικάλυψη ή τον δείκτη φόρτωσης. Διατηρήστε τον ρόλο κατάστασης και την ουσιαστική ετικέτα φόρτωσης. Το ημιδιαφανές φίλτρο μειώνει την αντίθεση για το καλυμμένο κείμενο· χρησιμοποιήστε μια αδιαφανή επιφάνεια εάν οι χρήστες πρέπει να συνεχίσουν να διαβάζουν το περιεχόμενο κάτω από αυτό."
+
+msgctxt "docs.api:prose"
+msgid "A mask covers content visually but doesn't block assistive tech or the keyboard: make the covered region `inert` (or mark it `aria-busy`), keep the mask's own message as real text, and don't hide the focus indicator behind it. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading that content."
+msgstr "Μια μάσκα καλύπτει περιεχόμενο οπτικά αλλά δεν αποκλείει τη βοηθητική τεχνολογία ή το πληκτρολόγιο: κάντε την καλυμμένη περιοχή `inert` (ή σημειώστε την `aria-busy`), διατηρήστε το μήνυμα της μάσκας ως πραγματικό κείμενο και μην κρύψετε τον δείκτη εστίασης πίσω από αυτήν. Το ημιδιαφανές κάλυμμα μειώνει την αντίθεση για το κείμενο που καλύπτεται· χρησιμοποιήστε μια αδιαφανή επιφάνεια εάν οι χρήστες πρέπει να συνεχίσουν να διαβάζουν αυτό το περιεχόμενο."
+
+msgctxt "docs.api:prose"
+msgid "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\">&lt;strong>More information&lt;/strong>&lt;/h2>\n  &lt;div class=\"body\">This example shows the large modal surface.&lt;/div>\n&lt;/dialog>"
+msgstr "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\"&gt;\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\"&gt;&lt;strong&gt;Περισσότερες πληροφορίες&lt;/strong&gt;&lt;/h2&gt;\n  &lt;div class=\"body\"&gt;Αυτό το παράδειγμα δείχνει την μεγάλη επιφάνεια του modal.&lt;/div&gt;\n&lt;/dialog&gt;"
+
+msgctxt "docs.api:prose"
+msgid "Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values. In `prefers-contrast: more`, inverse value labels use system colors."
+msgstr "Χρησιμοποιήστε εγγενή `<progress>` για ένα εύρος ολοκλήρωσης εργασιών με βάση το μηδέν και `<meter>` όταν το ελάχιστο είναι μη μηδέν. Δώστε σε κάθε στοιχείο ένα προσβάσιμο όνομα φωλιάζοντάς το σε `<label>` ή συσχετίζοντας ένα ξεχωριστό `<label>` μέσω αντιστοίχησης `for` και `id` τιμών. Σε `prefers-contrast: more`, οι αντίστροφες ετικέτες τιμών χρησιμοποιούν χρώματα συστήματος."
+
+msgctxt "docs.api:prose"
+msgid "A native `<input type=\"radio\">` drives `:checked` and `:disabled`; `-readonly` is styling only, since radios have no native readonly attribute. Disabled choices stay readable under `prefers-contrast: more` and `less`; selected disabled toggles retain an underline cue."
+msgstr "Ένα εγγενές `<input type=\"radio\">` οδηγεί `:checked` και `:disabled`; `-readonly` είναι μόνο styling, καθώς τα ραδιόφωνα δεν έχουν εγγενές χαρακτηριστικό readonly. Οι απενεργοποιημένες επιλογές παραμένουν αναγνώσιμες κάτω από `prefers-contrast: more` και `less`; τα επιλεγμένα απενεργοποιημένα toggles διατηρούν ένα σημάδι υπογράμμισης."
+
+msgctxt "docs.api:prose"
+msgid "Rebrand (light), Canvas:"
+msgstr "Αναδιακήρυξη (light), Canvas:"
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " Με prefers-contrast: less, πέντε κομμάτια κειμένου πέφτουν κάτω από την ελάχιστη αντίθεση. Το χειρότερο είναι \"Disabled selected\" στο 1:1 (χρειάζεται 4.5:1). Η μαλακότερη αντίθεση είναι εντάξει μόνο όσο το κείμενο παραμένει αναγνώσιμο."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " Με prefers-contrast: less, ένα κομμάτι κειμένου πέφτει κάτω από την ελάχιστη αντίθεση. Το χειρότερο είναι \"Disabled selected\" στο 1:1 (χρειάζεται 4.5:1). Η μαλακότερη αντίθεση είναι εντάξει μόνο όσο το κείμενο παραμένει αναγνώσιμο."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " Με prefers-contrast: more, πέντε κομμάτια κειμένου πέφτουν κάτω από την ελάχιστη αντίθεση. Το χειρότερο είναι \"Disabled selected\" στο 1:1 (χρειάζεται 4.5:1)."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " Με prefers-contrast: more, ένα κομμάτι κειμένου πέφτει κάτω από την ελάχιστη αντίθεση. Το χειρότερο είναι \"Disabled selected\" στο 1:1 (χρειάζεται 4.5:1)."
+
+msgctxt "docs.api:prose"
+msgid "Use a fieldset with a visible legend and one shared radio name with a checked default. Native radios\n  announce their checked state; overflow buttons need labels describing their scroll direction. In\n  `prefers-contrast: less`, segment labels retain readable system colors and the selected segment is underlined."
+msgstr "Χρησιμοποιήστε ένα fieldset με ένα ορατό legend και ένα κοινό όνομα radio με μια ελεγμένη προεπιλογή. Τα εγγενή radios\n  ανακοινώνουν την κατάστασή τους ελέγχου· κουμπιά overflow χρειάζονται ετικέτες που περιγράφουν την κατεύθυνση κύλισης. Σε\n  `prefers-contrast: less`, οι ετικέτες τμήματος διατηρούν ευαναγνώριστα χρώματα συστήματος και το επιλεγμένο τμήμα είναι υπογραμμισμένο."
+
+msgctxt "docs.api:prose"
+msgid "All three measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
+msgstr "Και τα τρία μετρημένα κομμάτια κειμένου περνούν με περισσότερη αντίθεση. ένα άλλο κομμάτι δεν μπορεί να μειωθεί σε ένα χρώμα. \"Billing\" δεν μπορεί να μετρηθεί επειδή ένα στοιχείο πίσω του είναι εν μέρει διαφανές."
+
+msgctxt "docs.api:prose"
+msgid "Disabled styling only; also use `[aria-disabled=\"true\"]` or `disabled`."
+msgstr "Απενεργοποιημένη εμφάνιση μόνο; χρησιμοποιήστε επίσης `[aria-disabled=\"true\"]` ή `disabled`."
+
+msgctxt "docs.api:prose"
+msgid "Associate the field with a visible `<label>`, use `aria-invalid` and `disabled` for state, and explain errors in text, not border color alone. Disabled text areas use system colors when `prefers-contrast: more` is set."
+msgstr "Συσχετίστε το πεδίο με ένα ορατό `<label>`, χρησιμοποιήστε `aria-invalid` και `disabled` για την κατάσταση, και εξηγήστε τα σφάλματα σε κείμενο, όχι μόνο στο χρώμα του περιγράμματος. Τα απενεργοποιημένα πεδία κειμένου χρησιμοποιούν χρώματα συστήματος όταν `prefers-contrast: more` έχει οριστεί."
+
+msgctxt "docs.api:prose"
+msgid "<!-- pantoken-value-scope:css%2Ftray.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
+msgstr "<!-- pantoken-value-scope:css%2Ftray.md -->\nΤο CSS αυτού του στοιχείου αποδίδει και λειτουργεί μόνο του; συνδυάστε το με {{ptk_code_0}} για να προσθέσετε τη διαδραστική συμπεριφορά. Δείτε το [πίνακα τροποποιήσεων παρακάτω]({{ptk_code_1}})."
+
+msgctxt "docs.api:prose"
+msgid "The tray is a dialog or popover surface, so name it with `aria-label` or `aria-labelledby`, and its close control carries an `aria-label` (the `.instui-close-button` in the example uses `aria-label=\"Close\"`). When the interaction bundle is loaded, focus moves into an opened popover tray; it remains free to leave, and the tray closes only if the next focus target would be obscured."
+msgstr "Το tray είναι μια επιφάνεια διαλόγου ή popover, οπότε ονοματίστε το με `aria-label` ή `aria-labelledby`, και το στοιχείο κλεισίματος του φέρει ένα `aria-label` (το `.instui-close-button` στο παράδειγμα χρησιμοποιεί `aria-label=\"Close\"`). Όταν φορτώνεται η δέσμη αλληλεπίδρασης, η εστίαση μεταφέρεται σε ένα ανοιγμένο popover tray; παραμένει ελεύθερη να αποχωρήσει, και το tray κλείνει μόνο εάν ο επόμενος στόχος εστίασης θα ήταν αποκρυμμένος."
+
+msgctxt "docs.api:prose"
+msgid "Wire a contenteditable field for click-to-edit commit/revert behaviour.\nEnter commits, Escape reverts; blur also commits if the value changed.\nFires a bubbling `change` CustomEvent with `detail.value` on commit.\nThe optional input type configures the editing hint only; consumers validate committed values.\nReturns a cleanup function that removes the editing listeners."
+msgstr "Ρυθμίστε ένα πεδίο contenteditable για κλικ-για-επεξεργασία με συμπεριφορά δέσμευσης/αναίρεσης.\nΤο Enter κάνει δέσμευση, το Escape αναιρεί· το blur επίσης κάνει δέσμευση εάν η τιμή άλλαξε.\nΕκπέμπει ένα bubbling `change` CustomEvent με `detail.value` κατά τη δέσμευση.\nΟ προαιρετικός τύπος input διαμορφώνει μόνο την υπόδειξη επεξεργασίας· οι καταναλωτές επικυρώνουν τις δεσμευμένες τιμές.\nΕπιστρέφει μια συνάρτηση cleanup που αφαιρεί τις ακροάσεις επεξεργασίας."
+
+msgctxt "docs.api:prose"
+msgid "Move focus into an open tray and dismiss it if traversal would hide the next focus target."
+msgstr "Μετακινήστε την εστίαση σε ένα ανοιχτό tray και κλείστε το εάν η πλοήγηση θα κρύψει τον επόμενο στόχο εστίασης."
+
+msgctxt "docs.api:prose"
+msgid "Controls whether moving focus selects a tab."
+msgstr "Ελέγχει εάν η μετακίνηση της εστίασης επιλέγει μια καρτέλα."
+
+msgctxt "docs.api:prose"
+msgid "`<instui-in-place-edit>` — a click-to-edit field. `value` shows as text; on click/focus it becomes\neditable, Enter or blur commits (and fires a bubbling `change` event with `detail.value`), and\nEscape reverts to the pre-edit value. `readonly` disables editing. An external `value` change\nreflects into the field while it isn't being edited. Name the field with `aria-label` on the host.\n`input-type` accepts `text`, `number`,\n`email`, `url`, `tel`, or `search` as a non-validating editing hint."
+msgstr "`<instui-in-place-edit>` — ένα πεδίο επεξεργασίας κατόπιν κλικ. `value` εμφανίζεται ως κείμενο· κατόπιν κλικ/εστίασης γίνεται\nεπεξεργάσιμο, το Enter ή η αποεστίαση ολοκληρώνει (και ενεργοποιεί ένα φυσαλιδωτό `change` συμβάν με `detail.value`), και\nEscape επαναφέρει την προηγούμενη τιμή. `readonly` απενεργοποιεί την επεξεργασία. Μια εξωτερική `value` αλλαγή\nαντανακλάται στο πεδίο ενώ δεν επεξεργάζεται. Ονομάστε το πεδίο με `aria-label` στον κεντρικό υπολογιστή.\n`input-type` δέχεται `text`, `number`,\n`email`, `url`, `tel`, ή `search` ως ένα μη-επικυρούμενο υπόδειγμα επεξεργασίας."
+
+msgctxt "docs.api:prose"
+msgid "`<instui-tabs>` — a light-DOM tabbed panel set. It keeps the existing `.instui-tabs` CSS contract\nintact while adding selection, panel visibility, and keyboard behavior through the shared tabs\ninteraction. Load `@pantoken/components/components.css` for the tab visuals.\nAdd `manual-activation` to move focus with arrow keys without selecting until Enter or Space."
+msgstr "`<instui-tabs>` — ένα σύνολο καρτελών light-DOM. Διατηρεί το υπάρχον `.instui-tabs` συμβόλαιο CSS\nάθικτο ενώ προσθέτει επιλογή, ορατότητα πίνακα και συμπεριφορά πληκτρολογίου μέσω των κοινόχρηστων καρτελών\nαλληλεπίδραση. Φορτώστε `@pantoken/components/components.css` για τα οπτικά στοιχεία της καρτέλας.\nΠροσθέστε `manual-activation` για μετακίνηση της εστίασης με πλήκτρα βέλους χωρίς επιλογή έως ότου πατήσετε Enter ή Space."
+
+msgctxt "docs.api:prose"
+msgid "Language tag for the isolated document's `<html>`, when known."
+msgstr "Ετικέτα γλώσσας για το απομονωμένο έγγραφο `<html>`, όταν είναι γνωστό."
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "TabsOptions"
+msgstr "TabsOptions"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initTray"
+msgstr "initTray"
+
+msgctxt "docs.api:prose"
+msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
+msgstr "Όλα τα 12 μετρημένα κομμάτια κειμένου περνούν με μεγαλύτερη αντίθεση. ένα άλλο κομμάτι δεν μπορεί να περιοριστεί σε ένα χρώμα. \"Sam Kim\" δεν μπορεί να μετρηθεί επειδή μια εικόνα φόντου ή διαβάθμιση κάθεται πίσω."

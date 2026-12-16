@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-07 19:31+0000\n"
+"PO-Revision-Date: 2026-12-16 11:23+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -29909,17 +29909,17 @@ msgstr "Un botó \"veure a pantalla completa\" sobre el qual es pot passar el ra
 #~ msgid "Dismiss strategy:\n- `<dialog>` → `dialog.close()`\n- `[popover]` → `el.hidePopover()`\n- `.instui-alert` or `.instui-banner` → cancelable `dismiss` event, then fade out and remove\n- `[data-dismissible]` or `[open]` → remove open attr + fire bubbling `close`"
 #~ msgstr "Estratègia de tancament:\n- `<dialog>` → `dialog.close()`\n- `[popover]` → `el.hidePopover()`\n- `.instui-alert` o `.instui-banner` → esdeveniment cancel·lable `dismiss`, després es difumina i s'elimina\n- `[data-dismissible]` o `[open]` → eliminar l'atribut open + disparar l'esdeveniment de burbleig `close`"
 
-#~ msgctxt "docs.api:prose"
-#~ msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
-#~ msgstr " En una finestra de 320 px, la pàgina es desplaça horitzontalment (fa 327 px d'amplada en una finestra de 320 px), i 12 elements sobresurten de la vora dreta: "
+msgctxt "docs.api:prose"
+msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
+msgstr " En una finestra de 320px, la pàgina es desplaça horitzontalment (té 327px d'amplada en una finestra de 320px), i 12 elements sobresurten de la vora dreta: "
 
-#~ msgctxt "docs.api:prose"
-#~ msgid " ends at 327px; "
-#~ msgstr " acaba als 327 px; "
+msgctxt "docs.api:prose"
+msgid " ends at 327px; "
+msgstr " acaba a 327px; "
 
-#~ msgctxt "docs.api:prose"
-#~ msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
-#~ msgstr " acaba als 327 px; el thead acaba als 326 px; i n'hi ha 5 més. La WCAG 1.4.10 Redistribució (nivell AA) n'eximeix els continguts bidimensionals, com ara les taules de dades i els mapes, així que cal valorar si això és aplicable."
+msgctxt "docs.api:prose"
+msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
+msgstr " acaba a 327px; thead acaba a 326px; i 5 més. WCAG 1.4.10 Reflow (level AA) exempta el contingut bidimensional com taules de dades i mapes, per la qual cosa una persona hauria de jutjar si s'aplica."
 
 #, pantoken-verbatim
 msgctxt "docs.api:prose"
@@ -36070,3 +36070,165 @@ msgstr "Donar estil a l'entrada desactivada de manera nativa."
 msgctxt "docs.api:prose"
 msgid "- [text&#45;area](/api/css/text-area.md) — The multi-line counterpart with the same states and sizes.\n- [number&#45;input](/api/css/number-input.md) — The numeric-entry input sharing this chrome.\n- [simple&#45;select](/api/css/simple-select.md) — The native select sharing this field chrome.\n- [input&#45;group](/api/css/input-group.md) — Wraps this input with leading and trailing slots."
 msgstr "- [text&#45;area](/api/css/text-area.md) — El contrapunt multilínia amb els mateixos estats i mides.\n- [number&#45;input](/api/css/number-input.md) — La entrada numèrica que comparteix aquest xassís.\n- [simple&#45;select](/api/css/simple-select.md) — El select natiu que comparteix aquest xassís de camp.\n- [input&#45;group](/api/css/input-group.md) — Engloba aquesta entrada amb ranures inicial i final."
+
+msgctxt "docs.api:prose"
+msgid "Pair the background with `.--text-inverse` for the supplied themes, verify contrast for custom themes, and don't use the AI treatment as the only sign that content came from an AI."
+msgstr "Combina el fons amb `.--text-inverse` per als temes proporcionats, verifica el contrast pels temes personalitzats, i no utilitzis el tractament d'IA com l'únic signe que el contingut provenia d'una IA."
+
+msgctxt "docs.api:prose"
+msgid "Use base text color instead of on-color; check contrast against the chosen surface."
+msgstr "Usa el color de text base en lloc de on-color; comprova el contrast contra la superfície triada."
+
+msgctxt "docs.api:prose"
+msgid "Expand unmodified children to share the available row width."
+msgstr "Expandir els fills sense modificar per compartir l'amplada de fila disponible."
+
+msgctxt "docs.api:prose"
+msgid "Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Pressed buttons also underline their labels as a non-color cue. Give icon-only buttons an accessible name. Half-width triggers have a 24px minimum width; check the resulting target size when overriding button dimensions. Disabled buttons use system colors with `prefers-contrast: more`."
+msgstr "Utilitzar un grup etiquetat per a accions relacionades; quan els botons representin una tria de commutació, exponeu cada estat amb aria-pressed. Els botons premuts també subratllaran les seves etiquetes com a senyal de no-color. Doneu un nom accessible als botons només d'icona. Els activadors de mitja amplada tenen una amplada mínima de 24px; comproveu la mida de l'objectiu resultant quan anul·leu les dimensions del botó. Els botons desactivats utilitzen colors del sistema amb `prefers-contrast: more`."
+
+msgctxt "docs.api:prose"
+msgid "All 31 measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Draft\" can't be measured because a background image or gradient sits behind it."
+msgstr "Tots els 31 fragments de text mesurats passen amb més contrast. dos altres fragments no es poden reduir a un sol color. \"Draft\" no es pot mesurar perquè hi ha una imatge de fons o un degradat darrere."
+
+msgctxt "docs.api:prose"
+msgid "Drive the `-toggle` variant's pressed state with `aria-pressed`; pressed toggles also underline their label as a non-color cue. Prefer native `disabled` for unavailable buttons. In `prefers-contrast: more`, disabled buttons use system colors to keep their labels readable. `aria-disabled=\"true\"` only communicates and styles the state: it doesn't prevent activation or form submission. If using it to keep a control focusable, the application must suppress every activation and related action."
+msgstr "Gestiona l'estat premut de la variant `-toggle` amb `aria-pressed`; els commutadors premuts també subratllaran la seva etiqueta com a senyal sense color. Utilitza l'element natiu `disabled` per a botons no disponibles. A `prefers-contrast: more`, els botons deshabilitats utilitzen colors del sistema per mantenir les seves etiquetes llegibles. `aria-disabled=\"true\"` només comunica i estilitza l'estat: no impedeix l'activació ni l'enviament de formularis. Si s'utilitza per mantenir un control focusable, l'aplicació ha de suprimir cada activació i acció relacionada."
+
+msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 96 of 417 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 122."
+msgstr " Amb colors forçats activats, l'indicador de focus és feble: només 96 dels 417 píxels canviats assoleixen una relació 3:1 contra el seu color sense enfocar, i els que compten són aproximadament la meitat del perímetre del control, 122."
+
+msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 59 of 299 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 110."
+msgstr " Amb colors forçats activats, l'indicador de focus és feble: només 59 dels 299 píxels canviats assoleixen una relació 3:1 contra el seu color sense enfocar, i els que compten són aproximadament la meitat del perímetre del control, 110."
+
+msgctxt "docs.api:prose"
+msgid "All 24 measured pieces of text pass with more contrast. three other pieces can't be reduced to one color. \"Summarize notes\" can't be measured because a background image or gradient sits behind it."
+msgstr "Els 24 fragments de text mesurats passen amb més contrast. tres altres fragments no es poden reduir a un sol color. \"Resumir notes\" no es pot mesurar perquè una imatge de fons o degradat se situa darrere."
+
+msgctxt "docs.api:prose"
+msgid "Mark today with `aria-current=\"date\"` and give each day a full-date accessible name, since the day number alone is ambiguous. For static table cells, include the selected state in the accessible name. For an interactive ARIA grid, use `aria-selected` on the gridcell and provide the required grid keyboard behavior."
+msgstr "Marca avui amb `aria-current=\"date\"` i dóna a cada dia un nom accessible amb la data completa, ja que el número del dia per si sol és ambigu. Per a les celles de taula estàtiques, inclou l'estat seleccionat en el nom accessible. Per a una graella ARIA interactiva, utilitza `aria-selected` a la gridcell i proporciona el comportament de teclat de graella necessari."
+
+msgctxt "docs.api:prose"
+msgid "Expose a static grid as a named table with rows, column headers, and cells. Give each day a full-date accessible name, identify today with `aria-current=\"date\"`, and include the selected state in its name. Give each navigation button its own `aria-label`."
+msgstr "Exposa una graella estàtica com a taula nomenada amb files, encapçalats de columnes i cel·les. Dona a cada dia un nom accessible amb data completa, identifica avui amb `aria-current=\"date\"`, i inclou l'estat seleccionat en el seu nom. Dona a cada botó de navegació el seu propi `aria-label`."
+
+msgctxt "docs.api:prose"
+msgid "Wrap the native `<input type=\"checkbox\">` and its visible text in a `<label>` to supply its accessible name. For `-variant-toggle`, add `role=\"switch\"` to the input; switches don't support a mixed state. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for a mixed checkbox. `-readonly` is styling only since checkboxes have no native readonly attribute. Disabled label text uses `CanvasText` when `prefers-contrast: more` is set."
+msgstr "Envolta l'element natiu `<input type=\"checkbox\">` i el seu text visible en una `<label>` per proporcionar el seu nom accessible. Per `-variant-toggle`, afegeix `role=\"switch\"` a l'entrada; els commutadors no admeten un estat mixt. L'entrada controla `:checked`, `:indeterminate`, i `:disabled`; estableix `el.indeterminate = true` en JavaScript per a una casella de verificació mixta. `-readonly` és només estil ja que les caselles de verificació no tenen atribut readonly natiu. El text de l'etiqueta deshabilitada utilitza `CanvasText` quan `prefers-contrast: more` s'estableix."
+
+msgctxt "docs.api:prose"
+msgid "Shown inline but not editable."
+msgstr "Es mostra en línia però no és editable."
+
+msgctxt "docs.api:prose"
+msgid "Give the editable element `role=\"textbox\"` and an accessible name (`aria-label`). A readonly textbox also needs `aria-readonly=\"true\"` and `tabindex=\"0\"`."
+msgstr "Dona a l'element editable `role=\"textbox\"` i un nom accessible (`aria-label`). Una caixa de text de només lectura també necessita `aria-readonly=\"true\"` i `tabindex=\"0\"`."
+
+msgctxt "docs.api:prose"
+msgid "Mark a disabled link with `aria-disabled=\"true\"`. Check inverse link contrast against the actual background; not every brand or accent background is dark enough. With `prefers-contrast: more`, disabled links use `CanvasText` on a `Canvas` surface."
+msgstr "Marca un enllaç desactivat amb `aria-disabled=\"true\"`. Comprova el contrast invers de l'enllaç contra el fons real; no tots els fons de marca o accent són prou foscos. Amb `prefers-contrast: more`, els enllaços desactivats utilitzen `CanvasText` en una `Canvas` superfície."
+
+msgctxt "docs.api:prose"
+msgid "A contained spinner honors reduced motion without hiding the overlay or loading indicator. Keep its status role and meaningful loading label. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading the content beneath it."
+msgstr "Un spinner contingut respecta la reducció de moviment sense amagar la superposició o l'indicador de càrrega. Mantén el seu rol d'estat i etiqueta de càrrega significativa. La vel translúcida redueix el contrast del text cobert; utilitza una superfície opaca si els usuaris han de continuar llegint el contingut que hi ha a sota."
+
+msgctxt "docs.api:prose"
+msgid "A mask covers content visually but doesn't block assistive tech or the keyboard: make the covered region `inert` (or mark it `aria-busy`), keep the mask's own message as real text, and don't hide the focus indicator behind it. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading that content."
+msgstr "Una màscara cobreix el contingut visualment però no bloqueja la tecnologia d'assistència ni el teclat: feu que la regió coberta sigui `inert` (o marqueu-la `aria-busy`), manteniu el missatge propi de la màscara com a text real, i no amagueu l'indicador de focus darrere seu. La pantalla translúcida redueix el contrast del text cobert; utilitzeu una superfície opaca si els usuaris han de continuar llegint aquest contingut."
+
+msgctxt "docs.api:prose"
+msgid "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\">&lt;strong>More information&lt;/strong>&lt;/h2>\n  &lt;div class=\"body\">This example shows the large modal surface.&lt;/div>\n&lt;/dialog>"
+msgstr "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\">&lt;strong>Més informació&lt;/strong>&lt;/h2>\n  &lt;div class=\"body\">Aquest exemple mostra la gran superfície modal.&lt;/div>\n&lt;/dialog>"
+
+msgctxt "docs.api:prose"
+msgid "Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values. In `prefers-contrast: more`, inverse value labels use system colors."
+msgstr "Useu natiu `<progress>` per a un rang de finalització de tasques basat en zero i `<meter>` quan el mínim no és zero. Assigneu un nom accessible a qualsevol element nidant-lo en `<label>` o associant una `<label>` separada igualant `for` i `id` valors. En `prefers-contrast: more`, les etiquetes de valor invers utilitzen colors del sistema."
+
+msgctxt "docs.api:prose"
+msgid "A native `<input type=\"radio\">` drives `:checked` and `:disabled`; `-readonly` is styling only, since radios have no native readonly attribute. Disabled choices stay readable under `prefers-contrast: more` and `less`; selected disabled toggles retain an underline cue."
+msgstr "Un nativo `<input type=\"radio\">` controla `:checked` i `:disabled`; `-readonly` és només estil, ja que els radios no tenen atribut nativo readonly. Les opcions deshabilitades romanen llegibles sota `prefers-contrast: more` i `less`; els interruptors deshabilitats seleccionats mantenen una pista de subratllat."
+
+msgctxt "docs.api:prose"
+msgid "Rebrand (light), Canvas:"
+msgstr "Canvi de marca (light), Canvas:"
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " Amb prefers-contrast: less, cinc peces de text cauen per sota del contrast mínim. La pitjor és \"Deshabilitat seleccionat\" a 1:1 (necessita 4.5:1). Un contrast més suau és correcte només mentre el text roman llegible."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " Amb prefers-contrast: less, una peça de text cau per sota del contrast mínim. La pitjor és \"Deshabilitat seleccionat\" a 1:1 (necessita 4.5:1). Un contrast més suau és correcte només mentre el text roman llegible."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " Amb prefers-contrast: more, cinc peces de text cauen per sota del contrast mínim. La pitjor és \"Deshabilitat seleccionat\" a 1:1 (necessita 4.5:1)."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " Amb prefers-contrast: more, una peça de text cau per sota del contrast mínim. La pitjor és \"Deshabilitat seleccionat\" a 1:1 (necessita 4.5:1)."
+
+msgctxt "docs.api:prose"
+msgid "Use a fieldset with a visible legend and one shared radio name with a checked default. Native radios\n  announce their checked state; overflow buttons need labels describing their scroll direction. In\n  `prefers-contrast: less`, segment labels retain readable system colors and the selected segment is underlined."
+msgstr "Utilitza un fieldset amb una llegenda visible i un nom de radio compartit amb una opció per defecte marcada. Els radios natius\n  anuncien el seu estat marcат; els botons de desbordament necessiten etiquetes que descriguin la seva direcció de desplaçament. En\n  `prefers-contrast: less`, les etiquetes de segments mantenen colors de sistema llegibles i el segment seleccionat és subratllat."
+
+msgctxt "docs.api:prose"
+msgid "All three measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
+msgstr "Els tres fragments de text mesurats passen amb més contrast. una altra peça no es pot reduir a un color. \"Billing\" no es pot mesurar perquè un element darrere seu és parcialment transparent."
+
+msgctxt "docs.api:prose"
+msgid "Disabled styling only; also use `[aria-disabled=\"true\"]` or `disabled`."
+msgstr "Estil desactivat només; també usa `[aria-disabled=\"true\"]` o `disabled`."
+
+msgctxt "docs.api:prose"
+msgid "Associate the field with a visible `<label>`, use `aria-invalid` and `disabled` for state, and explain errors in text, not border color alone. Disabled text areas use system colors when `prefers-contrast: more` is set."
+msgstr "Associa el camp amb un visible `<label>`, utilitza `aria-invalid` i `disabled` per a l'estat, i explica els errors en text, no només per color de vora. Les àrees de text deshabilitades utilitzen colors del sistema quan `prefers-contrast: more` està establert."
+
+msgctxt "docs.api:prose"
+msgid "<!-- pantoken-value-scope:css%2Ftray.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
+msgstr "<!-- pantoken-value-scope:css%2Ftray.md -->\nEl CSS d'aquest component es renderitza i funciona per si sol; emparelleu-lo amb {{ptk_code_0}} per afegir el comportament interactiu. Mireu la [taula de modificadors a continuació]({{ptk_code_1}})."
+
+msgctxt "docs.api:prose"
+msgid "The tray is a dialog or popover surface, so name it with `aria-label` or `aria-labelledby`, and its close control carries an `aria-label` (the `.instui-close-button` in the example uses `aria-label=\"Close\"`). When the interaction bundle is loaded, focus moves into an opened popover tray; it remains free to leave, and the tray closes only if the next focus target would be obscured."
+msgstr "La safata és una superfície de diàleg o popover, així que nomeneu-la amb `aria-label` o `aria-labelledby`, i el seu control de tancament porta un `aria-label` (el `.instui-close-button` en l'exemple utilitza `aria-label=\"Close\"`). Quan es carrega el paquet d'interacció, el focus es mou cap a una safata popover oberta; romàs lliure de sortir, i la safata es tanca només si el següent objectiu de focus quedaria obscurit."
+
+msgctxt "docs.api:prose"
+msgid "Wire a contenteditable field for click-to-edit commit/revert behaviour.\nEnter commits, Escape reverts; blur also commits if the value changed.\nFires a bubbling `change` CustomEvent with `detail.value` on commit.\nThe optional input type configures the editing hint only; consumers validate committed values.\nReturns a cleanup function that removes the editing listeners."
+msgstr "Configura un camp contenteditable per al comportament de commit/revert amb clic per editar.\nIntro confirma, Escape desfà; desenfocar també confirma si el valor ha canviat.\nDispara un `change` CustomEvent amb `detail.value` al confirmar.\nEl tipus d'entrada opcional configura només la pista d'edició; els consumidors validen els valors confirmats.\nRetorna una funció de neteja que elimina els escoltadors d'edició."
+
+msgctxt "docs.api:prose"
+msgid "Move focus into an open tray and dismiss it if traversal would hide the next focus target."
+msgstr "Desplaça el focus a una safata oberta i tanca-la si la navegació amagaria l'objectiu de focus següent."
+
+msgctxt "docs.api:prose"
+msgid "Controls whether moving focus selects a tab."
+msgstr "Controla si moure el focus selecciona una pestanya."
+
+msgctxt "docs.api:prose"
+msgid "`<instui-tabs>` — a light-DOM tabbed panel set. It keeps the existing `.instui-tabs` CSS contract\nintact while adding selection, panel visibility, and keyboard behavior through the shared tabs\ninteraction. Load `@pantoken/components/components.css` for the tab visuals.\nAdd `manual-activation` to move focus with arrow keys without selecting until Enter or Space."
+msgstr "`<instui-tabs>` — un conjunt de panells amb pestanyes light-DOM. Es manté el `.instui-tabs` contracte CSS existent\nintacte mentre s'afegeix selecció, visibilitat de panells i comportament de teclat a través de les pestanyes compartides\ninteracció. Carrega `@pantoken/components/components.css` pels visuals de les pestanyes.\nAfegeix `manual-activation` per moure el focus amb les tecles de fletxa sense seleccionar fins que premi Enter o Espai."
+
+msgctxt "docs.api:prose"
+msgid "Language tag for the isolated document's `<html>`, when known."
+msgstr "Etiqueta d'idioma per al document aïllat `<html>`, quan es coneix."
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "TabsOptions"
+msgstr "TabsOptions"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initTray"
+msgstr "initTray"
+
+msgctxt "docs.api:prose"
+msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
+msgstr "Els 12 fragments de text mesurats passen amb més contrast. un altre fragment no es pot reduir a un sol color. \"Sam Kim\" no es pot mesurar perquè hi ha una imatge de fons o un gradient darrere."
+
+msgctxt "docs.api:prose"
+msgid "`<instui-in-place-edit>` — a click-to-edit field. `value` shows as text; on click/focus it becomes\neditable, Enter or blur commits (and fires a bubbling `change` event with `detail.value`), and\nEscape reverts to the pre-edit value. `readonly` disables editing. An external `value` change\nreflects into the field while it isn't being edited. Name the field with `aria-label` on the host.\n`input-type` accepts `text`, `number`,\n`email`, `url`, `tel`, or `search` as a non-validating editing hint."
+msgstr "`<instui-in-place-edit>` — un camp d'edició per clic. `value` es mostra com a text; en fer clic o rebre el focus passa a ser\neditable, Intro o blur confirma (i dispara un `change` event amb `detail.value`), i\nEscape torna al valor anterior. `readonly` inhabilita l'edició. Un `value` canvi extern\nes reflecteix al camp mentre no s'estiga editant. Nomeneu el camp amb `aria-label` a l'amfitrió.\n`input-type` accepta `text`, `number`,\n`email`, `url`, `tel`, o `search` com a suggeriment d'edició sense validació."

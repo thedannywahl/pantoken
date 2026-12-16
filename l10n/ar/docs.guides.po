@@ -2225,12 +2225,100 @@ msgstr "| الرمز | أُوقف في | أُزيل في | البديل |"
 #: compatibility.md
 #, no-c-format
 msgid ""
-"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-pill-"
-"padding-vertical%60 -->\n"
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-collapse-"
+"button-inner-focus-outline-color%60 -->\n"
 "| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
 msgstr ""
-"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-pill-"
-"padding-vertical%60 -->\n"
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-collapse-"
+"button-inner-focus-outline-color%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
+
+#: compatibility.md
+#, no-c-format
+msgid ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-collapse-"
+"button-outer-focus-outline-color%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
+msgstr ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-collapse-"
+"button-outer-focus-outline-color%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
+
+#: compatibility.md
+#, no-c-format
+msgid ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-"
+"item-icon-color%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
+msgstr ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-"
+"item-icon-color%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
+
+#: compatibility.md
+#, no-c-format
+msgid ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-"
+"item-inner-focus-outline-color%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
+msgstr ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-"
+"item-inner-focus-outline-color%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
+
+#: compatibility.md
+#, no-c-format
+msgid ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-"
+"item-outer-focus-outline-color%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
+msgstr ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-"
+"item-outer-focus-outline-color%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
+
+#: compatibility.md
+#, no-c-format
+msgid ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-"
+"item-selected-icon-color%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
+msgstr ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-"
+"item-selected-icon-color%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
+
+#: compatibility.md
+#, no-c-format
+msgid ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-"
+"item-selected-inner-focus-outline-color%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
+msgstr ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-"
+"item-selected-inner-focus-outline-color%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
+
+#: compatibility.md
+#, no-c-format
+msgid ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-"
+"item-selected-outer-focus-outline-color%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
+msgstr ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-"
+"item-selected-outer-focus-outline-color%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
+
+#: compatibility.md
+#, no-c-format
+msgid ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-"
+"accessibility%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
+msgstr ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-"
+"accessibility%60 -->\n"
 "| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
 
 #: compatibility.md
@@ -2251,6 +2339,15 @@ msgid ""
 msgstr ""
 "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-annoyed%60 --"
 ">\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
+
+#: compatibility.md
+#, no-c-format
+msgid ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-bike%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
+msgstr ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-bike%60 -->\n"
 "| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
 
 #: compatibility.md
@@ -2285,10 +2382,65 @@ msgstr ""
 #: compatibility.md
 #, no-c-format
 msgid ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-link-2%60 --"
+">\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
+msgstr ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-link-2%60 --"
+">\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
+
+#: compatibility.md
+#, no-c-format
+msgid ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-link-2-off%60 "
+"-->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
+msgstr ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-link-2-off%60 "
+"-->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
+
+#: compatibility.md
+#, no-c-format
+msgid ""
 "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-meh%60 -->\n"
 "| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
 msgstr ""
 "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-meh%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
+
+#: compatibility.md
+#, no-c-format
+msgid ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-"
+"navigation-2%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
+msgstr ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-"
+"navigation-2%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
+
+#: compatibility.md
+#, no-c-format
+msgid ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-navigation-2-"
+"off%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
+msgstr ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-navigation-2-"
+"off%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
+
+#: compatibility.md
+#, no-c-format
+msgid ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-person-"
+"standing%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
+msgstr ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-person-"
+"standing%60 -->\n"
 "| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
 
 #: compatibility.md
@@ -2325,6 +2477,28 @@ msgstr ""
 #: compatibility.md
 #, no-c-format
 msgid ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-square-split-"
+"horizontal%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
+msgstr ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-square-split-"
+"horizontal%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
+
+#: compatibility.md
+#, no-c-format
+msgid ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-square-split-"
+"vertical%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
+msgstr ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-square-split-"
+"vertical%60 -->\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
+
+#: compatibility.md
+#, no-c-format
+msgid ""
 "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-trash-2%60 --"
 ">\n"
 "| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
@@ -2332,6 +2506,38 @@ msgstr ""
 "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-trash-2%60 --"
 ">\n"
 "| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
+
+#: compatibility.md
+#, no-c-format
+msgid ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-unlink%60 --"
+">\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
+msgstr ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-unlink%60 --"
+">\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
+
+#: compatibility.md
+#, no-c-format
+msgid ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-unlink-2%60 --"
+">\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
+msgstr ""
+"<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-unlink-2%60 --"
+">\n"
+"| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
+
+#, no-c-format
+#~ msgid ""
+#~ "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-pill-"
+#~ "padding-vertical%60 -->\n"
+#~ "| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
+#~ msgstr ""
+#~ "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-pill-"
+#~ "padding-vertical%60 -->\n"
+#~ "| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
 
 #, no-c-format
 #~ msgid ""
@@ -5216,98 +5422,3 @@ msgstr ""
 #~ "| [`@pantoken/vite-workspace-orchestrator`](/api/plugins/vite/workspace-"
 #~ "orchestrator/src/) | Vite: يعيد بناء حزم مساحة العمل upstream (والتابعين "
 #~ "لها) عند تغيّر مصدرها.    |\n"
-
-#: compatibility.md
-#, no-c-format
-msgid "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-collapse-button-inner-focus-outline-color%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
-msgstr "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-collapse-button-inner-focus-outline-color%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
-
-#: compatibility.md
-#, no-c-format
-msgid "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-collapse-button-outer-focus-outline-color%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
-msgstr "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-collapse-button-outer-focus-outline-color%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
-
-#: compatibility.md
-#, no-c-format
-msgid "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-item-icon-color%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
-msgstr "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-item-icon-color%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
-
-#: compatibility.md
-#, no-c-format
-msgid "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-item-inner-focus-outline-color%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
-msgstr "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-item-inner-focus-outline-color%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
-
-#: compatibility.md
-#, no-c-format
-msgid "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-item-outer-focus-outline-color%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
-msgstr "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-item-outer-focus-outline-color%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
-
-#: compatibility.md
-#, no-c-format
-msgid "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-item-selected-icon-color%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
-msgstr "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-item-selected-icon-color%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
-
-#: compatibility.md
-#, no-c-format
-msgid "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-item-selected-inner-focus-outline-color%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
-msgstr "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-item-selected-inner-focus-outline-color%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
-
-#: compatibility.md
-#, no-c-format
-msgid "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-item-selected-outer-focus-outline-color%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
-msgstr "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-component-sub-nav-item-selected-outer-focus-outline-color%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
-
-#: compatibility.md
-#, no-c-format
-msgid "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-accessibility%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
-msgstr "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-accessibility%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
-
-#: compatibility.md
-#, no-c-format
-msgid "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-bike%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
-msgstr "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-bike%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
-
-#: compatibility.md
-#, no-c-format
-msgid "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-link-2%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
-msgstr "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-link-2%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
-
-#: compatibility.md
-#, no-c-format
-msgid "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-link-2-off%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
-msgstr "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-link-2-off%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
-
-#: compatibility.md
-#, no-c-format
-msgid "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-navigation-2%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
-msgstr "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-navigation-2%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
-
-#: compatibility.md
-#, no-c-format
-msgid "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-navigation-2-off%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
-msgstr "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-navigation-2-off%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
-
-#: compatibility.md
-#, no-c-format
-msgid "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-person-standing%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
-msgstr "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-person-standing%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
-
-#: compatibility.md
-#, no-c-format
-msgid "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-square-split-horizontal%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
-msgstr "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-square-split-horizontal%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
-
-#: compatibility.md
-#, no-c-format
-msgid "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-square-split-vertical%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
-msgstr "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-square-split-vertical%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
-
-#: compatibility.md
-#, no-c-format
-msgid "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-unlink%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
-msgstr "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-unlink%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"
-
-#: compatibility.md
-#, no-c-format
-msgid "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-unlink-2%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _frozen value_ |"
-msgstr "<!-- pantoken-value-scope:compatibility%2F2%2F%60--instui-icon-unlink-2%60 -->\n| {{ptk_code_0}} | {{ptk_code_1}} | {{ptk_code_2}} | _قيمة ثابتة_ |"

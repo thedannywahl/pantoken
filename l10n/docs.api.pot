@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-15 15:19+0000\n"
+"PO-Revision-Date: 2026-12-16 12:58+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -848,7 +848,6 @@ msgstr ""
 #: css/form-field.md
 #: css/form-field.md
 #: css/form-field.md
-#: css/form-field.md
 #: css/gap.md
 #: css/gap.md
 #: css/global-nav-bar.item.md
@@ -881,7 +880,6 @@ msgstr ""
 #: css/logo.md
 #: css/mask.md
 #: css/mask.md
-#: css/maskglobal.md
 #: css/maskglobal.md
 #: css/maskglobal.md
 #: css/menu.group.md
@@ -1077,7 +1075,6 @@ msgstr ""
 #: css/form-field.md
 #: css/form-field.md
 #: css/form-field.md
-#: css/form-field.md
 #: css/gap.md
 #: css/gap.md
 #: css/global-nav-bar.item.md
@@ -1110,7 +1107,6 @@ msgstr ""
 #: css/logo.md
 #: css/mask.md
 #: css/mask.md
-#: css/maskglobal.md
 #: css/maskglobal.md
 #: css/maskglobal.md
 #: css/menu.group.md
@@ -1306,7 +1302,6 @@ msgstr ""
 #: css/form-field.md
 #: css/form-field.md
 #: css/form-field.md
-#: css/form-field.md
 #: css/gap.md
 #: css/gap.md
 #: css/global-nav-bar.item.md
@@ -1339,7 +1334,6 @@ msgstr ""
 #: css/logo.md
 #: css/mask.md
 #: css/mask.md
-#: css/maskglobal.md
 #: css/maskglobal.md
 #: css/maskglobal.md
 #: css/menu.group.md
@@ -1535,7 +1529,6 @@ msgstr ""
 #: css/form-field.md
 #: css/form-field.md
 #: css/form-field.md
-#: css/form-field.md
 #: css/gap.md
 #: css/gap.md
 #: css/global-nav-bar.item.md
@@ -1568,7 +1561,6 @@ msgstr ""
 #: css/logo.md
 #: css/mask.md
 #: css/mask.md
-#: css/maskglobal.md
 #: css/maskglobal.md
 #: css/maskglobal.md
 #: css/menu.group.md
@@ -1835,19 +1827,17 @@ msgstr ""
 #: css/ai-gradient.md
 #: css/avatar.md
 #: css/button-set.md
+#: css/button-set.md
+#: css/button.md
 #: css/button.md
 #: css/byline.md
 #: css/drawer-layout.md
 #: css/drawer-layout.tray.md
-#: css/form-field.md
 #: css/heading.md
 #: css/heading.md
 #: css/input-group.md
-#: css/maskglobal.md
 #: css/menu.item.md
 #: css/progress.md
-#: css/radio-input-group.md
-#: css/radio.md
 #: css/simple-select.md
 #: css/tabs.md
 #: css/tabs.tab.md
@@ -2128,7 +2118,6 @@ msgstr ""
 #: css/form-field-group.md
 #: css/form-field-messages.md
 #: css/form-field-messages.md
-#: css/form-field.md
 #: css/form-field.md
 #: css/form-field.md
 #: css/form-field.md
@@ -2864,10 +2853,8 @@ msgstr ""
 #: css/button-set.md
 #: css/button.md
 #: css/byline.md
-#: css/form-field.md
 #: css/heading.md
 #: css/input-group.md
-#: css/maskglobal.md
 #: css/progress.md
 #: css/simple-select.md
 #, no-c-format
@@ -2879,10 +2866,8 @@ msgstr ""
 #: css/button-set.md
 #: css/button.md
 #: css/byline.md
-#: css/form-field.md
 #: css/heading.md
 #: css/input-group.md
-#: css/maskglobal.md
 #: css/progress.md
 #: css/simple-select.md
 #, no-c-format
@@ -2902,11 +2887,9 @@ msgstr ""
 #: css/drawer-layout.md
 #: css/drawer-layout.tray.md
 #: css/form-field.md
-#: css/form-field.md
 #: css/heading.md
 #: css/input-group.md
 #: css/link.md
-#: css/maskglobal.md
 #: css/menu.md
 #: css/modal.body.md
 #: css/modal.footer.md
@@ -2933,17 +2916,10 @@ msgstr ""
 #: css/button.md
 #: css/heading.md
 #: css/input-group.md
-#: css/maskglobal.md
 #: css/simple-select.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Elements must meet minimum color contrast ratio thresholds"
-msgstr ""
-
-#: css/alert.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-alert` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
 msgstr ""
 
 #: css/alert.md
@@ -3277,7 +3253,6 @@ msgstr ""
 #: css/menu.item.md
 #: css/menu.md
 #: css/menu.separator.md
-#: css/modal.body.md
 #: css/modal.md
 #: css/progress-circle.md
 #: css/progress.md
@@ -3311,7 +3286,6 @@ msgstr ""
 #: css/menu.item.md
 #: css/menu.md
 #: css/menu.separator.md
-#: css/modal.body.md
 #: css/modal.md
 #: css/progress-circle.md
 #: css/progress.md
@@ -3489,12 +3463,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "- [close&#45;button](/api/css/close-button.md) — The dismiss control an alert may include."
-msgstr ""
-
-#: css/avatar.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-avatar` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
 msgstr ""
 
 #: css/avatar.md
@@ -3837,57 +3805,7 @@ msgstr ""
 #: css/avatar.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "All 18 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
-msgstr ""
-
-#: css/avatar.md
-#: css/button-set.md
-#: css/button.md
-#: css/checkbox.md
-#: css/link.md
-#: css/progress.md
-#: css/radio-input-group.md
-#: css/radio.md
-#: css/segmented-control.md
-#: css/table.body.md
-#: css/table.cell.md
-#: css/table.col-header.md
-#: css/table.head.md
-#: css/table.md
-#: css/table.row-header.md
-#: css/table.row.md
-#: css/tabs.md
-#: css/text-area.md
-#: css/tray.md
-#: css/truncate.md
-#: css/view.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Fail"
-msgstr ""
-
-#: css/avatar.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "With line height 1.5, letter spacing 0.12em, word spacing 0.16em, and paragraph spacing 2em, text in six elements gets cut off: "
-msgstr ""
-
-#: css/avatar.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " (\"Lee Harper\"); "
-msgstr ""
-
-#: css/avatar.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " (\"Amira Patel\"); "
-msgstr ""
-
-#: css/avatar.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " (\"Miguel\"); and 3 more. Overlapping text isn't checked."
+msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
 msgstr ""
 
 #: css/avatar.md
@@ -4029,12 +3947,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "- [pill](/api/css/pill.md) — The inline label-chip counterpart."
-msgstr ""
-
-#: css/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-banner` · <span class=\"instui-pill -color-warning pantoken-doc-tag\">beta</span>"
 msgstr ""
 
 #: css/banner.md
@@ -4278,12 +4190,6 @@ msgid "Contains its element styles with the CSS `@scope` at-rule; needs a recent
 msgstr ""
 
 #: css/breadcrumb.link.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`li` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
-msgstr ""
-
-#: css/breadcrumb.link.md
 #: css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -4335,12 +4241,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "on its `<a>` if it's a link, otherwise on the `<li>` itself."
-msgstr ""
-
-#: css/breadcrumb.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-breadcrumb` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
 msgstr ""
 
 #: css/breadcrumb.md
@@ -4584,72 +4484,34 @@ msgstr ""
 #: css/button-set.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Give icon-only buttons an accessible name. Half-width triggers have a 24px minimum width; check the resulting target size when overriding button dimensions."
+msgid "Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Pressed buttons also underline their labels as a non-color cue. Give icon-only buttons an accessible name. Half-width triggers have a 24px minimum width; check the resulting target size when overriding button dimensions. Disabled buttons use system colors with `prefers-contrast: more`."
+msgstr ""
+
+#: css/button-set.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "All 31 measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Draft\" can't be measured because a background image or gradient sits behind it."
 msgstr ""
 
 #: css/button-set.md
 #: css/button.md
-#: css/checkbox.md
-#: css/link.md
-#: css/radio-input-group.md
-#: css/radio.md
-#: css/segmented-control.md
-#: css/text-area.md
-#: css/view.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Rebrand (light):"
-msgstr ""
-
-#: css/button-set.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, six pieces of text fall below the minimum contrast. The worst is \"Send\" at 1.64:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/button-set.md
-#: css/button.md
-#: css/checkbox.md
-#: css/link.md
-#: css/radio-input-group.md
-#: css/radio.md
-#: css/segmented-control.md
-#: css/text-area.md
-#: css/view.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Rebrand (dark):"
-msgstr ""
-
-#: css/button-set.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, six pieces of text fall below the minimum contrast. The worst is \"Send\" at 1.78:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/button-set.md
-#: css/button.md
-#: css/byline.md
+#: css/card.md
+#: css/context-view.md
+#: css/file-drop.md
 #: css/form-field.md
-#: css/progress.md
-#: css/progress.md
-#: css/table.body.md
-#: css/table.cell.md
-#: css/table.col-header.md
-#: css/table.head.md
-#: css/table.md
-#: css/table.row-header.md
-#: css/table.row.md
-#: css/view.md
+#: css/menu.group.md
+#: css/menu.item.md
+#: css/menu.md
+#: css/number-input.md
+#: css/segmented-control.md
+#: css/tabs.md
+#: css/tabs.tab.md
+#: css/tag.md
+#: css/toggle-details.md
+#: css/tooltip.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Canvas, Canvas High Contrast:"
-msgstr ""
-
-#: css/button-set.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, two pieces of text fall below the minimum contrast. The worst is \"Rewrite\" at 1.88:1 (needs 4.5:1)."
+msgid "Not applicable"
 msgstr ""
 
 #: css/button-set.md
@@ -4659,7 +4521,6 @@ msgstr ""
 #: css/segmented-control.md
 #: css/tag.md
 #: css/toggle-details.md
-#: css/view.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "reduced-transparency-respected"
@@ -4672,25 +4533,9 @@ msgstr ""
 #: css/segmented-control.md
 #: css/tag.md
 #: css/toggle-details.md
-#: css/view.md
 #, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "WCAG 2.2 1.4.3, 1.4.11"
-msgstr ""
-
-#: css/button-set.md
-#: css/button.md
-#: css/file-drop.md
-#: css/modal.md
-#: css/number-input.md
-#: css/segmented-control.md
-#: css/tabs.md
-#: css/tabs.tab.md
-#: css/tag.md
-#: css/toggle-details.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Not applicable"
 msgstr ""
 
 #: css/button-set.md
@@ -4851,37 +4696,13 @@ msgstr ""
 #: css/button.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Drive the `-toggle` variant's pressed state with `aria-pressed`. Prefer native `disabled` for unavailable buttons. `aria-disabled=\"true\"` only communicates and styles the state: it doesn't prevent activation or form submission. If using it to keep a control focusable, the application must suppress every activation and related action."
+msgid "Drive the `-toggle` variant's pressed state with `aria-pressed`; pressed toggles also underline their label as a non-color cue. Prefer native `disabled` for unavailable buttons. In `prefers-contrast: more`, disabled buttons use system colors to keep their labels readable. `aria-disabled=\"true\"` only communicates and styles the state: it doesn't prevent activation or form submission. If using it to keep a control focusable, the application must suppress every activation and related action."
 msgstr ""
 
 #: css/button.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid " With forced colors on, the focus indicator is weak: only 96 of 417 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 122."
-msgstr ""
-
-#: css/button.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With forced colors on, the focus indicator is weak: only 59 of 299 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 110."
-msgstr ""
-
-#: css/button.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, eight pieces of text fall below the minimum contrast. The worst is \"Save unavailable\" at 1.64:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/button.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, eight pieces of text fall below the minimum contrast. The worst is \"Save unavailable\" at 1.78:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/button.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, two pieces of text fall below the minimum contrast. The worst is \"Summary unavailable\" at 1.88:1 (needs 4.5:1)."
+msgid "All 24 measured pieces of text pass with more contrast. three other pieces can't be reduced to one color. \"Summarize notes\" can't be measured because a background image or gradient sits behind it."
 msgstr ""
 
 #: css/button.md
@@ -5034,7 +4855,20 @@ msgid "Give an informative hero image alt text and mark a decorative one with an
 msgstr ""
 
 #: css/byline.md
-#: css/form-field.md
+#: css/progress.md
+#: css/table.body.md
+#: css/table.cell.md
+#: css/table.col-header.md
+#: css/table.head.md
+#: css/table.md
+#: css/table.row-header.md
+#: css/table.row.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Canvas, Canvas High Contrast:"
+msgstr ""
+
+#: css/byline.md
 #: css/progress.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -5198,12 +5032,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "- Ensure the alert role is properly applied (role=\"alert\" or role=\"status\")\n- Use semantic color contrast that meets WCAG AA standards\n- Don't rely on color alone to convey meaning"
-msgstr ""
-
-#: css/card.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-card` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
 msgstr ""
 
 #: css/card.md
@@ -5386,35 +5214,7 @@ msgstr ""
 #: css/checkbox.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Wrap the native `<input type=\"checkbox\">` and its visible text in a `<label>` to supply its accessible name. For `-variant-toggle`, add `role=\"switch\"` to the input; switches don't support a mixed state. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for a mixed checkbox. `-readonly` is styling only since checkboxes have no native readonly attribute."
-msgstr ""
-
-#: css/checkbox.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled unchecked checkbox\" at 2.74:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/checkbox.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled unchecked checkbox\" at 3.15:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/checkbox.md
-#: css/link.md
-#: css/radio-input-group.md
-#: css/radio.md
-#: css/text-area.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Canvas:"
-msgstr ""
-
-#: css/checkbox.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled unchecked checkbox\" at 3.02:1 (needs 4.5:1)."
+msgid "Wrap the native `<input type=\"checkbox\">` and its visible text in a `<label>` to supply its accessible name. For `-variant-toggle`, add `role=\"switch\"` to the input; switches don't support a mixed state. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for a mixed checkbox. `-readonly` is styling only since checkboxes have no native readonly attribute. Disabled label text uses `CanvasText` when `prefers-contrast: more` is set."
 msgstr ""
 
 #: css/checkbox.md
@@ -7239,40 +7039,7 @@ msgstr ""
 #: css/link.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Mark a disabled link with `aria-disabled=\"true\"`. Check inverse link contrast against the actual background; not every brand or accent background is dark enough."
-msgstr ""
-
-#: css/link.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Settings unavailable\" at 2.74:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/link.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Settings unavailable\" at 3.15:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/link.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Settings unavailable\" at 3.02:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/link.md
-#: css/radio-input-group.md
-#: css/radio.md
-#: css/text-area.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Canvas High Contrast:"
-msgstr ""
-
-#: css/link.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Settings unavailable on a dark backgroun\" at 4.08:1 (needs 4.5:1)."
+msgid "Mark a disabled link with `aria-disabled=\"true\"`. Check inverse link contrast against the actual background; not every brand or accent background is dark enough. With `prefers-contrast: more`, disabled links use `CanvasText` on a `Canvas` surface."
 msgstr ""
 
 #: css/link.md
@@ -7418,7 +7185,7 @@ msgstr ""
 #: css/mask.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "A contained spinner honors reduced motion without hiding the overlay or loading indicator. Keep its status role and meaningful loading label."
+msgid "A contained spinner honors reduced motion without hiding the overlay or loading indicator. Keep its status role and meaningful loading label. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading the content beneath it."
 msgstr ""
 
 #: css/maskglobal.md
@@ -7436,7 +7203,7 @@ msgstr ""
 #: css/maskglobal.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "A mask covers content visually but doesn't block assistive tech or the keyboard: make the covered region `inert` (or mark it `aria-busy`), keep the mask's own message as real text, and don't hide the focus indicator behind it."
+msgid "A mask covers content visually but doesn't block assistive tech or the keyboard: make the covered region `inert` (or mark it `aria-busy`), keep the mask's own message as real text, and don't hide the focus indicator behind it. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading that content."
 msgstr ""
 
 #: css/menu.group.md
@@ -7739,12 +7506,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Open the native `<dialog>` with `showModal()` for modal semantics and Esc-to-close, and name it with `aria-labelledby` pointing at the `.header`."
-msgstr ""
-
-#: css/modal.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "dark-mode-contrast"
 msgstr ""
 
 #: css/modal.md
@@ -8260,12 +8021,6 @@ msgstr ""
 #: css/progress-circle.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`.instui-progress-circle` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
-msgstr ""
-
-#: css/progress-circle.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "**Source:** [progress-circle.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/progress-circle/progress-circle.css)"
 msgstr ""
 
@@ -8414,7 +8169,6 @@ msgid "Rotates the indeterminate progress ring."
 msgstr ""
 
 #: css/progress-circle.md
-#: css/progress.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values."
@@ -8430,12 +8184,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "- [progress](/api/css/progress.md) — The linear bar form of the same determinate progress."
-msgstr ""
-
-#: css/progress.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-progress` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
 msgstr ""
 
 #: css/progress.md
@@ -8501,20 +8249,7 @@ msgstr ""
 #: css/progress.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"30%\" at 1:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/progress.md
-#: css/truncate.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "With line height 1.5, letter spacing 0.12em, word spacing 0.16em, and paragraph spacing 2em, text in one element gets cut off: "
-msgstr ""
-
-#: css/progress.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " (\"Working\"). Overlapping text isn't checked."
+msgid "Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values. In `prefers-contrast: more`, inverse value labels use system colors."
 msgstr ""
 
 #: css/progress.md
@@ -8598,54 +8333,6 @@ msgstr ""
 #: css/radio-input-group.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Large unavailable\" at 2.74:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr ""
-
-#: css/radio-input-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Large unavailable\" at 3.15:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr ""
-
-#: css/radio-input-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Large unavailable\" at 3.02:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr ""
-
-#: css/radio-input-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " All 13 measured pieces of text stay above the minimum. one other piece can't be reduced to one color. \"Large\" can't be measured because an element behind it is partly transparent."
-msgstr ""
-
-#: css/radio-input-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Large unavailable\" at 2.74:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/radio-input-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Large unavailable\" at 3.15:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/radio-input-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Large unavailable\" at 3.02:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/radio-input-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " All 13 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Large\" can't be measured because an element behind it is partly transparent."
-msgstr ""
-
-#: css/radio-input-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "- [radio](/api/css/radio.md) — The individual control this group collects.\n- [form&#45;field&#45;group](/api/css/form-field-group.md) — The general wrapper for grouping and laying out fields."
 msgstr ""
 
@@ -8706,55 +8393,7 @@ msgstr ""
 #: css/radio.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "A native `<input type=\"radio\">` drives `:checked` and `:disabled`; `-readonly` is styling only, since radios have no native readonly attribute."
-msgstr ""
-
-#: css/radio.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, four pieces of text fall below the minimum contrast. The worst is \"Disabled unselected\" at 2.74:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr ""
-
-#: css/radio.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, four pieces of text fall below the minimum contrast. The worst is \"Disabled unselected\" at 3.15:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr ""
-
-#: css/radio.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, four pieces of text fall below the minimum contrast. The worst is \"Disabled unselected\" at 3.02:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr ""
-
-#: css/radio.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " All 31 measured pieces of text stay above the minimum. two other pieces can't be reduced to one color. \"Disabled unselected\" can't be measured because an element behind it is partly transparent."
-msgstr ""
-
-#: css/radio.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, four pieces of text fall below the minimum contrast. The worst is \"Disabled unselected\" at 2.74:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/radio.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, four pieces of text fall below the minimum contrast. The worst is \"Disabled unselected\" at 3.15:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/radio.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, four pieces of text fall below the minimum contrast. The worst is \"Disabled unselected\" at 3.02:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/radio.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " All 31 measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Disabled unselected\" can't be measured because an element behind it is partly transparent."
+msgid "A native `<input type=\"radio\">` drives `:checked` and `:disabled`; `-readonly` is styling only, since radios have no native readonly attribute. Disabled choices stay readable under `prefers-contrast: more` and `less`; selected disabled toggles retain an underline cue."
 msgstr ""
 
 #: css/radio.md
@@ -9493,7 +9132,21 @@ msgstr ""
 #: css/segmented-control.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Use a fieldset with a visible legend and one shared radio name with a checked default. Native radios\n  announce their checked state; overflow buttons need labels describing their scroll direction."
+msgid "Use a fieldset with a visible legend and one shared radio name with a checked default. Native radios\n  announce their checked state; overflow buttons need labels describing their scroll direction. In\n  `prefers-contrast: less`, segment labels retain readable system colors and the selected segment is underlined."
+msgstr ""
+
+#: css/segmented-control.md
+#: css/table.body.md
+#: css/table.cell.md
+#: css/table.col-header.md
+#: css/table.head.md
+#: css/table.md
+#: css/table.row-header.md
+#: css/table.row.md
+#: css/tray.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Fail"
 msgstr ""
 
 #: css/segmented-control.md
@@ -9501,18 +9154,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "With forced colors on, nothing visible changed when the control took focus. A focus ring drawn with box-shadow or a background color disappears in forced colors. Use an outline."
-msgstr ""
-
-#: css/segmented-control.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, three pieces of text fall below the minimum contrast. The worst is \"Grades\" at 1.48:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr ""
-
-#: css/segmented-control.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, three pieces of text fall below the minimum contrast. The worst is \"Grades\" at 1.38:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
 msgstr ""
 
 #: css/segmented-control.segment.md
@@ -10051,7 +9692,7 @@ msgstr ""
 #: css/tabs.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "All six measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
+msgid "All three measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
 msgstr ""
 
 #: css/tabs.md
@@ -10069,12 +9710,6 @@ msgstr ""
 #: css/tabs.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "End didn't move to the last tab."
-msgstr ""
-
-#: css/tabs.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "selected-state-exposed"
 msgstr ""
 
@@ -10083,12 +9718,6 @@ msgstr ""
 #, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "WCAG 2.2 4.1.2"
-msgstr ""
-
-#: css/tabs.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "3 tabs are aria-selected=\"true\". A tab list should have exactly one."
 msgstr ""
 
 #: css/tabs.panel.md
@@ -10268,31 +9897,7 @@ msgstr ""
 #: css/text-area.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Associate the field with a visible `<label>`, use `aria-invalid` and `disabled` for state, and explain errors in text, not border color alone."
-msgstr ""
-
-#: css/text-area.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"A saved comment.\" at 2.51:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/text-area.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"A saved comment.\" at 4.08:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/text-area.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"A saved comment.\" at 2.74:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/text-area.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"A saved comment.\" at 4.11:1 (needs 4.5:1)."
+msgid "Associate the field with a visible `<label>`, use `aria-invalid` and `disabled` for state, and explain errors in text, not border color alone. Disabled text areas use system colors when `prefers-contrast: more` is set."
 msgstr ""
 
 #: css/text-area.md
@@ -10323,12 +9928,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "- [text&#45;area](/api/css/text-area.md) — The multi-line counterpart with the same states and sizes.\n- [number&#45;input](/api/css/number-input.md) — The numeric-entry input sharing this chrome.\n- [simple&#45;select](/api/css/simple-select.md) — The native select sharing this field chrome.\n- [input&#45;group](/api/css/input-group.md) — Wraps this input with leading and trailing slots."
-msgstr ""
-
-#: css/text.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-text` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
 msgstr ""
 
 #: css/text.md
@@ -10845,6 +10444,12 @@ msgstr ""
 #: css/tray.md
 #, no-c-format
 msgctxt "docs.api:prose"
+msgid "<!-- pantoken-value-scope:css%2Ftray.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
+msgstr ""
+
+#: css/tray.md
+#, no-c-format
+msgctxt "docs.api:prose"
 msgid "Filters"
 msgstr ""
 
@@ -10887,7 +10492,7 @@ msgstr ""
 #: css/tray.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "The tray is a dialog or popover surface, so name it with `aria-label` or `aria-labelledby`, and its close control carries an `aria-label` (the `.instui-close-button` in the example uses `aria-label=\"Close\"`)."
+msgid "The tray is a dialog or popover surface, so name it with `aria-label` or `aria-labelledby`, and its close control carries an `aria-label` (the `.instui-close-button` in the example uses `aria-label=\"Close\"`). When the interaction bundle is loaded, focus moves into an opened popover tray; it remains free to leave, and the tray closes only if the next focus target would be obscured."
 msgstr ""
 
 #: css/tray.md
@@ -11063,12 +10668,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Truncation hides overflowing text visually while it stays in the DOM, so don't clip information people need (titles, errors, instructions) and keep the full text available another way. Check that clipped text still reads correctly when zoomed or resized."
-msgstr ""
-
-#: css/truncate.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " (\"Quarterly planning notes for t\"). Overlapping text isn't checked."
 msgstr ""
 
 #: css/truncate.md
@@ -11321,42 +10920,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "It's a neutral box with no semantics, so use semantic elements or ARIA roles for meaning and keep sufficient contrast between its background, border, and content."
-msgstr ""
-
-#: css/view.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With forced colors on, the focus indicator is weak: only 124 of 1108 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 131."
-msgstr ""
-
-#: css/view.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Notes unavailable\" at 1.98:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/view.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Notes unavailable\" at 2.67:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/view.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Notes unavailable\" at 1.99:1 (needs 4.5:1)."
-msgstr ""
-
-#: css/view.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "With prefers-reduced-transparency: reduce, one surface holding text stays see-through: "
-msgstr ""
-
-#: css/view.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " (30% opaque). Without the preference there were one. This preference isn't a WCAG requirement. It matters because see-through backgrounds make text contrast unpredictable."
 msgstr ""
 
 #: css/visual-debug.md
@@ -13426,6 +12989,12 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "  CSS:  wrapper = .instui-tooltip element, tip = its .tip child\n  WC:   wrapper = shadow .instui-tooltip, tip = shadow .tip"
+msgstr ""
+
+#: formats/interactions/src/functions/initTray.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Move focus into an open tray and dismiss it if traversal would hide the next focus target."
 msgstr ""
 
 #: formats/interactions/src/functions/initTreeBrowser.md

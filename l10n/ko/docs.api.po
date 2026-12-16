@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-07 19:41+0000\n"
+"PO-Revision-Date: 2026-12-16 11:37+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -29905,17 +29905,17 @@ msgstr "호버할 수 있는 \"전체 화면 보기\" 버튼으로, VitePress �
 #~ msgid "Dismiss strategy:\n- `<dialog>` → `dialog.close()`\n- `[popover]` → `el.hidePopover()`\n- `.instui-alert` or `.instui-banner` → cancelable `dismiss` event, then fade out and remove\n- `[data-dismissible]` or `[open]` → remove open attr + fire bubbling `close`"
 #~ msgstr "닫기 전략:\n- `<dialog>` → `dialog.close()`\n- `[popover]` → `el.hidePopover()`\n- `.instui-alert` 또는 `.instui-banner` → 취소 가능`dismiss` 이벤트, 그런 다음 페이드아웃 후 제거\n- `[data-dismissible]` 또는 `[open]` → open 속성 제거 + 버블링`close`"
 
-#~ msgctxt "docs.api:prose"
-#~ msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
-#~ msgstr " 320px 창에서 페이지가 가로로 스크롤됩니다(320px 창에서 너비가 327px)이고, 오른쪽 가장자리를 넘어가는 요소가 12개입니다: "
+msgctxt "docs.api:prose"
+msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
+msgstr " 320px 창에서 페이지가 옆으로 스크롤됩니다 (320px 창에서 너비가 327px입니다), 그리고 12개의 요소가 오른쪽 가장자리를 넘어갑니다: "
 
-#~ msgctxt "docs.api:prose"
-#~ msgid " ends at 327px; "
-#~ msgstr " 는 327px에서 끝남; "
+msgctxt "docs.api:prose"
+msgid " ends at 327px; "
+msgstr " 327px에서 끝남; "
 
-#~ msgctxt "docs.api:prose"
-#~ msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
-#~ msgstr " 는 327px에서 끝남; thead는 326px에서 끝나고, 5개가 더 있습니다. WCAG 1.4.10 리플로우(AA 수준)에서는 데이터 표나 지도처럼 2차원 콘텐츠를 예외로 두므로, 해당되는지는 사람이 판단해야 합니다."
+msgctxt "docs.api:prose"
+msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
+msgstr " 327px에서 끝남; thead는 326px에서 끝남; 그리고 5개 더. WCAG 1.4.10 Reflow (level AA) 2차원 콘텐츠(데이터 표 및 맵)를 제외하므로 사람은 그것이 적용되는지 판단해야 합니다."
 
 #, pantoken-verbatim
 msgctxt "docs.api:prose"
@@ -36070,3 +36070,165 @@ msgstr "보일러플레이트"
 msgctxt "docs.api:prose"
 msgid "- [toggle&#45;details](/api/css/toggle-details.md) — The single, unbordered form of the same disclosure."
 msgstr "- [toggle&#45;details](/api/css/toggle-details.md) — 동일한 공개 요소의 테두리가 없는 단일 형태."
+
+msgctxt "docs.api:prose"
+msgid "Pair the background with `.--text-inverse` for the supplied themes, verify contrast for custom themes, and don't use the AI treatment as the only sign that content came from an AI."
+msgstr "제공된 테마의 경우 배경을 `.--text-inverse`과 함께 사용하고, 사용자 정의 테마의 경우 대비를 확인하며, AI 처리를 AI에서 생성된 콘텐츠의 유일한 표시로 사용하지 않습니다."
+
+msgctxt "docs.api:prose"
+msgid "Use base text color instead of on-color; check contrast against the chosen surface."
+msgstr "기본 텍스트 색상을 on-color 대신 사용하십시오. 선택한 surface에 대한 명도 대비를 확인하십시오."
+
+msgctxt "docs.api:prose"
+msgid "Expand unmodified children to share the available row width."
+msgstr "수정하지 않은 자식 요소를 확장하여 사용 가능한 행 너비를 공유합니다."
+
+msgctxt "docs.api:prose"
+msgid "Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Pressed buttons also underline their labels as a non-color cue. Give icon-only buttons an accessible name. Half-width triggers have a 24px minimum width; check the resulting target size when overriding button dimensions. Disabled buttons use system colors with `prefers-contrast: more`."
+msgstr "관련 작업을 위해 레이블이 있는 그룹을 사용합니다. 버튼이 토글 선택을 나타낼 때는 각 상태를 aria-pressed로 노출합니다. 누른 버튼은 색이 아닌 단서로 레이블에 밑줄을 긋습니다. 아이콘만 있는 버튼에는 접근 가능한 이름을 지정합니다. 절반 너비 트리거는 최소 24px 너비를 가집니다. 버튼 크기를 재정의할 때 결과 대상 크기를 확인합니다. 비활성화된 버튼은 시스템 색상을 `prefers-contrast: more`과 함께 사용합니다."
+
+msgctxt "docs.api:prose"
+msgid "All 31 measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Draft\" can't be measured because a background image or gradient sits behind it."
+msgstr "측정된 텍스트 31개 모두 더 높은 명도 대비로 통과했습니다. 다른 두 개는 한 가지 색상으로 줄일 수 없습니다. 배경 이미지나 그래디언트 뒤에 있기 때문에 \"Draft\"는 측정할 수 없습니다."
+
+msgctxt "docs.api:prose"
+msgid "Drive the `-toggle` variant's pressed state with `aria-pressed`; pressed toggles also underline their label as a non-color cue. Prefer native `disabled` for unavailable buttons. In `prefers-contrast: more`, disabled buttons use system colors to keep their labels readable. `aria-disabled=\"true\"` only communicates and styles the state: it doesn't prevent activation or form submission. If using it to keep a control focusable, the application must suppress every activation and related action."
+msgstr "다음을 구동합니다 `-toggle` 변형의 누른 상태를 `aria-pressed`; 누른 토글은 비색 큐로서 레이블에 밑줄도 그습니다. 기본을 선호합니다 `disabled` 사용 불가능한 버튼의 경우. 다음에서 `prefers-contrast: more`, 비활성화된 버튼은 시스템 색상을 사용하여 레이블을 읽을 수 있도록 유지합니다. `aria-disabled=\"true\"` 상태를 전달하고 스타일만 지정합니다. 활성화나 양식 제출을 방지하지 않습니다. 포커스 가능한 제어를 유지하는 데 사용하는 경우 응용 프로그램이 모든 활성화 및 관련 작업을 억제해야 합니다."
+
+msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 96 of 417 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 122."
+msgstr " 강제 색상이 활성화되면 포커스 표시기가 약합니다: 417개 변경 픽셀 중 96개만 포커스되지 않은 색상 대비 3:1에 도달하며, 충분한 양은 제어 둘레의 약 절반인 122입니다."
+
+msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 59 of 299 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 110."
+msgstr " 강제 색상이 활성화되면 포커스 표시기가 약합니다: 299개 변경 픽셀 중 59개만 포커스되지 않은 색상 대비 3:1에 도달하며, 충분한 양은 제어 둘레의 약 절반인 110입니다."
+
+msgctxt "docs.api:prose"
+msgid "All 24 measured pieces of text pass with more contrast. three other pieces can't be reduced to one color. \"Summarize notes\" can't be measured because a background image or gradient sits behind it."
+msgstr "측정된 모든 24개의 텍스트가 더 나은 명암으로 통과합니다. 세 개의 다른 텍스트는 하나의 색상으로 줄일 수 없습니다. \"Summarize notes\"는 배경 이미지나 그래디언트가 뒤에 있기 때문에 측정할 수 없습니다."
+
+msgctxt "docs.api:prose"
+msgid "Mark today with `aria-current=\"date\"` and give each day a full-date accessible name, since the day number alone is ambiguous. For static table cells, include the selected state in the accessible name. For an interactive ARIA grid, use `aria-selected` on the gridcell and provide the required grid keyboard behavior."
+msgstr "오늘을 `aria-current=\"date\"` 로 표시하고 각 날짜에 완전한 날짜로 된 접근 가능한 이름을 제공합니다. 날짜 번호만으로는 모호하기 때문입니다. 정적 테이블 셀의 경우 접근 가능한 이름에 선택된 상태를 포함하십시오. 대화형 ARIA 그리드의 경우 `aria-selected` 를 gridcell에서 사용하고 필요한 그리드 키보드 동작을 제공하십시오."
+
+msgctxt "docs.api:prose"
+msgid "Expose a static grid as a named table with rows, column headers, and cells. Give each day a full-date accessible name, identify today with `aria-current=\"date\"`, and include the selected state in its name. Give each navigation button its own `aria-label`."
+msgstr "정적 그리드를 행, 열 헤더 및 셀이 있는 명명된 테이블로 노출합니다. 각 날짜에 전체 날짜 접근 가능한 이름을 지정하고, `aria-current=\"date\"`로 오늘을 식별하고, 선택된 상태를 그 이름에 포함합니다. 각 탐색 버튼에 고유한 `aria-label`을(를) 제공합니다."
+
+msgctxt "docs.api:prose"
+msgid "Wrap the native `<input type=\"checkbox\">` and its visible text in a `<label>` to supply its accessible name. For `-variant-toggle`, add `role=\"switch\"` to the input; switches don't support a mixed state. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for a mixed checkbox. `-readonly` is styling only since checkboxes have no native readonly attribute. Disabled label text uses `CanvasText` when `prefers-contrast: more` is set."
+msgstr "네이티브 `<input type=\"checkbox\">`와 표시되는 텍스트를 `<label>`로 래핑하여 액세스 가능한 이름을 제공합니다. `-variant-toggle`의 경우, 입력에 `role=\"switch\"`을(를) 추가합니다. 스위치는 혼합 상태를 지원하지 않습니다. 입력이 `:checked`, `:indeterminate`, 및 `:disabled`을(를) 구동합니다. 혼합 체크박스의 경우 JavaScript에서 `el.indeterminate = true`을(를) 설정합니다. `-readonly`는 체크박스에 네이티브 readonly 속성이 없으므로 스타일링만 수행합니다. 비활성화된 레이블 텍스트는 `CanvasText`을(를) 사용하고 `prefers-contrast: more`이(가) 설정되었을 때입니다."
+
+msgctxt "docs.api:prose"
+msgid "Shown inline but not editable."
+msgstr "인라인으로 표시되지만 편집할 수 없습니다."
+
+msgctxt "docs.api:prose"
+msgid "Give the editable element `role=\"textbox\"` and an accessible name (`aria-label`). A readonly textbox also needs `aria-readonly=\"true\"` and `tabindex=\"0\"`."
+msgstr "편집 가능한 요소에 `role=\"textbox\"` 및 접근 가능한 이름(`aria-label`). 읽기 전용 텍스트 상자도 `aria-readonly=\"true\"` 및 `tabindex=\"0\"`."
+
+msgctxt "docs.api:prose"
+msgid "Mark a disabled link with `aria-disabled=\"true\"`. Check inverse link contrast against the actual background; not every brand or accent background is dark enough. With `prefers-contrast: more`, disabled links use `CanvasText` on a `Canvas` surface."
+msgstr "비활성화된 링크를 `aria-disabled=\"true\"`로 표시하세요. 실제 배경에 대해 역 링크 대비를 확인하세요; 모든 브랜드 또는 악센트 배경이 충분히 어두운 것은 아닙니다. `prefers-contrast: more`, 비활성화된 링크는 `CanvasText`을 `Canvas` 표면에 사용합니다."
+
+msgctxt "docs.api:prose"
+msgid "A contained spinner honors reduced motion without hiding the overlay or loading indicator. Keep its status role and meaningful loading label. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading the content beneath it."
+msgstr "포함된 스피너는 감소된 모션을 존중하면서 오버레이 또는 로딩 표시기를 숨기지 않습니다. 상태 역할과 의미 있는 로딩 레이블을 유지하십시오. 반투명 스크림은 덮인 텍스트의 대비를 낮춥니다. 사용자가 아래의 콘텐츠를 계속 읽어야 하는 경우 불투명한 표면을 사용하십시오."
+
+msgctxt "docs.api:prose"
+msgid "A mask covers content visually but doesn't block assistive tech or the keyboard: make the covered region `inert` (or mark it `aria-busy`), keep the mask's own message as real text, and don't hide the focus indicator behind it. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading that content."
+msgstr "마스크는 시각적으로 콘텐츠를 가리지만 보조 기술이나 키보드를 차단하지 않습니다: 가려진 영역을 `inert` (또는 이를 `aria-busy`), 마스크 자신의 메시지를 실제 텍스트로 유지하고 초점 표시기를 그 뒤에 숨기지 마세요. 반투명 스크림은 가려진 텍스트의 대비를 낮춥니다; 사용자가 해당 콘텐츠를 계속 읽어야 하는 경우 불투명한 표면을 사용하세요."
+
+msgctxt "docs.api:prose"
+msgid "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\">&lt;strong>More information&lt;/strong>&lt;/h2>\n  &lt;div class=\"body\">This example shows the large modal surface.&lt;/div>\n&lt;/dialog>"
+msgstr "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\"&gt;\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\"&gt;&lt;strong&gt;자세한 정보&lt;/strong&gt;&lt;/h2&gt;\n  &lt;div class=\"body\"&gt;이 예제는 큰 모달 표면을 보여줍니다.&lt;/div&gt;\n&lt;/dialog&gt;"
+
+msgctxt "docs.api:prose"
+msgid "Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values. In `prefers-contrast: more`, inverse value labels use system colors."
+msgstr "제로 기반 작업 완료 범위용 네이티브 `<progress>`를 사용하고, 최솟값이 0이 아닐 때 `<meter>`를 사용하세요. `<label>`에 중첩하거나, `for`와 `id` 값을 일치시켜 별도 `<label>`를 연결하여 한 요소에 접근 가능한 이름을 제공하세요. `prefers-contrast: more`에서 역 값 레이블은 시스템 색상을 사용합니다."
+
+msgctxt "docs.api:prose"
+msgid "A native `<input type=\"radio\">` drives `:checked` and `:disabled`; `-readonly` is styling only, since radios have no native readonly attribute. Disabled choices stay readable under `prefers-contrast: more` and `less`; selected disabled toggles retain an underline cue."
+msgstr "네이티브 `<input type=\"radio\">`가 `:checked`과 `:disabled`을 제어합니다; `-readonly`는 스타일링만 처리합니다. 라디오 버튼에는 기본 readonly 속성이 없기 때문입니다. 비활성화된 선택지는 `prefers-contrast: more`과 `less` 조건 하에서 읽을 수 있습니다; 선택된 비활성화된 토글은 밑줄 큐를 유지합니다."
+
+msgctxt "docs.api:prose"
+msgid "Rebrand (light), Canvas:"
+msgstr "리브랜드 (light), Canvas:"
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " prefers-contrast: less일 때, 5개의 텍스트 조각이 최소 대비 아래로 떨어집니다. 가장 심각한 것은 \"Disabled selected\" at 1:1 (needs 4.5:1). 더 부드러운 대비는 텍스트가 읽을 수 있는 동안에만 괜찮습니다."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " prefers-contrast: less일 때, 1개의 텍스트 조각이 최소 대비 아래로 떨어집니다. 가장 심각한 것은 \"Disabled selected\" at 1:1 (needs 4.5:1). 더 부드러운 대비는 텍스트가 읽을 수 있는 동안에만 괜찮습니다."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " prefers-contrast: more일 때, 5개의 텍스트 조각이 최소 대비 아래로 떨어집니다. 가장 심각한 것은 \"Disabled selected\" at 1:1 (needs 4.5:1)."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " prefers-contrast: more일 때, 1개의 텍스트 조각이 최소 대비 아래로 떨어집니다. 가장 심각한 것은 \"Disabled selected\" at 1:1 (needs 4.5:1)."
+
+msgctxt "docs.api:prose"
+msgid "Use a fieldset with a visible legend and one shared radio name with a checked default. Native radios\n  announce their checked state; overflow buttons need labels describing their scroll direction. In\n  `prefers-contrast: less`, segment labels retain readable system colors and the selected segment is underlined."
+msgstr "보이는 범례와 하나의 공유 라디오 이름이 있는 필드셋을 사용하고 기본값이 선택됩니다. 기본 라디오\n  선택 상태를 알립니다; 오버플로우 버튼에는 스크롤 방향을 설명하는 레이블이 필요합니다. 에서\n  `prefers-contrast: less`, 세그먼트 레이블은 읽을 수 있는 시스템 색상을 유지하고 선택된 세그먼트는 밑줄로 표시됩니다."
+
+msgctxt "docs.api:prose"
+msgid "All three measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
+msgstr "측정된 세 가지 텍스트 모두 더 높은 명암으로 통과합니다. 다른 한 조각은 한 가지 색상으로 줄일 수 없습니다. \"Billing\"은 뒤에 있는 요소가 부분적으로 투명하기 때문에 측정할 수 없습니다."
+
+msgctxt "docs.api:prose"
+msgid "Disabled styling only; also use `[aria-disabled=\"true\"]` or `disabled`."
+msgstr "비활성화 스타일링만 사용; 또한 `[aria-disabled=\"true\"]` 또는 `disabled`를 사용하세요."
+
+msgctxt "docs.api:prose"
+msgid "Associate the field with a visible `<label>`, use `aria-invalid` and `disabled` for state, and explain errors in text, not border color alone. Disabled text areas use system colors when `prefers-contrast: more` is set."
+msgstr "필드를 보이는 `<label>`과 연결하고, 상태에 대해 `aria-invalid` 및 `disabled`을 사용하세요. 오류는 텍스트로 설명하세요. 테두리 색상만으로는 아닙니다. 비활성화된 텍스트 영역은 `prefers-contrast: more`이 설정될 때 시스템 색상을 사용합니다."
+
+msgctxt "docs.api:prose"
+msgid "<!-- pantoken-value-scope:css%2Ftray.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
+msgstr "<!-- pantoken-value-scope:css%2Ftray.md -->\n이 컴포넌트의 CSS는 독립적으로 렌더링되고 작동합니다. {{ptk_code_0}}과 함께 쌍으로 사용하여 대화형 동작을 추가합니다. 아래의 [수정자 테이블]({{ptk_code_1}})을 참조합니다."
+
+msgctxt "docs.api:prose"
+msgid "The tray is a dialog or popover surface, so name it with `aria-label` or `aria-labelledby`, and its close control carries an `aria-label` (the `.instui-close-button` in the example uses `aria-label=\"Close\"`). When the interaction bundle is loaded, focus moves into an opened popover tray; it remains free to leave, and the tray closes only if the next focus target would be obscured."
+msgstr "트레이는 대화상자 또는 팝오버 표면이므로 `aria-label` 또는 `aria-labelledby`로 이름을 지정하고, 닫기 컨트롤에는 `aria-label` (예제의 `.instui-close-button`는 `aria-label=\"Close\"`)을 사용합니다. 상호작용 번들이 로드되면 포커스는 열린 팝오버 트레이로 이동합니다. 포커스는 자유롭게 떠날 수 있으며, 다음 포커스 대상이 가려질 경우에만 트레이가 닫힙니다."
+
+msgctxt "docs.api:prose"
+msgid "Wire a contenteditable field for click-to-edit commit/revert behaviour.\nEnter commits, Escape reverts; blur also commits if the value changed.\nFires a bubbling `change` CustomEvent with `detail.value` on commit.\nThe optional input type configures the editing hint only; consumers validate committed values.\nReturns a cleanup function that removes the editing listeners."
+msgstr "click-to-edit 커밋/되돌리기 동작을 위해 contenteditable 필드를 연결합니다.\nEnter로 커밋, Escape로 되돌리기; 값이 변경된 경우 흐림도 커밋합니다.\n커밋할 때 버블링 `change` CustomEvent를 `detail.value`과 함께 발생시킵니다.\n선택적 input 유형은 편집 힌트만 구성합니다. 소비자는 커밋된 값을 검증합니다.\n편집 리스너를 제거하는 정리 함수를 반환합니다."
+
+msgctxt "docs.api:prose"
+msgid "Move focus into an open tray and dismiss it if traversal would hide the next focus target."
+msgstr "열린 트레이로 포커스를 이동하고 순회가 다음 포커스 대상을 숨길 경우 해제합니다."
+
+msgctxt "docs.api:prose"
+msgid "Controls whether moving focus selects a tab."
+msgstr "포커스를 이동할 때 탭을 선택하는지 여부를 제어합니다."
+
+msgctxt "docs.api:prose"
+msgid "`<instui-in-place-edit>` — a click-to-edit field. `value` shows as text; on click/focus it becomes\neditable, Enter or blur commits (and fires a bubbling `change` event with `detail.value`), and\nEscape reverts to the pre-edit value. `readonly` disables editing. An external `value` change\nreflects into the field while it isn't being edited. Name the field with `aria-label` on the host.\n`input-type` accepts `text`, `number`,\n`email`, `url`, `tel`, or `search` as a non-validating editing hint."
+msgstr "`<instui-in-place-edit>`_ — 클릭 편집 필드입니다. _PTK__INLINE_CODE_1___ 텍스트로 표시되며 클릭/포커스 시 편집 가능해집니다\n편집 가능하게 되고, Enter 또는 blur가 커밋되며 (버블링 _PTK_INLINE__CODE_2___ 이벤트를 발생시키고 _PTK_INLINE_CODE__3___, 그리고\nEscape는 편집 전 값으로 돌아갑니다. _PTK_INLINE__CODE__4___ 편집을 비활성화합니다. 외부 _PTK_INLINE_CODE_5____ 변경은\n필드가 편집 중이 아닐 때 반영됩니다. 다음을 사용하여 필드 이름을 지정하세요 _PTK_INLINE_CODE_6___ 호스트에서.\n`input-type`_ 다음을 허용합니다 _PTK__INLINE_CODE_8_, _PTK_INLINE__CODE_9_,\n_PTK__INLINE__CODE_10_, _PTK__INLINE__CODE_11_, _PTK__INLINE__CODE_12_, 또는 _PTK__INLINE__CODE_13___ 비검증 편집 힌트로."
+
+msgctxt "docs.api:prose"
+msgid "`<instui-tabs>` — a light-DOM tabbed panel set. It keeps the existing `.instui-tabs` CSS contract\nintact while adding selection, panel visibility, and keyboard behavior through the shared tabs\ninteraction. Load `@pantoken/components/components.css` for the tab visuals.\nAdd `manual-activation` to move focus with arrow keys without selecting until Enter or Space."
+msgstr "`<instui-tabs>` — light-DOM 탭 패널 세트입니다. 기존 `.instui-tabs` CSS 계약\n유지하면서 공유 탭을 통해 선택, 패널 표시 및 키보드 동작을 추가합니다\n상호작용입니다. 로드 `@pantoken/components/components.css` 탭 시각화용입니다.\n추가 `manual-activation` Enter 또는 Space를 누를 때까지 선택하지 않고 화살표 키로 포커스를 이동합니다."
+
+msgctxt "docs.api:prose"
+msgid "Language tag for the isolated document's `<html>`, when known."
+msgstr "고립된 문서의 언어 태그 `<html>`, 알려진 경우."
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "TabsOptions"
+msgstr "TabsOptions"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initTray"
+msgstr "initTray"
+
+msgctxt "docs.api:prose"
+msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
+msgstr "측정된 12개의 텍스트가 모두 더 높은 대비로 통과했습니다. 다른 항목 하나는 하나의 색으로 축소할 수 없습니다. \"Sam Kim\"은 배경 이미지나 그래디언트가 뒤에 있어서 측정할 수 없습니다."

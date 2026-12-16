@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-07 19:50+0000\n"
+"PO-Revision-Date: 2026-12-16 11:52+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -32964,3 +32964,177 @@ msgstr "Plugins"
 msgctxt "docs.api:text"
 msgid "Boilerplates"
 msgstr "Mã mẫu"
+
+msgctxt "docs.api:prose"
+msgid "Pair the background with `.--text-inverse` for the supplied themes, verify contrast for custom themes, and don't use the AI treatment as the only sign that content came from an AI."
+msgstr "Ghép nền với `.--text-inverse` cho các chủ đề được cung cấp, xác minh độ tương phản cho các chủ đề tùy chỉnh và không sử dụng xử lý AI làm dấu hiệu duy nhất rằng nội dung đến từ AI."
+
+msgctxt "docs.api:prose"
+msgid "Use base text color instead of on-color; check contrast against the chosen surface."
+msgstr "Sử dụng màu văn bản cơ sở thay vì on-color; kiểm tra độ tương phản so với bề mặt được chọn."
+
+msgctxt "docs.api:prose"
+msgid "Expand unmodified children to share the available row width."
+msgstr "Mở rộng các phần tử con không được sửa đổi để chia sẻ chiều rộng hàng có sẵn."
+
+msgctxt "docs.api:prose"
+msgid "Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Pressed buttons also underline their labels as a non-color cue. Give icon-only buttons an accessible name. Half-width triggers have a 24px minimum width; check the resulting target size when overriding button dimensions. Disabled buttons use system colors with `prefers-contrast: more`."
+msgstr "Sử dụng một nhóm được gắn nhãn cho các hành động liên quan; khi các nút đại diện cho lựa chọn chuyển đổi, hiển thị từng trạng thái với aria-pressed. Các nút được nhấn cũng gạch dưới nhãn của chúng như một gợi ý không phải màu sắc. Cấp cho các nút chỉ có biểu tượng một tên có thể truy cập. Các kích hoạt nửa chiều rộng có chiều rộng tối thiểu 24px; kiểm tra kích thước mục tiêu kết quả khi ghi đè kích thước nút. Các nút bị vô hiệu hóa sử dụng màu hệ thống với `prefers-contrast: more`."
+
+msgctxt "docs.api:prose"
+msgid "All 31 measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Draft\" can't be measured because a background image or gradient sits behind it."
+msgstr "Tất cả 31 đoạn văn bản được đo lường đều vượt qua với độ tương phản cao hơn. hai đoạn khác không thể được giảm xuống một màu. \"Draft\" không thể được đo lường vì một hình ảnh nền hoặc độ dốc nằm phía sau nó."
+
+msgctxt "docs.api:prose"
+msgid "Drive the `-toggle` variant's pressed state with `aria-pressed`; pressed toggles also underline their label as a non-color cue. Prefer native `disabled` for unavailable buttons. In `prefers-contrast: more`, disabled buttons use system colors to keep their labels readable. `aria-disabled=\"true\"` only communicates and styles the state: it doesn't prevent activation or form submission. If using it to keep a control focusable, the application must suppress every activation and related action."
+msgstr "Điều khiển trạng thái nhấn của biến thể `-toggle` bằng `aria-pressed`; các nút được nhấn cũng gạch chân nhãn của chúng như một gợi ý không phải màu sắc. Ưu tiên `disabled` native cho các nút không có sẵn. Trong `prefers-contrast: more`, các nút bị tắt sử dụng màu hệ thống để giữ nhãn của chúng có thể đọc được. `aria-disabled=\"true\"` chỉ truyền đạt và áp dụng kiểu cho trạng thái: nó không ngăn chặn kích hoạt hoặc gửi biểu mẫu. Nếu sử dụng nó để giữ điều khiển có thể lấy tiêu điểm, ứng dụng phải chặn mọi kích hoạt và hành động liên quan."
+
+msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 96 of 417 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 122."
+msgstr " Khi các màu bắt buộc được bật, chỉ báo tiêu điểm rất yếu: chỉ 96 trên 417 pixel đã thay đổi đạt 3:1 so với màu chưa được tiêu điểm của chúng, và đủ để tính là khoảng nửa chu vi của điều khiển, 122."
+
+msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 59 of 299 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 110."
+msgstr " Khi các màu bắt buộc được bật, chỉ báo tiêu điểm rất yếu: chỉ 59 trên 299 pixel đã thay đổi đạt 3:1 so với màu chưa được tiêu điểm của chúng, và đủ để tính là khoảng nửa chu vi của điều khiển, 110."
+
+msgctxt "docs.api:prose"
+msgid "All 24 measured pieces of text pass with more contrast. three other pieces can't be reduced to one color. \"Summarize notes\" can't be measured because a background image or gradient sits behind it."
+msgstr "Tất cả 24 mẩu văn bản được đo lường đều vượt qua với độ tương phản cao hơn. ba mẩu khác không thể được giảm xuống một màu. \"Summarize notes\" không thể được đo lường vì một hình ảnh nền hoặc gradient nằm phía sau nó."
+
+msgctxt "docs.api:prose"
+msgid "Mark today with `aria-current=\"date\"` and give each day a full-date accessible name, since the day number alone is ambiguous. For static table cells, include the selected state in the accessible name. For an interactive ARIA grid, use `aria-selected` on the gridcell and provide the required grid keyboard behavior."
+msgstr "Đánh dấu hôm nay với `aria-current=\"date\"` và cung cấp cho mỗi ngày một tên có thể truy cập đầy đủ, vì chỉ riêng số ngày là không rõ ràng. Đối với các ô bảng tĩnh, hãy bao gồm trạng thái được chọn trong tên có thể truy cập. Đối với lưới ARIA tương tác, hãy sử dụng `aria-selected` trên gridcell và cung cấp hành vi bàn phím lưới bắt buộc."
+
+msgctxt "docs.api:prose"
+msgid "Expose a static grid as a named table with rows, column headers, and cells. Give each day a full-date accessible name, identify today with `aria-current=\"date\"`, and include the selected state in its name. Give each navigation button its own `aria-label`."
+msgstr "Hiển thị một lưới tĩnh dưới dạng một bảng được đặt tên có hàng, tiêu đề cột và ô. Cho mỗi ngày một tên có thể truy cập ngày đầy đủ, xác định hôm nay bằng `aria-current=\"date\"`, và bao gồm trạng thái được chọn trong tên của nó. Cho mỗi nút điều hướng của riêng nó `aria-label`."
+
+msgctxt "docs.api:prose"
+msgid "Wrap the native `<input type=\"checkbox\">` and its visible text in a `<label>` to supply its accessible name. For `-variant-toggle`, add `role=\"switch\"` to the input; switches don't support a mixed state. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for a mixed checkbox. `-readonly` is styling only since checkboxes have no native readonly attribute. Disabled label text uses `CanvasText` when `prefers-contrast: more` is set."
+msgstr "Bọc native `<input type=\"checkbox\">` và văn bản hiển thị của nó trong một `<label>` để cung cấp tên có thể tiếp cận của nó. Đối với `-variant-toggle`, thêm `role=\"switch\"` vào đầu vào; các công tắc không hỗ trợ trạng thái hỗn hợp. Đầu vào điều khiển `:checked`, `:indeterminate`, và `:disabled`; đặt `el.indeterminate = true` trong JavaScript cho một hộp kiểm hỗn hợp. `-readonly` chỉ là phong cách vì các hộp kiểm không có thuộc tính readonly gốc. Văn bản nhãn bị vô hiệu hóa sử dụng `CanvasText` khi `prefers-contrast: more` được đặt."
+
+msgctxt "docs.api:prose"
+msgid "Shown inline but not editable."
+msgstr "Hiển thị inline nhưng không thể chỉnh sửa."
+
+msgctxt "docs.api:prose"
+msgid "Give the editable element `role=\"textbox\"` and an accessible name (`aria-label`). A readonly textbox also needs `aria-readonly=\"true\"` and `tabindex=\"0\"`."
+msgstr "Cho phần tử có thể chỉnh sửa `role=\"textbox\"` và một tên có thể truy cập (`aria-label`). Một hộp văn bản chỉ đọc cũng cần `aria-readonly=\"true\"` và `tabindex=\"0\"`."
+
+msgctxt "docs.api:prose"
+msgid "Mark a disabled link with `aria-disabled=\"true\"`. Check inverse link contrast against the actual background; not every brand or accent background is dark enough. With `prefers-contrast: more`, disabled links use `CanvasText` on a `Canvas` surface."
+msgstr "Đánh dấu liên kết bị vô hiệu hóa bằng `aria-disabled=\"true\"`. Kiểm tra độ tương phản ngược của liên kết so với nền thực tế; không phải mọi nền thương hiệu hay accent đều đủ tối. Với `prefers-contrast: more`, các liên kết bị vô hiệu hóa sử dụng `CanvasText` trên `Canvas` bề mặt."
+
+msgctxt "docs.api:prose"
+msgid "A contained spinner honors reduced motion without hiding the overlay or loading indicator. Keep its status role and meaningful loading label. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading the content beneath it."
+msgstr "Một spinner được chứa sẽ tôn trọng chuyển động giảm mà không ẩn lớp phủ hoặc chỉ báo tải. Giữ vai trò trạng thái của nó và nhãn tải có ý nghĩa. Lớp scrim trong suốt làm giảm độ tương phản cho văn bản được che phủ; sử dụng bề mặt opaque nếu người dùng phải tiếp tục đọc nội dung bên dưới."
+
+msgctxt "docs.api:prose"
+msgid "A mask covers content visually but doesn't block assistive tech or the keyboard: make the covered region `inert` (or mark it `aria-busy`), keep the mask's own message as real text, and don't hide the focus indicator behind it. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading that content."
+msgstr "Một mặt nạ che phủ nội dung trực quan nhưng không chặn công nghệ hỗ trợ hoặc bàn phím: làm cho khu vực được che phủ `inert` (hoặc đánh dấu nó `aria-busy`), giữ tin nhắn của mặt nạ làm văn bản thực, và không ẩn chỉ báo tiêu điểm phía sau nó. Lớp phủ bán trong suốt làm giảm độ tương phản cho văn bản được che phủ; sử dụng bề mặt không trong suốt nếu người dùng phải tiếp tục đọc nội dung đó."
+
+msgctxt "docs.api:prose"
+msgid "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\">&lt;strong>More information&lt;/strong>&lt;/h2>\n  &lt;div class=\"body\">This example shows the large modal surface.&lt;/div>\n&lt;/dialog>"
+msgstr "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\">&lt;strong>Thông tin thêm&lt;/strong>&lt;/h2>\n  &lt;div class=\"body\">Ví dụ này hiển thị bề mặt modal lớn.&lt;/div>\n&lt;/dialog>"
+
+msgctxt "docs.api:prose"
+msgid "Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values. In `prefers-contrast: more`, inverse value labels use system colors."
+msgstr "Sử dụng nguyên vẹn `<progress>` cho phạm vi hoàn thành nhiệm vụ dựa trên 0 và `<meter>` khi giá trị tối thiểu khác 0. Cung cấp tên có thể truy cập cho bất kỳ phần tử nào bằng cách đặt nó vào `<label>` hoặc liên kết một `<label>` riêng biệt thông qua so khớp các giá trị `for` và `id`. Trong `prefers-contrast: more`, các nhãn giá trị ngược sử dụng màu hệ thống."
+
+msgctxt "docs.api:prose"
+msgid "A native `<input type=\"radio\">` drives `:checked` and `:disabled`; `-readonly` is styling only, since radios have no native readonly attribute. Disabled choices stay readable under `prefers-contrast: more` and `less`; selected disabled toggles retain an underline cue."
+msgstr "Một thuộc tính gốc `<input type=\"radio\">` điều khiển `:checked` và `:disabled`; `-readonly` chỉ là kiểu dáng, vì các nút radio không có thuộc tính readonly gốc. Các lựa chọn bị vô hiệu hoá vẫn dễ đọc dưới `prefers-contrast: more` và `less`; các nút bật tắt bị vô hiệu hoá được chọn giữ lại một gợi ý gạch chân."
+
+msgctxt "docs.api:prose"
+msgid "Rebrand (light), Canvas:"
+msgstr "Tái tạo thương hiệu (light), Canvas:"
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " Với prefers-contrast: less, năm phần văn bản rơi xuống dưới độ tương phản tối thiểu. Trường hợp tệ nhất là \"Disabled selected\" ở 1:1 (cần 4.5:1). Độ tương phản mềm mại chỉ được phép khi văn bản vẫn dễ đọc."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " Với prefers-contrast: less, một phần văn bản rơi xuống dưới độ tương phản tối thiểu. Trường hợp tệ nhất là \"Disabled selected\" ở 1:1 (cần 4.5:1). Độ tương phản mềm mại chỉ được phép khi văn bản vẫn dễ đọc."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " Với prefers-contrast: more, năm phần văn bản rơi xuống dưới độ tương phản tối thiểu. Trường hợp tệ nhất là \"Disabled selected\" ở 1:1 (cần 4.5:1)."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " Với prefers-contrast: more, một phần văn bản rơi xuống dưới độ tương phản tối thiểu. Trường hợp tệ nhất là \"Disabled selected\" ở 1:1 (cần 4.5:1)."
+
+msgctxt "docs.api:prose"
+msgid "Use a fieldset with a visible legend and one shared radio name with a checked default. Native radios\n  announce their checked state; overflow buttons need labels describing their scroll direction. In\n  `prefers-contrast: less`, segment labels retain readable system colors and the selected segment is underlined."
+msgstr "Sử dụng một fieldset với một legend hiển thị và một tên radio được chia sẻ với giá trị mặc định được chọn. Native radios\n  thông báo trạng thái được chọn của chúng; các nút tràn cần nhãn mô tả hướng cuộn. Trong\n  `prefers-contrast: less`, nhãn segment giữ lại màu hệ thống dễ đọc và segment được chọn được gạch chân."
+
+msgctxt "docs.api:prose"
+msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
+msgstr " Trong cửa sổ 320px, trang cuộn sang một bên (nó rộng 327px trong cửa sổ 320px), và 12 phần tử vượt quá cạnh phải: "
+
+msgctxt "docs.api:prose"
+msgid " ends at 327px; "
+msgstr " kết thúc tại 327px; "
+
+msgctxt "docs.api:prose"
+msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
+msgstr " kết thúc tại 327px; thead kết thúc tại 326px; và 5 phần tử khác. WCAG 1.4.10 Reflow (level AA) loại trừ nội dung hai chiều như bảng dữ liệu và bản đồ, vì vậy một người nên đánh giá xem điều đó có áp dụng hay không."
+
+msgctxt "docs.api:prose"
+msgid "All three measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
+msgstr "Cả ba phần văn bản được đo lường đều vượt qua với độ tương phản cao hơn. một phần khác không thể được giảm xuống một màu. \"Billing\" không thể được đo lường vì một phần tử phía sau nó có độ trong suốt một phần."
+
+msgctxt "docs.api:prose"
+msgid "Disabled styling only; also use `[aria-disabled=\"true\"]` or `disabled`."
+msgstr "Chỉ kiểu bị vô hiệu hoá; cũng sử dụng `[aria-disabled=\"true\"]` hoặc `disabled`."
+
+msgctxt "docs.api:prose"
+msgid "Associate the field with a visible `<label>`, use `aria-invalid` and `disabled` for state, and explain errors in text, not border color alone. Disabled text areas use system colors when `prefers-contrast: more` is set."
+msgstr "Liên kết trường với một `<label>`, sử dụng `aria-invalid` và `disabled` để quản lý trạng thái, giải thích lỗi bằng văn bản, không phải màu viền. Các vùng văn bản bị vô hiệu hóa sử dụng màu hệ thống khi `prefers-contrast: more` được đặt."
+
+msgctxt "docs.api:prose"
+msgid "<!-- pantoken-value-scope:css%2Ftray.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
+msgstr "<!-- pantoken-value-scope:css%2Ftray.md -->\nCSS của thành phần này hiển thị và hoạt động độc lập; ghép nó với {{ptk_code_0}} để thêm hành vi tương tác. Xem [bảng sửa đổi bên dưới]({{ptk_code_1}})."
+
+msgctxt "docs.api:prose"
+msgid "The tray is a dialog or popover surface, so name it with `aria-label` or `aria-labelledby`, and its close control carries an `aria-label` (the `.instui-close-button` in the example uses `aria-label=\"Close\"`). When the interaction bundle is loaded, focus moves into an opened popover tray; it remains free to leave, and the tray closes only if the next focus target would be obscured."
+msgstr "Khay là một bề mặt hộp thoại hoặc popover, vì vậy hãy đặt tên cho nó bằng `aria-label` hoặc `aria-labelledby`, và điều khiển đóng của nó mang theo `aria-label` (cái `.instui-close-button` trong ví dụ sử dụng `aria-label=\"Close\"`). Khi gói tương tác được tải, tiêu điểm sẽ chuyển vào khay popover đã mở; tiêu điểm vẫn tự do rời đi, và khay chỉ đóng nếu mục tiêu tiêu điểm tiếp theo sẽ bị che khuất."
+
+msgctxt "docs.api:prose"
+msgid "Wire a contenteditable field for click-to-edit commit/revert behaviour.\nEnter commits, Escape reverts; blur also commits if the value changed.\nFires a bubbling `change` CustomEvent with `detail.value` on commit.\nThe optional input type configures the editing hint only; consumers validate committed values.\nReturns a cleanup function that removes the editing listeners."
+msgstr "Kết nối một trường contenteditable để hành vi commit/revert click-to-edit.\nEnter để commit, Escape để revert; blur cũng commit nếu giá trị thay đổi.\nPhát ra một `change` CustomEvent với `detail.value` khi commit.\nLoại input tùy chọn chỉ cấu hình gợi ý chỉnh sửa; người tiêu dùng xác thực các giá trị được commit.\nTrả về một hàm dọn dẹp loại bỏ các trình nghe chỉnh sửa."
+
+msgctxt "docs.api:prose"
+msgid "Move focus into an open tray and dismiss it if traversal would hide the next focus target."
+msgstr "Di chuyển tiêu điểm vào khay mở và loại bỏ nó nếu di chuyển sẽ ẩn mục tiêu tiêu điểm tiếp theo."
+
+msgctxt "docs.api:prose"
+msgid "Controls whether moving focus selects a tab."
+msgstr "Kiểm soát việc chọn tab khi di chuyển tiêu điểm."
+
+msgctxt "docs.api:prose"
+msgid "`<instui-in-place-edit>` — a click-to-edit field. `value` shows as text; on click/focus it becomes\neditable, Enter or blur commits (and fires a bubbling `change` event with `detail.value`), and\nEscape reverts to the pre-edit value. `readonly` disables editing. An external `value` change\nreflects into the field while it isn't being edited. Name the field with `aria-label` on the host.\n`input-type` accepts `text`, `number`,\n`email`, `url`, `tel`, or `search` as a non-validating editing hint."
+msgstr "`<instui-in-place-edit>` — một trường có thể nhấp để chỉnh sửa. `value` hiển thị dưới dạng văn bản; khi nhấp hoặc lấy tiêu điểm nó trở thành\ncó thể chỉnh sửa, Enter hoặc blur xác nhận (và kích hoạt sự kiện nổi `change` có `detail.value`), và\nEscape hoàn nguyên về giá trị trước chỉnh sửa. `readonly` vô hiệu hóa chỉnh sửa. Một `value` thay đổi\nphản ánh vào trường trong khi nó không được chỉnh sửa. Đặt tên cho trường bằng `aria-label` trên máy chủ.\n`input-type` chấp nhận `text`, `number`,\n`email`, `url`, `tel`, hoặc `search` làm gợi ý chỉnh sửa không xác thực."
+
+msgctxt "docs.api:prose"
+msgid "`<instui-tabs>` — a light-DOM tabbed panel set. It keeps the existing `.instui-tabs` CSS contract\nintact while adding selection, panel visibility, and keyboard behavior through the shared tabs\ninteraction. Load `@pantoken/components/components.css` for the tab visuals.\nAdd `manual-activation` to move focus with arrow keys without selecting until Enter or Space."
+msgstr "`<instui-tabs>` — một bộ panel tabbed light-DOM. Nó giữ nguyên `.instui-tabs` quy ước CSS\nnguyên vẹn trong khi thêm khả năng lựa chọn, khả năng hiển thị panel, và hành vi bàn phím thông qua các tab được chia sẻ\ntương tác. Tải `@pantoken/components/components.css` cho hình ảnh trực quan tab.\nThêm `manual-activation` để di chuyển tiêu điểm bằng phím mũi tên mà không chọn cho đến khi nhấn Enter hoặc Space."
+
+msgctxt "docs.api:prose"
+msgid "Language tag for the isolated document's `<html>`, when known."
+msgstr "Thẻ ngôn ngữ cho `<html>` của tài liệu được cách ly, khi được biết."
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "TabsOptions"
+msgstr "TabsOptions"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initTray"
+msgstr "initTray"
+
+msgctxt "docs.api:prose"
+msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
+msgstr "Tất cả 12 mẩu văn bản được đo đạc đều đạt với độ tương phản cao hơn. một mẩu khác không thể giảm xuống một màu. \"Sam Kim\" không thể được đo lường vì có hình ảnh nền hoặc gradient phía sau nó."
