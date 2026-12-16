@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-07 19:37+0000\n"
+"PO-Revision-Date: 2026-12-16 04:26+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -29905,17 +29905,17 @@ msgstr "Yon bouton \"view fullscreen\" ki parèt lè w pase sourit la sou li, ko
 #~ msgid "Dismiss strategy:\n- `<dialog>` → `dialog.close()`\n- `[popover]` → `el.hidePopover()`\n- `.instui-alert` or `.instui-banner` → cancelable `dismiss` event, then fade out and remove\n- `[data-dismissible]` or `[open]` → remove open attr + fire bubbling `close`"
 #~ msgstr "Estrateji pou fèmen:\n- `<dialog>` → `dialog.close()`\n- `[popover]` → `el.hidePopover()`\n- `.instui-alert` or `.instui-banner` → evènman ki kapab anile `dismiss`, epi li fè yon fade out epi retire\n- `[data-dismissible]` or `[open]` → retire atribi open + voye evènman bubbling `close`"
 
-#~ msgctxt "docs.api:prose"
-#~ msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
-#~ msgstr " Nan yon fenèt 320px, paj la woule sou kote (li gen 327px lajè nan yon fenèt 320px), epi 12 eleman depase bò dwat la: "
+msgctxt "docs.api:prose"
+msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
+msgstr " Nan yon fenèt 320px, paj la scroll sou kote (li se 327px laj nan yon fenèt 320px), ak 12 eleman pase bò dwat la: "
 
-#~ msgctxt "docs.api:prose"
-#~ msgid " ends at 327px; "
-#~ msgstr " fini nan 327px; "
+msgctxt "docs.api:prose"
+msgid " ends at 327px; "
+msgstr " fini nan 327px; "
 
-#~ msgctxt "docs.api:prose"
-#~ msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
-#~ msgstr " fini nan 327px; thead fini nan 326px; epi gen 5 lòt. WCAG 1.4.10 Reflow (nivo AA) pa aplike pou kontni ki gen de dimansyon tankou tablo done ak kat jewografik, kidonk yon moun ta dwe jije si sa aplikab."
+msgctxt "docs.api:prose"
+msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
+msgstr " fini nan 327px; thead fini nan 326px; ak 5 ankò. WCAG 1.4.10 Reflow (nivo AA) ekzante kontni didelimensyonèl tankou tab done ak kat, donk yon moun dwe jije si sa a aplike."
 
 #, pantoken-verbatim
 msgctxt "docs.api:prose"
@@ -36066,3 +36066,111 @@ msgstr "Modèl"
 msgctxt "docs.api:prose"
 msgid "**Group:** Layouts · **Source:** [rubric-note.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/layouts/src/layouts/rubric-note/rubric-note.css)"
 msgstr "**Gwoup:** Miz an paj · **Sous:** [rubric-note.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/layouts/src/layouts/rubric-note/rubric-note.css)"
+
+msgctxt "docs.api:prose"
+msgid "Pair the background with `.--text-inverse` for the supplied themes, verify contrast for custom themes, and don't use the AI treatment as the only sign that content came from an AI."
+msgstr "Pèye background la avèk `.--text-inverse` pou tèm yo ba yo, verifye kontrast pou tèm koustom, epi pa itilize tretman AI a kòm sèl siy ke kontni a soti nan yon AI."
+
+msgctxt "docs.api:prose"
+msgid "Use base text color instead of on-color; check contrast against the chosen surface."
+msgstr "Itilize koulè tèks baz olye de on-color; verifye kontrast kont sifas chwazi a."
+
+msgctxt "docs.api:prose"
+msgid "Expand unmodified children to share the available row width."
+msgstr "Elaji timoun ki pa modifye yo pou pataje lajè ranje ki disponib."
+
+msgctxt "docs.api:prose"
+msgid "Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Pressed buttons also underline their labels as a non-color cue. Give icon-only buttons an accessible name. Half-width triggers have a 24px minimum width; check the resulting target size when overriding button dimensions. Disabled buttons use system colors with `prefers-contrast: more`."
+msgstr "Itilize yon gwoup etikal pou aksyon ki konekte; lè bouton yo reprezante yon chwa baskil, ekspoze chak eta ak aria-pressed. Bouton yo pese yo tou souliye etikèt yo kòm yon siyal ki pa sé koulè. Bay bouton ki gen sèlman piktogram yon non ki aksesib. Deklanshè ki gade mwatye lajè yo gen yon minimòm lajè 24px; verifye gwosè sib la ki rezilte a lè w ap ranvèse dimansyon bouton yo. Bouton ki desaktive yo itilize koulè sistèm ak `prefers-contrast: more`."
+
+msgctxt "docs.api:prose"
+msgid "All 31 measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Draft\" can't be measured because a background image or gradient sits behind it."
+msgstr "Tout 31 mòso tèks mezire yo pase avèk plis kontrast. De lòt mòso pa ka redwi a yon sèl koulè. \"Draft\" pa ka mezire paske yon imaj background oswa yon gradient chita derye l."
+
+msgctxt "docs.api:prose"
+msgid "Drive the `-toggle` variant's pressed state with `aria-pressed`; pressed toggles also underline their label as a non-color cue. Prefer native `disabled` for unavailable buttons. In `prefers-contrast: more`, disabled buttons use system colors to keep their labels readable. `aria-disabled=\"true\"` only communicates and styles the state: it doesn't prevent activation or form submission. If using it to keep a control focusable, the application must suppress every activation and related action."
+msgstr "Kontwole `-toggle` eta prese varyant la avèk `aria-pressed`; bascule prese tou souliye etikèt yo kòm yon siyal ki pa koulè. Preferé `disabled` natif pou bouton ki pa disponib. Nan `prefers-contrast: more`, bouton dezaktive itilize koulè sistèm pou kenbe etikèt yo ka li. `aria-disabled=\"true\"` sèlman komunike ak style eta a: li pa anpeche aktivasyon oswa soumisyon fòm. Si ou itilize li pou kenbe yon kontwòl ki akseptab atansyon, aplikasyon an dwe siprime chak aktivasyon ak aksyon ki gen rapò."
+
+msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 96 of 417 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 122."
+msgstr " Avèk koulè fòse, endikatè fokis la fèb: sèlman 96 sou 417 piksèl chanje rive nan 3:1 kont koulè yo san fokis, ak ase pou konte se anviwon mwatye perimèt kontwòl la, 122."
+
+msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 59 of 299 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 110."
+msgstr " Avèk koulè fòse, endikatè fokis la fèb: sèlman 59 sou 299 piksèl chanje rive nan 3:1 kont koulè yo san fokis, ak ase pou konte se anviwon mwatye perimèt kontwòl la, 110."
+
+msgctxt "docs.api:prose"
+msgid "All 24 measured pieces of text pass with more contrast. three other pieces can't be reduced to one color. \"Summarize notes\" can't be measured because a background image or gradient sits behind it."
+msgstr "Tout 24 moso tèks mezire yo pase avèk plis contrast. twa lòt moso pa kapab redui a yon sèl koulè. \"Rezime nòt\" pa kapab mezire paske yon imaj background oswa yon gradient chita dèyè li."
+
+msgctxt "docs.api:prose"
+msgid "Mark today with `aria-current=\"date\"` and give each day a full-date accessible name, since the day number alone is ambiguous. For static table cells, include the selected state in the accessible name. For an interactive ARIA grid, use `aria-selected` on the gridcell and provide the required grid keyboard behavior."
+msgstr "Mete mak sou jodi a avèk `aria-current=\"date\"` epi bay chak jou yon non aksesib ki gen dat konplè, paske nimewo jou a sèl pa ase klè. Pou selil tablo estatik, mete eta seleksyone nan non aksesib la. Pou yon tablo ARIA entèaktif, itilize `aria-selected` sou selil tablo a epi bay konpòtman klavye tablo ki nesesè a."
+
+msgctxt "docs.api:prose"
+msgid "Expose a static grid as a named table with rows, column headers, and cells. Give each day a full-date accessible name, identify today with `aria-current=\"date\"`, and include the selected state in its name. Give each navigation button its own `aria-label`."
+msgstr "Ekspóz yon gri estatik kòm yon tablo nonmen avèk ranje, antèt kolòn, ak selil. Bay chak jou yon non aksesib dat konplè, idantifye jodi a avèk `aria-current=\"date\"`, epi enkli eta a chwazi nan non li. Bay chak bouton navigasyon pa li pwòp `aria-label`."
+
+msgctxt "docs.api:prose"
+msgid "Wrap the native `<input type=\"checkbox\">` and its visible text in a `<label>` to supply its accessible name. For `-variant-toggle`, add `role=\"switch\"` to the input; switches don't support a mixed state. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for a mixed checkbox. `-readonly` is styling only since checkboxes have no native readonly attribute. Disabled label text uses `CanvasText` when `prefers-contrast: more` is set."
+msgstr "Vlope natif la `<input type=\"checkbox\">` ak tèks vizib li nan yon `<label>` pou bay non aksesib li. Pou `-variant-toggle`, ajoute `role=\"switch\"` nan entrée a; switch yo pa sipòte yon eta melanje. Entrée a dirije `:checked`, `:indeterminate`, ak `:disabled`; mete `el.indeterminate = true` nan JavaScript pou yon checkbox melanje. `-readonly` se estil sèlman paske checkbox yo pa gen atribi readonly natif. Tèks etikèt desaktive itilize `CanvasText` lè `prefers-contrast: more` mete."
+
+msgctxt "docs.api:prose"
+msgid "Shown inline but not editable."
+msgstr "Montre sou liy men pa editab."
+
+msgctxt "docs.api:prose"
+msgid "Give the editable element `role=\"textbox\"` and an accessible name (`aria-label`). A readonly textbox also needs `aria-readonly=\"true\"` and `tabindex=\"0\"`."
+msgstr "Bay eleman editab la `role=\"textbox\"` ak yon non aksesib (`aria-label`). Yon tekstboks li sèlman tou bezwen `aria-readonly=\"true\"` ak `tabindex=\"0\"`."
+
+msgctxt "docs.api:prose"
+msgid "Mark a disabled link with `aria-disabled=\"true\"`. Check inverse link contrast against the actual background; not every brand or accent background is dark enough. With `prefers-contrast: more`, disabled links use `CanvasText` on a `Canvas` surface."
+msgstr "Mak yon lyen dèaktive ak `aria-disabled=\"true\"`. Verifye kontras lyen envès sou fon aktyèl la; se pa tout fon mak oswa aksent ki sifizaman nwa. Avèk `prefers-contrast: more`, lyen dèaktive itilize `CanvasText` sou yon `Canvas` sifas."
+
+msgctxt "docs.api:prose"
+msgid "A contained spinner honors reduced motion without hiding the overlay or loading indicator. Keep its status role and meaningful loading label. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading the content beneath it."
+msgstr "Yon spinner ki konteni respekte mouvman redwi san kache sipèpozisyon an oswa endikatè chajman nan. Konsève wòl estati li ak yon etikèt chajman ki gen siyifikasyon. Vwal translisid la diminye kontrast pou tèks ki kouvri; itilize yon sifas opak si itilizatè yo dwe kontinye li kontent la anba li."
+
+msgctxt "docs.api:prose"
+msgid "A mask covers content visually but doesn't block assistive tech or the keyboard: make the covered region `inert` (or mark it `aria-busy`), keep the mask's own message as real text, and don't hide the focus indicator behind it. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading that content."
+msgstr "Yon mask kouvri kontèn vizyèlman men li pa bloke teknoloji asistan oswa klavye a: fè rejyon ki kouvri a `inert` (oswa mak-l `aria-busy`), kenbe mesaj pwòp mask la kòm tèks rèl, epi pa kache endikatè fòkis la dèyè-l. Ekran transparan an bese kontrast pou tèks ki kouvri; itilize yon sifas opak si itilizatè yo dwe kontinye li kontèn sa a."
+
+msgctxt "docs.api:prose"
+msgid "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\">&lt;strong>More information&lt;/strong>&lt;/h2>\n  &lt;div class=\"body\">This example shows the large modal surface.&lt;/div>\n&lt;/dialog>"
+msgstr "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\"&gt;\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\"&gt;&lt;strong&gt;Plis enfòmasyon&lt;/strong&gt;&lt;/h2&gt;\n  &lt;div class=\"body\"&gt;Egzanp sa a montre sifas modal gwo a.&lt;/div&gt;\n&lt;/dialog&gt;"
+
+msgctxt "docs.api:prose"
+msgid "Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values. In `prefers-contrast: more`, inverse value labels use system colors."
+msgstr "Itilize natif `<progress>` pou yon ranj konplèsyon travay ki baze sou zewo epi `<meter>` lè minimòm nan pa zewo. Bay swa eleman an yon non aksesib lè mete l andedan `<label>` oswa asosye yon `<label>` atravè matche `for` epi `id` valè. Nan `prefers-contrast: more`, etikèt valè envèse itilize koulè sistèm."
+
+msgctxt "docs.api:prose"
+msgid "A native `<input type=\"radio\">` drives `:checked` and `:disabled`; `-readonly` is styling only, since radios have no native readonly attribute. Disabled choices stay readable under `prefers-contrast: more` and `less`; selected disabled toggles retain an underline cue."
+msgstr "Yon eleman natif `<input type=\"radio\">` kondwi `:checked` ak `:disabled`; `-readonly` se sèlman estilizasyon, depi radyo pa gen atribi readonly natif. Opsyon dezaktive yo rete lizib anba `prefers-contrast: more` ak `less`; baskil dezaktive yo konsève yon siyal souligneman."
+
+msgctxt "docs.api:prose"
+msgid "Rebrand (light), Canvas:"
+msgstr "Rebran (light), Canvas:"
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " Avèk prefers-contrast: mwens, senk moso tèks tonbe anba kontras minimòm. Pi move se \"Disabled selected\" a 1:1 (bezwen 4.5:1). Kontras pi dou se okre sèlman pandan tèks rete lizib."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+msgstr " Avèk prefers-contrast: mwens, yon moso tèks tonbe anba kontras minimòm. Pi move se \"Disabled selected\" a 1:1 (bezwen 4.5:1). Kontras pi dou se okre sèlman pandan tèks rete lizib."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " Avèk prefers-contrast: plis, senk moso tèks tonbe anba kontras minimòm. Pi move se \"Disabled selected\" a 1:1 (bezwen 4.5:1)."
+
+msgctxt "docs.api:prose"
+msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+msgstr " Avèk prefers-contrast: plis, yon moso tèks tonbe anba kontras minimòm. Pi move se \"Disabled selected\" a 1:1 (bezwen 4.5:1)."
+
+msgctxt "docs.api:prose"
+msgid "Use a fieldset with a visible legend and one shared radio name with a checked default. Native radios\n  announce their checked state; overflow buttons need labels describing their scroll direction. In\n  `prefers-contrast: less`, segment labels retain readable system colors and the selected segment is underlined."
+msgstr "Sèvi ak yon fieldset ak yon legend vizib ak yon non radio pataje ak yon default tcheke. Radyo natif\n  anonse eta check yo; bouton overflow yo bezwen label ki dekri direksyon scroll yo. Nan\n  `prefers-contrast: less`, label segment yo konsève koulè sistèm ki lizib ak segment selektyone a souline."
+
+msgctxt "docs.api:prose"
+msgid "All three measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
+msgstr "Tout twa moso tèks ki mezire yo gen plis kontrast. yon lòt moso pa ka redwi a yon sèl koulè. \"Billing\" pa ka mezire paske yon eleman dèyè l yo patiyelman transparan."

@@ -62,6 +62,45 @@ test("accepts a removed-family review in the validated handoff", () => {
   ).not.toThrow();
 });
 
+test("validates optional fields on token review references", () => {
+  const empty = { rebrand: [], canvas: [], canvasHighContrast: [] };
+  const review = componentReviews(empty, empty, {
+    core: ["card"],
+    custom: [],
+    upstream: ["card"],
+    previousFamilies: ["card"],
+    families: [],
+  })[0]!;
+  const references = [
+    { token: "--instui-color-text-primary", theme: "rebrand" },
+    {
+      token: "--instui-color-text-primary",
+      theme: "canvas",
+      before: "old",
+      after: "new",
+      automatic: true,
+    },
+  ];
+
+  expect(() =>
+    validateMaintenanceResult(
+      { ...artifact(), componentReviews: [{ ...review, references }] },
+      base,
+      proposal,
+    ),
+  ).not.toThrow();
+  expect(() =>
+    validateMaintenanceResult(
+      {
+        ...artifact(),
+        componentReviews: [{ ...review, references: [{ ...references[1]!, theme: 2 }] }],
+      },
+      base,
+      proposal,
+    ),
+  ).toThrow();
+});
+
 test("accepts only the TruncateText utility as a utility review destination", () => {
   const empty = { rebrand: [], canvas: [], canvasHighContrast: [] };
   const reviews = componentReviews(empty, empty, {
