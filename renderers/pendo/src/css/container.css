@@ -28,10 +28,10 @@
  * @part ._pendo-backdrop — Fixed full-viewport overlay; display toggled by Pendo at runtime.
  * @part ._pendo-step-container-size — Positioning/sizing wrapper; stacks above the backdrop.
  * @part ._pendo-step-container-styles — The visible card dialog; styled per layout type.
+ * @part ._pendo-step-container-styles::before {@as banner-icon-swatch} — The banner icon's coloured background.
+ * @part ._pendo-step-container-styles::after {@as status-icon} — The banner or alert icon.
  * @part .pendo-tooltip-caret — Caret fill triangle (popover/survey only); one of four directional variants.
  * @part .pendo-tooltip-caret-border — 1px-larger caret border layer drawn behind the fill (popover/survey only).
- * @pseudo ::before — Solid variant-coloured sidebar strip on `._pendo-step-container-styles` (alert only), flush with the rounded start edge.
- * @pseudo ::after — Status icon on `._pendo-step-container-styles` (alert only), masked and centred over the strip.
  * @property --_alert-color {@syntax "<color>"} — Private; the variant border/strip colour, set by the variant class.
  * @property --_alert-icon {@syntax "<url>"} — Private; the variant status icon, set by the variant class.
  * @property --caret-color {@syntax "<color>"} — Private; the caret fill colour (maps to `view-background-primary`).
