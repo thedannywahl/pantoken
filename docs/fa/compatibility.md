@@ -11,16 +11,16 @@
 | بسته                                     | فراهم‌شده برای | بازه                                                  | نسخهٔ حل‌شده            |
 | ---------------------------------------- | ------------- | ----------------------------------------------------- | --------------------- |
 | `@instructure/instructure-design-tokens` | token-ir      | `github:instructure/instructure-design-tokens#v3.0.0` | `v3.0.0@99ba5472158d` |
-| `@instructure/ui-icons`                  | icons         | `^11.7.11`                                            | `11.7.11`             |
+| `@instructure/ui-icons`                  | icons         | `^11.7.12`                                            | `11.7.12`             |
 | `lucide`                                 | icons         | `^1.75.0`                                             | `1.90.0`              |
-| `@instructure/ui-heading`                | instui-react  | `^11.7.11`                                            | `11.7.11`             |
-| `@instructure/ui-text`                   | instui-react  | `^11.7.11`                                            | `11.7.11`             |
-| `@instructure/ui-link`                   | instui-react  | `^11.7.11`                                            | `11.7.11`             |
-| `@instructure/ui-list`                   | instui-react  | `^11.7.11`                                            | `11.7.11`             |
-| `@instructure/ui-table`                  | instui-react  | `^11.7.11`                                            | `11.7.11`             |
-| `@instructure/ui-view`                   | instui-react  | `^11.7.11`                                            | `11.7.11`             |
-| `@instructure/ui-img`                    | instui-react  | `^11.7.11`                                            | `11.7.11`             |
-| `@instructure/ui-alerts`                 | instui-react  | `^11.7.11`                                            | `11.7.11`             |
+| `@instructure/ui-heading`                | instui-react  | `^11.7.12`                                            | `11.7.12`             |
+| `@instructure/ui-text`                   | instui-react  | `^11.7.12`                                            | `11.7.12`             |
+| `@instructure/ui-link`                   | instui-react  | `^11.7.12`                                            | `11.7.12`             |
+| `@instructure/ui-list`                   | instui-react  | `^11.7.12`                                            | `11.7.12`             |
+| `@instructure/ui-table`                  | instui-react  | `^11.7.12`                                            | `11.7.12`             |
+| `@instructure/ui-view`                   | instui-react  | `^11.7.12`                                            | `11.7.12`             |
+| `@instructure/ui-img`                    | instui-react  | `^11.7.12`                                            | `11.7.12`             |
+| `@instructure/ui-alerts`                 | instui-react  | `^11.7.12`                                            | `11.7.12`             |
 
 ## مصرف‌کنندگان
 

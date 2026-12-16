@@ -11,16 +11,16 @@
 | 패키지                                   | 입력 항목    | 범위                                                  | 해석된 버전           |
 | ---------------------------------------- | ------------ | ----------------------------------------------------- | --------------------- |
 | `@instructure/instructure-design-tokens` | token-ir     | `github:instructure/instructure-design-tokens#v3.0.0` | `v3.0.0@99ba5472158d` |
-| `@instructure/ui-icons`                  | 아이콘       | `^11.7.11`                                            | `11.7.11`             |
+| `@instructure/ui-icons`                  | 아이콘       | `^11.7.12`                                            | `11.7.12`             |
 | `lucide`                                 | 아이콘       | `^1.75.0`                                             | `1.90.0`              |
-| `@instructure/ui-heading`                | instui-react | `^11.7.11`                                            | `11.7.11`             |
-| `@instructure/ui-text`                   | instui-react | `^11.7.11`                                            | `11.7.11`             |
-| `@instructure/ui-link`                   | instui-react | `^11.7.11`                                            | `11.7.11`             |
-| `@instructure/ui-list`                   | instui-react | `^11.7.11`                                            | `11.7.11`             |
-| `@instructure/ui-table`                  | instui-react | `^11.7.11`                                            | `11.7.11`             |
-| `@instructure/ui-view`                   | instui-react | `^11.7.11`                                            | `11.7.11`             |
-| `@instructure/ui-img`                    | instui-react | `^11.7.11`                                            | `11.7.11`             |
-| `@instructure/ui-alerts`                 | instui-react | `^11.7.11`                                            | `11.7.11`             |
+| `@instructure/ui-heading`                | instui-react | `^11.7.12`                                            | `11.7.12`             |
+| `@instructure/ui-text`                   | instui-react | `^11.7.12`                                            | `11.7.12`             |
+| `@instructure/ui-link`                   | instui-react | `^11.7.12`                                            | `11.7.12`             |
+| `@instructure/ui-list`                   | instui-react | `^11.7.12`                                            | `11.7.12`             |
+| `@instructure/ui-table`                  | instui-react | `^11.7.12`                                            | `11.7.12`             |
+| `@instructure/ui-view`                   | instui-react | `^11.7.12`                                            | `11.7.12`             |
+| `@instructure/ui-img`                    | instui-react | `^11.7.12`                                            | `11.7.12`             |
+| `@instructure/ui-alerts`                 | instui-react | `^11.7.12`                                            | `11.7.12`             |
 
 ## 소비자
 

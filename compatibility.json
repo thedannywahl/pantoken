@@ -6,8 +6,8 @@
       "feeds": "token-ir"
     },
     "@instructure/ui-icons": {
-      "range": "^11.7.11",
-      "resolved": "11.7.11",
+      "range": "^11.7.12",
+      "resolved": "11.7.12",
       "feeds": "icons"
     },
     "lucide": {
@@ -16,43 +16,43 @@
       "feeds": "icons"
     },
     "@instructure/ui-heading": {
-      "range": "^11.7.11",
-      "resolved": "11.7.11",
+      "range": "^11.7.12",
+      "resolved": "11.7.12",
       "feeds": "instui-react"
     },
     "@instructure/ui-text": {
-      "range": "^11.7.11",
-      "resolved": "11.7.11",
+      "range": "^11.7.12",
+      "resolved": "11.7.12",
       "feeds": "instui-react"
     },
     "@instructure/ui-link": {
-      "range": "^11.7.11",
-      "resolved": "11.7.11",
+      "range": "^11.7.12",
+      "resolved": "11.7.12",
       "feeds": "instui-react"
     },
     "@instructure/ui-list": {
-      "range": "^11.7.11",
-      "resolved": "11.7.11",
+      "range": "^11.7.12",
+      "resolved": "11.7.12",
       "feeds": "instui-react"
     },
     "@instructure/ui-table": {
-      "range": "^11.7.11",
-      "resolved": "11.7.11",
+      "range": "^11.7.12",
+      "resolved": "11.7.12",
       "feeds": "instui-react"
     },
     "@instructure/ui-view": {
-      "range": "^11.7.11",
-      "resolved": "11.7.11",
+      "range": "^11.7.12",
+      "resolved": "11.7.12",
       "feeds": "instui-react"
     },
     "@instructure/ui-img": {
-      "range": "^11.7.11",
-      "resolved": "11.7.11",
+      "range": "^11.7.12",
+      "resolved": "11.7.12",
       "feeds": "instui-react"
     },
     "@instructure/ui-alerts": {
-      "range": "^11.7.11",
-      "resolved": "11.7.11",
+      "range": "^11.7.12",
+      "resolved": "11.7.12",
       "feeds": "instui-react"
     }
   },
