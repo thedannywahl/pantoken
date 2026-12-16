@@ -5,6 +5,7 @@ import { afterEach, expect, test, vi } from "vite-plus/test";
 import { parseCssDocs } from "@cssdoc/core";
 import { Window } from "happy-dom";
 import { auditRecords } from "../scripts/audit-plugin-components.ts";
+import { maskUtility } from "../src/utilities/mask/index.ts";
 import {
   auditInvocation,
   authoredTargets,
@@ -76,6 +77,53 @@ test("segmented control audit groups have visible legends", () => {
         expect(group.hasAttribute("aria-label")).toBe(false);
       }
     }
+  } finally {
+    void window.happyDOM.abort();
+  }
+});
+test("tray automation controls use the component focus styles", () => {
+  const record = auditRecords().find((item) => item.name === "tray")!;
+  const examples = collectExamples(parseCssDocs(record.rules("instui-")), ["tray"]);
+  const window = new Window();
+  try {
+    for (const example of examples) {
+      window.document.body.innerHTML = example.html;
+      const buttons = [...window.document.querySelectorAll("button")];
+      expect(buttons.length).toBeGreaterThan(1);
+      expect(buttons.every((button) => button.classList.contains("instui-button"))).toBe(true);
+    }
+  } finally {
+    void window.happyDOM.abort();
+  }
+});
+test("global mask audit marks covered content busy and keeps status text outside it", () => {
+  const [record] = parseCssDocs(maskUtility.css({ prefix: "instui" }));
+  const example = collectExamples([record!], ["maskglobal"])[0]!;
+  const window = new Window();
+  try {
+    window.document.body.innerHTML = example.html;
+    const region = window.document.querySelector('[role="region"][aria-busy="true"]');
+    const status = window.document.querySelector('[role="status"]');
+    expect(region).not.toBeNull();
+    expect(region?.textContent?.trim()).toBe("");
+    expect(status?.textContent?.trim()).toBe("Loading grades…");
+    expect(status?.closest('[aria-busy="true"]')).toBeNull();
+  } finally {
+    void window.happyDOM.abort();
+  }
+});
+test("Tabs automation fixture scopes keyboard checks to one tablist", () => {
+  const record = auditRecords().find((item) => item.name === "tabs")!;
+  const [example] = collectExamples(parseCssDocs(record.rules("instui-")), ["tabs"]);
+  const window = new Window();
+  try {
+    window.document.body.innerHTML = example!.html;
+    const tablists = window.document.querySelectorAll('[role="tablist"]');
+    expect(tablists).toHaveLength(1);
+    const tabs = [...tablists[0]!.querySelectorAll('[role="tab"]')];
+    expect(tabs.filter((tab) => tab.getAttribute("aria-selected") === "true")).toHaveLength(1);
+    expect(tabs.at(-1)?.getAttribute("id")).toBe("notifications-tab");
+    expect(tabs.at(-1)?.hasAttribute("disabled")).toBe(false);
   } finally {
     void window.happyDOM.abort();
   }
@@ -558,6 +606,7 @@ test("inlines only built supplementary styles, local fonts, and production behav
   );
   expect(html).toContain("data:font/woff2;base64,");
   expect(html).toContain("window.production = true");
+  expect(html).toContain("body{padding:1rem}");
   expect(html).toContain('style.colorScheme = "dark"');
   expect(html).toContain('dataset.pantokenTheme = "rebrand"');
   expect(html).not.toContain("https://");
@@ -625,7 +674,17 @@ test.each(["success", "pack failure", "fixture gap", "no archetype", "full inven
       expect(coverage.evidence[0].completed).toHaveLength(4);
       const mapping = JSON.parse(readFileSync(join(root, "mapping-button.json"), "utf8"));
       expect(Object.keys(mapping)).toHaveLength(4);
-      expect(run.mock.calls.at(-1)![1]).toContain("--no-generate");
+      const args = run.mock.calls.at(-1)![1];
+      expect(args).toContain("--no-generate");
+      expect(
+        args
+          .slice(2, args.indexOf("--wcag"))
+          .every((target) =>
+            target.includes(
+              "npm:@pantoken/components/base.css,@pantoken/components/components.css,@pantoken/css/scope.css",
+            ),
+          ),
+      ).toBe(true);
     } else if (outcome === "full inventory") {
       expect(coverage.evidence).toHaveLength(9);
       expect(

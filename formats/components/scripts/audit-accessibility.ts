@@ -550,7 +550,7 @@ export function renderNpmFixture(item: AuditCase, assets: string): string {
         `<script>${readFileSync(join(assets, "interactions", `${name}.iife.js`), "utf8").replaceAll("</script", "<\\/script")}</script>`,
     )
     .join("\n");
-  return `<style>${styles}</style>
+  return `<style>${styles}\nbody{padding:1rem}</style>
   <script>
   document.documentElement.lang = "en";
   document.documentElement.dataset.pantokenTheme = ${JSON.stringify(item.theme)};
@@ -615,7 +615,7 @@ export async function runNpmAudits(
             .filter((item) => item.record === name)
             .map(
               (item) =>
-                `npm-${item.id}=npm:@pantoken/components/components.css,@pantoken/css/scope.css,${companions.join(",")}`,
+                `npm-${item.id}=npm:@pantoken/components/base.css,@pantoken/components/components.css,@pantoken/css/scope.css,${companions.join(",")}`,
             );
           const mappingFile = join(out, `mapping-${archetype}.json`);
           writeFileSync(
