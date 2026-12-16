@@ -1,0 +1,1 @@
+Find the available Snyk Code scanning tool/command for the current repository. Return the exact invocation and required inputs; do not run a scan or modify files.
