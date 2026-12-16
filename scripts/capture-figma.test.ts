@@ -1,8 +1,20 @@
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { execFile } from "node:child_process";
+import {
+  copyFile,
+  mkdir,
+  mkdtemp,
+  readFile,
+  realpath,
+  rm,
+  symlink,
+  writeFile,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import { afterEach, expect, test, vi } from "vite-plus/test";
-import { captureFigma } from "./capture-figma.ts";
+import { captureFigma, loadFigmaEnvironment } from "./capture-figma.ts";
 
 const temporary: string[] = [];
 const fileKey = "abcdefghijklmnopqrstuv";
@@ -18,6 +30,76 @@ async function destination(): Promise<string> {
 afterEach(async () => {
   vi.unstubAllGlobals();
   for (const dir of temporary.splice(0)) await rm(dir, { recursive: true, force: true });
+});
+
+test("loads local environment files without overriding inherited values", async () => {
+  const parent = await mkdtemp(join(tmpdir(), "pantoken-figma-env-"));
+  temporary.push(parent);
+  const local = join(parent, ".env.local");
+  const base = join(parent, ".env");
+  await writeFile(local, "FIGMA_TOKEN=local-token\nLOCAL_ONLY=local\n");
+  await writeFile(base, "FIGMA_TOKEN=base-token\nBASE_ONLY=base\n");
+
+  const env = { FIGMA_TOKEN: "inherited-token" };
+  loadFigmaEnvironment([local, base], env);
+  expect(env).toEqual({ FIGMA_TOKEN: "inherited-token", LOCAL_ONLY: "local", BASE_ONLY: "base" });
+
+  const fileEnv: Record<string, string> = {};
+  loadFigmaEnvironment([local, base], fileEnv);
+  expect(fileEnv.FIGMA_TOKEN).toBe("local-token");
+});
+
+test("allows absent environment files but surfaces decryption errors", async () => {
+  const parent = await mkdtemp(join(tmpdir(), "pantoken-figma-env-"));
+  temporary.push(parent);
+  const envFile = join(parent, ".env.local");
+  expect(() => loadFigmaEnvironment([envFile], {})).not.toThrow();
+  await writeFile(envFile, "FIGMA_TOKEN=encrypted:invalid\n");
+  expect(() => loadFigmaEnvironment([envFile], {})).toThrow();
+});
+
+test("the CLI loads the local token when capturing a file", async () => {
+  const parent = await mkdtemp(join(tmpdir(), "pantoken-figma-cli-"));
+  temporary.push(parent);
+  const scripts = join(await realpath(parent), "scripts");
+  await mkdir(join(scripts, "release"), { recursive: true });
+  await copyFile(
+    fileURLToPath(new URL("./capture-figma.ts", import.meta.url)),
+    join(scripts, "capture-figma.ts"),
+  );
+  await copyFile(
+    fileURLToPath(new URL("./release/cli.ts", import.meta.url)),
+    join(scripts, "release/cli.ts"),
+  );
+  await symlink(
+    fileURLToPath(new URL("../node_modules", import.meta.url)),
+    join(parent, "node_modules"),
+  );
+  await writeFile(join(parent, "package.json"), '{"type":"module"}');
+  await writeFile(join(parent, ".env.local"), "FIGMA_TOKEN=local-token\n");
+  await writeFile(
+    join(parent, "mock-fetch.mjs"),
+    `globalThis.fetch = async (_url, options) => {
+      if (options.headers["X-Figma-Token"] !== "local-token") throw new Error("Wrong token");
+      return Response.json({ document: {} });
+    };\n`,
+  );
+  const { FIGMA_TOKEN: _token, ...env } = process.env;
+  const output = join(parent, "capture");
+  await promisify(execFile)(
+    process.execPath,
+    [
+      "--import",
+      join(parent, "mock-fetch.mjs"),
+      join(scripts, "capture-figma.ts"),
+      "--file-key",
+      fileKey,
+      "--output",
+      output,
+    ],
+    { env },
+  );
+  expect(JSON.parse(await readFile(join(output, "design.json"), "utf8"))).toEqual({ document: {} });
 });
 
 test("captures stable library data, optional variables, and selected images without exposing the token", async () => {

@@ -4,8 +4,14 @@
 
 The read-only capture script saves a complete Figma file as key-sorted `design.json`, with volatile
 file metadata in `capture.json` so snapshots of the same file can be diffed. It uses a new output
-directory and never overwrites an existing one. Set `FIGMA_TOKEN` privately in the environment with
-the `file_content:read` scope; don't paste it into a chat or commit it.
+directory and never overwrites an existing one. Copy `.env.example` to `.env.local` at the repository
+root and set `FIGMA_TOKEN` there with the `file_content:read` scope. The capture CLI loads it with
+dotenvx; inherited environment variables take precedence, followed by `.env.local` and then `.env`.
+All are optional, but a token is required. Don't paste a token into a chat or commit it.
+
+The env files are Git-ignored, not automatically encrypted. Protect them as secrets. Dotenvx can
+expand variables and execute command substitutions from these files, so only load files you trust.
+The capture CLI disables dotenvx's external secret-store integrations.
 
 ```sh
 vpx scripts/capture-figma.ts --file-key FILE_KEY --output /path/to/new-capture

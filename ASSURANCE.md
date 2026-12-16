@@ -142,8 +142,8 @@ Security-relevant entry points include:
 - Docs-supplied iframe locale tags and browser session drafts restored by the Canvas theme editor.
 - URLs handled by the local Vite development file server.
 - Vendored script fonts and their upstream licenses used by the social-card renderer.
-- Figma API responses, caller-selected capture destinations, and rendered-image URLs consumed by
-  the contributor design-evidence script.
+- Figma API responses, caller-selected capture destinations, rendered-image URLs, and trusted local
+  dotenvx files consumed by the contributor design-evidence script.
 - CDN provider/version/package/path values passed to `@pantoken/cdn`'s URL builders (consumed by
   `@pantoken/canvas-theme-editor`'s `buildTheme` and, in future, the docs CDN picker).
 - A brand hex color passed to `@pantoken/plugin-custom-theme-colors` (`custom`, `customColorCss`),
@@ -186,6 +186,8 @@ Security-relevant entry points include:
 | T-26 | A localized catalog page is replaced between validation and writing. | Staging opens files without following symlinks, rejects non-regular files, validates the generated-page marker, and writes through the same descriptor. | [`docs/scripts/stage-catalog-locales.ts`](docs/scripts/stage-catalog-locales.ts), [`docs/scripts/catalog-i18n.test.ts`](docs/scripts/catalog-i18n.test.ts) |
 
 | T-27 | A Figma capture leaks credentials to an image host or overwrites existing evidence. | The capture sends its token only to the fixed Figma API origin, refuses redirects, permits only HTTPS Figma or AWS image hosts without authentication headers, and creates a new restricted output directory and exclusive files. | [`scripts/capture-figma.ts`](scripts/capture-figma.ts), [`scripts/capture-figma.test.ts`](scripts/capture-figma.test.ts) |
+
+| T-28 | A Figma token in a local environment file is accidentally committed. | Environment files and dotenvx key files are Git-ignored, with only the placeholder example allowed. Inherited environment variables take precedence; the capture script disables external secret-store integrations. | [`.gitignore`](.gitignore), [`.env.example`](.env.example), [`scripts/capture-figma.test.ts`](scripts/capture-figma.test.ts) |
 
 ## Trust boundaries
 
@@ -472,6 +474,8 @@ The following risks remain or are deliberately outside the security claim:
 - **Figma captures.** File data and images may contain confidential design content and remain the
   contributor's responsibility to protect and share appropriately. Destination ancestor directories
   and the Figma or AWS services are trusted; snapshots aren't sanitized or independently attested.
+  Local dotenvx files aren't automatically encrypted and must be trusted: dotenvx can execute command
+  substitutions in their contents.
 
 - **Generated-value localization.** Placeholder validation checks binding integrity, not translation
   quality or source safety. Bindings contain trusted repository Markdown and URLs; substitution

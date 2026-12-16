@@ -29,6 +29,9 @@ pantoken is a design-token transformation and distribution system. It converts I
   can contain private design data; contributors must protect them and follow the file owner's sharing
   policy. The script accepts rendered image URLs only from HTTPS Figma or AWS hosts and doesn't send
   the token to image hosts. It isn't a sanitizer or an authorization boundary.
+  Its dotenvx environment files are Git-ignored but aren't automatically encrypted. Dotenvx can
+  execute command substitutions in them, so contributors must use trusted files; external
+  secret-store integrations are disabled for this script.
 
 - Component accessibility audits execute trusted repository examples and locally built browser
   bundles through automatica11y and Chrome/Chromium. They aren't a sandbox for untrusted fixtures

@@ -1,6 +1,8 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import dotenvx from "@dotenvx/dotenvx";
 import { runAsMain } from "./release/cli.ts";
 
 type JsonObject = Record<string, unknown>;
@@ -11,6 +13,26 @@ interface CaptureOptions {
   token: string;
   images?: string[];
   variables?: boolean;
+}
+
+/**
+ * Load trusted dotenvx files for a Figma capture without overriding inherited values.
+ *
+ * @param paths - Environment files in precedence order.
+ * @param processEnv - Optional environment to populate instead of `process.env`.
+ */
+export function loadFigmaEnvironment(paths: string[], processEnv?: Record<string, string>): void {
+  dotenvx.config({
+    path: paths,
+    processEnv,
+    strict: true,
+    ignore: ["MISSING_ENV_FILE"],
+    quiet: true,
+    noArmor: true,
+    noNative: true,
+    no1Password: true,
+    noBitwarden: true,
+  });
 }
 
 function isObject(value: unknown): value is JsonObject {
@@ -56,7 +78,7 @@ async function api(path: string, token: string): Promise<JsonObject> {
 function validate(options: CaptureOptions): void {
   if (!/^[a-zA-Z0-9]{22,128}$/u.test(options.fileKey)) throw new Error("Invalid Figma file key");
   if (!options.output) throw new Error("An output directory is required");
-  if (!options.token.trim()) throw new Error("Set FIGMA_TOKEN in your environment");
+  if (!options.token.trim()) throw new Error("Set FIGMA_TOKEN in .env.local or your environment");
   if (
     options.images?.some((id) => !/^I?\d+:\d+(?:;\d+:\d+)*$/u.test(id)) ||
     (options.images && new Set(options.images).size !== options.images.length)
@@ -153,6 +175,10 @@ runAsMain(import.meta.url, async () => {
     );
     return;
   }
+  loadFigmaEnvironment([
+    fileURLToPath(new URL("../.env.local", import.meta.url)),
+    fileURLToPath(new URL("../.env", import.meta.url)),
+  ]);
   await captureFigma({
     fileKey: values["file-key"] ?? "",
     output: values.output ?? "",
