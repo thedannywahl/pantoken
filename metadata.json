@@ -1,0 +1,58 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01M9ZZCVGF577BS1K7Q9DP31CK",
+  "strategy": "manual-commit",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".env.example",
+    ".gitignore",
+    "ASSURANCE.md",
+    "SECURITY.md",
+    "docs/conventions/build-and-docs.md",
+    "package.json",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "scripts/capture-figma.test.ts",
+    "scripts/capture-figma.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 81,
+    "cache_creation_tokens": 70287,
+    "cache_read_tokens": 3706999,
+    "output_tokens": 9927,
+    "api_call_count": 27
+  },
+  "redaction": {
+    "replacements": 484420,
+    "layers": {
+      "betterleaks": 32,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 34,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 1064470,
+      "goredact": 0,
+      "key_context": 205,
+      "pii": 57,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 57,
+      "IP": 0,
+      "PHONE": 0
+    }
+  }
+}
