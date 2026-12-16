@@ -207,6 +207,38 @@ h3._pendo-simple-text {
     font-weight: var(--instui-component-heading-title-card-mini-font-weight);
     line-height: var(--instui-component-heading-title-card-mini-line-height);
   }
+
+  ._pendo-step-container-styles > :nth-child(1 of :not(._pendo-close-guide)) {
+    /* Follow only the first-child path through Pendo's optional guide wrappers. */
+    &:is(
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      p,
+      div._pendo-simple-text:not(:has(h1, h2, h3, h4, h5, h6, p, div._pendo-simple-text))
+    ),
+    :is(
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        p,
+        div._pendo-simple-text:not(:has(h1, h2, h3, h4, h5, h6, p, div._pendo-simple-text))
+      ):first-child:not(
+        ._pendo-step-container-styles
+          > :nth-child(1 of :not(._pendo-close-guide))
+          :not(:first-child)
+          *
+      ) {
+      margin-block-start: 0;
+      padding-block-start: max(0px, (var(--_banner-icon-size) - 1lh) / 2);
+    }
+  }
 }
 
 @container pantoken-pendo-guide (max-width: 30em) {

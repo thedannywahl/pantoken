@@ -401,6 +401,26 @@ test("banner sizing follows the guide container at the InstUI sm breakpoint", ()
   expect(textCss).toContain("--instui-component-heading-title-card-mini-font-size");
 });
 
+test("banner alignment targets the first text path after an optional close button", () => {
+  const alignment = findRule(
+    textCss,
+    (rule) => declaration(rule, "padding-block-start")?.includes("1lh") === true,
+  );
+  expect(declaration(alignment, "margin-block-start")).toBe("0");
+  expect(declaration(alignment, "padding-block-start")).toBe(
+    "max(0px, (var(--_banner-icon-size) - 1lh) / 2)",
+  );
+  expect(alignment.selector).toContain(":first-child:not(");
+  expect(alignment.selector).toMatch(/:not\(:first-child\)\s+\*/u);
+  expect(alignment.parent?.type).toBe("rule");
+  if (alignment.parent?.type !== "rule") throw new Error("Missing first-content selector");
+  expect(alignment.parent.selector).toContain(":nth-child(1 of :not(._pendo-close-guide))");
+  expect(alignment.parent.parent?.type).toBe("rule");
+  if (alignment.parent.parent?.type !== "rule") throw new Error("Missing banner selector");
+  expect(alignment.parent.parent.selector).toContain(':not([class*="instui-alert"])');
+  expect(alignment.parent.parent.selector).toContain('[class*="instui-banner"]');
+});
+
 test("an instui-banner class gives popovers and surveys the banner surface with overlay elevation", () => {
   const bannerRoot = ':is(:scope, [class*="instui"]):not([class*="instui-alert"]):is(';
   for (const css of [containerCss, chromeCss, textCss, buttonCss]) {
