@@ -24,6 +24,12 @@ pantoken is a design-token transformation and distribution system. It converts I
 
 ### Security boundaries and limitations
 
+- The contributor Figma capture script sends its environment token only to Figma's fixed API origin,
+  refuses redirects, and writes evidence into a newly created, owner-restricted directory. Captures
+  can contain private design data; contributors must protect them and follow the file owner's sharing
+  policy. The script accepts rendered image URLs only from HTTPS Figma or AWS hosts and doesn't send
+  the token to image hosts. It isn't a sanitizer or an authorization boundary.
+
 - Component accessibility audits execute trusted repository examples and locally built browser
   bundles through automatica11y and Chrome/Chromium. They aren't a sandbox for untrusted fixtures
   or a sanitizer. Reports may contain example markup and simulated screen-reader output; don't put

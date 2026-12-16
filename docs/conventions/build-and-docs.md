@@ -1,5 +1,30 @@
 # Build, release, and the docs site
 
+## Figma design evidence
+
+The read-only capture script saves a complete Figma file as key-sorted `design.json`, with volatile
+file metadata in `capture.json` so snapshots of the same file can be diffed. It uses a new output
+directory and never overwrites an existing one. Set `FIGMA_TOKEN` privately in the environment with
+the `file_content:read` scope; don't paste it into a chat or commit it.
+
+```sh
+vpx scripts/capture-figma.ts --file-key FILE_KEY --output /path/to/new-capture
+vpx scripts/capture-figma.ts --file-key FILE_KEY --output /path/to/another-capture \
+  --images 10843:12955,32177:2504 --variables
+git --no-pager diff --no-index /path/to/old/design.json /path/to/new/design.json
+```
+
+`--images` adds a single Figma image-render request for the selected nodes, pinned to the captured
+file version, then downloads the PNGs. `--variables` adds a request for local and used remote
+variables and their modes; Figma requires the `file_variables:read` scope and full membership in an
+Enterprise organization for this endpoint. Variable data is current at its request time, not
+version-pinned. A 403 or 429 stops the capture without retrying; honor Figma's rate limits. A failed
+run may leave partial files and won't write `capture.json`; choose a fresh destination to retry.
+
+Snapshots can contain private designs and must be stored and shared according to their owner's
+policy. Component IDs may differ across copies, and snapshots can't replace theme/mode review,
+interaction testing, or visual comparisons. Images are accepted only from HTTPS Figma or AWS hosts.
+
 ## Catalog browser localization
 
 The A2UI and shadcn registry browsers use `docs.chrome` for their labels and visible catalog prose.

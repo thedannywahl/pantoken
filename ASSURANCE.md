@@ -142,6 +142,8 @@ Security-relevant entry points include:
 - Docs-supplied iframe locale tags and browser session drafts restored by the Canvas theme editor.
 - URLs handled by the local Vite development file server.
 - Vendored script fonts and their upstream licenses used by the social-card renderer.
+- Figma API responses, caller-selected capture destinations, and rendered-image URLs consumed by
+  the contributor design-evidence script.
 - CDN provider/version/package/path values passed to `@pantoken/cdn`'s URL builders (consumed by
   `@pantoken/canvas-theme-editor`'s `buildTheme` and, in future, the docs CDN picker).
 - A brand hex color passed to `@pantoken/plugin-custom-theme-colors` (`custom`, `customColorCss`),
@@ -182,6 +184,8 @@ Security-relevant entry points include:
 | T-25 | Agent-supplied A2UI component data injects markup, unsafe URLs, or executable catalog functions.                        | A closed default schema is generated for every exported web component, with explicit component-specific properties where needed. Schemas reject undeclared properties, constrain icon names and variants, exclude raw HTML, restrict image sources to sanitized A2UI `MediaUrl` values, and limit link URLs to safe schemes and same-origin relative references while rejecting network-path references and raw backslashes. The catalog publishes no executable functions; declared actions still require host authorization. | [`renderers/web-components/src/a2ui-contracts.ts`](renderers/web-components/src/a2ui-contracts.ts), [`ai/pantoken-ai/catalogs/pantoken-v1.json`](ai/pantoken-ai/catalogs/pantoken-v1.json), [`ai/pantoken-ai/scripts/generate-a2ui-catalog.ts`](ai/pantoken-ai/scripts/generate-a2ui-catalog.ts), [`ai/pantoken-ai/tests/a2ui-catalog.test.ts`](ai/pantoken-ai/tests/a2ui-catalog.test.ts), [`renderers/web-components/src/a2ui.ts`](renderers/web-components/src/a2ui.ts), [`renderers/web-components/tests/a2ui.test.ts`](renderers/web-components/tests/a2ui.test.ts), [`renderers/web-components/tests/component-elements.test.ts`](renderers/web-components/tests/component-elements.test.ts) |
 
 | T-26 | A localized catalog page is replaced between validation and writing. | Staging opens files without following symlinks, rejects non-regular files, validates the generated-page marker, and writes through the same descriptor. | [`docs/scripts/stage-catalog-locales.ts`](docs/scripts/stage-catalog-locales.ts), [`docs/scripts/catalog-i18n.test.ts`](docs/scripts/catalog-i18n.test.ts) |
+
+| T-27 | A Figma capture leaks credentials to an image host or overwrites existing evidence. | The capture sends its token only to the fixed Figma API origin, refuses redirects, permits only HTTPS Figma or AWS image hosts without authentication headers, and creates a new restricted output directory and exclusive files. | [`scripts/capture-figma.ts`](scripts/capture-figma.ts), [`scripts/capture-figma.test.ts`](scripts/capture-figma.test.ts) |
 
 ## Trust boundaries
 
@@ -464,6 +468,10 @@ The principal continuous evidence is:
 ## Residual risks and limitations
 
 The following risks remain or are deliberately outside the security claim:
+
+- **Figma captures.** File data and images may contain confidential design content and remain the
+  contributor's responsibility to protect and share appropriately. Destination ancestor directories
+  and the Figma or AWS services are trusted; snapshots aren't sanitized or independently attested.
 
 - **Generated-value localization.** Placeholder validation checks binding integrity, not translation
   quality or source safety. Bindings contain trusted repository Markdown and URLs; substitution
