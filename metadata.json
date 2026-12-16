@@ -1,0 +1,50 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01M9YBX545HYQ98DCX5J82N36E",
+  "strategy": "manual-commit",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 3,
+  "files_touched": [
+    "formats/components/scripts/audit-accessibility.ts",
+    "formats/components/tests/audit-accessibility.test.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 480,
+    "cache_creation_tokens": 336893,
+    "cache_read_tokens": 19867597,
+    "output_tokens": 108990,
+    "api_call_count": 160
+  },
+  "redaction": {
+    "replacements": 371765,
+    "layers": {
+      "betterleaks": 30,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 6,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 823725,
+      "goredact": 0,
+      "key_context": 205,
+      "pii": 20,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 20,
+      "IP": 0,
+      "PHONE": 0
+    }
+  }
+}
