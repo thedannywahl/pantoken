@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-07 19:35+0000\n"
+"PO-Revision-Date: 2026-12-16 03:36+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -36088,3 +36088,59 @@ msgstr "- [close&#45;button](/api/css/close-button.md) — An rialtán díbhe a 
 msgctxt "docs.api:prose"
 msgid "**Group:** Layouts · **Source:** [page-layout.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/layouts/src/layouts/page-layout/page-layout.css)"
 msgstr "**Grúpa:** Leaganacha · **Foinse:** [page-layout.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/layouts/src/layouts/page-layout/page-layout.css)"
+
+msgctxt "docs.api:prose"
+msgid "Pair the background with `.--text-inverse` for the supplied themes, verify contrast for custom themes, and don't use the AI treatment as the only sign that content came from an AI."
+msgstr "Comhpháirigh an cúlra le `.--text-inverse` do na téamaí a soláthraítear, deimhnigh an codarsnacht do théamaí saincheaptha, agus ná húsáid an cóir AI mar an t-aon chomhartha go raibh an t-ábhar ó AI."
+
+msgctxt "docs.api:prose"
+msgid "Use base text color instead of on-color; check contrast against the chosen surface."
+msgstr "Úsáid dath bunthéacs in ionad on-color; seiceáil an chodarsnacht i gcoinne an dromchla roghnaithe."
+
+msgctxt "docs.api:prose"
+msgid "Expand unmodified children to share the available row width."
+msgstr "Leathnaigh leanaí nach bhfuil athraithe ann chun leithead an tsraith atá ar fáil a roinnt."
+
+msgctxt "docs.api:prose"
+msgid "Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Pressed buttons also underline their labels as a non-color cue. Give icon-only buttons an accessible name. Half-width triggers have a 24px minimum width; check the resulting target size when overriding button dimensions. Disabled buttons use system colors with `prefers-contrast: more`."
+msgstr "Úsáid grúpa lipéadaithe do ghníomhartha a bhaineann le chéile; nuair a ionadaíonn cnaipí rogha scoránaithe, nochtaigh gach stát le aria-pressed. Dhéanann cnaipí brúite a lárchúpla a thuille freisin le fúntais neamh-dhatha. Tugann cnaipí líníochta oscailte a n-ainm inrochtana. Tá tionscnóirí leathleathan le leithead íosmhéid 24px; seiceáil méid an sprioc a bhí mar thoradh air nuair a bhíonn tú ag forghríobh toisí an chnaipe. Úsáideann cnaipí dhíchumhachtaithe dathanna córais le `prefers-contrast: more`."
+
+msgctxt "docs.api:prose"
+msgid "All 31 measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Draft\" can't be measured because a background image or gradient sits behind it."
+msgstr "Pas gach 31 píosa téacs arna dtomhas le níos mó codarsnachta. Ní féidir dhá phíosa eile a laghdú go dath amháin. Ní féidir \"Drafú\" a thomhas toisc go bhfuil íomhá chúlra nó grádán taobh thiar de."
+
+msgctxt "docs.api:prose"
+msgid "Drive the `-toggle` variant's pressed state with `aria-pressed`; pressed toggles also underline their label as a non-color cue. Prefer native `disabled` for unavailable buttons. In `prefers-contrast: more`, disabled buttons use system colors to keep their labels readable. `aria-disabled=\"true\"` only communicates and styles the state: it doesn't prevent activation or form submission. If using it to keep a control focusable, the application must suppress every activation and related action."
+msgstr "Tiomáin staid bhrúite an `-toggle`-leagain le `aria-pressed`; cuireann an stáit bhrúite líne fúithi a lipéad freisin mar leide nach-datha. Roghnaigh an leagan nádúrtha `disabled` do bhutúin nach bhfuil ar fáil. I `prefers-contrast: more`, úsáideann cnaipí faoi dhíchumais dathanna an chórais chun a lipéid a bheith inléite. `aria-disabled=\"true\"` ní dhéanann ach cumarsáid agus stíleanna an stáit: ní choiscí sé gníomhachtú ná submission foirm. Má bhíonn sé á úsáid chun rialú a choinneáil ingheal, ní mór don fheidhmchláir gach gníomhachtú agus gníomh a bhaineann leis a smachtú."
+
+msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 96 of 417 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 122."
+msgstr " Le dathanna fhorceadh ar, tá an treoir fócais lag: ní bhaineann ach 96 as 417 picteilín athraithe 3:1 i gcoinne a ndhatha gan fócas, agus is gá a bheith ann thart ar leath imlíne an rialaithe, 122."
+
+msgctxt "docs.api:prose"
+msgid " With forced colors on, the focus indicator is weak: only 59 of 299 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 110."
+msgstr " Le dathanna fhorceadh ar, tá an treoir fócais lag: ní bhaineann ach 59 as 299 picteilín athraithe 3:1 i gcoinne a ndhatha gan fócas, agus is gá a bheith ann thart ar leath imlíne an rialaithe, 110."
+
+msgctxt "docs.api:prose"
+msgid "All 24 measured pieces of text pass with more contrast. three other pieces can't be reduced to one color. \"Summarize notes\" can't be measured because a background image or gradient sits behind it."
+msgstr "Bhain 24 phíosa téacs arna dtomhas ar fad dúshlán le níos mó codarsnachta. ní féidir le trí phíosa eile a laghdú go dath amháin. Ní féidir \"Achoimriú nótaí\" a thomhas toisc go bhfuil íomhá chúlra nó grádán ina sheasamh taobh thiar di."
+
+msgctxt "docs.api:prose"
+msgid "Mark today with `aria-current=\"date\"` and give each day a full-date accessible name, since the day number alone is ambiguous. For static table cells, include the selected state in the accessible name. For an interactive ARIA grid, use `aria-selected` on the gridcell and provide the required grid keyboard behavior."
+msgstr "Marcáil an lá inniu le `aria-current=\"date\"` agus tabhair ainm inacmhainí dáta iomlán do gach lá, toisc go bhfuil an líon lae amháin débhríoch. Maidir le ceallanna tábla statach, cuir an stát roghnaithe san ainm inacmhainí. Maidir le greille ARIA idirghníomhach, úsáid `aria-selected` ar an cheall ghreille agus soláthraigh an iompar méarchláir greille atá riachtanach."
+
+msgctxt "docs.api:prose"
+msgid "Expose a static grid as a named table with rows, column headers, and cells. Give each day a full-date accessible name, identify today with `aria-current=\"date\"`, and include the selected state in its name. Give each navigation button its own `aria-label`."
+msgstr "Nochta greille bhuan mar thábla ainmnithe le sraitheanna, ceannlínte colúin, agus cealla. Tabhair ainm rochtain dáta iomlán do gach lá, agus aithin inniu le `aria-current=\"date\"`, agus cuir an staid roghnaithe ina ainm. Tabhair a chuid féin ar gach cnaipe soithiúcháin `aria-label`."
+
+msgctxt "docs.api:prose"
+msgid "Wrap the native `<input type=\"checkbox\">` and its visible text in a `<label>` to supply its accessible name. For `-variant-toggle`, add `role=\"switch\"` to the input; switches don't support a mixed state. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for a mixed checkbox. `-readonly` is styling only since checkboxes have no native readonly attribute. Disabled label text uses `CanvasText` when `prefers-contrast: more` is set."
+msgstr "Clúdaigh an nádúrtha `<input type=\"checkbox\">` agus a théacs infheicthe i `<label>` chun a ainm inrochtana a chur ar fáil. Do `-variant-toggle`, cuir `role=\"switch\"` leis an ionchur; ní thacaíonn lasc le staid mheasctha. Tiomáineann an ionchur `:checked`, `:indeterminate`, agus `:disabled`; socraigh `el.indeterminate = true` i JavaScript do bhosca seiceála measctha. `-readonly` is stíliú amháin ó nach bhfuil an t-oiriúnach readonly dúchais ag bosca seiceála. Úsáideann téacs lipéad faoi dhíchumasú `CanvasText` nuair a bhíonn `prefers-contrast: more` socraithe."
+
+msgctxt "docs.api:prose"
+msgid "Shown inline but not editable."
+msgstr "Taispeáinte ar líne ach nach sofhillithe."
+
+msgctxt "docs.api:prose"
+msgid "Give the editable element `role=\"textbox\"` and an accessible name (`aria-label`). A readonly textbox also needs `aria-readonly=\"true\"` and `tabindex=\"0\"`."
+msgstr "Tabhair an eilimint in-eagarthóir `role=\"textbox\"` agus ainm inrochtana (`aria-label`). Éilíonn bosca téacs inléite `aria-readonly=\"true\"` agus `tabindex=\"0\"` freisin."

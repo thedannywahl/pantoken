@@ -94,6 +94,33 @@ test.each([
   expect(heading.shadowRoot!.querySelector("[onclick]")).toBeNull();
 });
 
+test("banner maps attributes to modifiers and exposes its named slots", () => {
+  const banner = document.createElement("instui-banner");
+  banner.setAttribute("size", "compact");
+  banner.setAttribute("theme", "violet");
+  banner.innerHTML = `
+    <span slot="icon">Info</span>
+    <span slot="heading">Heading</span>
+    <span slot="content">Message</span>
+    <button slot="close-button">Close</button>`;
+  const fallback = document.createElement("instui-banner");
+  fallback.setAttribute("size", "unknown");
+  fallback.setAttribute("theme", "unknown");
+  document.body.append(banner, fallback);
+
+  const root = banner.shadowRoot!;
+  const styled = root.querySelector('[part="banner"]')!;
+  expect(styled.classList.contains("-size-compact")).toBe(true);
+  expect(styled.classList.contains("-theme-violet")).toBe(true);
+  for (const name of ["icon", "heading", "content", "close-button"]) {
+    expect(root.querySelector(`[part="${name}"] slot[name="${name}"]`)).not.toBeNull();
+  }
+
+  const fallbackStyled = fallback.shadowRoot!.querySelector('[part="banner"]')!;
+  expect(fallbackStyled.classList.contains("-size-relaxed")).toBe(true);
+  expect(fallbackStyled.classList.contains("-theme-sea")).toBe(true);
+});
+
 test("text input reports value changes and preserves the native control on model updates", () => {
   const field = document.createElement("instui-text-input");
   field.textContent = "Name";
