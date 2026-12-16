@@ -1,0 +1,53 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01M9ZPT0R1ENW4YGRP7QX06TH1",
+  "strategy": "manual-commit",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".changeset/short-lands-speak.md",
+    "renderers/pendo/README.md",
+    "renderers/pendo/src/css/inputs.css",
+    "renderers/pendo/tests/build.test.ts",
+    "renderers/pendo/tests/fixtures/accessibility.html"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 216,
+    "cache_creation_tokens": 154476,
+    "cache_read_tokens": 8995217,
+    "output_tokens": 18415,
+    "api_call_count": 72
+  },
+  "redaction": {
+    "replacements": 473721,
+    "layers": {
+      "betterleaks": 30,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 6,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 1039379,
+      "goredact": 0,
+      "key_context": 205,
+      "pii": 36,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 36,
+      "IP": 0,
+      "PHONE": 0
+    }
+  }
+}
