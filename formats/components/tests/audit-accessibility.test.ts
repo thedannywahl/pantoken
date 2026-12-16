@@ -166,6 +166,12 @@ test("expands only four supported theme/scheme cases and loads local production 
     ".instui-form-field[data-native-validation] input[data-a11y-trigger][required]",
   );
   expect(page).toContain("control.checkValidity()");
+  const trayPage = renderPage({
+    ...cases[0]!,
+    record: "tray",
+    html: '<div class="instui-tray"></div>',
+  });
+  expect(trayPage).toContain('src="assets/interactions/tray.iife.js"');
   const logoPage = renderPage({ ...cases[0]!, record: "logo" });
   expect(logoPage).toContain('href="assets/logos/canvas-horizontal-color.css"');
   expect(behaviorNames('<div class="instui-tabs"></div>')).toEqual(["tabs"]);
@@ -176,6 +182,7 @@ test("expands only four supported theme/scheme cases and loads local production 
     ["form-field"],
   );
   expect(behaviorNames('<div class="instui-menu" data-menu-navigation></div>')).toEqual(["menu"]);
+  expect(behaviorNames('<div class="instui-tray"></div>')).toEqual(["tray"]);
   expect(behaviorNames("<p>instui-tabs</p>")).toEqual([]);
   expect(behaviorNames('<fieldset class="instui-segmented-control"></fieldset>')).toEqual([
     "segmented-control",

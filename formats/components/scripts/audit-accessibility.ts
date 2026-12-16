@@ -157,6 +157,7 @@ export function behaviorNames(html: string): string[] {
     "tree-browser",
     "form-field",
     "menu",
+    "tray",
     "segmented-control",
     "skeleton-loader",
   ];
