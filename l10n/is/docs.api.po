@@ -36257,3 +36257,9 @@ msgstr "syncSpinner"
 msgctxt "docs.api:text"
 msgid "initSpinner"
 msgstr "initSpinner"
+
+#: formats/interactions/src/functions/initSpinner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Keep a spinner synchronized when its CSS animation starts or restarts."
+msgstr "Halda snúningi samstilltum þegar CSS-hreyfing þess byrjar eða byrjar upp á nýtt."
