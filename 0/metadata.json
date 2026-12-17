@@ -1,0 +1,73 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01MA0MTWH2NZ1CVN8V6DTQ04HK",
+  "session_id": "6e40b40f-028a-44c4-8f9f-efbb26fe9034",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-17T00:01:09.308741Z",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 1,
+  "save_step_count": 2,
+  "files_touched": [
+    ".changeset/khaki-wasps-dance.md",
+    "ai/pantoken-ai/skills/create-pantoken-mockup/SKILL.md",
+    "formats/components/README.md",
+    "formats/components/scripts/generate.test.ts",
+    "formats/components/scripts/generate.ts",
+    "formats/components/src/components/select/select.css",
+    "formats/components/tests/components/select.test.ts",
+    "formats/components/tests/sheets.test.ts",
+    "packages/scaffold/skills/create-pantoken-mockup/SKILL.md"
+  ],
+  "agent": "Copilot CLI",
+  "model": "gpt-6-luna",
+  "turn_id": "2d8565befedb",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 345,
+    "cache_creation_tokens": 154325,
+    "cache_read_tokens": 16657584,
+    "output_tokens": 28740,
+    "api_call_count": 115
+  },
+  "session_token_usage": {
+    "input_tokens": 17727,
+    "cache_creation_tokens": 12147490,
+    "cache_read_tokens": 846657169,
+    "output_tokens": 2479091,
+    "api_call_count": 5909,
+    "subagent_tokens": {
+      "input_tokens": 9,
+      "cache_creation_tokens": 8127,
+      "cache_read_tokens": 11560,
+      "output_tokens": 330,
+      "api_call_count": 3
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 504452,
+    "layers": {
+      "betterleaks": 44,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 93,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 1113412,
+      "goredact": 4,
+      "key_context": 205,
+      "pii": 63,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 63,
+      "IP": 0,
+      "PHONE": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 89
+  }
+}
