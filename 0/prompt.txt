@@ -1,0 +1,37 @@
+[[PLAN]] we keep getting into this:
+```
+vpr i18n:drift:fix:copilot
+...
+Blocking translation drift. Run `vp run docs:locales:translate` locally, then commit the updated translation cache. Loosen or tighten what blocks in `i18n.config.json`.
+^c
+vp run docs:locales:translate:copilot
+...
+git add -A; git commit -M "chore(i18n): update translations"
+vpr i18n:drift:fix:copilot
+Blocking translation drift. Run `vp run docs:locales:translate` locally, then commit the updated translation cache. Loosen or tighten what blocks in `i18n.config.json`.
+```
+loop. the i18n drift fix command is supposed to be a comprehensive "just make it work" vite task, but we get caught in this loop where thre's always remaining drift.
+
+---
+
+[[PLAN]] we keep getting into this:
+```
+vpr i18n:drift:fix:copilot
+...
+Blocking translation drift. Run `vp run docs:locales:translate` locally, then commit the updated translation cache. Loosen or tighten what blocks in `i18n.config.json`.
+^c
+vp run docs:locales:translate:copilot
+...
+git add -A; git commit -M "chore(i18n): update translations"
+vpr i18n:drift:fix:copilot
+Blocking translation drift. Run `vp run docs:locales:translate` locally, then commit the updated translation cache. Loosen or tighten what blocks in `i18n.config.json`.
+```
+loop. the i18n drift fix command is supposed to be a comprehensive "just make it work" vite task, but we get caught in this loop where thre's always remaining drift.
+
+---
+
+do changesets and incremental conventional commits and push.
+
+---
+
+do changesets and incremental conventional commits and push.
