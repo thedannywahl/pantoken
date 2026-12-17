@@ -1,0 +1,5 @@
+CI is failing on PR 358, there's a new version of automatica11y released, I'm not sure if we're using that version, but we need to investigate the failures and we should consider adding a `.automatica11y.yml` to the repo to guide testing.
+
+---
+
+CI is failing on PR 358, there's a new version of automatica11y released, I'm not sure if we're using that version, but we need to investigate the failures and we should consider adding a `.automatica11y.yml` to the repo to guide testing.
