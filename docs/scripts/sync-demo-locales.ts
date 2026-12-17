@@ -9,6 +9,7 @@ import {
 } from "@pantoken/i18n-engine";
 import { NON_ROOT_LOCALES, parseRequestedLocales } from "../.vitepress/i18n.ts";
 import { listDemoNames, loadDemoI18n, renderDemoI18n } from "./demo-i18n.ts";
+import { formatGeneratedFile } from "../../scripts/release/format-generated.ts";
 
 const repoRoot = new URL("../../", import.meta.url).pathname;
 const docsRoot = join(repoRoot, "docs");
@@ -38,13 +39,19 @@ for (const locale of parseRequestedLocales(process.env.DOCS_TRANSLATION_LOCALE, 
         return [key, translation ?? source];
       }),
     );
-    writeFileSync(join(outDir, `${name}.html`), renderDemoI18n(demo.template, strings));
+    const htmlPath = join(outDir, `${name}.html`);
+    writeFileSync(
+      htmlPath,
+      await formatGeneratedFile(renderDemoI18n(demo.template, strings), htmlPath),
+    );
     written.add(`${name}.html`);
     for (const [file, source] of Object.entries(demo.assets)) {
       written.add(`${name}.${file.slice(file.lastIndexOf(".") + 1)}`);
+      const path = join(outDir, `${name}.${file.slice(file.lastIndexOf(".") + 1)}`);
+      const content = renderDemoI18n(source, strings);
       writeFileSync(
-        join(outDir, `${name}.${file.slice(file.lastIndexOf(".") + 1)}`),
-        renderDemoI18n(source, strings),
+        path,
+        path.endsWith(".css") ? content : await formatGeneratedFile(content, path),
       );
     }
   }
