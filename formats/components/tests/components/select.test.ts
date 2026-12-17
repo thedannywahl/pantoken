@@ -35,3 +35,16 @@ test("selected option uses a theme-aware trailing check and retains a visible fo
   expect(css).not.toContain("outline: none");
   expect(css).not.toContain("stroke='%23ffffff'");
 });
+
+test("disabled options keep disabled styling when selected or hovered", () => {
+  const css = selectCss();
+  expect(css).toContain("option:not(:disabled):hover");
+  expect(css).toContain("option:checked:not(:disabled):hover");
+  expect(css).toMatch(
+    /option:checked:disabled\s*\{[^}]*--instui-component-options-item-background[^}]*--instui-component-text-input-text-disabled-color[^}]*cursor:\s*not-allowed/u,
+  );
+  expect(css).toMatch(
+    /option:checked:disabled\s*\{[^}]*forced-colors: active[^}]*color:\s*GrayText/u,
+  );
+  expect(css).toMatch(/option:disabled::checkmark\s*\{[^}]*color:\s*inherit/u);
+});

@@ -4,11 +4,12 @@
  * @remarks a11y - It keeps native `<select>` semantics and keyboard behavior; associate it with a visible `<label>`, and check that the customized popup keeps a visible focus indicator and sufficient contrast.
  * @remarks - Uses token families like `component-options-item-{background,highlighted-background,selected-background,selected-highlighted-background,color,...}` to style `option` states: base, highlighted (hover/focus), selected, and selected+highlighted (selected hover/focus).
  * @remarks - Option states:
- * - `option:hover`: Hovered option uses highlighted background and label color tokens.
- * - `option:focus`: Focused option uses highlighted background and label color tokens.
+ * - `option:hover`: Enabled hovered option uses highlighted background and label color tokens.
+ * - `option:focus`: Enabled focused option uses highlighted background and label color tokens.
  * - `option:checked`: Selected option uses selected background color, selected label color, selected font-weight, and a checkmark.
  * - `option:checked:hover`: Selected hovered option uses selected-highlighted background color (canvas rebrand alignment).
  * - `option:checked:focus`: Selected focused option uses selected-highlighted background color (canvas rebrand alignment).
+ * - `option:disabled`: Disabled options use the text-input disabled text color and don't highlight on hover.
  */
 @scope (.pfx-simple-select) {
   @supports (appearance: base-select) {
@@ -67,8 +68,8 @@
       }
     }
 
-    & option:hover,
-    & option:focus {
+    & option:not(:disabled):hover,
+    & option:not(:disabled):focus {
       background-color: var(--instui-component-options-item-highlighted-background);
       color: var(--instui-component-options-item-highlighted-label-color);
     }
@@ -80,8 +81,8 @@
       gap: var(--instui-component-options-item-icon-padding);
     }
 
-    & option:checked:hover,
-    & option:checked:focus {
+    & option:checked:not(:disabled):hover,
+    & option:checked:not(:disabled):focus {
       background-color: var(--instui-component-options-item-selected-highlighted-background);
       color: var(--instui-component-options-item-selected-label-color);
     }
@@ -90,6 +91,21 @@
       outline: var(--instui-focus-outline-width) var(--instui-focus-outline-style)
         var(--instui-focus-outline-color);
       outline-offset: calc(-1 * var(--instui-focus-outline-width));
+    }
+
+    & option:disabled,
+    & option:checked:disabled {
+      background-color: var(--instui-component-options-item-background);
+      color: var(--instui-component-text-input-text-disabled-color);
+      cursor: not-allowed;
+
+      @media (forced-colors: active) {
+        color: GrayText;
+      }
+    }
+
+    & option:disabled::checkmark {
+      color: inherit;
     }
   }
 }
