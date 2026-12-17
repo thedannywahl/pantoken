@@ -64,13 +64,15 @@ test("every token referenced by every stylesheet exists in the IR (no drift)", (
 }, 30000);
 
 test("every icon the component sheets reference exists in the token IR (component-icons.css is complete)", () => {
-  // component-icons.css is generated from the icons componentsCss references, valued from the token IR;
+  // component-icons.css is generated from icons referenced by componentsCss and selectCss;
   // if a component references an icon the IR doesn't define, generation throws and the lean-foundation
   // story (style.lean.css + component-icons.css) would dangle. Guard that invariant here.
   const refs = new Set(
-    [...componentsCss({ prefix: "instui" }).matchAll(/var\((--instui-icon-[a-z0-9-]+)\)/g)].map(
-      (m) => m[1],
-    ),
+    [
+      ...`${componentsCss({ prefix: "instui" })}\n${selectCss({ prefix: "instui" })}`.matchAll(
+        /var\((--instui-icon-[a-z0-9-]+)\)/g,
+      ),
+    ].map((m) => m[1]),
   );
   const irNames = new Set(tokens.map((t) => t.name));
   const missing = [...refs].filter((name) => !irNames.has(name)).sort();

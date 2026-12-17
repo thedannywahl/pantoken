@@ -216,15 +216,20 @@ const extraAliases = [
 ].join("\n");
 
 const componentsSheet = componentsCss(opts);
+const selectSheet = selectCss(opts);
 writeFileSync(join(outDir, "base.css"), applyMinify(baseCss(), { flatten: true }));
 writeFileSync(join(outDir, "components.css"), applyMinify(componentsSheet, { flatten: true }));
-// component-icons.css: just the `--instui-icon-*` glyph tokens the component sheets actually reference
+// component-icons.css: just the `--instui-icon-*` glyph tokens the component and select sheets reference
 // (a small subset of the full ~1,777-icon set). Auto-detected from the component CSS, valued from the
 // token IR. This lets per-component CDN delivery resolve its icons against the lean, icon-free token
 // sheet (`@pantoken/css/style.lean.css`) without loading the entire icon set. Consumers who use
 // `var(--instui-icon-*)` broadly should load the full token sheet or `icons.css` instead.
 const usedIcons = [
-  ...new Set([...componentsSheet.matchAll(/var\((--instui-icon-[a-z0-9-]+)\)/g)].map((m) => m[1])),
+  ...new Set(
+    [...`${componentsSheet}\n${selectSheet}`.matchAll(/var\((--instui-icon-[a-z0-9-]+)\)/g)].map(
+      (m) => m[1],
+    ),
+  ),
 ].sort();
 const iconValues = new Map(tokens.map((t) => [t.name, t.value]));
 const lucideNames = lucideIconNames(tokens);
@@ -258,7 +263,7 @@ writeIfChanged(join(srcGenDir, "_records.css"), componentsCss({ prefix: "pfx" })
 writeFileSync(join(outDir, "fonts.css"), fontsCss(resolve(import.meta.dirname, "../assets/fonts")));
 writeFileSync(join(outDir, "prose.css"), applyMinify(proseCss(), { flatten: true }));
 // Opt-in EXPERIMENTAL customizable-select enhancement (@supports base-select) for .instui-simple-select.
-writeFileSync(join(outDir, "select.css"), applyMinify(selectCss(opts), { flatten: true }));
+writeFileSync(join(outDir, "select.css"), applyMinify(selectSheet, { flatten: true }));
 writeFileSync(
   join(outDir, "icons.css"),
   (icons.some((icon) => icon.source === "lucide") ? lucideLicenseComment() : "") +
@@ -273,18 +278,25 @@ writeFileSync(
 // `colorUtilitiesCss` is a generic emitter (in @pantoken/utils), so its CSS-API doc comment is authored
 // here, where the InstUI-semantic palette is fed in.
 
-const colorDoc = css`/**
- * @utility color
+const colorDoc = css`
+  /**
+ * @utility color - Semantic colour utilities:
+ *   \`.--bg-<name>\`, \`.--text-<name>\` (aliased as \`.--color-<name>\`), and \`.--border-<name>\` 
+ *   for the curated semantic palette. Every one of these also has a component-attached alias 
+ *   modifier (for example \`-bg-danger\` on any \`.instui-<component>\`).
  * @selector .--text-danger
  * @global
- * @summary Semantic colour utilities: \`.--bg-<name>\`, \`.--text-<name>\` (aliased as \`.--color-<name>\`), and \`.--border-<name>\` for the curated semantic palette. Every one of these also has a component-attached alias modifier (for example \`-bg-danger\` on any \`.instui-<component>\`).
  * @modifier --text-danger — Applies the semantic danger text colour.
  * @modifier --bg-* — Background colour utilities for semantic and component-aligned names.
  * @modifier --text-* — Text colour utilities for semantic and component-aligned names.
  * @modifier --color-* — Alias of \`--text-*\` for text colour utilities.
  * @modifier --border-* — Border colour utilities for semantic and component-aligned names.
- * @example <p class="--text-danger">Something went wrong.</p>
- */\n`;
+ * @example -
+ * \`\`\`html
+ * <p class="--text-danger">Something went wrong.</p>
+ * \`\`\`
+ */
+`;
 // `view`'s/`text`'s own component-specific token families, merged onto the SAME generic class words
 // (`bg`/`border`/`text`) rather than inventing a parallel word — see docs/conventions/authoring.md.
 // Names that already exist generically (brand/info/success/warning) are intentionally NOT repeated

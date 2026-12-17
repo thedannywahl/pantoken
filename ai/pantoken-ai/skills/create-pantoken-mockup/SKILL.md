@@ -43,7 +43,7 @@ workflow; it is for package-managed projects.
 5. Load only the required `@pantoken/components/dist/<name>.css` and plugin CSS files. Put base CSS
    before components and utilities after components. Use jsDelivr's combine endpoint when several
    stylesheets are needed.
-6. If any selected component has `needsIcons: true`, add
+6. If any selected component has `needsIcons: true`, or you load the optional `select.css`, add
    `@pantoken/components/dist/component-icons.css`. Use the full token sheet only when arbitrary
    icon tokens are required.
 7. If a component has JavaScript capability, load its per-component
