@@ -61,6 +61,7 @@ const docsRoot = join(import.meta.dirname, "..");
 const enApiDir = join(docsRoot, "api");
 const apiDirFor = (locale: string): string => join(docsRoot, locale, "api");
 const locales = parseRequestedLocales(process.env.DOCS_TRANSLATION_LOCALE, NON_ROOT_LOCALES);
+const renderOnly = process.env.DOCS_API_RENDER_ONLY === "1";
 const GLOSSARY_TEXT = new Set(GLOSSARY_TERMS.map(({ term }) => term));
 
 const partialPages = existsSync(process.env.DOCS_CHANGED_PAGES_FILE ?? "")
@@ -227,7 +228,13 @@ const translateMarkdownFiles = async (
       .map((unit) => ({ kind: "prose", source: unit.text }));
     if (adapter.translatesProse === false) {
       for (const unit of proseUnits) {
-        if (unit.source.includes("{{ptk_code_") && memory.get("prose", unit.source) === undefined)
+        if (
+          (unit.source.includes("{{ptk_code_") || renderOnly) &&
+          memory.get("prose", unit.source) === undefined &&
+          !potVerbatimSources.has(unit.source) &&
+          !isRequiredVerbatimApiUnit(unit.source) &&
+          !(LOCALE_VERBATIM_API_PROSE.get(locale) ?? []).includes(unit.source)
+        )
           throw new Error(
             `${locale} ${relative(docsRoot, filePath)}: missing reviewed generated-value translation`,
           );
@@ -238,7 +245,7 @@ const translateMarkdownFiles = async (
     const beforeHits = memory.hits;
 
     const proseTranslations = await translateUnits(adapter, memory, proseUnits, {
-      autosave: true,
+      autosave: !renderOnly,
       locale,
       defaultVerbatim: { allow: ["en*"] },
       requiredVerbatimSources: new Set([
@@ -360,7 +367,9 @@ const buildLocale = async (
   locale: string,
   potVerbatimSources: ReadonlySet<string>,
 ): Promise<void> => {
-  const adapter = createTranslationAdapter(locale);
+  const adapter = renderOnly
+    ? new GlossaryTranslationAdapter(locale)
+    : createTranslationAdapter(locale);
   const memory = TranslationMemory.load(locale, "api");
   const localeApiDir = apiDirFor(locale);
 
@@ -406,7 +415,7 @@ const buildLocale = async (
       `(${labelCached} cached, ${labelTranslated} translated)`,
   );
 
-  memory.save();
+  if (!renderOnly) memory.save();
   const totalTranslated = proseTranslated + labelTranslated;
   const totalCached = proseCached + labelCached;
   console.log(
@@ -423,16 +432,20 @@ const build = async (): Promise<void> => {
     return;
   }
 
-  if (!partialPages) await renderGeneratedValues({ guidesOnly: true });
+  if (renderOnly) {
+    if (!existsSync(enApiDir)) throw new Error("Render-only API build requires prepared docs/api");
+  } else {
+    if (!partialPages) await renderGeneratedValues({ guidesOnly: true });
 
-  rmSync(enApiDir, { recursive: true, force: true });
-  for (const locale of locales) {
-    rmSync(apiDirFor(locale), { recursive: true, force: true });
+    rmSync(enApiDir, { recursive: true, force: true });
+    for (const locale of locales) {
+      rmSync(apiDirFor(locale), { recursive: true, force: true });
+    }
+
+    generateBaseApiDocs();
+    await (await import("./write-api-compatibility.ts")).writeApiCompatibility();
+    refreshApiPot({ force: true });
   }
-
-  generateBaseApiDocs();
-  await (await import("./write-api-compatibility.ts")).writeApiCompatibility();
-  refreshApiPot({ force: true });
 
   const potPath = join(docsRoot, "..", "l10n", "docs.api.pot");
   const potVerbatimSources = new Set(

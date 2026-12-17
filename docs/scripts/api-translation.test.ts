@@ -88,6 +88,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   vi.restoreAllMocks();
 });
 
@@ -347,12 +348,21 @@ test("translateBatch logs and skips a chunk whose claude call fails, leaving its
     if (prompt.includes("Translate the VALUES")) return { stdout: "", code: 1, stderr: "kaboom" };
     return echoResponder(prompt);
   });
+
   const adapter = new AiTranslationAdapter();
   const out = await adapter.translateBatch([{ id: "a", text: "Home" }]);
   expect(out.a).toBeUndefined(); // skipped, not translated
   expect(warnSpy.mock.calls.some((c: unknown[]) => String(c[0]).includes("skipped a batch"))).toBe(
     true,
   );
+});
+
+test("repair mode propagates provider failures rather than treating them as omitted units", async () => {
+  vi.stubEnv("DOCS_TRANSLATION_FAIL_FAST", "1");
+  useSpawn(() => ({ stdout: "", code: 1, stderr: "authentication required" }));
+  await expect(
+    new AiTranslationAdapter().translateBatch([{ id: "a", text: "Home" }]),
+  ).rejects.toThrow("authentication required");
 });
 
 test("translateText trims the model output and restores package names", async () => {

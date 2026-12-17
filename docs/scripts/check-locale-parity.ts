@@ -10,8 +10,8 @@
  * translation pass needed — so `i18n.config.json` blocks on surface `docs.parity` for every locale by
  * default. It's still routed through the shared policy so it can be loosened like any other surface.
  */
-import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join, relative } from "node:path";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
 import { DriftReporter } from "@pantoken/translation-adapters";
 import { NON_ROOT_LOCALES } from "../.vitepress/i18n.ts";
 
@@ -188,3 +188,10 @@ if (!reporter.blocking) {
   );
 }
 process.exitCode = reporter.report();
+if (process.env.DRIFT_JSON_OUT) {
+  mkdirSync(dirname(process.env.DRIFT_JSON_OUT), { recursive: true });
+  writeFileSync(
+    process.env.DRIFT_JSON_OUT,
+    `${JSON.stringify(reporter.recordedFindings, null, 2)}\n`,
+  );
+}

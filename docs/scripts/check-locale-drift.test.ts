@@ -418,7 +418,7 @@ describe("top-level drift check", () => {
     expect(out).toContain("blocking drift finding(s)");
     expect(out).toContain("[docs.guides]");
     expect(out).toContain("[docs.api]");
-    expect(out).toContain("Run `vp run docs:locales:translate`");
+    expect(out).toContain("Run `vp run i18n:drift:fix`");
     expect(process.exitCode).toBe(1);
   });
 

@@ -77,7 +77,7 @@ for (const locale of locales) {
     );
   } else {
     console.warn(`  ! ${locale} compatibility.md: ${missing.length} reviewed unit(s) missing`);
-    process.exitCode = 1;
+    process.exitCode = process.env.DOCS_TRANSLATION_ALLOW_PARTIAL === "1" ? 2 : 1;
   }
   const adapter = new AiTranslationAdapter(locale);
 
@@ -107,6 +107,7 @@ for (const locale of locales) {
         promptBodies.map((text, index) => ({ id: `prompt:${index}`, text })),
       );
     } catch (error) {
+      if (process.env.DOCS_TRANSLATION_FAIL_FAST === "1") throw error;
       console.warn(
         `  ! ${locale} ${file}: ${error instanceof Error ? error.message : String(error)}`,
       );

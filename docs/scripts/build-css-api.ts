@@ -777,5 +777,5 @@ export const build = (): void => {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   build();
   const { refreshApiPot } = await import("./refresh-api-pot.ts");
-  refreshApiPot({ force: true });
+  refreshApiPot({ force: process.env.DOCS_API_PREPARED !== "1" });
 }

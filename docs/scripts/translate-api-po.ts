@@ -15,7 +15,9 @@ import {
 } from "./refresh-api-pot.ts";
 import {
   mergePoWithTemplate,
+  patchPoEntries,
   parsePo,
+  readCatalog,
   refreshCoverageReports,
   serializePo,
   writeCatalog,
@@ -28,13 +30,36 @@ const potPath = join(repoRoot, "l10n", "docs.api.pot");
 // that predates new/changed API content would never gain entries for those units — merge would have
 // nothing to fill, leaving the drift permanently unfixable. Rebuild it here so it always matches
 // the current EN API tree.
-refreshApiPot();
+if (process.env.DOCS_API_PREPARED !== "1") refreshApiPot();
 const path = join(repoRoot, "l10n", locale, "docs.api.po");
+const originalCatalog = readCatalog(path) ?? "";
+const requestedUnits = process.env.DOCS_TRANSLATION_UNITS
+  ? (JSON.parse(process.env.DOCS_TRANSLATION_UNITS) as Array<{ msgctxt?: string; msgid: string }>)
+  : undefined;
+const selected = requestedUnits
+  ? new Set(requestedUnits.map((unit) => `${unit.msgctxt ?? ""}\u0000${unit.msgid}`))
+  : undefined;
 await mergePoWithTemplate(path, potPath);
 const entries = parsePo(readFileSync(path, "utf8"));
+const persist = (): void => {
+  writeCatalog(
+    path,
+    selected
+      ? patchPoEntries(
+          originalCatalog,
+          entries.filter(
+            (entry) =>
+              !entry.obsolete && selected.has(`${entry.msgctxt ?? ""}\u0000${entry.msgid}`),
+          ),
+        )
+      : serializePo(entries),
+  );
+  refreshCoverageReports(join(repoRoot, "i18n.config.json"));
+};
 const localeVerbatimSources = new Set(LOCALE_VERBATIM_API_PROSE.get(locale) ?? []);
 let markedVerbatim = false;
 for (const entry of entries) {
+  if (selected && !selected.has(`${entry.msgctxt ?? ""}\u0000${entry.msgid}`)) continue;
   const requiredVerbatim =
     entry.flags.includes(PANTOKEN_VERBATIM_FLAG) ||
     localeVerbatimSources.has(entry.msgid) ||
@@ -54,17 +79,7 @@ for (const entry of entries) {
     markedVerbatim = true;
   }
 }
-if (markedVerbatim) {
-  writeCatalog(path, serializePo(entries));
-  refreshCoverageReports(join(repoRoot, "i18n.config.json"));
-}
-
-const requestedUnits = process.env.DOCS_TRANSLATION_UNITS
-  ? (JSON.parse(process.env.DOCS_TRANSLATION_UNITS) as Array<{ msgctxt?: string; msgid: string }>)
-  : undefined;
-const selected = requestedUnits
-  ? new Set(requestedUnits.map((unit) => `${unit.msgctxt ?? ""}\u0000${unit.msgid}`))
-  : undefined;
+if (markedVerbatim || selected) persist();
 const allowsVerbatim = (entry: (typeof entries)[number]): boolean =>
   /^en(?:-|$)/u.test(locale) ||
   entry.flags.includes(PANTOKEN_VERBATIM_FLAG) ||
@@ -98,8 +113,7 @@ if (missing.length > 0) {
         translatedIds.add(id);
       }
     }
-    writeCatalog(path, serializePo(entries));
-    refreshCoverageReports(join(repoRoot, "i18n.config.json"));
+    persist();
   };
   await adapter.translateBatch(
     missing.map((entry) => ({
@@ -125,7 +139,11 @@ const available = new Set(
 );
 const unavailable = selected ? [...selected].filter((key) => !available.has(key)) : [];
 if (remainingSelected.length > 0 || unavailable.length > 0) {
-  throw new Error(
-    `${locale}: ${remainingSelected.length} selected API translation(s) still need review or translation; ${unavailable.length} selected unit(s) absent from the current API catalog`,
-  );
+  const message = `${locale}: ${remainingSelected.length} selected API translation(s) still need review or translation; ${unavailable.length} selected unit(s) absent from the current API catalog`;
+  if (process.env.DOCS_TRANSLATION_ALLOW_PARTIAL === "1") {
+    console.error(message);
+    process.exitCode = 2;
+  } else {
+    throw new Error(message);
+  }
 }

@@ -166,6 +166,7 @@ beforeEach(() => {
 
 afterEach(() => {
   process.exitCode = savedExit;
+  vi.unstubAllEnvs();
   vi.restoreAllMocks();
 });
 
@@ -415,6 +416,48 @@ test("incomplete compatibility translations fail before removing generated API t
   expect(rmSync).not.toHaveBeenCalled();
   expect(cpSync).not.toHaveBeenCalled();
   expect(spawnSync).not.toHaveBeenCalled();
+});
+
+test("render-only mode uses prepared sources and cached prose without generating or spawning", async () => {
+  vi.stubEnv("DOCS_API_RENDER_ONLY", "1");
+  vi.stubEnv("DOCS_TRANSLATION_ADAPTER", "ai");
+  readFileSync.mockImplementation((path) => {
+    if (path.endsWith("docs.api.pot")) return POT;
+    if (path.endsWith("docs.api.po"))
+      return [
+        GLOSSARY_PO,
+        'msgctxt "docs.api:prose"',
+        'msgid "A short description of the button component."',
+        'msgstr "A gomb rövid leírása."',
+        "",
+        'msgctxt "docs.api:prose"',
+        'msgid "Regular prose describing how to use the component."',
+        'msgstr "A komponens használata."',
+        "",
+      ].join("\n");
+    return path.endsWith("typedoc-sidebar.json") ? SIDEBAR : MARKDOWN;
+  });
+  const { buildPromise } = await import("./build-api-locales.ts");
+  await buildPromise;
+  expect(process.exitCode).toBeUndefined();
+  expect(spawnSync).not.toHaveBeenCalled();
+  expect(spawn).not.toHaveBeenCalled();
+  expect(refreshApiPot).not.toHaveBeenCalled();
+  expect(renderGeneratedValues).not.toHaveBeenCalled();
+  expect(rmSync.mock.calls.some((args) => args[0] === "/api")).toBe(false);
+  expect(writtenTo("index.md")).toContain("A komponens használata.");
+});
+
+test("render-only mode fails on missing prose instead of rendering English fallback", async () => {
+  vi.stubEnv("DOCS_API_RENDER_ONLY", "1");
+  const { buildPromise } = await import("./build-api-locales.ts");
+  await buildPromise;
+  expect(process.exitCode).toBe(1);
+  expect(errSpy).toHaveBeenCalledWith(
+    expect.objectContaining({ message: expect.stringContaining("missing reviewed") }),
+  );
+  expect(spawnSync).not.toHaveBeenCalled();
+  expect(spawn).not.toHaveBeenCalled();
 });
 
 test("escapes stray prose tags without changing Markdown code or balanced HTML", async () => {

@@ -434,6 +434,7 @@ export class AiTranslationAdapter implements TranslationAdapter {
       try {
         partial = await this.runBatch(group);
       } catch (error) {
+        if (process.env.DOCS_TRANSLATION_FAIL_FAST === "1") throw error;
         console.warn(
           `  ! skipped a batch of ${group.length} strings: ${error instanceof Error ? error.message : String(error)}`,
         );

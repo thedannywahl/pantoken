@@ -1,9 +1,11 @@
-import { beforeEach, expect, test, vi } from "vite-plus/test";
+import { afterEach, beforeEach, expect, test, vi } from "vite-plus/test";
 import type { PoEntry } from "@pantoken/i18n-engine";
 
 const mocks = vi.hoisted(() => ({
   mergePoWithTemplate: vi.fn(async () => {}),
   parsePo: vi.fn<() => PoEntry[]>(() => []),
+  readCatalog: vi.fn(() => ""),
+  patchPoEntries: vi.fn(() => ""),
   refreshCoverageReports: vi.fn(),
   serializePo: vi.fn(() => ""),
   writeCatalog: vi.fn(),
@@ -24,6 +26,10 @@ vi.mock("./refresh-api-pot.ts", () => ({
   PANTOKEN_VERBATIM_FLAG: "pantoken-verbatim",
   LOCALE_VERBATIM_API_PROSE: mocks.LOCALE_VERBATIM_API_PROSE,
 }));
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 beforeEach(() => {
   vi.resetModules();
@@ -87,6 +93,25 @@ test("reports requested API units absent from the refreshed catalog", async () =
   await expect(import("./translate-api-po.ts")).rejects.toThrow(
     "1 selected unit(s) absent from the current API catalog",
   );
+});
+
+test("repair mode preserves its prepared template and reports partial output with exit 2", async () => {
+  vi.stubEnv("DOCS_API_PREPARED", "1");
+  vi.stubEnv("DOCS_TRANSLATION_ALLOW_PARTIAL", "1");
+  process.env.DOCS_TRANSLATION_UNITS = JSON.stringify([
+    { msgctxt: "docs.api:prose", msgid: "Missing unit" },
+  ]);
+  const savedExit = process.exitCode;
+  const error = vi.spyOn(console, "error").mockImplementation(() => {});
+  try {
+    await import("./translate-api-po.ts");
+    expect(mocks.refreshApiPot).not.toHaveBeenCalled();
+    expect(process.exitCode).toBe(2);
+    expect(error).toHaveBeenCalledWith(expect.stringContaining("1 selected unit(s) absent"));
+  } finally {
+    process.exitCode = savedExit;
+    error.mockRestore();
+  }
 });
 
 test("marks POT-flagged identity entries translated without sending them to the provider", async () => {

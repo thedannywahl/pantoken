@@ -14,6 +14,7 @@ import { join, relative } from "node:path";
 import { refreshCoverageReports, serializePot, writeCatalog } from "@pantoken/i18n-engine";
 import { collectUnits, isCatalogedApiUnit, segmentMarkdown } from "./segment-markdown.ts";
 import { isVerbatimApiDeclaration, isWcagReference } from "./api-verbatim.ts";
+import { runAsMain } from "../../scripts/release/cli.ts";
 
 const docsRoot = join(import.meta.dirname, "..");
 const repoRoot = join(docsRoot, "..");
@@ -230,3 +231,5 @@ export const refreshApiPot = ({ force = false }: { force?: boolean } = {}): void
   else writeCatalog(catalogPath, catalog);
   refreshCoverageReports(join(repoRoot, "i18n.config.json"));
 };
+
+runAsMain(import.meta.url, async () => refreshApiPot());

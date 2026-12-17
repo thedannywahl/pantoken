@@ -722,6 +722,31 @@ CI wiring: the `i18n-drift` job runs `vp run gate:i18n` when catalog, source, or
 that gate generates the English API tree and checks every surface. `gate:i18n` also runs before npm
 publishing. AI translation is never wired into CI; fill drift locally with `vp run i18n:translate`.
 
+### Repair all drift with one command
+
+Run `vp run i18n:drift:fix` to prepare current English sources and templates, translate
+outstanding units, render localized content, and verify that no drift remains. Copilot is the
+default; `i18n:drift:fix:copilot`, `i18n:drift:fix:claude`, and `i18n:drift:fix:agy` select a provider
+explicitly. That provider applies to every translation surface, including docs, TinyMCE, and layouts.
+The task leaves changes uncommitted; review and commit the updated catalogs and tracked output.
+
+The repair prepares the English API tree before translating it and renders locales from that same
+source snapshot. It also repairs stale templates and missing or stale generated locale files.
+It doesn't disable checks, approve fuzzy entries without translation, or force retranslation of
+valid catalog entries. Existing locale exclusions and disabled checks keep their policy meaning.
+
+Each translation pass is followed by a fresh drift check. Only remaining units are retried, with
+at most three passes, stopping early if no findings are resolved. Provider process failures stop
+the task immediately. Completed translations persist, and unresolved findings are saved with exact
+unit selectors in `.i18n/drift-fix.remaining.json`. An incomplete repair exits nonzero rather than
+asking you to alternate between translation commands. Success requires zero remaining findings,
+including advisory drift, plus catalog validation and structural parity.
+
+For a smaller repair, pass `--surfaces docs.api` (or a comma-separated list) to the task. This checks
+and repairs only the selected surfaces; its success message names that scope. Selecting
+`docs.parity` also selects the docs translation surfaces needed to rebuild the locale trees.
+Running the full task again on an unchanged, repaired tree must make no provider calls.
+
 To translate only homepage frontmatter and regenerate localized home pages, run
 `vp run @pantoken/docs#docs:home:locales:claude` (or `:agy` / `:copilot`). The aggregate
 `docs:locales:translate` commands select the same provider for the homepage as for other surfaces.

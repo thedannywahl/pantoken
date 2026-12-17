@@ -11,7 +11,7 @@
  * This check derives the keys the current English needs and asserts each is in its catalog. It is
  * adapter-free — it never constructs an adapter or spawns `claude` — so it is safe to run in CI
  * (`docs/conventions/build-and-docs.md`: never wire the `:claude` cold pass into CI). Fill drift
- * locally with `vp run docs:locales:translate`, then commit the updated cache.
+ * locally with `vp run i18n:drift:fix`, then commit the updated catalogs.
  *
  * Guides drift is pure (the English source is committed). API drift needs the generated EN tree
  * (`docs/api/**`), so run it after `docs:api:en`; if `docs/api` is absent it is skipped with a note.
@@ -54,6 +54,9 @@ const homeIndex = join(docsRoot, "index.md");
 const l10nDir = join(docsRoot, "..", "l10n");
 
 const targets = NON_ROOT_LOCALES;
+const selectedSurfaces = process.env.I18N_DRIFT_SURFACES?.split(",");
+const includesSurface = (surface: string): boolean =>
+  selectedSurfaces === undefined || selectedSurfaces.includes(surface);
 
 interface Missing {
   file: string;
@@ -342,7 +345,7 @@ const demosDrift = (locale: string): Missing[] => {
 
 const reporter = new DriftReporter({
   label: "@pantoken/docs",
-  fixCommand: "vp run docs:locales:translate",
+  fixCommand: "vp run i18n:drift:fix",
 });
 
 /**
@@ -369,11 +372,11 @@ if (!apiGenerated) {
 }
 
 for (const locale of targets) {
-  record("docs.guides", locale, guideDrift(locale));
-  record("docs.home", locale, homeDrift(locale));
-  record("docs.chrome", locale, chromeDrift(locale));
-  record("docs.demos", locale, demosDrift(locale));
-  if (apiGenerated) record("docs.api", locale, apiDrift(locale));
+  if (includesSurface("docs.guides")) record("docs.guides", locale, guideDrift(locale));
+  if (includesSurface("docs.home")) record("docs.home", locale, homeDrift(locale));
+  if (includesSurface("docs.chrome")) record("docs.chrome", locale, chromeDrift(locale));
+  if (includesSurface("docs.demos")) record("docs.demos", locale, demosDrift(locale));
+  if (apiGenerated && includesSurface("docs.api")) record("docs.api", locale, apiDrift(locale));
 }
 
 process.exitCode = reporter.report();
