@@ -1,0 +1,55 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01MA2XYMG0NPM9246W7M66ZF75",
+  "session_id": "212efd87-12c5-4b10-b6dd-928fe06b0b4a",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-17T21:18:55.464238Z",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 1,
+  "save_step_count": 1,
+  "files_touched": [],
+  "agent": "Copilot CLI",
+  "model": "gpt-6.1-sol",
+  "turn_id": "065aca955732",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 1241,
+    "cache_read_tokens": 182423,
+    "output_tokens": 934,
+    "api_call_count": 2
+  },
+  "session_token_usage": {
+    "input_tokens": 403,
+    "cache_creation_tokens": 283843,
+    "cache_read_tokens": 17565642,
+    "output_tokens": 59871,
+    "api_call_count": 123
+  },
+  "redaction": {
+    "replacements": 6584,
+    "layers": {
+      "betterleaks": 5,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 16623,
+      "goredact": 0,
+      "key_context": 0,
+      "pii": 1,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 1,
+      "IP": 0,
+      "PHONE": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 2
+  }
+}
