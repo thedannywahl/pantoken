@@ -1,35 +1,53 @@
 <div class="instui-card">
-  <!-- A tree of nested <details> collections and leaf .item links. The chevron rotates on open. -->
-  <div class="instui-tree-browser" role="tree" style="max-width: 320px">
-    <details open>
-      <summary><span class="instui-icon -icon-folder"></span> Kursusfiler</summary>
-      <ul role="group">
-        <li>
-          <a class="item" href="#"
-            ><span class="instui-icon -icon-file-text"></span> Syllabus.pdf</a
+  <div
+    class="instui-tree-browser"
+    role="tree"
+    aria-labelledby="demo-course-tree-label"
+    style="max-width: 320px"
+  >
+    <div role="none">
+      <div
+        role="treeitem"
+        tabindex="0"
+        aria-expanded="true"
+        aria-selected="false"
+        aria-labelledby="demo-course-tree-label"
+        aria-owns="demo-course-tree-group"
+      >
+        <span class="item" id="demo-course-tree-label">
+          <span class="instui-icon -icon-folder" aria-hidden="true"></span> Kursusfiler
+        </span>
+      </div>
+      <div role="group" id="demo-course-tree-group">
+        <a class="item" role="treeitem" tabindex="-1" aria-selected="false" href="#syllabus">
+          <span class="instui-icon -icon-file-text" aria-hidden="true"></span> Syllabus.pdf
+        </a>
+        <div role="none">
+          <div
+            role="treeitem"
+            tabindex="-1"
+            aria-expanded="false"
+            aria-selected="false"
+            aria-labelledby="demo-week-tree-label"
+            aria-owns="demo-week-tree-group"
           >
-        </li>
-        <li>
-          <details>
-            <summary><span class="instui-icon -icon-folder"></span> Uge 1</summary>
-            <ul role="group">
-              <li>
-                <a class="item -selected" href="#"
-                  ><span class="instui-icon -icon-file-text"></span> Reading.pdf</a
-                >
-              </li>
-              <li>
-                <a class="item" href="#"
-                  ><span class="instui-icon -icon-file-text"></span> Slides.pptx</a
-                >
-              </li>
-            </ul>
-          </details>
-        </li>
-        <li>
-          <a class="item" href="#"><span class="instui-icon -icon-file-text"></span> Rubric.docx</a>
-        </li>
-      </ul>
-    </details>
+            <span class="item" id="demo-week-tree-label">
+              <span class="instui-icon -icon-folder" aria-hidden="true"></span> Uge 1
+            </span>
+          </div>
+          <div role="group" id="demo-week-tree-group" hidden>
+            <a class="item" role="treeitem" tabindex="-1" aria-selected="true" href="#reading">
+              <span class="instui-icon -icon-file-text" aria-hidden="true"></span> Reading.pdf
+            </a>
+            <a class="item" role="treeitem" tabindex="-1" aria-selected="false" href="#slides">
+              <span class="instui-icon -icon-file-text" aria-hidden="true"></span> Slides.pptx
+            </a>
+          </div>
+        </div>
+        <a class="item" role="treeitem" tabindex="-1" aria-selected="false" href="#rubric">
+          <span class="instui-icon -icon-file-text" aria-hidden="true"></span> Rubric.docx
+        </a>
+      </div>
+    </div>
   </div>
 </div>

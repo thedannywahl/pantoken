@@ -1,4 +1,5 @@
 <div class="instui-card">
+  <!-- Checked and mixed glyphs retain the system foreground in forced colors, including disabled inputs. -->
   <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
     <label class="instui-checkbox"><input type="checkbox" checked /> Ստուգված</label>
     <label class="instui-checkbox"><input type="checkbox" /> Չստուգված</label>
@@ -7,18 +8,18 @@
     <label class="instui-checkbox -invalid"><input type="checkbox" /> Սխալ վիճակ</label>
     <label class="instui-checkbox"><input type="checkbox" checked disabled /> Անգործունակ</label>
     <label class="instui-checkbox -variant-toggle">
-      <input type="checkbox" checked /> Փոխելու անջատիչ
+      <input type="checkbox" role="switch" checked /> Փոխելու անջատիչ
     </label>
 
     <div style="display: flex; gap: 24px; align-items: flex-start; margin-top: 4px">
       <label class="instui-checkbox -variant-toggle -label-placement-top">
-        <input type="checkbox" checked /> Լեյբլ վերևում
+        <input type="checkbox" role="switch" checked /> Լեյբլ վերևում
       </label>
       <label class="instui-checkbox -variant-toggle -label-placement-start">
-        <input type="checkbox" /> Լեյբլ սկսման մոտ
+        <input type="checkbox" role="switch" /> Լեյբլ սկսման մոտ
       </label>
       <label class="instui-checkbox -variant-toggle -label-placement-end">
-        <input type="checkbox" checked /> Լեյբլ վերջում
+        <input type="checkbox" role="switch" checked /> Լեյբլ վերջում
       </label>
     </div>
   </div>

@@ -18,24 +18,24 @@
     open
     style="height: calc(100% - 48px); --drawer-layout-min-width: 36rem"
   >
-    <aside class="tray">
+    <div class="tray" role="region" aria-labelledby="demo-drawer-tray-title">
       <div style="padding: 12px">
-        <strong>Navigatie</strong>
+        <strong id="demo-drawer-tray-title">Navigatie</strong>
         <ul class="instui-list" style="margin-top: 8px">
           <li class="item">Overzicht</li>
           <li class="item">Modules</li>
           <li class="item">Instellingen</li>
         </ul>
       </div>
-    </aside>
-    <main class="content" role="region">
+    </div>
+    <div class="content" role="region" aria-labelledby="demo-drawer-content-title">
       <div style="padding: 16px">
-        <h3 class="instui-heading -level-h3">Hoofdinhoud</h3>
+        <h3 class="instui-heading -level-h3" id="demo-drawer-content-title">Hoofdinhoud</h3>
         <p class="instui-text -size-sm">
           Gebruik de knoppen hierboven om de open/gesloten status te wisselen. Versmal het venster
           om te zien dat de lade overschakelt naar overlay-modus.
         </p>
       </div>
-    </main>
+    </div>
   </div>
 </div>

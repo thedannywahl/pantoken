@@ -1,4 +1,5 @@
 <div class="instui-card">
+  <!-- Checked and mixed glyphs retain the system foreground in forced colors, including disabled inputs. -->
   <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
     <label class="instui-checkbox"><input type="checkbox" checked /> Markeret</label>
     <label class="instui-checkbox"><input type="checkbox" /> Ikke markeret</label>
@@ -7,18 +8,18 @@
     <label class="instui-checkbox -invalid"><input type="checkbox" /> Fejltilstand</label>
     <label class="instui-checkbox"><input type="checkbox" checked disabled /> Deaktiveret</label>
     <label class="instui-checkbox -variant-toggle">
-      <input type="checkbox" checked /> Tænd/sluk-knap
+      <input type="checkbox" role="switch" checked /> Tænd/sluk-knap
     </label>
 
     <div style="display: flex; gap: 24px; align-items: flex-start; margin-top: 4px">
       <label class="instui-checkbox -variant-toggle -label-placement-top">
-        <input type="checkbox" checked /> Etiket øverst
+        <input type="checkbox" role="switch" checked /> Etiket øverst
       </label>
       <label class="instui-checkbox -variant-toggle -label-placement-start">
-        <input type="checkbox" /> Etiket i starten
+        <input type="checkbox" role="switch" /> Etiket i starten
       </label>
       <label class="instui-checkbox -variant-toggle -label-placement-end">
-        <input type="checkbox" checked /> Etiket i slutningen
+        <input type="checkbox" role="switch" checked /> Etiket i slutningen
       </label>
     </div>
   </div>

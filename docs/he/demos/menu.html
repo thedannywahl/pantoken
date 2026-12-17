@@ -1,7 +1,25 @@
-<div class="instui-menu" style="max-width: 220px">
-  <div class="group">Actions</div>
-  <div class="item">Edit</div>
-  <div class="item -active">Duplicate</div>
-  <div class="separator"></div>
-  <div class="item">Delete</div>
+<button
+  id="demo-menu-button"
+  class="instui-button"
+  type="button"
+  popovertarget="demo-menu"
+  aria-haspopup="menu"
+  aria-controls="demo-menu"
+  aria-expanded="false"
+>
+  Actions
+</button>
+<div
+  id="demo-menu"
+  class="instui-menu"
+  role="menu"
+  popover="auto"
+  aria-labelledby="demo-menu-button"
+  data-menu-navigation
+  style="max-width: 220px"
+>
+  <button class="item" type="button" role="menuitem">Edit</button>
+  <button class="item" type="button" role="menuitem">Duplicate</button>
+  <div class="separator" role="separator"></div>
+  <button class="item" type="button" role="menuitem">Delete</button>
 </div>

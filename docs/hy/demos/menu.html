@@ -1,7 +1,25 @@
-<div class="instui-menu" style="max-width: 220px">
-  <div class="group">Գործողություններ</div>
-  <div class="item">Խմբագրել</div>
-  <div class="item -active">Կրկնօրինակել</div>
-  <div class="separator"></div>
-  <div class="item">Ջնջել</div>
+<button
+  id="demo-menu-button"
+  class="instui-button"
+  type="button"
+  popovertarget="demo-menu"
+  aria-haspopup="menu"
+  aria-controls="demo-menu"
+  aria-expanded="false"
+>
+  Գործողություններ
+</button>
+<div
+  id="demo-menu"
+  class="instui-menu"
+  role="menu"
+  popover="auto"
+  aria-labelledby="demo-menu-button"
+  data-menu-navigation
+  style="max-width: 220px"
+>
+  <button class="item" type="button" role="menuitem">Խմբագրել</button>
+  <button class="item" type="button" role="menuitem">Կրկնօրինակել</button>
+  <div class="separator" role="separator"></div>
+  <button class="item" type="button" role="menuitem">Ջնջել</button>
 </div>
