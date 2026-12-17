@@ -170,7 +170,11 @@ export async function fillUntranslatedEntries(
       { timeoutMs: provider.timeoutMs },
     );
     const parsed = extractJsonObject(response);
-    if (!parsed) return;
+    if (!parsed) {
+      if (process.env.I18N_TRANSLATION_FAIL_FAST === "1")
+        throw new Error(`Invalid translation JSON for locale '${locale}'`);
+      return;
+    }
     chunk.forEach((entry, index) => {
       const translated = parsed[String(index)];
       if (typeof translated === "string" && translated.trim().length > 0) {
@@ -247,6 +251,7 @@ export async function fillUntranslatedMarkdownEntries(
       entry.flags = entry.flags.filter((flag) => flag !== "fuzzy");
       writeCatalog(poPath, serializePo(entries));
     } catch (error) {
+      if (process.env.I18N_TRANSLATION_FAIL_FAST === "1") throw error;
       console.warn(
         `  ! ${locale} ${reference}: ${error instanceof Error ? error.message : String(error)}`,
       );

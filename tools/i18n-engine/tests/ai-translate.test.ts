@@ -1,7 +1,7 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, beforeEach, describe, expect, test } from "vite-plus/test";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
 import { CONFIG_DEFAULTS } from "../src/config.ts";
 import {
   aiProviderConfigured,
@@ -21,6 +21,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   rmSync(testDir, { recursive: true, force: true });
   if (originalCommand === undefined) delete process.env.I18N_TRANSLATION_COMMAND;
   else process.env.I18N_TRANSLATION_COMMAND = originalCommand;
@@ -140,6 +141,18 @@ describe("fillUntranslatedEntries", () => {
     await fillUntranslatedEntries(poPath(), "hu", CONFIG_DEFAULTS.provider);
     const entries = parsePo(readFileSync(poPath(), "utf8"));
     expect(entries.find((e) => e.msgid === "Back")?.msgstr).toBe("");
+  });
+
+  test("repair mode reports malformed provider JSON as an error", async () => {
+    vi.stubEnv("I18N_TRANSLATION_FAIL_FAST", "1");
+    installFakeProvider("not json");
+    writePo();
+    await expect(fillUntranslatedEntries(poPath(), "hu", CONFIG_DEFAULTS.provider)).rejects.toThrow(
+      "Invalid translation JSON",
+    );
+    expect(
+      parsePo(readFileSync(poPath(), "utf8")).find((entry) => entry.msgid === "Back")?.msgstr,
+    ).toBe("");
   });
 
   test("does not touch an already-translated entry", async () => {

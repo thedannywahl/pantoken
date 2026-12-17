@@ -42,6 +42,7 @@ export {
 } from "./locales.ts";
 export {
   escapePoString,
+  patchPoEntries,
   parsePo,
   readCatalog,
   serializePo,

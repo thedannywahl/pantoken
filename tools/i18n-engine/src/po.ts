@@ -259,6 +259,33 @@ export function serializePo(entries: readonly PoEntry[]): string {
   return [header(), ...entries.map(serializeEntry)].join("\n\n") + "\n";
 }
 
+/** Replace exact active units without reformatting unrelated entries, headers, or obsolete history. */
+export function patchPoEntries(catalog: string, replacements: readonly PoEntry[]): string {
+  const pending = new Map(replacements.map((entry) => [catalogUnitKey(entry), entry]));
+  const updated = catalog
+    .split(/(\r?\n(?:[ \t]*\r?\n)+)/u)
+    .map((block) => {
+      const current = parsePo(block)[0];
+      if (!current || current.obsolete) return block;
+      const key = catalogUnitKey(current);
+      const replacement = pending.get(key);
+      if (!replacement) return block;
+      pending.delete(key);
+      if (serializeEntry(current) === serializeEntry(replacement)) return block;
+      const comments = block
+        .split("\n")
+        .filter((line) => line.startsWith("#") && !line.startsWith("#:") && !line.startsWith("#,"));
+      return (
+        [...comments, serializeEntry(replacement)].join("\n") + (block.endsWith("\n") ? "\n" : "")
+      );
+    })
+    .join("");
+  if (pending.size === 0) return updated;
+  const base = updated === "" ? `${header()}\n` : updated;
+  const separator = base.endsWith("\n\n") ? "" : base.endsWith("\n") ? "\n" : "\n\n";
+  return base + separator + [...pending.values()].map(serializeEntry).join("\n\n") + "\n";
+}
+
 const REVISION_DATE_LINE = /^"PO-Revision-Date:[^"]*"$/mu;
 
 /**

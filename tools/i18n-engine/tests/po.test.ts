@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vite-plus/test";
 import {
   escapePoString,
+  patchPoEntries,
   parsePo,
   readCatalog,
   serializePo,
@@ -12,6 +13,57 @@ import {
   writeCatalog,
   type PoEntry,
 } from "../src/po.ts";
+
+describe("patchPoEntries", () => {
+  const catalog = [
+    'msgid ""',
+    'msgstr ""',
+    '"Content-Type: text/plain; charset=UTF-8\\n"',
+    "",
+    "# A reviewed translation",
+    "#, pantoken-verbatim",
+    'msgctxt "other"',
+    'msgid "Same"',
+    'msgstr "Same"',
+    "",
+    "# Translator note",
+    "#, fuzzy",
+    'msgctxt "selected"',
+    'msgid "Same"',
+    'msgstr ""',
+    '"Old translation"',
+    "",
+    '#~ msgctxt "selected"',
+    '#~ msgid "Archived"',
+    '#~ msgstr "Historical"',
+    "",
+  ].join("\n");
+
+  test("patches only the exact active context and keeps unrelated bytes and history", () => {
+    const entry = parsePo(catalog).find((item) => item.msgctxt === "selected" && !item.obsolete)!;
+    const updated = patchPoEntries(catalog, [{ ...entry, msgstr: "New", flags: [], fuzzy: false }]);
+    expect(updated).toBe(
+      catalog.replace("#, fuzzy\n", "").replace('msgstr ""\n"Old translation"', 'msgstr "New"'),
+    );
+    expect(
+      patchPoEntries(
+        updated,
+        parsePo(updated).filter((item) => !item.obsolete),
+      ),
+    ).toBe(updated);
+  });
+
+  test("appends a newly active unit without reviving or deleting obsolete history", () => {
+    const archived = parsePo(catalog).find((item) => item.obsolete)!;
+    const updated = patchPoEntries(catalog, [{ ...archived, obsolete: false, msgstr: "Current" }]);
+    expect(updated.startsWith(catalog)).toBe(true);
+    const matching = parsePo(updated).filter((item) => item.msgid === "Archived");
+    expect(matching.map((item) => [item.obsolete, item.msgstr])).toEqual([
+      [true, "Historical"],
+      [false, "Current"],
+    ]);
+  });
+});
 
 describe("escapePoString / unescapePoString", () => {
   test("round-trips backslash, quote, newline, and tab", () => {
