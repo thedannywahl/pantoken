@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-16 12:00+0000\n"
+"PO-Revision-Date: 2026-12-17 19:02+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -36233,3 +36233,29 @@ msgstr "Meahttun spinner godde juksa motiiviidda maŋŋel vai ii dás maŋŋel h
 msgctxt "docs.api:prose"
 msgid "Wire a contenteditable field for click-to-edit commit/revert behaviour.\nEnter commits, Escape reverts; blur also commits if the value changed.\nFires a bubbling `change` CustomEvent with `detail.value` on commit.\nThe optional input type configures the editing hint only; consumers validate committed values.\nReturns a cleanup function that removes the editing listeners."
 msgstr "Čeakcu contenteditable-spiehtu click-to-edit mielde/maŋŋebeallat dáhttu.\nEnter mielde, Escape maŋŋebeallá; blur maiddái mielde jos virtu maŋŋebeallá.\nMielde buolamis `change` CustomEvent maŋŋa `detail.value` mielde.\nValljejat input type mielessiid guvvet maŋŋa; almmuhit váttidit mieltejuvvon virtu.\nMaŋŋebeallá njuolggadus funskšuvdna maŋŋa geiggit mielessedjit."
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:\n  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` \n  for the curated semantic palette. Every one of these also has a component-attached alias \n  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "Semántalaš ivneveahkkeneavvut:\n  `.--bg-<name>`, `.--text-<name>` (alias `.--color-<name>`), ja `.--border-<name>` \n  válljejuvvon semántalaš ivnepalehttii. Juohkehaččas dáin lea maid komponentii čadnon alias \n  modifikáhtor (ovdamearkka dihte `-bg-danger` man beare `.instui-<component>`) alde."
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:<br>  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` <br>  for the curated semantic palette. Every one of these also has a component-attached alias <br>  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "Semántalaš ivneneavvut:<br>  `.--bg-<name>`, `.--text-<name>` (alias `.--color-<name>`), ja `.--border-<name>` <br>  válljejuvvon semántalaš ivdnobálehtii. Buot dáin lea maid komponentii čatnon alias <br>  modifikáhtor (ovdamearkka dihte `-bg-danger` mange `.instui-<component>`)."
+
+msgctxt "docs.api:prose"
+msgid "Keep a spinner synchronized when its CSS animation starts or restarts."
+msgstr "Bija spinnera synkroniserejuvvot go dan CSS-animašuvdna álgá dahje álggahuvvo ođđasit."
+
+msgctxt "docs.api:prose"
+msgid "Synchronize a spinner's running, infinite CSS rotation to its document's timeline."
+msgstr "Synkronisere spinnera johtin, bissovaš CSS-jorrama dan dokumeantta áigeluottain."
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "syncSpinner"
+msgstr "syncSpinner"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initSpinner"
+msgstr "initSpinner"

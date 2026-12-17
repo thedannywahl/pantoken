@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-16 11:45+0000\n"
+"PO-Revision-Date: 2026-12-17 19:11+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -36234,3 +36234,29 @@ msgstr "initTray"
 msgctxt "docs.api:prose"
 msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
 msgstr "所有 12 个测量的文本都以更高的对比度通过。另一个片段无法缩减为单一颜色。\"Sam Kim\" 无法测量，因为背景后有背景图像或渐变。"
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:\n  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` \n  for the curated semantic palette. Every one of these also has a component-attached alias \n  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "语义颜色实用工具：\n  `.--bg-<name>`, `.--text-<name>`（别名为 `.--color-<name>`)，以及 `.--border-<name>` \n 代表精选语义调色板）。这些工具也都带有组件关联别名 \n  修饰符（例如，任何 `.instui-<component>`) 上的 `-bg-danger`。"
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:<br>  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` <br>  for the curated semantic palette. Every one of these also has a component-attached alias <br>  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "语义颜色工具类：<br>  `.--bg-<name>`, `.--text-<name>`（别名为 `.--color-<name>`)，以及 `.--border-<name>` <br> ），用于精选语义调色板。其中每一个也都有一个附加到组件的别名 <br> 修饰符（例如，任意 `.instui-<component>`) 上的 `-bg-danger`）。"
+
+msgctxt "docs.api:prose"
+msgid "Keep a spinner synchronized when its CSS animation starts or restarts."
+msgstr "当 CSS 动画开始或重新开始时，使加载动画保持同步。"
+
+msgctxt "docs.api:prose"
+msgid "Synchronize a spinner's running, infinite CSS rotation to its document's timeline."
+msgstr "将旋转器无限循环的 CSS 旋转动画与文档的时间轴同步。"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "syncSpinner"
+msgstr "syncSpinner"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initSpinner"
+msgstr "initSpinner"

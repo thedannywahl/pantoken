@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-16 11:18+0000\n"
+"PO-Revision-Date: 2026-12-17 18:33+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -875,8 +875,7 @@ msgstr "WCAG 2.2 1.4.3, 1.4.6"
 
 #: css/agent-shell.md css/ai-gradient.md css/avatar.md css/button-set.md
 #: css/button.md css/byline.md css/drawer-layout.md css/drawer-layout.tray.md
-#: css/form-field.md css/heading.md css/input-group.md css/maskglobal.md
-#: css/menu.item.md css/progress.md css/radio-input-group.md css/radio.md
+#: css/heading.md css/input-group.md css/menu.item.md css/progress.md
 #: css/simple-select.md css/tabs.md css/tabs.tab.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -952,27 +951,36 @@ msgctxt "docs.api:prose"
 msgid "WCAG 2.2 1.4.10"
 msgstr "WCAG 2.2 1.4.10"
 
-#: css/agent-shell.md css/alert.md css/avatar.md css/billboard.md
-#: css/button-set.md css/button.md css/checkbox.md css/link.md css/modal.md
-#: css/progress.md css/radio-input-group.md css/radio.md
-#: css/segmented-control.md css/tabs.md css/text-area.md css/tray.md
-#: css/truncate.md css/view.md
+#: css/agent-shell.md css/ai-gradient.md css/alert.md css/avatar.md
+#: css/badge.md css/banner.md css/base.md css/billboard.md
+#: css/breadcrumb.link.md css/breadcrumb.md css/button-set.md css/button.md
+#: css/byline.md css/calendar.day.md css/calendar.md css/card.md
+#: css/checkbox.md css/close-button.md css/context-view.md css/cursor.md
+#: css/drawer-layout.content.md css/drawer-layout.md css/drawer-layout.tray.md
+#: css/file-drop.md css/form-field-group.md css/form-field-messages.md
+#: css/form-field.md css/gap.md css/global-nav-bar.item.md
+#: css/global-nav-bar.md css/heading.md css/icon.md css/img.md
+#: css/in-place-edit.md css/input-group.md css/layout.md css/link.md
+#: css/list.item.md css/list.md css/logo.md css/mask.md css/maskglobal.md
+#: css/menu.group.md css/menu.item.md css/menu.md css/menu.separator.md
+#: css/metric.md css/modal.body.md css/modal.footer.md css/modal.header.md
+#: css/modal.md css/number-input.md css/overflow.md css/pagination.md
+#: css/pagination.page.md css/pill.md css/popover.md css/position.md
+#: css/progress-circle.md css/progress.md css/prose.md css/radio-input-group.md
+#: css/radio.md css/range-input.md css/rating.md css/responsive.md
+#: css/screen-reader-content.md css/segmented-control.md
+#: css/side-nav-bar.item.md css/side-nav-bar.md css/simple-select.md
+#: css/skeleton-loader.md css/spacing.md css/spinner.md css/stacking.md
+#: css/table.body.md css/table.cell.md css/table.col-header.md
+#: css/table.head.md css/table.md css/table.row-header.md css/table.row.md
+#: css/tabs.md css/tabs.panel.md css/tabs.tab.md css/tag.md css/text-area.md
+#: css/text-input.md css/text.md css/toggle-details.md css/toggle-group.md
+#: css/tooltip.md css/transition.md css/tray.md css/tree-browser.md
+#: css/truncate.md css/view.md css/visual-debug.md
 #, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
-msgid "Fail"
-msgstr "Fail"
-
-#: css/agent-shell.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "In a 320px window, the page scrolls sideways (it is 336px wide in a 320px window), and one element reaches past the right edge: "
-msgstr "في نافذة بعرض 320px، يمكن تمرير الصفحة أفقيًا (إذ يبلغ عرضها 336px في نافذة بعرض 320px)، ويتجاوز أحد العناصر الحافة اليمنى: "
-
-#: css/agent-shell.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " ends at 336px. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
-msgstr " ينتهي عند 336px. يستثني معيار WCAG 1.4.10 لإعادة التدفق (المستوى AA) المحتوى ثنائي الأبعاد مثل جداول البيانات والخرائط، لذا ينبغي للشخص أن يحدد ما إذا كان ذلك ينطبق."
+msgid "Pass"
+msgstr "Pass"
 
 #: css/agent-shell.md css/ai-gradient.md css/alert.md css/avatar.md
 #: css/badge.md css/banner.md css/base.md css/billboard.md
@@ -1035,37 +1043,6 @@ msgstr "text-spacing-no-clipping"
 msgctxt "docs.api:prose"
 msgid "WCAG 2.2 1.4.12"
 msgstr "WCAG 2.2 1.4.12"
-
-#: css/agent-shell.md css/ai-gradient.md css/alert.md css/avatar.md
-#: css/badge.md css/banner.md css/base.md css/billboard.md
-#: css/breadcrumb.link.md css/breadcrumb.md css/button-set.md css/button.md
-#: css/byline.md css/calendar.day.md css/calendar.md css/card.md
-#: css/checkbox.md css/close-button.md css/context-view.md css/cursor.md
-#: css/drawer-layout.content.md css/drawer-layout.md css/drawer-layout.tray.md
-#: css/file-drop.md css/form-field-group.md css/form-field-messages.md
-#: css/form-field.md css/gap.md css/global-nav-bar.item.md
-#: css/global-nav-bar.md css/heading.md css/icon.md css/img.md
-#: css/in-place-edit.md css/input-group.md css/layout.md css/link.md
-#: css/list.item.md css/list.md css/logo.md css/mask.md css/maskglobal.md
-#: css/menu.group.md css/menu.item.md css/menu.md css/menu.separator.md
-#: css/metric.md css/modal.body.md css/modal.footer.md css/modal.header.md
-#: css/modal.md css/number-input.md css/overflow.md css/pagination.md
-#: css/pagination.page.md css/pill.md css/popover.md css/position.md
-#: css/progress-circle.md css/progress.md css/prose.md css/radio-input-group.md
-#: css/radio.md css/range-input.md css/rating.md css/responsive.md
-#: css/screen-reader-content.md css/segmented-control.md
-#: css/side-nav-bar.item.md css/side-nav-bar.md css/simple-select.md
-#: css/skeleton-loader.md css/spacing.md css/spinner.md css/stacking.md
-#: css/table.body.md css/table.cell.md css/table.col-header.md
-#: css/table.head.md css/table.md css/table.row-header.md css/table.row.md
-#: css/tabs.md css/tabs.panel.md css/tabs.tab.md css/tag.md css/text-area.md
-#: css/text-input.md css/text.md css/toggle-details.md css/toggle-group.md
-#: css/tooltip.md css/transition.md css/tray.md css/tree-browser.md
-#: css/truncate.md css/view.md css/visual-debug.md
-#, no-c-format, pantoken-verbatim
-msgctxt "docs.api:prose"
-msgid "Pass"
-msgstr "Pass"
 
 #: css/agent-shell.md css/ai-gradient.md css/alert.md css/avatar.md
 #: css/badge.md css/banner.md css/base.md css/billboard.md
@@ -1198,18 +1175,21 @@ msgctxt "docs.api:prose"
 msgid "A transparent border framed by the shared AI gradient."
 msgstr "حد شفاف محاط بتدرج AI المشترك."
 
-#: css/ai-gradient.md css/alert.md css/billboard.md css/button-set.md
-#: css/button.md css/byline.md css/form-field.md css/heading.md
-#: css/input-group.md css/link.md css/maskglobal.md css/progress.md
-#: css/simple-select.md
+#: css/ai-gradient.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Pair the background with `.--text-inverse` for the supplied themes, verify contrast for custom themes, and don't use the AI treatment as the only sign that content came from an AI."
+msgstr "استخدم الخلفية مع `.--text-inverse` للموضوعات المتوفرة، تحقق من التباين للموضوعات المخصصة، ولا تستخدم معالجة الذكاء الاصطناعي كعلامة وحيدة على أن المحتوى جاء من الذكاء الاصطناعي."
+
+#: css/ai-gradient.md css/button-set.md css/button.md css/byline.md
+#: css/heading.md css/input-group.md css/progress.md css/simple-select.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Rules (axe-core)"
 msgstr "القواعد (axe-core)"
 
-#: css/ai-gradient.md css/alert.md css/button-set.md css/button.md
-#: css/byline.md css/form-field.md css/heading.md css/input-group.md
-#: css/link.md css/maskglobal.md css/progress.md css/simple-select.md
+#: css/ai-gradient.md css/button-set.md css/button.md css/byline.md
+#: css/heading.md css/input-group.md css/progress.md css/simple-select.md
 #, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "color-contrast"
@@ -1218,29 +1198,22 @@ msgstr "color-contrast"
 #: css/ai-gradient.md css/alert.md css/button-set.md css/button.md
 #: css/byline.md css/card.md css/context-view.md css/drawer-layout.md
 #: css/drawer-layout.tray.md css/form-field.md css/heading.md
-#: css/input-group.md css/link.md css/maskglobal.md css/menu.group.md
-#: css/menu.item.md css/menu.md css/modal.body.md css/modal.footer.md
-#: css/modal.header.md css/modal.md css/popover.md css/progress.md
-#: css/radio-input-group.md css/radio.md css/segmented-control.md
-#: css/simple-select.md css/tabs.md css/toggle-details.md css/toggle-group.md
-#: css/tooltip.md css/tray.md
+#: css/input-group.md css/link.md css/menu.md css/modal.body.md
+#: css/modal.footer.md css/modal.header.md css/modal.md css/popover.md
+#: css/progress.md css/radio-input-group.md css/radio.md
+#: css/segmented-control.md css/simple-select.md css/tabs.md
+#: css/toggle-details.md css/tooltip.md css/tray.md
 #, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "WCAG 2.2 1.4.3"
 msgstr "WCAG 2.2 1.4.3"
 
 #: css/ai-gradient.md css/button-set.md css/button.md css/heading.md
-#: css/input-group.md css/maskglobal.md css/simple-select.md
+#: css/input-group.md css/simple-select.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Elements must meet minimum color contrast ratio thresholds"
 msgstr "يجب أن تستوفي العناصر الحد الأدنى لنسب تباين الألوان"
-
-#: css/alert.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-alert` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
-msgstr "`.instui-alert` · <span class=\"instui-pill -color-success pantoken-doc-tag\">مستقر</span>"
 
 #: css/alert.md css/index.md
 #, no-c-format
@@ -1285,7 +1258,6 @@ msgid "\n  Oops! You're using the \"error\" color.\n  "
 msgstr "\n  عفوًا! أنت تستخدم اللون \"error\".\n  "
 
 #: css/alert.md css/button-set.md css/button.md
-#: css/plugins/custom-components/banner.md
 #: renderers/web-components/src/variables/modal.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -1367,8 +1339,8 @@ msgstr "مخفى بصريًا لكن يُعلن عنه."
 #: css/alert.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Use base text color instead of on-color (high-contrast)."
-msgstr "استخدم لون النص الأساسي بدلًا من لون النص فوق اللون (للتباين العالي)."
+msgid "Use base text color instead of on-color; check contrast against the chosen surface."
+msgstr "استخدم لون النص الأساسي بدلاً من on-color؛ تحقق من التباين مقابل السطح المختار."
 
 #: css/alert.md
 #, no-c-format
@@ -1418,18 +1390,6 @@ msgctxt "docs.api:prose"
 msgid "For an important message, add `role=\"alert\"` or an `aria-live` region so assistive tech announces it; the dismiss control is a labelled close button (the `.instui-close-button` in the example carries `aria-label=\"Close\"`)."
 msgstr "لرسالة مهمّة، أضف `role=\"alert\"` أو منطقة `aria-live` حتى تعلنها تقنيات المساعدة؛ عنصر الإغلاق هو زر مُوسوم (يحمل المثال `.instui-close-button` `aria-label=\"Close\"`)."
 
-#: css/alert.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Rebrand (light), Canvas, Canvas High Contrast:"
-msgstr "إعادة التصميم (فاتح)، Canvas، Canvas High Contrast:"
-
-#: css/alert.md css/byline.md css/form-field.md css/link.md css/progress.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " Elements must meet minimum color contrast ratio thresholds"
-msgstr " يجب أن تستوفي العناصر الحد الأدنى لنسب تباين الألوان"
-
 #: css/alert.md css/base.md css/billboard.md css/breadcrumb.link.md
 #: css/breadcrumb.md css/button-set.md css/button.md css/card.md
 #: css/checkbox.md css/close-button.md css/context-view.md css/cursor.md
@@ -1471,69 +1431,13 @@ msgid "WCAG 2.2 1.4.11, 2.4.7"
 msgstr "WCAG 2.2 1.4.11, 2.4.7"
 
 #: css/alert.md css/card.md css/context-view.md css/drawer-layout.md
-#: css/drawer-layout.tray.md css/menu.group.md css/menu.md css/modal.body.md
-#: css/modal.footer.md css/modal.header.md css/modal.md css/popover.md
-#: css/progress.md css/radio-input-group.md css/radio.md
-#: css/segmented-control.md css/toggle-group.md css/tray.md
+#: css/drawer-layout.tray.md css/modal.body.md css/modal.footer.md
+#: css/modal.header.md css/modal.md css/popover.md css/radio-input-group.md
+#: css/radio.md css/segmented-control.md css/tray.md
 #, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "less-contrast-stays-readable"
 msgstr "less-contrast-stays-readable"
-
-#: css/alert.md css/button-set.md css/button.md css/checkbox.md css/link.md
-#: css/radio-input-group.md css/radio.md css/segmented-control.md
-#: css/text-area.md css/view.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Rebrand (light):"
-msgstr "إعادة تسمية العلامة التجارية (الفاتح):"
-
-#: css/alert.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Your session expires soon.\" at 2.74:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr " مع prefers-contrast: less، ينخفض نص واحد عن الحد الأدنى للتباين. الأسوأ هو \"تنتهي جلستك قريبًا.\" بنسبة 2.74:1 (بحاجة إلى 4.5:1). التباين الأكثر نعومة مناسب فقط بقدر بقاء النص مقروءًا."
-
-#: css/alert.md css/checkbox.md css/link.md css/radio-input-group.md
-#: css/radio.md css/text-area.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Canvas:"
-msgstr "كانفاس:"
-
-#: css/alert.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Your session expires soon.\" at 2.77:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr " مع prefers-contrast: less، ينخفض نص واحد عن الحد الأدنى للتباين. الأسوأ هو \"تنتهي جلستك قريبًا.\" بنسبة 2.77:1 (بحاجة إلى 4.5:1). التباين الأكثر نعومة مناسب فقط بقدر بقاء النص مقروءًا."
-
-#: css/alert.md css/link.md css/radio-input-group.md css/radio.md
-#: css/text-area.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Canvas High Contrast:"
-msgstr "تباين Canvas العالي:"
-
-#: css/alert.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Your session expires soon.\" at 1.48:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr " مع prefers-contrast: less، ينخفض نص واحد عن الحد الأدنى للتباين. الأسوأ هو \"تنتهي جلستك قريبًا.\" بنسبة 1.48:1 (بحاجة إلى 4.5:1). التباين الأكثر نعومة مناسب فقط بقدر بقاء النص مقروءًا."
-
-#: css/alert.md css/button-set.md css/button.md css/file-drop.md
-#: css/menu.group.md css/menu.item.md css/menu.md css/number-input.md
-#: css/progress.md css/segmented-control.md css/tag.md css/toggle-details.md
-#: css/toggle-group.md css/tooltip.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Not applicable"
-msgstr "لا ينطبق"
-
-#: css/alert.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Your session expires soon.\" at 2.74:1 (needs 4.5:1)."
-msgstr " مع prefers-contrast: more، ينخفض نص واحد عن الحد الأدنى للتباين. الأسوأ هو \"تنتهي جلستك قريبًا.\" بنسبة 2.74:1 (بحاجة إلى 4.5:1). "
 
 #: css/alert.md css/badge.md css/button-set.md css/button.md css/card.md
 #: css/close-button.md css/context-view.md css/form-field.md css/icon.md
@@ -1663,12 +1567,6 @@ msgctxt "docs.api:prose"
 msgid "- [close&#45;button](/api/css/close-button.md) — The dismiss control an alert may include."
 msgstr "- [close&#45;button](/api/css/close-button.md) — عنصر التحكم في الإغلاق الذي قد يتضمنه تنبيه."
 
-#: css/avatar.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-avatar` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
-msgstr "`.instui-avatar` · <span class=\"instui-pill -color-success pantoken-doc-tag\">مستقر</span>"
-
 #: css/avatar.md css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -1686,12 +1584,6 @@ msgstr "**Source:** [avatar.css](https://github.com/thedannywahl/pantoken/blob/m
 msgctxt "docs.api:prose"
 msgid "<!-- pantoken-value-scope:css%2Favatar.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
 msgstr "<!-- pantoken-value-scope:css%2Favatar.md -->\nCSS هذا المكوّن يعرض ويعمل بمفرده؛ زَوجه مع {{ptk_code_0}} لإضافة السلوك التفاعلي. راجع [جدول المعدّلات أدناه]({{ptk_code_1}})."
-
-#: css/spinner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "<!-- pantoken-value-scope:css%2Fspinner.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
-msgstr "<!-- pantoken-value-scope:css%2Fspinner.md -->\nCSS هذا المكوّن يعرض ويعمل بمفرده؛ زَوجه مع {{ptk_code_0}} لإضافة السلوك التفاعلي. راجع [جدول المعدّلات أدناه]({{ptk_code_1}})."
 
 #: css/avatar.md
 #, no-c-format, pantoken-verbatim
@@ -1938,32 +1830,8 @@ msgstr "تقتصر أجزاء الاسم عمدًا على الأحرف الأو
 #: css/avatar.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "All 18 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
-msgstr "تجتاز جميع أجزاء النص الثمانية عشر المقاسة الاختبار بتباين أكبر. لا يمكن تقليل جزء آخر إلى لون واحد. يتعذر قياس \"Sam Kim\" لوجود صورة خلفية أو تدرج لوني خلفه."
-
-#: css/avatar.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "With line height 1.5, letter spacing 0.12em, word spacing 0.16em, and paragraph spacing 2em, text in six elements gets cut off: "
-msgstr "مع ارتفاع سطر 1.5، وتباعد أحرف 0.12em، وتباعد كلمات 0.16em، وتباعد فقرات 2em، يُقتطع النص في ستة عناصر: "
-
-#: css/avatar.md
-#, no-c-format, pantoken-verbatim
-msgctxt "docs.api:prose"
-msgid " (\"Lee Harper\"); "
-msgstr " (\"Lee Harper\"); "
-
-#: css/avatar.md
-#, no-c-format, pantoken-verbatim
-msgctxt "docs.api:prose"
-msgid " (\"Amira Patel\"); "
-msgstr " (\"Amira Patel\"); "
-
-#: css/avatar.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " (\"Miguel\"); and 3 more. Overlapping text isn't checked."
-msgstr " (\"Miguel\"); و3 أخرى. لا يُتحقق من النص المتداخل."
+msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
+msgstr "جميع 12 قطعة نصية مقاسة تجتاز بتباين أعلى. قطعة أخرى لا يمكن تقليلها إلى لون واحد. لا يمكن قياس \"Sam Kim\" لأن صورة خلفية أو تدرج يقع خلفها."
 
 #: css/avatar.md
 #, no-c-format
@@ -2331,35 +2199,11 @@ msgctxt "docs.api:prose"
 msgid "Render the `.heading` as a real heading element. A `-clickable` billboard only gains hover styling, so give it `tabindex=\"0\"`, an appropriate role, and a keyboard handler."
 msgstr "اعرض `.heading` كعنصر عنوان حقيقي. لا يكتسب `-clickable` billboard سوى تنسيق التحويم، لذا أضف إليه `tabindex=\"0\"` ودورًا مناسبًا ومعالجًا للوحة المفاتيح."
 
-#: css/billboard.md
-#, no-c-format, pantoken-verbatim
-msgctxt "docs.api:prose"
-msgid "label-content-name-mismatch"
-msgstr "label-content-name-mismatch"
-
-#: css/billboard.md
-#, no-c-format, pantoken-verbatim
-msgctxt "docs.api:prose"
-msgid "WCAG 2.2 2.5.3"
-msgstr "WCAG 2.2 2.5.3"
-
-#: css/billboard.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Elements must have their visible text as part of their accessible name"
-msgstr "يجب أن يكون النص المرئي للعناصر جزءًا من اسمها الميسّر"
-
 #: css/billboard.md css/byline.md css/form-field.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Contains its element styles with the CSS `@scope` at-rule; needs a recent Chromium, Firefox, or Safari."
 msgstr "يحتوي على أنماط العنصر الخاصة به مع قاعدة CSS `@scope` at-rule؛ ويتطلب إصدارًا حديثًا من Chromium أو Firefox أو Safari."
-
-#: css/breadcrumb.link.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`li` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
-msgstr "`li` · <span class=\"instui-pill -color-success pantoken-doc-tag\">مستقر</span>"
 
 #: css/breadcrumb.link.md css/index.md
 #, no-c-format
@@ -2408,12 +2252,6 @@ msgstr "في أصل مطوي، يرسم سهم رجوع مقنّعًا قبل ر
 msgctxt "docs.api:prose"
 msgid "on its `<a>` if it's a link, otherwise on the `<li>` itself."
 msgstr "على `<a>` الخاص به إذا كان رابطًا، وإلا على `<li>` نفسه."
-
-#: css/breadcrumb.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-breadcrumb` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
-msgstr "`.instui-breadcrumb` · <span class=\"instui-pill -color-success pantoken-doc-tag\">مستقر</span>"
 
 #: css/breadcrumb.md css/index.md
 #, no-c-format
@@ -2580,8 +2418,8 @@ msgstr "تعيين كل عنصر فرعي غير معدل افتراضيًا إ�
 #: css/button-set.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Lay every unmodified child out full-width."
-msgstr "عرض كل عنصر فرعي غير معدل بعرض كامل."
+msgid "Expand unmodified children to share the available row width."
+msgstr "وسّع الأطفال غير المعدّلة لمشاركة عرض الصف المتاح."
 
 #: css/button-set.md
 #, no-c-format
@@ -2646,85 +2484,37 @@ msgstr "إخفاء الفاصل بعرض 1 بكسل بين الأزرار."
 #: css/button-set.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Give icon-only buttons an accessible name. Half-width triggers are narrow targets (16px, 20px, or 24px at the standard sizes); ensure sufficient target spacing or use a full-width square button for touch interfaces."
-msgstr "استخدم مجموعة ذات تسمية للإجراءات المترابطة؛ وعندما تمثّل الأزرار خيار تبديل، أظهر حالة كل زر باستخدام aria-pressed. امنح الأزرار التي تحتوي على أيقونات فقط اسمًا يمكن الوصول إليه. مشغّلات نصف العرض أهداف ضيقة (بعرض 16px أو 20px أو 24px وفق الأحجام القياسية)؛ احرص على توفير تباعد كافٍ بين الأهداف أو استخدم زرًا مربّعًا كامل العرض للواجهات التي تعمل باللمس."
-
-#: css/button-set.md
-#, no-c-format, pantoken-verbatim
-msgctxt "docs.api:prose"
-msgid "target-size"
-msgstr "target-size"
-
-#: css/button-set.md
-#, no-c-format, pantoken-verbatim
-msgctxt "docs.api:prose"
-msgid "WCAG 2.2 2.5.8"
-msgstr "WCAG 2.2 2.5.8"
+msgid "Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Pressed buttons also underline their labels as a non-color cue. Give icon-only buttons an accessible name. Half-width triggers have a 24px minimum width; check the resulting target size when overriding button dimensions. Disabled buttons use system colors with `prefers-contrast: more`."
+msgstr "استخدم مجموعة مسمّاة للإجراءات ذات الصلة؛ عندما تمثل الأزرار خيار تبديل، اعرض كل حالة مع aria-pressed. الأزرار المضغوطة أيضًا تسطّر تسمياتها كإشارة غير لونية. أعط الأزرار ذات الرموز فقط اسمًا يمكن الوصول إليه. للمشغلات بنصف العرض حد أدنى من 24px؛ تحقق من حجم الهدف الناتج عند تجاوز أبعاد الزر. تستخدم الأزرار المعطّلة ألوان النظام مع `prefers-contrast: more`."
 
 #: css/button-set.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "All touch targets must be 24px large, or leave sufficient space"
-msgstr "يجب أن تكون جميع أهداف اللمس بحجم 24px على الأقل، أو اترك مسافة كافية بينها"
+msgid "All 31 measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Draft\" can't be measured because a background image or gradient sits behind it."
+msgstr "جميع 31 قطعة نصية مقاسة تجتاز بتباين أفضل. قطعتان أخريان لا يمكن تقليلهما إلى لون واحد. لا يمكن قياس \"Draft\" لأن صورة خلفية أو تدرج يقف خلفها."
 
-#: css/button-set.md
+#: css/button-set.md css/button.md css/card.md css/context-view.md
+#: css/file-drop.md css/form-field.md css/menu.group.md css/menu.item.md
+#: css/menu.md css/number-input.md css/segmented-control.md css/tabs.md
+#: css/tabs.tab.md css/tag.md css/toggle-details.md css/tooltip.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, six pieces of text fall below the minimum contrast. The worst is \"Send\" at 1.64:1 (needs 4.5:1)."
-msgstr " مع تفعيل prefers-contrast: more، ينخفض تباين ستة أجزاء من النص عن الحد الأدنى. أسوأها \"Send\" بنسبة 1.64:1 (المطلوب 4.5:1)."
-
-#: css/button-set.md css/button.md css/checkbox.md css/link.md
-#: css/radio-input-group.md css/radio.md css/segmented-control.md
-#: css/text-area.md css/view.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Rebrand (dark):"
-msgstr "إعادة تسمية العلامة التجارية (الداكن):"
-
-#: css/button-set.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, six pieces of text fall below the minimum contrast. The worst is \"Send\" at 1.78:1 (needs 4.5:1)."
-msgstr " مع تفعيل prefers-contrast: more، ينخفض تباين ستة أجزاء من النص عن الحد الأدنى. أسوأها \"Send\" بنسبة 1.78:1 (المطلوب 4.5:1)."
-
-#: css/button-set.md css/button.md css/byline.md css/form-field.md
-#: css/progress.md css/view.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Canvas, Canvas High Contrast:"
-msgstr "Canvas، Canvas High Contrast:"
-
-#: css/button-set.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, two pieces of text fall below the minimum contrast. The worst is \"Rewrite\" at 1.88:1 (needs 4.5:1)."
-msgstr " مع تفعيل prefers-contrast: more، ينخفض تباين جزأين من النص عن الحد الأدنى. أسوأهما \"Rewrite\" بنسبة 1.88:1 (المطلوب 4.5:1)."
+msgid "Not applicable"
+msgstr "لا ينطبق"
 
 #: css/button-set.md css/button.md css/maskglobal.md css/number-input.md
-#: css/segmented-control.md css/tag.md css/toggle-details.md css/view.md
+#: css/segmented-control.md css/tag.md css/toggle-details.md
 #, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "reduced-transparency-respected"
 msgstr "reduced-transparency-respected"
 
 #: css/button-set.md css/button.md css/maskglobal.md css/number-input.md
-#: css/segmented-control.md css/tag.md css/toggle-details.md css/view.md
+#: css/segmented-control.md css/tag.md css/toggle-details.md
 #, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "WCAG 2.2 1.4.3, 1.4.11"
 msgstr "WCAG 2.2 1.4.3, 1.4.11"
-
-#: css/button-set.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "In a 320px window, the page scrolls sideways (it is 592px wide in a 320px window), and one element reaches past the right edge: "
-msgstr "في نافذة بعرض 320px، تنزلق الصفحة أفقيًا (يبلغ عرضها 592px في نافذة بعرض 320px)، ويتجاوز أحد العناصر الحافة اليمنى: "
-
-#: css/button-set.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " ends at 592px. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
-msgstr " ينتهي عند 592px. يستثني معيار WCAG 1.4.10 لإعادة التدفق (المستوى AA) المحتوى ثنائي الأبعاد مثل جداول البيانات والخرائط، لذا ينبغي للشخص تقييم ما إذا كان ذلك ينطبق."
 
 #: css/button-set.md
 #, no-c-format
@@ -2879,32 +2669,14 @@ msgstr "ينسق زرًا معطلًا أصليًا."
 #: css/button.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Drive the `-toggle` variant's pressed state with `aria-pressed`, and mark a disabled button with `aria-disabled` (or the native `disabled`)."
-msgstr "تحكّم بحالة الضغط لنمط `-toggle` باستخدام `aria-pressed`، وعلّم الزر المعطّل بـ `aria-disabled` (أو الأصلية `disabled`)."
+msgid "Drive the `-toggle` variant's pressed state with `aria-pressed`; pressed toggles also underline their label as a non-color cue. Prefer native `disabled` for unavailable buttons. In `prefers-contrast: more`, disabled buttons use system colors to keep their labels readable. `aria-disabled=\"true\"` only communicates and styles the state: it doesn't prevent activation or form submission. If using it to keep a control focusable, the application must suppress every activation and related action."
+msgstr "أدر حالة الضغط المتغيرة `-toggle` مع `aria-pressed`؛ تقوم حالات التبديل المضغوطة أيضاً بوضع خط تحتي على العلامة كإشارة غير لونية. فضّل `disabled` الأصلي للأزرار غير المتاحة. في `prefers-contrast: more`، تستخدم الأزرار المعطّلة ألوان النظام للحفاظ على قابلية قراءة العلامات. `aria-disabled=\"true\"` يتواصل فقط وينمّق الحالة: لا يمنع التنشيط أو إرسال النموذج. إذا تم استخدامه للحفاظ على التحكم قابل للتركيز، يجب على التطبيق قمع كل تنشيط وعمل ذي صلة."
 
 #: css/button.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid " With forced colors on, the focus indicator is weak: only 58 of 299 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 108."
-msgstr " عند تفعيل الألوان الإلزامية، يكون مؤشر التركيز ضعيفًا: 58 بكسلًا فقط من أصل 299 بكسلًا متغيرًا تصل إلى نسبة 3:1 مقارنةً بلونها عند عدم التركيز، ويُعدّ نحو نصف محيط عنصر التحكم، أي 108، كافيًا للاحتساب."
-
-#: css/button.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, eight pieces of text fall below the minimum contrast. The worst is \"Save unavailable\" at 1.64:1 (needs 4.5:1)."
-msgstr " مع تفضيل التباين: أكثر، ينخفض تباين ثمانية أجزاء من النص عن الحد الأدنى. الأسوأ هو \"الحفظ غير متاح\" بنسبة 1.64:1 (المطلوب 4.5:1)."
-
-#: css/button.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, eight pieces of text fall below the minimum contrast. The worst is \"Save unavailable\" at 1.78:1 (needs 4.5:1)."
-msgstr " مع تفضيل التباين: أكثر، ينخفض تباين ثمانية أجزاء من النص عن الحد الأدنى. الأسوأ هو \"الحفظ غير متاح\" بنسبة 1.78:1 (المطلوب 4.5:1)."
-
-#: css/button.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, two pieces of text fall below the minimum contrast. The worst is \"Summary unavailable\" at 1.88:1 (needs 4.5:1)."
-msgstr " مع تفضيل التباين: أكثر، ينخفض تباين جزأين من النص عن الحد الأدنى. الأسوأ هو \"الملخص غير متاح\" بنسبة 1.88:1 (المطلوب 4.5:1)."
+msgid "All 24 measured pieces of text pass with more contrast. three other pieces can't be reduced to one color. \"Summarize notes\" can't be measured because a background image or gradient sits behind it."
+msgstr "جميع 24 قطعة نصية مقاسة تمر بتباين أكبر. لا يمكن تقليل ثلاث قطع أخرى إلى لون واحد. لا يمكن قياس \"ملخص الملاحظات\" لأن صورة خلفية أو تدرج يقع خلفها."
 
 #: css/button.md css/link.md
 #, no-c-format, pantoken-verbatim
@@ -3025,6 +2797,20 @@ msgctxt "docs.api:prose"
 msgid "Give an informative hero image alt text and mark a decorative one with an empty `alt` or `aria-hidden=\"true\"`. Use a real heading element for the `.title` when it belongs in the document outline."
 msgstr "قدّم نصًا بديلًا وصفيًا لصورة الواجهة الرئيسية، واجعل النص البديل للصورة الزخرفية فارغًا باستخدام `alt` أو `aria-hidden=\"true\"`. استخدم عنصر عنوان حقيقيًا لـ `.title` عندما يكون مناسبًا لبنية المستند."
 
+#: css/byline.md css/progress.md css/table.body.md css/table.cell.md
+#: css/table.col-header.md css/table.head.md css/table.md
+#: css/table.row-header.md css/table.row.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Canvas, Canvas High Contrast:"
+msgstr "Canvas، Canvas High Contrast:"
+
+#: css/byline.md css/progress.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid " Elements must meet minimum color contrast ratio thresholds"
+msgstr " يجب أن تستوفي العناصر الحد الأدنى لنسب تباين الألوان"
+
 #: css/calendar.day.md css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -3058,8 +2844,8 @@ msgstr "تاريخ اليوم."
 #: css/calendar.day.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Mirror `-selected` with `aria-selected` and mark today with `aria-current=\"date\"`; give each day a full-date accessible name, since the day number alone is ambiguous."
-msgstr "اعكس `-selected` باستخدام `aria-selected`، وحدد اليوم الحالي بـ `aria-current=\"date\"`؛ امنح كل يوم اسمًا ميسّرًا يتضمن التاريخ الكامل، لأن رقم اليوم وحده ملتبس."
+msgid "Mark today with `aria-current=\"date\"` and give each day a full-date accessible name, since the day number alone is ambiguous. For static table cells, include the selected state in the accessible name. For an interactive ARIA grid, use `aria-selected` on the gridcell and provide the required grid keyboard behavior."
+msgstr "حدد اليوم الحالي بـ `aria-current=\"date\"` وأعط كل يوم اسماً سهل الوصول يتضمن التاريخ الكامل، لأن رقم اليوم وحده غير محدد بوضوح. بالنسبة لخلايا الجدول الثابتة، أدرج حالة التحديد في الاسم سهل الوصول. بالنسبة لشبكة ARIA التفاعلية، استخدم `aria-selected` على خلية الشبكة وقدّم سلوك لوحة المفاتيح المطلوب."
 
 #: css/calendar.md css/index.md
 #, no-c-format
@@ -3142,8 +2928,8 @@ msgstr "رأس عمود لأيام الأسبوع."
 #: css/calendar.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Expose the grid with `role=\"table\"` and a descriptive `aria-label`, and give each navigation button its own `aria-label`."
-msgstr "اعرض الشبكة باستخدام `role=\"table\"` و`aria-label` الوصفي، ومنح كل زر تنقّل `aria-label` خاصًا به."
+msgid "Expose a static grid as a named table with rows, column headers, and cells. Give each day a full-date accessible name, identify today with `aria-current=\"date\"`, and include the selected state in its name. Give each navigation button its own `aria-label`."
+msgstr "كشف شبكة ثابتة كجدول مسمى بصفوف ورؤوس أعمدة وخلايا. أعطِ كل يوم اسماً سهل الوصول بتاريخ كامل، وحدّد اليوم الحالي بـ `aria-current=\"date\"`، وأضف حالة الاختيار في اسمه. أعطِ كل زر تنقل اسماً خاصاً به `aria-label`."
 
 #: css/callout.md css/index.md
 #, no-c-format
@@ -3181,61 +2967,55 @@ msgctxt "docs.api:prose"
 msgid "- Ensure the alert role is properly applied (role=\"alert\" or role=\"status\")\n- Use semantic color contrast that meets WCAG AA standards\n- Don't rely on color alone to convey meaning"
 msgstr "- تأكد من تطبيق دور التنبيه بشكل صحيح (role=\"alert\" أو role=\"status\")\n- استخدم تباين ألوان دلالي يستوفي معايير WCAG AA\n- لا تعتمد على اللون وحده لنقل المعنى"
 
-#: css/card.md css/plugins/custom-components/card.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-card` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
-msgstr "`.instui-card` · <span class=\"instui-pill -color-success pantoken-doc-tag\">مستقر</span>"
-
-#: css/card.md css/index.md css/plugins/custom-components/card.md
+#: css/card.md css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "A surface container that accepts arbitrary content."
 msgstr "حاوية سطحية تقبل محتوى عشوائي."
 
-#: css/card.md css/plugins/custom-components/card.md
+#: css/card.md
 #, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "**Source:** [card.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/card/card.css)"
 msgstr "**Source:** [card.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/components/card/card.css)"
 
-#: css/card.md css/plugins/custom-components/card.md
+#: css/card.md
 #, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "@import \"@pantoken/components/components.css\";"
 msgstr "@import \"@pantoken/components/components.css\";"
 
-#: css/card.md css/plugins/custom-components/card.md
+#: css/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Container card -nocard"
 msgstr "بطاقة الحاوية -nocard"
 
-#: css/card.md css/plugins/custom-components/card.md
+#: css/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "First section"
 msgstr "القسم الأول"
 
-#: css/card.md css/plugins/custom-components/card.md
+#: css/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Second section"
 msgstr "القسم الثاني"
 
-#: css/card.md css/plugins/custom-components/card.md
+#: css/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Standard content card; children are unstyled. Default when no variant is set."
 msgstr "بطاقة محتوى قياسية؛ العناصر الفرعية غير منسقة. افتراضية عند عدم تعيين أي متغير."
 
-#: css/card.md css/plugins/custom-components/card.md
+#: css/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Border-only surface for a card inside a base card."
 msgstr "سطح بإطار فقط لبطاقة داخل بطاقة أساسية."
 
-#: css/card.md css/plugins/custom-components/card.md
+#: css/card.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Use `<article>` as the card element when the card is a self-contained unit of content;\n  use `<section>` when grouped within a larger landmark. In `-variant-container`, prefer\n  `<section>` elements as direct children so each bordered region carries semantic meaning."
@@ -3354,26 +3134,8 @@ msgstr "عرض مسار مفتاح التبديل."
 #: css/checkbox.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Wrap the native `<input type=\"checkbox\">` and its visible text in a `<label>` to supply its accessible name. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for the mixed state. `-readonly` is styling only since checkboxes have no native readonly attribute."
-msgstr "لفّ `<input type=\"checkbox\">` الأصلي ونصه الظاهر داخل `<label>` لتوفير اسمه الميسّر. يتحكم الإدخال في `:checked` و`:indeterminate` و`:disabled`؛ عيّن `el.indeterminate = true` في JavaScript للحالة المختلطة. إن `-readonly` مخصص للتنسيق فقط، إذ لا تحتوي مربعات الاختيار على سمة readonly أصلية."
-
-#: css/checkbox.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled unchecked checkbox\" at 2.74:1 (needs 4.5:1)."
-msgstr " مع prefers-contrast: more، ينخفض تباين خمسة أجزاء من النص عن الحد الأدنى. أسوأها \"مربع اختيار غير محدد ومعطّل\" بنسبة 2.74:1 (المطلوب 4.5:1)."
-
-#: css/checkbox.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled unchecked checkbox\" at 3.15:1 (needs 4.5:1)."
-msgstr " مع prefers-contrast: more، ينخفض تباين خمسة أجزاء من النص عن الحد الأدنى. أسوأها \"مربع اختيار غير محدد ومعطّل\" بنسبة 3.15:1 (المطلوب 4.5:1)."
-
-#: css/checkbox.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled unchecked checkbox\" at 3.02:1 (needs 4.5:1)."
-msgstr " مع prefers-contrast: more، ينخفض تباين خمسة أجزاء من النص عن الحد الأدنى. أسوأها \"مربع اختيار غير محدد ومعطّل\" بنسبة 3.02:1 (المطلوب 4.5:1)."
+msgid "Wrap the native `<input type=\"checkbox\">` and its visible text in a `<label>` to supply its accessible name. For `-variant-toggle`, add `role=\"switch\"` to the input; switches don't support a mixed state. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for a mixed checkbox. `-readonly` is styling only since checkboxes have no native readonly attribute. Disabled label text uses `CanvasText` when `prefers-contrast: more` is set."
+msgstr "لف العنصر الأصلي `<input type=\"checkbox\">` ونصه المرئي في `<label>` لتوفير اسمه المتاح. بالنسبة لـ `-variant-toggle`، أضف `role=\"switch\"` للإدخال؛ لا تدعم المحولات حالة مختلطة. يحرك الإدخال `:checked`، `:indeterminate`، و `:disabled`؛ عيّن `el.indeterminate = true` في جافا سكريبت لخانة اختيار مختلطة. `-readonly` هو تصميم فقط لأن خانات الاختيار لا تحتوي على سمة readonly أصلية. يستخدم نص التصنيف المعطل `CanvasText` عندما `prefers-contrast: more` معيّن."
 
 #: css/checkbox.md
 #, no-c-format
@@ -3430,10 +3192,22 @@ msgid "- [button](/api/css/button.md) — The general-purpose action button."
 msgstr "- [زر](/api/css/button.md) — زر الإجراء للأغراض العامة."
 
 #: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:\n  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` \n  for the curated semantic palette. Every one of these also has a component-attached alias \n  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "أدوات الألوان الدلالية:\n  `.--bg-<name>`, `.--text-<name>` (له اسم بديل هو `.--color-<name>`), و `.--border-<name>` \n  للوحة الألوان الدلالية المختارة. لكل منها أيضًا مُعدِّل باسم بديل مرتبط بالمكوّن \n  (على سبيل المثال `-bg-danger` على أي `.instui-<component>`)."
+
+#: css/color.md
 #, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "**Source:** [generate.ts](https://github.com/thedannywahl/pantoken/blob/main/formats/components/scripts/generate.ts)"
 msgstr "**Source:** [generate.ts](https://github.com/thedannywahl/pantoken/blob/main/formats/components/scripts/generate.ts)"
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Something went wrong."
+msgstr "حدث خطأ ما."
 
 #: css/color.md
 #, no-c-format
@@ -4415,12 +4189,6 @@ msgctxt "docs.api:prose"
 msgid "- Ensure the title is in an `<h1>` tag for semantic structure\n- If using background images, provide sufficient color contrast for text\n- Avoid autoplay on video or animation that could distract from content"
 msgstr "- تأكد من أن العنوان داخل وسم `<h1>` للبنية الدلالية\n- إذا كنت تستخدم صور خلفية، قدم تباين ألوان كافٍ للنص\n- تجنّب التشغيل التلقائي للفيديو أو الرسوم المتحركة التي قد تشتت الانتباه عن المحتوى"
 
-#: css/hero.md css/rubric-note.md css/testimonial.md
-#, no-c-format, pantoken-verbatim
-msgctxt "docs.api:prose"
-msgid "- card"
-msgstr "- card"
-
 #: css/icon.md css/index.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -4520,14 +4288,14 @@ msgstr "بدون عنوان"
 #: css/in-place-edit.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Shown inline but not editable (no hover/focus affordance)."
-msgstr "يُعرض ضمن السطر لكنه غير قابل للتحرير (لا توجد استجابة عند التمرير أو التركيز)."
+msgid "Shown inline but not editable."
+msgstr "معروض في السطر لكن غير قابل للتحرير."
 
 #: css/in-place-edit.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Give the editable element `role=\"textbox\"` and an accessible name (`aria-label`)."
-msgstr "امنح العنصر القابل للتحرير `role=\"textbox\"` واسمًا قابلًا للوصول (`aria-label`)."
+msgid "Give the editable element `role=\"textbox\"` and an accessible name (`aria-label`). A readonly textbox also needs `aria-readonly=\"true\"` and `tabindex=\"0\"`."
+msgstr "امنح العنصر القابل للتحرير `role=\"textbox\"` واسم يمكن الوصول إليه (`aria-label`). يحتاج صندوق النص للقراءة فقط أيضًا إلى `aria-readonly=\"true\"` و`tabindex=\"0\"`."
 
 #: css/in-place-edit.md
 #, no-c-format
@@ -4540,12 +4308,6 @@ msgstr "- [text&#45;input](/api/css/text-input.md) — عند التركيز ع�
 msgctxt "docs.api:prose"
 msgid "The CSS API reference covers pantoken's class-based component layer: components, utilities, global rules, and declarations built on the token system."
 msgstr "يغطي مرجع CSS API طبقة المكوّنات القائمة على الأصناف في pantoken: المكوّنات، والأدوات المساعدة، والقواعد العامة، والتصريحات المبنية على نظام الرموز."
-
-#: css/index.md css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "A dismissible, iconed message surface for page-level or in-context announcements."
-msgstr "سطح رسائل قابل للإغلاق، مزوّد بأيقونة، للإعلانات على مستوى الصفحة أو ضمن السياق."
 
 #: css/index.md css/input-group.md
 #, no-c-format
@@ -4853,6 +4615,12 @@ msgctxt "docs.api:prose"
 msgid "The View primitive: a neutral box with key-value modifiers for background, border, radius, shadow, display, position, overflow, and cursor. Every one of these modifiers is also available globally (bare, or chained onto any other component) — see the `background`/`border`/`shadow`/`display`/`position`/`overflow`/`cursor` utilities."
 msgstr "عنصر View الأساسي: صندوق محايد بمُعدِّلات مفتاح-قيمة للخلفية والحد ونصف القطر والظل والعرض والموضع والتجاوز والمؤشر. تتوفر كل هذه المُعدِّلات أيضًا على المستوى العام (مفردة أو مضافة إلى أي مكوّن آخر) — راجع الأدوات المساعدة `background`/`border`/`shadow`/`display`/`position`/`overflow`/`cursor`."
 
+#: css/index.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:<br>  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` <br>  for the curated semantic palette. Every one of these also has a component-attached alias <br>  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "أدوات الألوان الدلالية:<br>  `.--bg-<name>`, `.--text-<name>` (المعرّفة باسم `.--color-<name>`)، و`.--border-<name>` <br>  للوحة الألوان الدلالية المنتقاة. ولكل واحدة منها أيضًا اسم مستعار مرتبط بالمكوّن، وهو المعدِّل <br>  (مثل `-bg-danger` على أي `.instui-<component>`)."
+
 #: css/index.md css/layout.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -5092,32 +4860,8 @@ msgstr "ينسق رابطًا محددًا على أنه غير متاح باس�
 #: css/link.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Mark a disabled link with `aria-disabled=\"true\"`."
-msgstr "حدّد الرابط المعطل باستخدام `aria-disabled=\"true\"`."
-
-#: css/link.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, two pieces of text fall below the minimum contrast. The worst is \"Settings unavailable\" at 2.74:1 (needs 4.5:1)."
-msgstr " عند استخدام prefers-contrast: more، ينخفض تباين نصين عن الحد الأدنى. أسوأهما «الإعدادات غير متاحة» عند 2.74:1 (المطلوب 4.5:1)."
-
-#: css/link.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, two pieces of text fall below the minimum contrast. The worst is \"Settings unavailable on brand\" at 1.84:1 (needs 4.5:1)."
-msgstr " عند استخدام prefers-contrast: more، ينخفض تباين نصين عن الحد الأدنى. أسوأهما «الإعدادات غير متاحة على العلامة التجارية» عند 1.84:1 (المطلوب 4.5:1)."
-
-#: css/link.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, three pieces of text fall below the minimum contrast. The worst is \"Settings unavailable on brand\" at 2.76:1 (needs 4.5:1)."
-msgstr " عند استخدام prefers-contrast: more، ينخفض تباين ثلاثة نصوص عن الحد الأدنى. أسوأها «الإعدادات غير متاحة على العلامة التجارية» عند 2.76:1 (المطلوب 4.5:1)."
-
-#: css/link.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Settings unavailable on brand\" at 2.84:1 (needs 4.5:1)."
-msgstr " عند استخدام prefers-contrast: more، ينخفض تباين نص واحد عن الحد الأدنى. أسوأه «الإعدادات غير متاحة على العلامة التجارية» عند 2.84:1 (المطلوب 4.5:1)."
+msgid "Mark a disabled link with `aria-disabled=\"true\"`. Check inverse link contrast against the actual background; not every brand or accent background is dark enough. With `prefers-contrast: more`, disabled links use `CanvasText` on a `Canvas` surface."
+msgstr "ضع علامة على رابط معطل بـ `aria-disabled=\"true\"`. تحقق من تباين الرابط العكسي مقابل الخلفية الفعلية؛ ليس كل خلفية علامة تجارية أو لون تركيز داكنة بما يكفي. مع `prefers-contrast: more`، تستخدم الروابط المعطلة `CanvasText` على `Canvas` السطح."
 
 #: css/link.md
 #, no-c-format
@@ -5260,8 +5004,8 @@ msgstr "يثبّت على إطار العرض ويغطيه عند مستوى z-i
 #: css/mask.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "A contained spinner honors reduced motion without hiding the overlay or loading indicator. Keep its status role and meaningful loading label."
-msgstr "يحترم مؤشر التحميل المحصور تفضيل تقليل الحركة دون إخفاء الطبقة المتراكبة أو مؤشر التحميل. حافظ على دور الحالة والتسمية الدالة على التحميل."
+msgid "A contained spinner honors reduced motion without hiding the overlay or loading indicator. Keep its status role and meaningful loading label. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading the content beneath it."
+msgstr "يحترم المؤشر المحتوى الحركة المختزلة دون إخفاء الطبقة العلوية أو مؤشر التحميل. احتفظ بدور الحالة والتسمية الهادفة للتحميل. تقلل الشاشة شبه الشفافة التباين للنص المغطى؛ استخدم سطحًا معتمًا إذا احتاج المستخدمون إلى الاستمرار في قراءة المحتوى تحتها."
 
 #: css/maskglobal.md
 #, no-c-format, pantoken-verbatim
@@ -5278,8 +5022,8 @@ msgstr "طبقة التراكب الكاملة للقناع (الموضع، ال
 #: css/maskglobal.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "A mask covers content visually but doesn't block assistive tech or the keyboard: make the covered region `inert` (or mark it `aria-busy`), keep the mask's own message as real text, and don't hide the focus indicator behind it."
-msgstr "يحجب القناع المحتوى بصريًا، لكنه لا يمنع تقنيات المساعدة أو استخدام لوحة المفاتيح: اجعل المنطقة المحجوبة `inert` (أو أضف إليها `aria-busy`)، وأبقِ رسالة القناع نفسها نصًا فعليًا، ولا تُخفِ مؤشر التركيز خلفه."
+msgid "A mask covers content visually but doesn't block assistive tech or the keyboard: make the covered region `inert` (or mark it `aria-busy`), keep the mask's own message as real text, and don't hide the focus indicator behind it. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading that content."
+msgstr "القناع يغطي المحتوى بصريًا لكنه لا يحجب التقنيات المساعدة أو لوحة المفاتيح: اجعل المنطقة المغطاة `inert` (أو ضع علامة عليها `aria-busy`)، احفظ رسالة القناع الخاصة كنص حقيقي، ولا تخفِ مؤشر التركيز خلفه. يقلل الستار الشفاف التباين للمحتوى المغطى؛ استخدم سطحًا معتمًا إذا كان يتعين على المستخدمين الاستمرار في قراءة هذا المحتوى."
 
 #: css/menu.group.md css/menu.md
 #, no-c-format, pantoken-verbatim
@@ -5292,13 +5036,6 @@ msgstr "**Source:** [group.css](https://github.com/thedannywahl/pantoken/blob/ma
 msgctxt "docs.api:prose"
 msgid "Wrap the grouped items in an element with `role=\"group\"` and point `aria-labelledby` at the group heading so assistive technology announces the group name."
 msgstr "غلّف العناصر المجمّعة داخل عنصر يحمل `role=\"group\"`، واجعل `aria-labelledby` يشير إلى عنوان المجموعة كي تعلن التقنية المساعدة اسم المجموعة."
-
-#: css/menu.group.md css/menu.item.md css/progress.md css/toggle-group.md
-#: css/tooltip.md
-#, no-c-format, pantoken-verbatim
-msgctxt "docs.api:prose"
-msgid "dark-mode-contrast"
-msgstr "dark-mode-contrast"
 
 #: css/menu.item.md
 #, no-c-format, pantoken-verbatim
@@ -5353,18 +5090,6 @@ msgstr "يُنسّق عنصر قائمة معطلاً بشكل أصلي."
 msgctxt "docs.api:prose"
 msgid "Checked actions use `menuitemcheckbox` or `menuitemradio` with `aria-checked`; applications update that state on activation. Pair `-disabled` with `aria-disabled=\"true\"` or native `disabled`, not the CSS class alone. Opt-in menu navigation keeps ARIA-disabled items reachable but prevents their activation."
 msgstr "تستخدم الإجراءات المحددة `menuitemcheckbox` أو `menuitemradio` مع `aria-checked`؛ وتحدّث التطبيقات هذه الحالة عند التفعيل. اربط `-disabled` بـ `aria-disabled=\"true\"` أو بـ `disabled` الأصلي، وليس بفئة CSS وحدها. يُبقي التنقل الاختياري في القائمة العناصر المعطّلة عبر ARIA قابلة للوصول، لكنه يمنع تفعيلها."
-
-#: css/menu.item.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Rebrand (light), Rebrand (dark):"
-msgstr "إعادة العلامة التجارية (فاتح), إعادة العلامة التجارية (داكن):"
-
-#: css/menu.item.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " All five measured pieces of text pass in dark mode. one other piece can't be reduced to one color. \"Archive\" can't be measured because an element behind it is partly transparent."
-msgstr "تجتاز جميع أجزاء النص الخمسة التي تم قياسها الاختبار في الوضع الداكن. لا يمكن اختزال جزء آخر إلى لون واحد. لا يمكن قياس \"Archive\" لأن عنصرًا خلفه شفاف جزئيًا."
 
 #: css/menu.item.md
 #, no-c-format
@@ -5531,8 +5256,8 @@ msgstr "<!-- pantoken-value-scope:css%2Fmodal.md -->\nCSS هذا المكوّن 
 #: css/modal.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;div class=\"header\" id=\"details-title\">&lt;strong>More information&lt;/strong>&lt;/div>\n  &lt;div class=\"body\">This example shows the large modal surface.&lt;/div>\n&lt;/dialog>"
-msgstr "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;div class=\"header\" id=\"details-title\">&lt;strong>مزيد من المعلومات&lt;/strong>&lt;/div>\n  &lt;div class=\"body\">يوضح هذا المثال سطح النافذة الشرطية الكبير.&lt;/div>\n&lt;/dialog>"
+msgid "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\">&lt;strong>More information&lt;/strong>&lt;/h2>\n  &lt;div class=\"body\">This example shows the large modal surface.&lt;/div>\n&lt;/dialog>"
+msgstr "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\"&gt;\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\"&gt;&lt;strong&gt;معلومات إضافية&lt;/strong&gt;&lt;/h2&gt;\n  &lt;div class=\"body\"&gt;يوضح هذا المثال سطح النموذج الكبير.&lt;/div&gt;\n&lt;/dialog&gt;"
 
 #: css/modal.md
 #, no-c-format
@@ -5605,12 +5330,6 @@ msgstr "افتح `<dialog>` القبلي باستخدام `showModal()` لمعا
 msgctxt "docs.api:prose"
 msgid "escape-closes"
 msgstr "escape-closes"
-
-#: css/modal.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The dialog stayed open after Escape."
-msgstr "ظل مربع الحوار مفتوحًا بعد الضغط على Escape."
 
 #: css/modal.md
 #, no-c-format, pantoken-verbatim
@@ -5998,90 +5717,6 @@ msgctxt "docs.api:prose"
 msgid "- [badge](/api/css/badge.md) — A badge is the count or notification counterpart.\n- [tag](/api/css/tag.md) — A tag is the removable, form-oriented counterpart."
 msgstr "- [badge](/api/css/badge.md) — الشارة هي نظير العد أو الإشعار.\n- [tag](/api/css/tag.md) — الوسم هو النظير القابل للإزالة والموجه للنماذج."
 
-#: css/plugins/custom-components/banner.md
-#, no-c-format, pantoken-verbatim
-msgctxt "docs.api:prose"
-msgid "**Source:** [banner.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/custom-components/src/components/banner/banner.css)"
-msgstr "**Source:** [banner.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/custom-components/src/components/banner/banner.css)"
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format, pantoken-verbatim
-msgctxt "docs.api:prose"
-msgid "@import \"@pantoken/plugin-custom-components/custom-components.css\";"
-msgstr "@import \"@pantoken/plugin-custom-components/custom-components.css\";"
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "New feature"
-msgstr "ميزة جديدة"
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "This is a violet banner with a custom icon."
-msgstr "هذه لافتة بنفسجية مع أيقونة مخصصة."
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "OK"
-msgstr "حسنًا"
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Sea-tinted background and icon swatch."
-msgstr "خلفية وعينة أيقونة بدرجات البحر."
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Violet-tinted background and icon swatch."
-msgstr "خلفية وعينة أيقونة بدرجات البنفسجي."
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Tighter padding and gap."
-msgstr "حشوة وفجوة أضيق."
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Roomier padding and gap (default)."
-msgstr "حشوة وفجوة أوسع (افتراضي)."
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "The row container for banner action buttons."
-msgstr "حاوية الصف لأزرار إجراءات الشريط."
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Draws the banner's status glyph over the swatch."
-msgstr "يعرض رمز الحالة للشريط فوق العينة."
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Draws the icon's background swatch."
-msgstr "يعرض عينة خلفية الأيقونة."
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Add `role=\"status\"` (or `role=\"alert\"` for urgent messages) so assistive tech announces the\n  banner; mark a decorative icon `aria-hidden=\"true\"` and give the close button an `aria-label`."
-msgstr "أضف `role=\"status\"` (أو `role=\"alert\"` للرسائل العاجلة) لكي تعلن التقنيات المساعدة عن\n  الشريط؛ واجعل الأيقونة الزخرفية `aria-hidden=\"true\"` وأضف إلى زر الإغلاق `aria-label`."
-
-#: css/plugins/custom-components/banner.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "- [alert](/api/css/alert.md) — A non-dismissible, status-coloured counterpart for inline messages.\n- [close&#45;button](/api/css/close-button.md) — The dismiss control a banner may include."
-msgstr "- [alert](/api/css/alert.md) — نظير ملوّن حسب الحالة للرسائل المضمنة، لا يمكن إغلاقه.\n- [close&#45;button](/api/css/close-button.md) — عنصر التحكم في الإغلاق الذي قد يتضمنه الشريط."
-
 #: css/plugins/visual-debug.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -6177,12 +5812,6 @@ msgstr "تغيّر المواضع مكان ظهور المحتوى، لا مكا
 msgctxt "docs.api:prose"
 msgid "**Group:** Plugins · **Source:** [generate.ts](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/primitives/scripts/generate.ts)"
 msgstr "**Group:** الإضافات · **Source:** [generate.ts](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/primitives/scripts/generate.ts)"
-
-#: css/progress-circle.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-progress-circle` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
-msgstr "`.instui-progress-circle` · <span class=\"instui-pill -color-success pantoken-doc-tag\">مستقر</span>"
 
 #: css/progress-circle.md
 #, no-c-format, pantoken-verbatim
@@ -6322,7 +5951,7 @@ msgctxt "docs.api:prose"
 msgid "Rotates the indeterminate progress ring."
 msgstr "يدير حلقة التقدم غير المحدد."
 
-#: css/progress-circle.md css/progress.md
+#: css/progress-circle.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values."
@@ -6339,12 +5968,6 @@ msgstr "يسجل خصائص التقدم الرقمية باستخدام `@prope
 msgctxt "docs.api:prose"
 msgid "- [progress](/api/css/progress.md) — The linear bar form of the same determinate progress."
 msgstr "- [التقدم](/api/css/progress.md) — الشكل الشريطي الخطي لنفس التقدم المحدد."
-
-#: css/progress.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-progress` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
-msgstr "`.instui-progress` · <span class=\"instui-pill -color-success pantoken-doc-tag\">مستقر</span>"
 
 #: css/progress.md
 #, no-c-format, pantoken-verbatim
@@ -6409,20 +6032,8 @@ msgstr "ينقل المقطع غير المحدد عبر المسار."
 #: css/progress.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"30%\" at 1:1 (needs 4.5:1)."
-msgstr " مع prefers-contrast: more، ينخفض تباين جزء من النص عن الحد الأدنى. أسوأها \"30%\" بنسبة 1:1 (المطلوب 4.5:1)."
-
-#: css/progress.md css/truncate.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "With line height 1.5, letter spacing 0.12em, word spacing 0.16em, and paragraph spacing 2em, text in one element gets cut off: "
-msgstr "مع ارتفاع سطر 1.5، وتباعد أحرف 0.12em، وتباعد كلمات 0.16em، وتباعد فقرات 2em، يُقتطع النص في أحد العناصر: "
-
-#: css/progress.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " (\"Working\"). Overlapping text isn't checked."
-msgstr " (\"Working\"). لا يُتحقق من تداخل النص."
+msgid "Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values. In `prefers-contrast: more`, inverse value labels use system colors."
+msgstr "استخدم native `<progress>` لنطاق إكمال المهام من الصفر و `<meter>` عندما يكون الحد الأدنى غير صفري. أعط أي عنصر اسماً يمكن الوصول إليه عن طريق دمجه في `<label>` أو ربط `<label>` منفصل من خلال مطابقة `for` و `id` القيم. في `prefers-contrast: more`, تستخدم تسميات القيم المعكوسة ألوان النظام."
 
 #: css/progress.md
 #, no-c-format
@@ -6505,54 +6116,6 @@ msgstr "استخدم عنصرًا أصليًا من نوع `<fieldset>` مع `<l
 #: css/radio-input-group.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Large unavailable\" at 2.74:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr " مع prefers-contrast: less، ينخفض تباين جزء واحد من النص عن الحد الأدنى. أسوأها \"غير متاح — كبير\" بنسبة 2.74:1 (المطلوب 4.5:1). لا بأس بتباين أخف ما دام النص يظل مقروءًا."
-
-#: css/radio-input-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Large unavailable\" at 3.15:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr " مع prefers-contrast: less، ينخفض تباين جزء واحد من النص عن الحد الأدنى. أسوأها \"غير متاح — كبير\" بنسبة 3.15:1 (المطلوب 4.5:1). لا بأس بتباين أخف ما دام النص يظل مقروءًا."
-
-#: css/radio-input-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Large unavailable\" at 3.02:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr " مع prefers-contrast: less، ينخفض تباين جزء واحد من النص عن الحد الأدنى. أسوأها \"غير متاح — كبير\" بنسبة 3.02:1 (المطلوب 4.5:1). لا بأس بتباين أخف ما دام النص يظل مقروءًا."
-
-#: css/radio-input-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " All 13 measured pieces of text stay above the minimum. one other piece can't be reduced to one color. \"Large\" can't be measured because an element behind it is partly transparent."
-msgstr " تظل أجزاء النص الثلاثة عشر التي تم قياسها جميعها أعلى من الحد الأدنى. لا يمكن اختزال جزء آخر إلى لون واحد. يتعذر قياس \"كبير\" لأن العنصر الذي خلفه شفاف جزئيًا."
-
-#: css/radio-input-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Large unavailable\" at 2.74:1 (needs 4.5:1)."
-msgstr " مع prefers-contrast: more، ينخفض تباين جزء واحد من النص عن الحد الأدنى. أسوأها \"غير متاح — كبير\" بنسبة 2.74:1 (المطلوب 4.5:1)."
-
-#: css/radio-input-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Large unavailable\" at 3.15:1 (needs 4.5:1)."
-msgstr " مع prefers-contrast: more، ينخفض تباين جزء واحد من النص عن الحد الأدنى. أسوأها \"غير متاح — كبير\" بنسبة 3.15:1 (المطلوب 4.5:1)."
-
-#: css/radio-input-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Large unavailable\" at 3.02:1 (needs 4.5:1)."
-msgstr " مع prefers-contrast: more، ينخفض تباين جزء واحد من النص عن الحد الأدنى. أسوأها \"غير متاح — كبير\" بنسبة 3.02:1 (المطلوب 4.5:1)."
-
-#: css/radio-input-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " All 13 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Large\" can't be measured because an element behind it is partly transparent."
-msgstr " تجتاز جميع أجزاء النص الثلاثة عشر التي تم قياسها الاختبار بتباين أعلى. لا يمكن اختزال جزء آخر إلى لون واحد. يتعذر قياس \"كبير\" لأن العنصر الذي خلفه شفاف جزئيًا."
-
-#: css/radio-input-group.md
-#, no-c-format
-msgctxt "docs.api:prose"
 msgid "- [radio](/api/css/radio.md) — The individual control this group collects.\n- [form&#45;field&#45;group](/api/css/form-field-group.md) — The general wrapper for grouping and laying out fields."
 msgstr "- [radio](/api/css/radio.md) — عنصر التحكم الفردي الذي تجمعه هذه المجموعة.\n- [form&#45;field&#45;group](/api/css/form-field-group.md) — الحاوية العامة لتجميع حقول الحقول وتخطيطها."
 
@@ -6613,56 +6176,8 @@ msgstr "لون تعبئة التبديل المحدد؛ تعدل المعدلا�
 #: css/radio.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "A native `<input type=\"radio\">` drives `:checked` and `:disabled`; `-readonly` is styling only, since radios have no native readonly attribute."
-msgstr "يُشغّل `<input type=\"radio\">` الأصلي `:checked` و`:disabled`؛ ويعد `-readonly` للتصميم فقط، إذ لا تتوفر لأزرار الاختيار سمة native readonly."
-
-#: css/radio.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, four pieces of text fall below the minimum contrast. The worst is \"Disabled unselected\" at 2.74:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr " مع prefers-contrast: less، ينخفض تباين أربعة مقاطع نصية عن الحد الأدنى. أسوأها «معطّل وغير محدد» بنسبة 2.74:1 (المطلوب 4.5:1). لا بأس بتباين أخف ما دام النص يظل مقروءًا."
-
-#: css/radio.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, four pieces of text fall below the minimum contrast. The worst is \"Disabled unselected\" at 3.15:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr " مع prefers-contrast: less، ينخفض تباين أربعة مقاطع نصية عن الحد الأدنى. أسوأها «معطّل وغير محدد» بنسبة 3.15:1 (المطلوب 4.5:1). لا بأس بتباين أخف ما دام النص يظل مقروءًا."
-
-#: css/radio.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, four pieces of text fall below the minimum contrast. The worst is \"Disabled unselected\" at 3.02:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr " مع prefers-contrast: less، ينخفض تباين أربعة مقاطع نصية عن الحد الأدنى. أسوأها «معطّل وغير محدد» بنسبة 3.02:1 (المطلوب 4.5:1). لا بأس بتباين أخف ما دام النص يظل مقروءًا."
-
-#: css/radio.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " All 31 measured pieces of text stay above the minimum. two other pieces can't be reduced to one color. \"Disabled unselected\" can't be measured because an element behind it is partly transparent."
-msgstr " تظل مقاطع النص الـ31 التي تم قياسها جميعها فوق الحد الأدنى. لا يمكن اختزال مقطعين آخرين إلى لون واحد. يتعذر قياس «معطّل وغير محدد» لأن عنصرًا خلفه شفاف جزئيًا."
-
-#: css/radio.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, four pieces of text fall below the minimum contrast. The worst is \"Disabled unselected\" at 2.74:1 (needs 4.5:1)."
-msgstr " مع prefers-contrast: more، ينخفض تباين أربعة مقاطع نصية عن الحد الأدنى. أسوأها «معطّل وغير محدد» بنسبة 2.74:1 (المطلوب 4.5:1)."
-
-#: css/radio.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, four pieces of text fall below the minimum contrast. The worst is \"Disabled unselected\" at 3.15:1 (needs 4.5:1)."
-msgstr " مع prefers-contrast: more، ينخفض تباين أربعة مقاطع نصية عن الحد الأدنى. أسوأها «معطّل وغير محدد» بنسبة 3.15:1 (المطلوب 4.5:1)."
-
-#: css/radio.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, four pieces of text fall below the minimum contrast. The worst is \"Disabled unselected\" at 3.02:1 (needs 4.5:1)."
-msgstr " مع prefers-contrast: more، ينخفض تباين أربعة مقاطع نصية عن الحد الأدنى. أسوأها «معطّل وغير محدد» بنسبة 3.02:1 (المطلوب 4.5:1)."
-
-#: css/radio.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " All 31 measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Disabled unselected\" can't be measured because an element behind it is partly transparent."
-msgstr " تجتاز مقاطع النص الـ31 التي تم قياسها جميعها الاختبار بتباين أعلى. لا يمكن اختزال مقطعين آخرين إلى لون واحد. يتعذر قياس «معطّل وغير محدد» لأن عنصرًا خلفه شفاف جزئيًا."
+msgid "A native `<input type=\"radio\">` drives `:checked` and `:disabled`; `-readonly` is styling only, since radios have no native readonly attribute. Disabled choices stay readable under `prefers-contrast: more` and `less`; selected disabled toggles retain an underline cue."
+msgstr "أصلي `<input type=\"radio\">` يقود `:checked` و `:disabled`؛ `-readonly` هو التصميم فقط، لأن أزرار الراديو لا تحتوي على سمة readonly أصلية. تبقى الخيارات المعطلة مقروءة تحت `prefers-contrast: more` و `less`؛ تحتفظ الخيارات المحددة المعطلة بإشارة تسطير."
 
 #: css/radio.md
 #, no-c-format
@@ -7399,26 +6914,22 @@ msgstr "يُنسق المسار عندما تكون مجموعة الحقول م
 #: css/segmented-control.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Use a labelled fieldset and one shared radio name with a checked default. Native radios\n  announce their checked state; overflow buttons need labels describing their scroll direction."
-msgstr "استخدم مجموعة حقول معنونة واسم راديو مشترك واحد مع قيمة افتراضية محددة. أجهزة الراديو الأصلية\n  تعلن عن حالتها المحددة؛ أزرار الفائض تحتاج إلى تسميات تصف اتجاه التمرير."
+msgid "Use a fieldset with a visible legend and one shared radio name with a checked default. Native radios\n  announce their checked state; overflow buttons need labels describing their scroll direction. In\n  `prefers-contrast: less`, segment labels retain readable system colors and the selected segment is underlined."
+msgstr "استخدم fieldset مع legend مرئية واسم راديو مشترك واحد مع حالة افتراضية مفحوصة. أزرار الراديو الأصلية\n  تعلن حالتها المفحوصة؛ أزرار الفائض تحتاج إلى تسميات توضح اتجاه التمرير. في\n  `prefers-contrast: less`، تحتفظ تسميات القطاع بألوان النظام المقروءة والقطاع المحدد مسطر."
+
+#: css/segmented-control.md css/table.body.md css/table.cell.md
+#: css/table.col-header.md css/table.head.md css/table.md
+#: css/table.row-header.md css/table.row.md css/tray.md
+#, no-c-format, pantoken-verbatim
+msgctxt "docs.api:prose"
+msgid "Fail"
+msgstr "Fail"
 
 #: css/segmented-control.md css/tray.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "With forced colors on, nothing visible changed when the control took focus. A focus ring drawn with box-shadow or a background color disappears in forced colors. Use an outline."
 msgstr "عند تفعيل الألوان الإجبارية، لم يتغير أي شيء مرئي عند انتقال التركيز إلى عنصر التحكم. يختفي مؤشر التركيز المرسوم باستخدام box-shadow أو لون الخلفية في وضع الألوان الإجبارية. استخدم outline."
-
-#: css/segmented-control.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, three pieces of text fall below the minimum contrast. The worst is \"Grades\" at 1.48:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr " عند استخدام prefers-contrast: less، ينخفض تباين ثلاثة نصوص عن الحد الأدنى. أسوأها \"الدرجات\" بنسبة 1.48:1 (المطلوب 4.5:1). لا بأس بتباين أخف ما دام النص يظل مقروءًا."
-
-#: css/segmented-control.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, three pieces of text fall below the minimum contrast. The worst is \"Grades\" at 1.38:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr " عند استخدام prefers-contrast: less، ينخفض تباين ثلاثة نصوص عن الحد الأدنى. أسوأها \"الدرجات\" بنسبة 1.38:1 (المطلوب 4.5:1). لا بأس بتباين أخف ما دام النص يظل مقروءًا."
 
 #: css/segmented-control.segment.md
 #, no-c-format
@@ -7621,6 +7132,12 @@ msgstr "**Source:** [spinner.css](https://github.com/thedannywahl/pantoken/blob/
 #: css/spinner.md
 #, no-c-format
 msgctxt "docs.api:prose"
+msgid "<!-- pantoken-value-scope:css%2Fspinner.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
+msgstr "<!-- pantoken-value-scope:css%2Fspinner.md -->\nCSS هذا المكوّن يعرض ويعمل بمفرده؛ زَوجه مع {{ptk_code_0}} لإضافة السلوك التفاعلي. راجع [جدول المعدّلات أدناه]({{ptk_code_1}})."
+
+#: css/spinner.md
+#, no-c-format
+msgctxt "docs.api:prose"
 msgid "Rotating AI-gradient star."
 msgstr "نجمة متدرجة للذكاء الاصطناعي تدور."
 
@@ -7713,6 +7230,27 @@ msgstr "**Source:** [body.css](https://github.com/thedannywahl/pantoken/blob/mai
 msgctxt "docs.api:prose"
 msgid "Use a native `<tbody>` so row and cell relationships are exposed. The parent's `-layout-stacked` changes `display`, which can drop table semantics in some browsers, so add explicit table roles when you use it."
 msgstr "استخدم `<tbody>` أصليًا لإظهار العلاقات بين الصفوف والخلايا. يؤدي `-layout-stacked` للأصل إلى تغيير `display`، ما قد يُفقد الجدول دلالته في بعض المتصفحات، لذا أضف أدوارًا صريحة للجدول عند استخدامه."
+
+#: css/table.body.md css/table.cell.md css/table.col-header.md
+#: css/table.head.md css/table.md css/table.row-header.md css/table.row.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
+msgstr " في نافذة بحجم 320px، تتمرر الصفحة أفقياً (عرضها 327px في نافذة بحجم 320px)، و12 عنصراً يمتد خارج الحافة اليمنى: "
+
+#: css/table.body.md css/table.cell.md css/table.col-header.md
+#: css/table.head.md css/table.md css/table.row-header.md css/table.row.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid " ends at 327px; "
+msgstr " ينتهي عند 327px; "
+
+#: css/table.body.md css/table.cell.md css/table.col-header.md
+#: css/table.head.md css/table.md css/table.row-header.md css/table.row.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
+msgstr " ينتهي عند 327px; thead ينتهي عند 326px; و5 عناصر أخرى. WCAG 1.4.10 Reflow (level AA) يستثني المحتوى ثنائي الأبعاد مثل جداول البيانات والخرائط، لذا يجب على الشخص الحكم على ما إذا كان ذلك ينطبق."
 
 #: css/table.cell.md
 #, no-c-format, pantoken-verbatim
@@ -7915,8 +7453,8 @@ msgstr "اربط قائمة علامات التبويب باستخدام role=\"
 #: css/tabs.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "All six measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
-msgstr "اجتازت جميع مقاطع النص الستة المقاسة الاختبار مع تباين أعلى. لا يمكن اختزال مقطعين آخرين إلى لون واحد. تعذّر قياس «الفوترة» لأن عنصرًا خلفها شفاف جزئيًا."
+msgid "All three measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
+msgstr "جميع قطع النصوص الثلاث المقاسة تمر بتباين أفضل. قطعة أخرى واحدة لا يمكن تقليلها إلى لون واحد. \"Billing\" لا يمكن قياسها لأن العنصر خلفها شفاف جزئياً."
 
 #: css/tabs.md
 #, no-c-format, pantoken-verbatim
@@ -7931,12 +7469,6 @@ msgid "home-and-end-work"
 msgstr "home-and-end-work"
 
 #: css/tabs.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "End didn't move to the last tab."
-msgstr "لم ينقل المفتاح End إلى علامة التبويب الأخيرة."
-
-#: css/tabs.md
 #, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "selected-state-exposed"
@@ -7947,12 +7479,6 @@ msgstr "selected-state-exposed"
 msgctxt "docs.api:prose"
 msgid "WCAG 2.2 4.1.2"
 msgstr "WCAG 2.2 4.1.2"
-
-#: css/tabs.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "3 tabs are aria-selected=\"true\". A tab list should have exactly one."
-msgstr "هناك 3 علامات تبويب تحمل aria-selected=\"true\". يجب أن تحتوي قائمة علامات التبويب على علامة واحدة فقط."
 
 #: css/tabs.panel.md
 #, no-c-format
@@ -7969,8 +7495,8 @@ msgstr "**Source:** [tab.css](https://github.com/thedannywahl/pantoken/blob/main
 #: css/tabs.tab.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Non-interactive; same styling as `[aria-disabled=\"true\"]`/`:disabled`."
-msgstr "غير تفاعلي؛ نفس نمط `[aria-disabled=\"true\"]`/`:disabled`."
+msgid "Disabled styling only; also use `[aria-disabled=\"true\"]` or `disabled`."
+msgstr "التنسيق المعطّل فقط؛ استخدم أيضاً `[aria-disabled=\"true\"]` أو `disabled`."
 
 #: css/tabs.tab.md
 #, no-c-format
@@ -8131,32 +7657,8 @@ msgstr "يضيف أنماطًا إلى منطقة النص المعطلة أصل
 #: css/text-area.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Associate the field with a visible `<label>`, use `aria-invalid` and `disabled` for state, and explain errors in text, not border color alone."
-msgstr "اربط الحقل بحالة مرئية `<label>`، واستخدم `aria-invalid` و`disabled` للحالة، واشرح الأخطاء نصيًا، لا بلون الحدود وحده."
-
-#: css/text-area.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"A saved comment.\" at 2.51:1 (needs 4.5:1)."
-msgstr " مع prefers-contrast: more، يقل تباين أحد النصوص عن الحد الأدنى. أسوأها «تعليق محفوظ.» بنسبة 2.51:1 (المطلوب 4.5:1)."
-
-#: css/text-area.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"A saved comment.\" at 4.08:1 (needs 4.5:1)."
-msgstr " مع prefers-contrast: more، يقل تباين أحد النصوص عن الحد الأدنى. أسوأها «تعليق محفوظ.» بنسبة 4.08:1 (المطلوب 4.5:1)."
-
-#: css/text-area.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"A saved comment.\" at 2.74:1 (needs 4.5:1)."
-msgstr " مع prefers-contrast: more، يقل تباين أحد النصوص عن الحد الأدنى. أسوأها «تعليق محفوظ.» بنسبة 2.74:1 (المطلوب 4.5:1)."
-
-#: css/text-area.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"A saved comment.\" at 4.11:1 (needs 4.5:1)."
-msgstr " مع prefers-contrast: more، يقل تباين أحد النصوص عن الحد الأدنى. أسوأها «تعليق محفوظ.» بنسبة 4.11:1 (المطلوب 4.5:1)."
+msgid "Associate the field with a visible `<label>`, use `aria-invalid` and `disabled` for state, and explain errors in text, not border color alone. Disabled text areas use system colors when `prefers-contrast: more` is set."
+msgstr "ربط الحقل برؤية `<label>`، واستخدم `aria-invalid` و `disabled` للحالة، واشرح الأخطاء في النص وليس في لون الحد فقط. تستخدم مناطق النص المعطلة ألوان النظام عند تعيين `prefers-contrast: more`."
 
 #: css/text-area.md
 #, no-c-format
@@ -8187,12 +7689,6 @@ msgstr "اربط الحقل بتسمية مرئية `<label>`، واستخدم `
 msgctxt "docs.api:prose"
 msgid "- [text&#45;area](/api/css/text-area.md) — The multi-line counterpart with the same states and sizes.\n- [number&#45;input](/api/css/number-input.md) — The numeric-entry input sharing this chrome.\n- [simple&#45;select](/api/css/simple-select.md) — The native select sharing this field chrome.\n- [input&#45;group](/api/css/input-group.md) — Wraps this input with leading and trailing slots."
 msgstr "- [text&#45;area](/api/css/text-area.md) — النظير متعدد الأسطر الذي يتشارك الحالات والأحجام نفسها.\n- [number&#45;input](/api/css/number-input.md) — الإدخال الرقمي الذي يتشارك هذا التصميم.\n- [simple&#45;select](/api/css/simple-select.md) — قائمة الاختيار الأصلية التي تتشارك تصميم هذا الحقل.\n- [input&#45;group](/api/css/input-group.md) — يضع هذا الإدخال داخل فتحات في البداية والنهاية."
-
-#: css/text.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "`.instui-text` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
-msgstr "`.instui-text` · <span class=\"instui-pill -color-success pantoken-doc-tag\">مستقر</span>"
 
 #: css/text.md
 #, no-c-format, pantoken-verbatim
@@ -8707,6 +8203,12 @@ msgstr "**Source:** [tray.css](https://github.com/thedannywahl/pantoken/blob/mai
 #: css/tray.md
 #, no-c-format
 msgctxt "docs.api:prose"
+msgid "<!-- pantoken-value-scope:css%2Ftray.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
+msgstr "<!-- pantoken-value-scope:css%2Ftray.md -->\nCSS هذا المكون يعمل بشكل مستقل؛ قم بإقرانه مع {{ptk_code_0}} لإضافة السلوك التفاعلي. راجع [جدول المعدِّلات أدناه]({{ptk_code_1}})."
+
+#: css/tray.md
+#, no-c-format
+msgctxt "docs.api:prose"
 msgid "Filters"
 msgstr "مرشحات"
 
@@ -8749,8 +8251,8 @@ msgstr "ثبّت عند الحافة العلوية."
 #: css/tray.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "The tray is a dialog or popover surface, so name it with `aria-label` or `aria-labelledby`, and its close control carries an `aria-label` (the `.instui-close-button` in the example uses `aria-label=\"Close\"`)."
-msgstr "الصينية هي سطح حوار أو منبثق، فسُمّها بـ `aria-label` أو `aria-labelledby`، وزر الإغلاق الخاص بها يحمل `aria-label` (في المثال يستخدم `.instui-close-button` `aria-label=\"Close\"`)."
+msgid "The tray is a dialog or popover surface, so name it with `aria-label` or `aria-labelledby`, and its close control carries an `aria-label` (the `.instui-close-button` in the example uses `aria-label=\"Close\"`). When the interaction bundle is loaded, focus moves into an opened popover tray; it remains free to leave, and the tray closes only if the next focus target would be obscured."
+msgstr "الدرج عبارة عن سطح حوار أو منبثق، لذا قم بتسميته باستخدام `aria-label` أو `aria-labelledby`، وعنصر التحكم بالإغلاق يحمل `aria-label` (ال`.instui-close-button` في المثال يستخدم `aria-label=\"Close\"`). عند تحميل حزمة التفاعل، ينتقل التركيز إلى درج منبثق مفتوح؛ يبقى حراً في المغادرة، والدرج يُغلق فقط إذا كان هدف التركيز التالي سيكون محجوباً."
 
 #: css/tray.md
 #, no-c-format
@@ -8925,12 +8427,6 @@ msgstr "الاقتطاع عند مستوى الكلمة."
 msgctxt "docs.api:prose"
 msgid "Truncation hides overflowing text visually while it stays in the DOM, so don't clip information people need (titles, errors, instructions) and keep the full text available another way. Check that clipped text still reads correctly when zoomed or resized."
 msgstr "يُخفي الاقتطاع النص الفائض بصريًا مع بقائه في DOM، لذا لا تقتطع معلومات يحتاج إليها الأشخاص (مثل العناوين والأخطاء والتعليمات)، وأتح النص كاملًا بطريقة أخرى. تحقّق من أن النص المقتطع يظل مقروءًا عند التكبير أو تغيير الحجم."
-
-#: css/truncate.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " (\"Quarterly planning notes for t\"). Overlapping text isn't checked."
-msgstr " (\"ملاحظات التخطيط ربع السنوي لـ t\"). لا يجري التحقق من النص المتداخل."
 
 #: css/truncate.md
 #, no-c-format
@@ -9184,36 +8680,6 @@ msgctxt "docs.api:prose"
 msgid "It's a neutral box with no semantics, so use semantic elements or ARIA roles for meaning and keep sufficient contrast between its background, border, and content."
 msgstr "إنه صندوق محايد بلا دلالات، لذا استخدم عناصر دلالية أو أدوار ARIA للتعبير عن المعنى، واحرص على وجود تباين كافٍ بين خلفيته وحدوده ومحتواه."
 
-#: css/view.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Notes unavailable\" at 1.98:1 (needs 4.5:1)."
-msgstr " مع prefers-contrast: more، ينخفض تباين جزء من النص عن الحد الأدنى. أسوأها \"الملاحظات غير متاحة\" عند 1.98:1 (يتطلب 4.5:1)."
-
-#: css/view.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Notes unavailable\" at 2.67:1 (needs 4.5:1)."
-msgstr " مع prefers-contrast: more، ينخفض تباين جزء من النص عن الحد الأدنى. أسوأها \"الملاحظات غير متاحة\" عند 2.67:1 (يتطلب 4.5:1)."
-
-#: css/view.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Notes unavailable\" at 1.99:1 (needs 4.5:1)."
-msgstr " مع prefers-contrast: more، ينخفض تباين جزء من النص عن الحد الأدنى. أسوأها \"الملاحظات غير متاحة\" عند 1.99:1 (يتطلب 4.5:1)."
-
-#: css/view.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "With prefers-reduced-transparency: reduce, one surface holding text stays see-through: "
-msgstr "مع prefers-reduced-transparency: reduce، يظل أحد الأسطح التي تحمل نصًا شفافًا: "
-
-#: css/view.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " (30% opaque). Without the preference there were one. This preference isn't a WCAG requirement. It matters because see-through backgrounds make text contrast unpredictable."
-msgstr " (معتم بنسبة 30%). من دون هذا التفضيل، كان هناك سطح واحد. هذا التفضيل ليس من متطلبات WCAG. وهو مهم لأن الخلفيات الشفافة تجعل تباين النص غير قابل للتوقع."
-
 #: css/visual-debug.md
 #, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
@@ -9369,12 +8835,6 @@ msgstr "إجراءات الأدوات في نهاية الصف العلوي."
 msgctxt "docs.api:prose"
 msgid "- Map the main content area to a &lt;main> landmark with a skip-nav link so keyboard users can bypass GlobalNav\n- Give ContentTabList role=\"navigation\" with a distinct aria-label such as \"Page navigation\" — separate from GlobalNav's landmark\n- Give TrailingContentArea role=\"complementary\" with a descriptive aria-label that reflects its content, such as \"Student details\"\n- Give each UtilityPanel a distinct aria-label: \"AI assistant\", \"Notifications\", or \"Filters\"\n- When a UtilityPanel opens, move focus into the panel; when it closes, return focus to the trigger that opened it"
 msgstr "- اربط منطقة المحتوى الرئيسية بعلامة &lt;main> ورابط تخطي التنقل حتى يمكن لمستخدمي لوحة المفاتيح تجاوز GlobalNav\n- امنح ContentTabList الدور role=\"navigation\" وaria-label مميزًا مثل \"تنقل الصفحات\" — منفصلًا عن معلم GlobalNav\n- امنح TrailingContentArea الدور role=\"complementary\" وaria-label وصفيًا يعكس محتواه، مثل \"تفاصيل الطالب\"\n- امنح كل UtilityPanel aria-label مميزًا: \"مساعد الذكاء الاصطناعي\"، \"الإشعارات\"، أو \"الفلاتر\"\n- عند فتح UtilityPanel، انقل التركيز إلى اللوحة؛ وعند إغلاقها، أعد التركيز إلى الزر الذي فتحها"
-
-#: css/wrapper.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "- card\n- [agent&#45;shell](/api/css/agent-shell.md)\n- [breadcrumb](/api/css/breadcrumb.md)\n- [tabs](/api/css/tabs.md)\n- [button](/api/css/button.md)\n- [heading](/api/css/heading.md)"
-msgstr "- بطاقة\n- [agent&#45;shell](/api/css/agent-shell.md)\n- [breadcrumb](/api/css/breadcrumb.md)\n- [tabs](/api/css/tabs.md)\n- [button](/api/css/button.md)\n- [heading](/api/css/heading.md)"
 
 #: design/figma/src/functions/toFigmaColor.md
 #, no-c-format
@@ -9801,6 +9261,7 @@ msgstr "أنشئ جدول أنماط رموز الأيقونات: فئة واح�
 #: renderers/web-components/src/functions/formatList.md
 #: renderers/web-components/src/functions/registerLocalized.md
 #: renderers/web-components/src/interfaces/LocaleSet.md
+#: renderers/web-components/src/interfaces/RegisterContext.md
 #, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "readonly `string`[]"
@@ -11200,8 +10661,8 @@ msgstr "اربط رسالة الخطأ التي أُنشئت عند مغادرة
 #: formats/interactions/src/functions/initInPlaceEdit.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "Wire a contenteditable field for click-to-edit commit/revert behaviour.\nEnter commits, Escape reverts; blur also commits if the value changed.\nFires a bubbling `change` CustomEvent with `detail.value` on commit.\nThe optional input type configures the editing hint only; consumers validate committed values."
-msgstr "جهز حقل contenteditable لسلوك_commit/revert عند النقر للتحرير.\nEnter يثبت التغييرات، وEscape يلغى التغييرات؛ كما يثبت blur القيمة عند تغيرها.\nيطلق `change` CustomEvent منتشرًا `detail.value` عند الإيداع.\nيضبط نوع الإدخال الاختياري تلميح التحرير فقط؛ ويتولى المستهلكون التحقق من القيم المثبتة."
+msgid "Wire a contenteditable field for click-to-edit commit/revert behaviour.\nEnter commits, Escape reverts; blur also commits if the value changed.\nFires a bubbling `change` CustomEvent with `detail.value` on commit.\nThe optional input type configures the editing hint only; consumers validate committed values.\nReturns a cleanup function that removes the editing listeners."
+msgstr "ربط حقل contenteditable لسلوك commit/revert بنقرة واحدة.\nيؤكد Enter، يلغي Escape؛ فقدان التركيز أيضاً يؤكد إذا تغيرت القيمة.\nيطلق حدثاً فقاعياً `change` CustomEvent مع `detail.value` عند التأكيد.\nنوع input الاختياري يعين تلميح التحرير فقط؛ المستهلكون يتحققون من صحة القيم المؤكدة.\nتعيد دالة تنظيف تزيل مستمعي التحرير."
 
 #: formats/interactions/src/functions/initInPlaceEdit.md
 #, no-c-format
@@ -11269,6 +10730,12 @@ msgctxt "docs.api:prose"
 msgid "Bind the parent content region to SSR-provided status and error announcements."
 msgstr "ربط منطقة المحتوى الأصلية بإعلانات الحالة والأخطاء المقدّمة من قِبل SSR."
 
+#: formats/interactions/src/functions/initSpinner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Keep a spinner synchronized when its CSS animation starts or restarts."
+msgstr "حافظ على مزامنة المؤشر الدوار عند بدء أو إعادة تشغيل تحريك CSS الخاص به."
+
 #: formats/interactions/src/functions/initTabs.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -11286,6 +10753,12 @@ msgstr "تولَّ مسؤولية ظهور التلميح بعد التهيئة�
 msgctxt "docs.api:prose"
 msgid "  CSS:  wrapper = .instui-tooltip element, tip = its .tip child\n  WC:   wrapper = shadow .instui-tooltip, tip = shadow .tip"
 msgstr "  CSS:  wrapper = .instui-tooltip عنصر، tip = ابنه .tip\n  WC:   wrapper = الظل .instui-tooltip، tip = الظل .tip"
+
+#: formats/interactions/src/functions/initTray.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Move focus into an open tray and dismiss it if traversal would hide the next focus target."
+msgstr "انقل التركيز إلى درج مفتوح واغلقه إذا كان الانتقال سيخفي هدف التركيز التالي."
 
 #: formats/interactions/src/functions/initTreeBrowser.md
 #, no-c-format
@@ -11334,6 +10807,12 @@ msgstr "حل اختصار تباعد InstUI بقيمة من 1 إلى 4 (`margin`
 msgctxt "docs.api:prose"
 msgid "Mirror the host's invoker attributes onto its inner `<button>`'s IDL properties, resolving ids\nagainst the host's root so a shadow-DOM button can drive a light-DOM `[popover]`/command target."
 msgstr "اعكس سمات مستدعي المضيف على خصائص IDL الخاصة بعنصره الداخلي `<button>`، مع حَل المعرفات\nمقابل جذر المضيف، حتى تتمكن زر ذو دوم مظلل من تشغيل هدف خفيف`[popover]`/الأمر."
+
+#: formats/interactions/src/functions/syncSpinner.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Synchronize a spinner's running, infinite CSS rotation to its document's timeline."
+msgstr "مزامنة دوران CSS اللانهائي لجهاز الدوران مع المخطط الزمني للمستند الخاص به."
 
 #: formats/interactions/src/functions/syncTruncateAutoLines.md
 #, no-c-format
@@ -11641,6 +11120,12 @@ msgstr "تم إرسال تحديث الحالة إلى منطقة تحميل ske
 msgctxt "docs.api:prose"
 msgid "Controls the listeners installed by [initTabs](../functions/initTabs.md)."
 msgstr "يتحكم في المستمعين المثبتين بواسطة [initTabs](../functions/initTabs.md). "
+
+#: formats/interactions/src/interfaces/TabsOptions.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Controls whether moving focus selects a tab."
+msgstr "يتحكم في ما إذا كان نقل التركيز يختار علامة التبويب."
 
 #: formats/interactions/src/interfaces/TooltipHandle.md
 #, no-c-format
@@ -15051,12 +14536,6 @@ msgctxt "docs.api:prose"
 msgid "Build the AI gradient utility CSS as a global modifier layer for custom surfaces.\nThe selectors intentionally stay on the bare `--*` modifier form, so they can be reused anywhere\nwithout being tied to the shared InstUI component contract."
 msgstr "ابنِ CSS أداة تدرج AI كطبقة معدّل عالمية للأسطح المخصصة.\nتحتفظ المحددات عن قصد بشكل المعدّل الخام `--*`، حتى يمكن إعادة استخدامها في أي مكان\nدون أن تكون مرتبطة بعقد مكون InstUI المشترك."
 
-#: plugins/pantoken/custom-components/src/functions/bannerRules.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Build the banner layout CSS (doc comment + rules), substituting `prefix` for the `pfx-` sentinel.\nDefaults to `\"instui-\"` for the shipped stylesheet; pass `\"\"` for an unprefixed build."
-msgstr "بناء CSS لتخطيط البانر (تعليق توثيقي + قواعد)، مع استبدال `prefix` بالعنصر الحارس `pfx-`.\nالقيمة الافتراضية هي `\"instui-\"` لملف الأنماط الموزَّع؛ مرّر `\"\"` لبناء بدون بادئات."
-
 #: plugins/pantoken/custom-components/src/functions/breakpointDeclarations.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -15068,12 +14547,6 @@ msgstr "نقطة توقف إطار العرض الصغير جدًا، أسفل �
 msgctxt "docs.api:prose"
 msgid "Build the button-set layout CSS (doc comment + rules), substituting `prefix` for the `pfx-`\nsentinel. Defaults to `\"instui-\"` for the shipped stylesheet; pass `\"\"` for an unprefixed build."
 msgstr "أنشئ CSS لتخطيط مجموعة الأزرار (تعليق التوثيق + القواعد)، مع استبدال `prefix` بعنصر الحارس `pfx-`\n. القيمة الافتراضية هي `\"instui-\"` لورقة الأنماط المضمّنة؛ مرّر `\"\"` لإنشاء نسخة من دون بادئة."
-
-#: plugins/pantoken/custom-components/src/functions/cardRules.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Import `cardCss` from `@pantoken/components` instead."
-msgstr "استيراد `cardCss` من `@pantoken/components` بدلاً من ذلك."
 
 #: plugins/pantoken/custom-components/src/functions/customComponents.md
 #, no-c-format
@@ -20130,8 +19603,8 @@ msgstr "`<instui-img>` — بتنسيق مستوحى من الرموز، ومب�
 #: renderers/web-components/src/variables/inPlaceEdit.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`<instui-in-place-edit>` — a click-to-edit field. `value` shows as text; on click/focus it becomes\neditable, Enter or blur commits (and fires a bubbling `change` event with `detail.value`), and\nEscape reverts to the pre-edit value. `readonly` disables editing. An external `value` change\nreflects into the field while it isn't being edited. `input-type` accepts `text`, `number`,\n`email`, `url`, `tel`, or `search` as a non-validating editing hint."
-msgstr "`<instui-in-place-edit>` — حقل قابل للنقر والتحرير. `value` يظهر كنص؛ عند النقر أو التركيز يصبح\nقابلًا للتحرير، ويُنفذ Enter أو blur عملية الحفظ (ويُطلق حدثًا فقاعيًا `change` بحدوث `detail.value`)، و\nEscape يعيد القيمة إلى القيمة السابقة للتحرير. `readonly` يعطل التحرير. ينعكس أي تغيير خارجي في `value` في الحقل ما دام المستخدم لا يحَرِّره. `input-type` يقبل `text`, `number`,\n`email`, `url`, `tel`, أو `search` كإشارة تحرير غير قابلة للتحقق."
+msgid "`<instui-in-place-edit>` — a click-to-edit field. `value` shows as text; on click/focus it becomes\neditable, Enter or blur commits (and fires a bubbling `change` event with `detail.value`), and\nEscape reverts to the pre-edit value. `readonly` disables editing. An external `value` change\nreflects into the field while it isn't being edited. Name the field with `aria-label` on the host.\n`input-type` accepts `text`, `number`,\n`email`, `url`, `tel`, or `search` as a non-validating editing hint."
+msgstr "`<instui-in-place-edit>` — حقل قابل للتعديل بالنقر. `value` يُعرض كنص؛ عند النقر/التركيز يصبح قابلاً للتعديل، Enter أو blur يحفظ (وينطلق حدث فقاعي `change` حدث مع `detail.value`), و\nEscape يعود إلى القيمة قبل التعديل. `readonly` يعطل التعديل. تغيير خارجي `value` تغيير\nينعكس في الحقل بينما لا يتم تحرير الحقل. سمّ الحقل باستخدام `aria-label` على المضيف.\n`input-type` يقبل `text`, `number`,\n`email`, `url`, `tel`, أو `search` كتلميح تعديل بدون تحقق."
 
 #: renderers/web-components/src/variables/inputGroup.md
 #, no-c-format
@@ -20442,8 +19915,8 @@ msgstr "حاوية بتخطيط جدولي تُبقي الصفوف المُمر�
 #: renderers/web-components/src/variables/tabs.md
 #, no-c-format
 msgctxt "docs.api:prose"
-msgid "`<instui-tabs>` — a light-DOM tabbed panel set. It keeps the existing `.instui-tabs` CSS contract\nintact while adding selection, panel visibility, and keyboard behavior through the shared tabs\ninteraction. Load `@pantoken/components/components.css` for the tab visuals."
-msgstr "`<instui-tabs>` — مجموعة لوحات مبوبة ضمن DOM خفيف. تحافظ على عقد CSS الحالي `.instui-tabs` كما هو، مع إضافة التحديد وإظهار اللوحة وسلوك لوحة المفاتيح عبر تفاعل علامات التبويب المشترك\n. حمّل `@pantoken/components/components.css` لعرض علامات التبويب بصريًا."
+msgid "`<instui-tabs>` — a light-DOM tabbed panel set. It keeps the existing `.instui-tabs` CSS contract\nintact while adding selection, panel visibility, and keyboard behavior through the shared tabs\ninteraction. Load `@pantoken/components/components.css` for the tab visuals.\nAdd `manual-activation` to move focus with arrow keys without selecting until Enter or Space."
+msgstr "`<instui-tabs>` — مجموعة لوحات بتبويب light-DOM. فهي تحافظ على الموجود `.instui-tabs` عقد CSS\nسليماً مع إضافة التحديد وظهور اللوحة وسلوك لوحة المفاتيح من خلال الألسنة المشتركة\nالتفاعل. تحميل `@pantoken/components/components.css` لمظهر الألسنة.\nأضف `manual-activation` لتحريك التركيز باستخدام مفاتيح الأسهم دون التحديد حتى الضغط على Enter أو Space."
 
 #: renderers/web-components/src/variables/tabs.md
 #, no-c-format
@@ -20828,6 +20301,12 @@ msgctxt "docs.api:prose"
 msgid "Text direction for the isolated document's `<html>` (default `\"ltr\"`) — a srcdoc never inherits it from the embedding page."
 msgstr "اتجاه النص للمستند المعزول `<html>` (الافتراضي `\"ltr\"`) — لا ترث srcdoc أبداً من صفحة التضمين."
 
+#: tools/demo/src/interfaces/ExampleSrcdocOptions.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Language tag for the isolated document's `<html>`, when known."
+msgstr "وسم اللغة للمستند المعزول `<html>`، عند معرفته."
+
 #: tools/demo/src/interfaces/LiveExampleOptions.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -20911,6 +20390,626 @@ msgstr "علامة تبويب مصدر JavaScript."
 msgctxt "docs.api:prose"
 msgid "A hoverable \"view fullscreen\" button, overlaid on a demo/example frame the same way VitePress's own\ncode-block \"copy\" button reveals on hover. Purely markup — wire a delegated click handler in your\nhost page (`button.closest(...).querySelector(\"iframe\")?.requestFullscreen()`; see the pantoken docs\ntheme for the reference wiring) and style the reveal-on-hover with `@pantoken/demo/demo.css`."
 msgstr "زر «عرض بملء الشاشة» يظهر عند التمرير، فوق إطار عرض توضيحي/مثال بالطريقة نفسها التي يظهر بها زر «نسخ» الخاص بكتلة\ncode-block في VitePress عند التمرير. تنسيق فقط — أضف معالج نقر مفوّضًا في صفحة\nالمضيف (`button.closest(...).querySelector(\"iframe\")?.requestFullscreen()`؛ راجع سمة\npantoken docs للحصول على طريقة الربط المرجعية)، ونسّق الظهور عند التمرير باستخدام `@pantoken/demo/demo.css`."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "In a 320px window, the page scrolls sideways (it is 336px wide in a 320px window), and one element reaches past the right edge: "
+#~ msgstr "في نافذة بعرض 320px، يمكن تمرير الصفحة أفقيًا (إذ يبلغ عرضها 336px في نافذة بعرض 320px)، ويتجاوز أحد العناصر الحافة اليمنى: "
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " ends at 336px. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
+#~ msgstr " ينتهي عند 336px. يستثني معيار WCAG 1.4.10 لإعادة التدفق (المستوى AA) المحتوى ثنائي الأبعاد مثل جداول البيانات والخرائط، لذا ينبغي للشخص أن يحدد ما إذا كان ذلك ينطبق."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "`.instui-alert` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
+#~ msgstr "`.instui-alert` · <span class=\"instui-pill -color-success pantoken-doc-tag\">مستقر</span>"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Use base text color instead of on-color (high-contrast)."
+#~ msgstr "استخدم لون النص الأساسي بدلًا من لون النص فوق اللون (للتباين العالي)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Rebrand (light), Canvas, Canvas High Contrast:"
+#~ msgstr "إعادة التصميم (فاتح)، Canvas، Canvas High Contrast:"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Rebrand (light):"
+#~ msgstr "إعادة تسمية العلامة التجارية (الفاتح):"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Your session expires soon.\" at 2.74:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+#~ msgstr " مع prefers-contrast: less، ينخفض نص واحد عن الحد الأدنى للتباين. الأسوأ هو \"تنتهي جلستك قريبًا.\" بنسبة 2.74:1 (بحاجة إلى 4.5:1). التباين الأكثر نعومة مناسب فقط بقدر بقاء النص مقروءًا."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Canvas:"
+#~ msgstr "كانفاس:"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Your session expires soon.\" at 2.77:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+#~ msgstr " مع prefers-contrast: less، ينخفض نص واحد عن الحد الأدنى للتباين. الأسوأ هو \"تنتهي جلستك قريبًا.\" بنسبة 2.77:1 (بحاجة إلى 4.5:1). التباين الأكثر نعومة مناسب فقط بقدر بقاء النص مقروءًا."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Canvas High Contrast:"
+#~ msgstr "تباين Canvas العالي:"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Your session expires soon.\" at 1.48:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+#~ msgstr " مع prefers-contrast: less، ينخفض نص واحد عن الحد الأدنى للتباين. الأسوأ هو \"تنتهي جلستك قريبًا.\" بنسبة 1.48:1 (بحاجة إلى 4.5:1). التباين الأكثر نعومة مناسب فقط بقدر بقاء النص مقروءًا."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Your session expires soon.\" at 2.74:1 (needs 4.5:1)."
+#~ msgstr " مع prefers-contrast: more، ينخفض نص واحد عن الحد الأدنى للتباين. الأسوأ هو \"تنتهي جلستك قريبًا.\" بنسبة 2.74:1 (بحاجة إلى 4.5:1). "
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "`.instui-avatar` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
+#~ msgstr "`.instui-avatar` · <span class=\"instui-pill -color-success pantoken-doc-tag\">مستقر</span>"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "All 18 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
+#~ msgstr "تجتاز جميع أجزاء النص الثمانية عشر المقاسة الاختبار بتباين أكبر. لا يمكن تقليل جزء آخر إلى لون واحد. يتعذر قياس \"Sam Kim\" لوجود صورة خلفية أو تدرج لوني خلفه."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "With line height 1.5, letter spacing 0.12em, word spacing 0.16em, and paragraph spacing 2em, text in six elements gets cut off: "
+#~ msgstr "مع ارتفاع سطر 1.5، وتباعد أحرف 0.12em، وتباعد كلمات 0.16em، وتباعد فقرات 2em، يُقتطع النص في ستة عناصر: "
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " (\"Lee Harper\"); "
+#~ msgstr " (\"Lee Harper\"); "
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " (\"Amira Patel\"); "
+#~ msgstr " (\"Amira Patel\"); "
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " (\"Miguel\"); and 3 more. Overlapping text isn't checked."
+#~ msgstr " (\"Miguel\"); و3 أخرى. لا يُتحقق من النص المتداخل."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "label-content-name-mismatch"
+#~ msgstr "label-content-name-mismatch"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "WCAG 2.2 2.5.3"
+#~ msgstr "WCAG 2.2 2.5.3"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Elements must have their visible text as part of their accessible name"
+#~ msgstr "يجب أن يكون النص المرئي للعناصر جزءًا من اسمها الميسّر"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "`li` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
+#~ msgstr "`li` · <span class=\"instui-pill -color-success pantoken-doc-tag\">مستقر</span>"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "`.instui-breadcrumb` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
+#~ msgstr "`.instui-breadcrumb` · <span class=\"instui-pill -color-success pantoken-doc-tag\">مستقر</span>"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Lay every unmodified child out full-width."
+#~ msgstr "عرض كل عنصر فرعي غير معدل بعرض كامل."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Give icon-only buttons an accessible name. Half-width triggers are narrow targets (16px, 20px, or 24px at the standard sizes); ensure sufficient target spacing or use a full-width square button for touch interfaces."
+#~ msgstr "استخدم مجموعة ذات تسمية للإجراءات المترابطة؛ وعندما تمثّل الأزرار خيار تبديل، أظهر حالة كل زر باستخدام aria-pressed. امنح الأزرار التي تحتوي على أيقونات فقط اسمًا يمكن الوصول إليه. مشغّلات نصف العرض أهداف ضيقة (بعرض 16px أو 20px أو 24px وفق الأحجام القياسية)؛ احرص على توفير تباعد كافٍ بين الأهداف أو استخدم زرًا مربّعًا كامل العرض للواجهات التي تعمل باللمس."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "target-size"
+#~ msgstr "target-size"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "WCAG 2.2 2.5.8"
+#~ msgstr "WCAG 2.2 2.5.8"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "All touch targets must be 24px large, or leave sufficient space"
+#~ msgstr "يجب أن تكون جميع أهداف اللمس بحجم 24px على الأقل، أو اترك مسافة كافية بينها"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, six pieces of text fall below the minimum contrast. The worst is \"Send\" at 1.64:1 (needs 4.5:1)."
+#~ msgstr " مع تفعيل prefers-contrast: more، ينخفض تباين ستة أجزاء من النص عن الحد الأدنى. أسوأها \"Send\" بنسبة 1.64:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Rebrand (dark):"
+#~ msgstr "إعادة تسمية العلامة التجارية (الداكن):"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, six pieces of text fall below the minimum contrast. The worst is \"Send\" at 1.78:1 (needs 4.5:1)."
+#~ msgstr " مع تفعيل prefers-contrast: more، ينخفض تباين ستة أجزاء من النص عن الحد الأدنى. أسوأها \"Send\" بنسبة 1.78:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, two pieces of text fall below the minimum contrast. The worst is \"Rewrite\" at 1.88:1 (needs 4.5:1)."
+#~ msgstr " مع تفعيل prefers-contrast: more، ينخفض تباين جزأين من النص عن الحد الأدنى. أسوأهما \"Rewrite\" بنسبة 1.88:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "In a 320px window, the page scrolls sideways (it is 592px wide in a 320px window), and one element reaches past the right edge: "
+#~ msgstr "في نافذة بعرض 320px، تنزلق الصفحة أفقيًا (يبلغ عرضها 592px في نافذة بعرض 320px)، ويتجاوز أحد العناصر الحافة اليمنى: "
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " ends at 592px. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
+#~ msgstr " ينتهي عند 592px. يستثني معيار WCAG 1.4.10 لإعادة التدفق (المستوى AA) المحتوى ثنائي الأبعاد مثل جداول البيانات والخرائط، لذا ينبغي للشخص تقييم ما إذا كان ذلك ينطبق."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Drive the `-toggle` variant's pressed state with `aria-pressed`, and mark a disabled button with `aria-disabled` (or the native `disabled`)."
+#~ msgstr "تحكّم بحالة الضغط لنمط `-toggle` باستخدام `aria-pressed`، وعلّم الزر المعطّل بـ `aria-disabled` (أو الأصلية `disabled`)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With forced colors on, the focus indicator is weak: only 58 of 299 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 108."
+#~ msgstr " عند تفعيل الألوان الإلزامية، يكون مؤشر التركيز ضعيفًا: 58 بكسلًا فقط من أصل 299 بكسلًا متغيرًا تصل إلى نسبة 3:1 مقارنةً بلونها عند عدم التركيز، ويُعدّ نحو نصف محيط عنصر التحكم، أي 108، كافيًا للاحتساب."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, eight pieces of text fall below the minimum contrast. The worst is \"Save unavailable\" at 1.64:1 (needs 4.5:1)."
+#~ msgstr " مع تفضيل التباين: أكثر، ينخفض تباين ثمانية أجزاء من النص عن الحد الأدنى. الأسوأ هو \"الحفظ غير متاح\" بنسبة 1.64:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, eight pieces of text fall below the minimum contrast. The worst is \"Save unavailable\" at 1.78:1 (needs 4.5:1)."
+#~ msgstr " مع تفضيل التباين: أكثر، ينخفض تباين ثمانية أجزاء من النص عن الحد الأدنى. الأسوأ هو \"الحفظ غير متاح\" بنسبة 1.78:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, two pieces of text fall below the minimum contrast. The worst is \"Summary unavailable\" at 1.88:1 (needs 4.5:1)."
+#~ msgstr " مع تفضيل التباين: أكثر، ينخفض تباين جزأين من النص عن الحد الأدنى. الأسوأ هو \"الملخص غير متاح\" بنسبة 1.88:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Mirror `-selected` with `aria-selected` and mark today with `aria-current=\"date\"`; give each day a full-date accessible name, since the day number alone is ambiguous."
+#~ msgstr "اعكس `-selected` باستخدام `aria-selected`، وحدد اليوم الحالي بـ `aria-current=\"date\"`؛ امنح كل يوم اسمًا ميسّرًا يتضمن التاريخ الكامل، لأن رقم اليوم وحده ملتبس."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Expose the grid with `role=\"table\"` and a descriptive `aria-label`, and give each navigation button its own `aria-label`."
+#~ msgstr "اعرض الشبكة باستخدام `role=\"table\"` و`aria-label` الوصفي، ومنح كل زر تنقّل `aria-label` خاصًا به."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "`.instui-card` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
+#~ msgstr "`.instui-card` · <span class=\"instui-pill -color-success pantoken-doc-tag\">مستقر</span>"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Wrap the native `<input type=\"checkbox\">` and its visible text in a `<label>` to supply its accessible name. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for the mixed state. `-readonly` is styling only since checkboxes have no native readonly attribute."
+#~ msgstr "لفّ `<input type=\"checkbox\">` الأصلي ونصه الظاهر داخل `<label>` لتوفير اسمه الميسّر. يتحكم الإدخال في `:checked` و`:indeterminate` و`:disabled`؛ عيّن `el.indeterminate = true` في JavaScript للحالة المختلطة. إن `-readonly` مخصص للتنسيق فقط، إذ لا تحتوي مربعات الاختيار على سمة readonly أصلية."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled unchecked checkbox\" at 2.74:1 (needs 4.5:1)."
+#~ msgstr " مع prefers-contrast: more، ينخفض تباين خمسة أجزاء من النص عن الحد الأدنى. أسوأها \"مربع اختيار غير محدد ومعطّل\" بنسبة 2.74:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled unchecked checkbox\" at 3.15:1 (needs 4.5:1)."
+#~ msgstr " مع prefers-contrast: more، ينخفض تباين خمسة أجزاء من النص عن الحد الأدنى. أسوأها \"مربع اختيار غير محدد ومعطّل\" بنسبة 3.15:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled unchecked checkbox\" at 3.02:1 (needs 4.5:1)."
+#~ msgstr " مع prefers-contrast: more، ينخفض تباين خمسة أجزاء من النص عن الحد الأدنى. أسوأها \"مربع اختيار غير محدد ومعطّل\" بنسبة 3.02:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "- card"
+#~ msgstr "- card"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Shown inline but not editable (no hover/focus affordance)."
+#~ msgstr "يُعرض ضمن السطر لكنه غير قابل للتحرير (لا توجد استجابة عند التمرير أو التركيز)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Give the editable element `role=\"textbox\"` and an accessible name (`aria-label`)."
+#~ msgstr "امنح العنصر القابل للتحرير `role=\"textbox\"` واسمًا قابلًا للوصول (`aria-label`)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "A dismissible, iconed message surface for page-level or in-context announcements."
+#~ msgstr "سطح رسائل قابل للإغلاق، مزوّد بأيقونة، للإعلانات على مستوى الصفحة أو ضمن السياق."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Mark a disabled link with `aria-disabled=\"true\"`."
+#~ msgstr "حدّد الرابط المعطل باستخدام `aria-disabled=\"true\"`."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, two pieces of text fall below the minimum contrast. The worst is \"Settings unavailable\" at 2.74:1 (needs 4.5:1)."
+#~ msgstr " عند استخدام prefers-contrast: more، ينخفض تباين نصين عن الحد الأدنى. أسوأهما «الإعدادات غير متاحة» عند 2.74:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, two pieces of text fall below the minimum contrast. The worst is \"Settings unavailable on brand\" at 1.84:1 (needs 4.5:1)."
+#~ msgstr " عند استخدام prefers-contrast: more، ينخفض تباين نصين عن الحد الأدنى. أسوأهما «الإعدادات غير متاحة على العلامة التجارية» عند 1.84:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, three pieces of text fall below the minimum contrast. The worst is \"Settings unavailable on brand\" at 2.76:1 (needs 4.5:1)."
+#~ msgstr " عند استخدام prefers-contrast: more، ينخفض تباين ثلاثة نصوص عن الحد الأدنى. أسوأها «الإعدادات غير متاحة على العلامة التجارية» عند 2.76:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Settings unavailable on brand\" at 2.84:1 (needs 4.5:1)."
+#~ msgstr " عند استخدام prefers-contrast: more، ينخفض تباين نص واحد عن الحد الأدنى. أسوأه «الإعدادات غير متاحة على العلامة التجارية» عند 2.84:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "A contained spinner honors reduced motion without hiding the overlay or loading indicator. Keep its status role and meaningful loading label."
+#~ msgstr "يحترم مؤشر التحميل المحصور تفضيل تقليل الحركة دون إخفاء الطبقة المتراكبة أو مؤشر التحميل. حافظ على دور الحالة والتسمية الدالة على التحميل."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "A mask covers content visually but doesn't block assistive tech or the keyboard: make the covered region `inert` (or mark it `aria-busy`), keep the mask's own message as real text, and don't hide the focus indicator behind it."
+#~ msgstr "يحجب القناع المحتوى بصريًا، لكنه لا يمنع تقنيات المساعدة أو استخدام لوحة المفاتيح: اجعل المنطقة المحجوبة `inert` (أو أضف إليها `aria-busy`)، وأبقِ رسالة القناع نفسها نصًا فعليًا، ولا تُخفِ مؤشر التركيز خلفه."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "dark-mode-contrast"
+#~ msgstr "dark-mode-contrast"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Rebrand (light), Rebrand (dark):"
+#~ msgstr "إعادة العلامة التجارية (فاتح), إعادة العلامة التجارية (داكن):"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " All five measured pieces of text pass in dark mode. one other piece can't be reduced to one color. \"Archive\" can't be measured because an element behind it is partly transparent."
+#~ msgstr "تجتاز جميع أجزاء النص الخمسة التي تم قياسها الاختبار في الوضع الداكن. لا يمكن اختزال جزء آخر إلى لون واحد. لا يمكن قياس \"Archive\" لأن عنصرًا خلفه شفاف جزئيًا."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;div class=\"header\" id=\"details-title\">&lt;strong>More information&lt;/strong>&lt;/div>\n  &lt;div class=\"body\">This example shows the large modal surface.&lt;/div>\n&lt;/dialog>"
+#~ msgstr "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;div class=\"header\" id=\"details-title\">&lt;strong>مزيد من المعلومات&lt;/strong>&lt;/div>\n  &lt;div class=\"body\">يوضح هذا المثال سطح النافذة الشرطية الكبير.&lt;/div>\n&lt;/dialog>"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "The dialog stayed open after Escape."
+#~ msgstr "ظل مربع الحوار مفتوحًا بعد الضغط على Escape."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "**Source:** [banner.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/custom-components/src/components/banner/banner.css)"
+#~ msgstr "**Source:** [banner.css](https://github.com/thedannywahl/pantoken/blob/main/plugins/pantoken/custom-components/src/components/banner/banner.css)"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "@import \"@pantoken/plugin-custom-components/custom-components.css\";"
+#~ msgstr "@import \"@pantoken/plugin-custom-components/custom-components.css\";"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "New feature"
+#~ msgstr "ميزة جديدة"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "This is a violet banner with a custom icon."
+#~ msgstr "هذه لافتة بنفسجية مع أيقونة مخصصة."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "OK"
+#~ msgstr "حسنًا"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Sea-tinted background and icon swatch."
+#~ msgstr "خلفية وعينة أيقونة بدرجات البحر."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Violet-tinted background and icon swatch."
+#~ msgstr "خلفية وعينة أيقونة بدرجات البنفسجي."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Tighter padding and gap."
+#~ msgstr "حشوة وفجوة أضيق."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Roomier padding and gap (default)."
+#~ msgstr "حشوة وفجوة أوسع (افتراضي)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "The row container for banner action buttons."
+#~ msgstr "حاوية الصف لأزرار إجراءات الشريط."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Draws the banner's status glyph over the swatch."
+#~ msgstr "يعرض رمز الحالة للشريط فوق العينة."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Draws the icon's background swatch."
+#~ msgstr "يعرض عينة خلفية الأيقونة."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Add `role=\"status\"` (or `role=\"alert\"` for urgent messages) so assistive tech announces the\n  banner; mark a decorative icon `aria-hidden=\"true\"` and give the close button an `aria-label`."
+#~ msgstr "أضف `role=\"status\"` (أو `role=\"alert\"` للرسائل العاجلة) لكي تعلن التقنيات المساعدة عن\n  الشريط؛ واجعل الأيقونة الزخرفية `aria-hidden=\"true\"` وأضف إلى زر الإغلاق `aria-label`."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "- [alert](/api/css/alert.md) — A non-dismissible, status-coloured counterpart for inline messages.\n- [close&#45;button](/api/css/close-button.md) — The dismiss control a banner may include."
+#~ msgstr "- [alert](/api/css/alert.md) — نظير ملوّن حسب الحالة للرسائل المضمنة، لا يمكن إغلاقه.\n- [close&#45;button](/api/css/close-button.md) — عنصر التحكم في الإغلاق الذي قد يتضمنه الشريط."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "`.instui-progress-circle` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
+#~ msgstr "`.instui-progress-circle` · <span class=\"instui-pill -color-success pantoken-doc-tag\">مستقر</span>"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "`.instui-progress` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
+#~ msgstr "`.instui-progress` · <span class=\"instui-pill -color-success pantoken-doc-tag\">مستقر</span>"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"30%\" at 1:1 (needs 4.5:1)."
+#~ msgstr " مع prefers-contrast: more، ينخفض تباين جزء من النص عن الحد الأدنى. أسوأها \"30%\" بنسبة 1:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "With line height 1.5, letter spacing 0.12em, word spacing 0.16em, and paragraph spacing 2em, text in one element gets cut off: "
+#~ msgstr "مع ارتفاع سطر 1.5، وتباعد أحرف 0.12em، وتباعد كلمات 0.16em، وتباعد فقرات 2em، يُقتطع النص في أحد العناصر: "
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " (\"Working\"). Overlapping text isn't checked."
+#~ msgstr " (\"Working\"). لا يُتحقق من تداخل النص."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Large unavailable\" at 2.74:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+#~ msgstr " مع prefers-contrast: less، ينخفض تباين جزء واحد من النص عن الحد الأدنى. أسوأها \"غير متاح — كبير\" بنسبة 2.74:1 (المطلوب 4.5:1). لا بأس بتباين أخف ما دام النص يظل مقروءًا."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Large unavailable\" at 3.15:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+#~ msgstr " مع prefers-contrast: less، ينخفض تباين جزء واحد من النص عن الحد الأدنى. أسوأها \"غير متاح — كبير\" بنسبة 3.15:1 (المطلوب 4.5:1). لا بأس بتباين أخف ما دام النص يظل مقروءًا."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Large unavailable\" at 3.02:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+#~ msgstr " مع prefers-contrast: less، ينخفض تباين جزء واحد من النص عن الحد الأدنى. أسوأها \"غير متاح — كبير\" بنسبة 3.02:1 (المطلوب 4.5:1). لا بأس بتباين أخف ما دام النص يظل مقروءًا."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " All 13 measured pieces of text stay above the minimum. one other piece can't be reduced to one color. \"Large\" can't be measured because an element behind it is partly transparent."
+#~ msgstr " تظل أجزاء النص الثلاثة عشر التي تم قياسها جميعها أعلى من الحد الأدنى. لا يمكن اختزال جزء آخر إلى لون واحد. يتعذر قياس \"كبير\" لأن العنصر الذي خلفه شفاف جزئيًا."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Large unavailable\" at 2.74:1 (needs 4.5:1)."
+#~ msgstr " مع prefers-contrast: more، ينخفض تباين جزء واحد من النص عن الحد الأدنى. أسوأها \"غير متاح — كبير\" بنسبة 2.74:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Large unavailable\" at 3.15:1 (needs 4.5:1)."
+#~ msgstr " مع prefers-contrast: more، ينخفض تباين جزء واحد من النص عن الحد الأدنى. أسوأها \"غير متاح — كبير\" بنسبة 3.15:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Large unavailable\" at 3.02:1 (needs 4.5:1)."
+#~ msgstr " مع prefers-contrast: more، ينخفض تباين جزء واحد من النص عن الحد الأدنى. أسوأها \"غير متاح — كبير\" بنسبة 3.02:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " All 13 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Large\" can't be measured because an element behind it is partly transparent."
+#~ msgstr " تجتاز جميع أجزاء النص الثلاثة عشر التي تم قياسها الاختبار بتباين أعلى. لا يمكن اختزال جزء آخر إلى لون واحد. يتعذر قياس \"كبير\" لأن العنصر الذي خلفه شفاف جزئيًا."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "A native `<input type=\"radio\">` drives `:checked` and `:disabled`; `-readonly` is styling only, since radios have no native readonly attribute."
+#~ msgstr "يُشغّل `<input type=\"radio\">` الأصلي `:checked` و`:disabled`؛ ويعد `-readonly` للتصميم فقط، إذ لا تتوفر لأزرار الاختيار سمة native readonly."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: less, four pieces of text fall below the minimum contrast. The worst is \"Disabled unselected\" at 2.74:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+#~ msgstr " مع prefers-contrast: less، ينخفض تباين أربعة مقاطع نصية عن الحد الأدنى. أسوأها «معطّل وغير محدد» بنسبة 2.74:1 (المطلوب 4.5:1). لا بأس بتباين أخف ما دام النص يظل مقروءًا."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: less, four pieces of text fall below the minimum contrast. The worst is \"Disabled unselected\" at 3.15:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+#~ msgstr " مع prefers-contrast: less، ينخفض تباين أربعة مقاطع نصية عن الحد الأدنى. أسوأها «معطّل وغير محدد» بنسبة 3.15:1 (المطلوب 4.5:1). لا بأس بتباين أخف ما دام النص يظل مقروءًا."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: less, four pieces of text fall below the minimum contrast. The worst is \"Disabled unselected\" at 3.02:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+#~ msgstr " مع prefers-contrast: less، ينخفض تباين أربعة مقاطع نصية عن الحد الأدنى. أسوأها «معطّل وغير محدد» بنسبة 3.02:1 (المطلوب 4.5:1). لا بأس بتباين أخف ما دام النص يظل مقروءًا."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " All 31 measured pieces of text stay above the minimum. two other pieces can't be reduced to one color. \"Disabled unselected\" can't be measured because an element behind it is partly transparent."
+#~ msgstr " تظل مقاطع النص الـ31 التي تم قياسها جميعها فوق الحد الأدنى. لا يمكن اختزال مقطعين آخرين إلى لون واحد. يتعذر قياس «معطّل وغير محدد» لأن عنصرًا خلفه شفاف جزئيًا."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, four pieces of text fall below the minimum contrast. The worst is \"Disabled unselected\" at 2.74:1 (needs 4.5:1)."
+#~ msgstr " مع prefers-contrast: more، ينخفض تباين أربعة مقاطع نصية عن الحد الأدنى. أسوأها «معطّل وغير محدد» بنسبة 2.74:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, four pieces of text fall below the minimum contrast. The worst is \"Disabled unselected\" at 3.15:1 (needs 4.5:1)."
+#~ msgstr " مع prefers-contrast: more، ينخفض تباين أربعة مقاطع نصية عن الحد الأدنى. أسوأها «معطّل وغير محدد» بنسبة 3.15:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, four pieces of text fall below the minimum contrast. The worst is \"Disabled unselected\" at 3.02:1 (needs 4.5:1)."
+#~ msgstr " مع prefers-contrast: more، ينخفض تباين أربعة مقاطع نصية عن الحد الأدنى. أسوأها «معطّل وغير محدد» بنسبة 3.02:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " All 31 measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Disabled unselected\" can't be measured because an element behind it is partly transparent."
+#~ msgstr " تجتاز مقاطع النص الـ31 التي تم قياسها جميعها الاختبار بتباين أعلى. لا يمكن اختزال مقطعين آخرين إلى لون واحد. يتعذر قياس «معطّل وغير محدد» لأن عنصرًا خلفه شفاف جزئيًا."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Use a labelled fieldset and one shared radio name with a checked default. Native radios\n  announce their checked state; overflow buttons need labels describing their scroll direction."
+#~ msgstr "استخدم مجموعة حقول معنونة واسم راديو مشترك واحد مع قيمة افتراضية محددة. أجهزة الراديو الأصلية\n  تعلن عن حالتها المحددة؛ أزرار الفائض تحتاج إلى تسميات تصف اتجاه التمرير."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: less, three pieces of text fall below the minimum contrast. The worst is \"Grades\" at 1.48:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+#~ msgstr " عند استخدام prefers-contrast: less، ينخفض تباين ثلاثة نصوص عن الحد الأدنى. أسوأها \"الدرجات\" بنسبة 1.48:1 (المطلوب 4.5:1). لا بأس بتباين أخف ما دام النص يظل مقروءًا."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: less, three pieces of text fall below the minimum contrast. The worst is \"Grades\" at 1.38:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+#~ msgstr " عند استخدام prefers-contrast: less، ينخفض تباين ثلاثة نصوص عن الحد الأدنى. أسوأها \"الدرجات\" بنسبة 1.38:1 (المطلوب 4.5:1). لا بأس بتباين أخف ما دام النص يظل مقروءًا."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "All six measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
+#~ msgstr "اجتازت جميع مقاطع النص الستة المقاسة الاختبار مع تباين أعلى. لا يمكن اختزال مقطعين آخرين إلى لون واحد. تعذّر قياس «الفوترة» لأن عنصرًا خلفها شفاف جزئيًا."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "End didn't move to the last tab."
+#~ msgstr "لم ينقل المفتاح End إلى علامة التبويب الأخيرة."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "3 tabs are aria-selected=\"true\". A tab list should have exactly one."
+#~ msgstr "هناك 3 علامات تبويب تحمل aria-selected=\"true\". يجب أن تحتوي قائمة علامات التبويب على علامة واحدة فقط."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Non-interactive; same styling as `[aria-disabled=\"true\"]`/`:disabled`."
+#~ msgstr "غير تفاعلي؛ نفس نمط `[aria-disabled=\"true\"]`/`:disabled`."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Associate the field with a visible `<label>`, use `aria-invalid` and `disabled` for state, and explain errors in text, not border color alone."
+#~ msgstr "اربط الحقل بحالة مرئية `<label>`، واستخدم `aria-invalid` و`disabled` للحالة، واشرح الأخطاء نصيًا، لا بلون الحدود وحده."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"A saved comment.\" at 2.51:1 (needs 4.5:1)."
+#~ msgstr " مع prefers-contrast: more، يقل تباين أحد النصوص عن الحد الأدنى. أسوأها «تعليق محفوظ.» بنسبة 2.51:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"A saved comment.\" at 4.08:1 (needs 4.5:1)."
+#~ msgstr " مع prefers-contrast: more، يقل تباين أحد النصوص عن الحد الأدنى. أسوأها «تعليق محفوظ.» بنسبة 4.08:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"A saved comment.\" at 2.74:1 (needs 4.5:1)."
+#~ msgstr " مع prefers-contrast: more، يقل تباين أحد النصوص عن الحد الأدنى. أسوأها «تعليق محفوظ.» بنسبة 2.74:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"A saved comment.\" at 4.11:1 (needs 4.5:1)."
+#~ msgstr " مع prefers-contrast: more، يقل تباين أحد النصوص عن الحد الأدنى. أسوأها «تعليق محفوظ.» بنسبة 4.11:1 (المطلوب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "`.instui-text` · <span class=\"instui-pill -color-success pantoken-doc-tag\">stable</span>"
+#~ msgstr "`.instui-text` · <span class=\"instui-pill -color-success pantoken-doc-tag\">مستقر</span>"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "The tray is a dialog or popover surface, so name it with `aria-label` or `aria-labelledby`, and its close control carries an `aria-label` (the `.instui-close-button` in the example uses `aria-label=\"Close\"`)."
+#~ msgstr "الصينية هي سطح حوار أو منبثق، فسُمّها بـ `aria-label` أو `aria-labelledby`، وزر الإغلاق الخاص بها يحمل `aria-label` (في المثال يستخدم `.instui-close-button` `aria-label=\"Close\"`)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " (\"Quarterly planning notes for t\"). Overlapping text isn't checked."
+#~ msgstr " (\"ملاحظات التخطيط ربع السنوي لـ t\"). لا يجري التحقق من النص المتداخل."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Notes unavailable\" at 1.98:1 (needs 4.5:1)."
+#~ msgstr " مع prefers-contrast: more، ينخفض تباين جزء من النص عن الحد الأدنى. أسوأها \"الملاحظات غير متاحة\" عند 1.98:1 (يتطلب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Notes unavailable\" at 2.67:1 (needs 4.5:1)."
+#~ msgstr " مع prefers-contrast: more، ينخفض تباين جزء من النص عن الحد الأدنى. أسوأها \"الملاحظات غير متاحة\" عند 2.67:1 (يتطلب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Notes unavailable\" at 1.99:1 (needs 4.5:1)."
+#~ msgstr " مع prefers-contrast: more، ينخفض تباين جزء من النص عن الحد الأدنى. أسوأها \"الملاحظات غير متاحة\" عند 1.99:1 (يتطلب 4.5:1)."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "With prefers-reduced-transparency: reduce, one surface holding text stays see-through: "
+#~ msgstr "مع prefers-reduced-transparency: reduce، يظل أحد الأسطح التي تحمل نصًا شفافًا: "
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid " (30% opaque). Without the preference there were one. This preference isn't a WCAG requirement. It matters because see-through backgrounds make text contrast unpredictable."
+#~ msgstr " (معتم بنسبة 30%). من دون هذا التفضيل، كان هناك سطح واحد. هذا التفضيل ليس من متطلبات WCAG. وهو مهم لأن الخلفيات الشفافة تجعل تباين النص غير قابل للتوقع."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "- card\n- [agent&#45;shell](/api/css/agent-shell.md)\n- [breadcrumb](/api/css/breadcrumb.md)\n- [tabs](/api/css/tabs.md)\n- [button](/api/css/button.md)\n- [heading](/api/css/heading.md)"
+#~ msgstr "- بطاقة\n- [agent&#45;shell](/api/css/agent-shell.md)\n- [breadcrumb](/api/css/breadcrumb.md)\n- [tabs](/api/css/tabs.md)\n- [button](/api/css/button.md)\n- [heading](/api/css/heading.md)"
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Wire a contenteditable field for click-to-edit commit/revert behaviour.\nEnter commits, Escape reverts; blur also commits if the value changed.\nFires a bubbling `change` CustomEvent with `detail.value` on commit.\nThe optional input type configures the editing hint only; consumers validate committed values."
+#~ msgstr "جهز حقل contenteditable لسلوك_commit/revert عند النقر للتحرير.\nEnter يثبت التغييرات، وEscape يلغى التغييرات؛ كما يثبت blur القيمة عند تغيرها.\nيطلق `change` CustomEvent منتشرًا `detail.value` عند الإيداع.\nيضبط نوع الإدخال الاختياري تلميح التحرير فقط؛ ويتولى المستهلكون التحقق من القيم المثبتة."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Build the banner layout CSS (doc comment + rules), substituting `prefix` for the `pfx-` sentinel.\nDefaults to `\"instui-\"` for the shipped stylesheet; pass `\"\"` for an unprefixed build."
+#~ msgstr "بناء CSS لتخطيط البانر (تعليق توثيقي + قواعد)، مع استبدال `prefix` بالعنصر الحارس `pfx-`.\nالقيمة الافتراضية هي `\"instui-\"` لملف الأنماط الموزَّع؛ مرّر `\"\"` لبناء بدون بادئات."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "Import `cardCss` from `@pantoken/components` instead."
+#~ msgstr "استيراد `cardCss` من `@pantoken/components` بدلاً من ذلك."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "`<instui-in-place-edit>` — a click-to-edit field. `value` shows as text; on click/focus it becomes\neditable, Enter or blur commits (and fires a bubbling `change` event with `detail.value`), and\nEscape reverts to the pre-edit value. `readonly` disables editing. An external `value` change\nreflects into the field while it isn't being edited. `input-type` accepts `text`, `number`,\n`email`, `url`, `tel`, or `search` as a non-validating editing hint."
+#~ msgstr "`<instui-in-place-edit>` — حقل قابل للنقر والتحرير. `value` يظهر كنص؛ عند النقر أو التركيز يصبح\nقابلًا للتحرير، ويُنفذ Enter أو blur عملية الحفظ (ويُطلق حدثًا فقاعيًا `change` بحدوث `detail.value`)، و\nEscape يعيد القيمة إلى القيمة السابقة للتحرير. `readonly` يعطل التحرير. ينعكس أي تغيير خارجي في `value` في الحقل ما دام المستخدم لا يحَرِّره. `input-type` يقبل `text`, `number`,\n`email`, `url`, `tel`, أو `search` كإشارة تحرير غير قابلة للتحقق."
+
+#, no-c-format
+#~ msgctxt "docs.api:prose"
+#~ msgid "`<instui-tabs>` — a light-DOM tabbed panel set. It keeps the existing `.instui-tabs` CSS contract\nintact while adding selection, panel visibility, and keyboard behavior through the shared tabs\ninteraction. Load `@pantoken/components/components.css` for the tab visuals."
+#~ msgstr "`<instui-tabs>` — مجموعة لوحات مبوبة ضمن DOM خفيف. تحافظ على عقد CSS الحالي `.instui-tabs` كما هو، مع إضافة التحديد وإظهار اللوحة وسلوك لوحة المفاتيح عبر تفاعل علامات التبويب المشترك\n. حمّل `@pantoken/components/components.css` لعرض علامات التبويب بصريًا."
 
 #, pantoken-verbatim
 msgctxt "docs.api:text"
@@ -25955,161 +26054,33 @@ msgstr "Plugins"
 #~ msgid "Declarations"
 #~ msgstr "إعلانات"
 
-msgctxt "docs.api:prose"
-msgid "Pair the background with `.--text-inverse` for the supplied themes, verify contrast for custom themes, and don't use the AI treatment as the only sign that content came from an AI."
-msgstr "استخدم الخلفية مع `.--text-inverse` للموضوعات المتوفرة، تحقق من التباين للموضوعات المخصصة، ولا تستخدم معالجة الذكاء الاصطناعي كعلامة وحيدة على أن المحتوى جاء من الذكاء الاصطناعي."
+#~ msgctxt "docs.api:prose"
+#~ msgid " With forced colors on, the focus indicator is weak: only 96 of 417 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 122."
+#~ msgstr " عند تفعيل الألوان القسرية، يكون مؤشر التركيز ضعيفاً: فقط 96 من 417 بكسل متغير يصل إلى 3:1 مقابل لونه غير المركز، وما يكفي للعد هو حوالي نصف محيط التحكم، 122."
 
-msgctxt "docs.api:prose"
-msgid "Use base text color instead of on-color; check contrast against the chosen surface."
-msgstr "استخدم لون النص الأساسي بدلاً من on-color؛ تحقق من التباين مقابل السطح المختار."
+#~ msgctxt "docs.api:prose"
+#~ msgid " With forced colors on, the focus indicator is weak: only 59 of 299 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 110."
+#~ msgstr " عند تفعيل الألوان القسرية، يكون مؤشر التركيز ضعيفاً: فقط 59 من 299 بكسل متغير يصل إلى 3:1 مقابل لونه غير المركز، وما يكفي للعد هو حوالي نصف محيط التحكم، 110."
 
-msgctxt "docs.api:prose"
-msgid "Expand unmodified children to share the available row width."
-msgstr "وسّع الأطفال غير المعدّلة لمشاركة عرض الصف المتاح."
+#~ msgctxt "docs.api:prose"
+#~ msgid "Rebrand (light), Canvas:"
+#~ msgstr "إعادة العلامة التجارية (فاتح)، Canvas:"
 
-msgctxt "docs.api:prose"
-msgid "Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Pressed buttons also underline their labels as a non-color cue. Give icon-only buttons an accessible name. Half-width triggers have a 24px minimum width; check the resulting target size when overriding button dimensions. Disabled buttons use system colors with `prefers-contrast: more`."
-msgstr "استخدم مجموعة مسمّاة للإجراءات ذات الصلة؛ عندما تمثل الأزرار خيار تبديل، اعرض كل حالة مع aria-pressed. الأزرار المضغوطة أيضًا تسطّر تسمياتها كإشارة غير لونية. أعط الأزرار ذات الرموز فقط اسمًا يمكن الوصول إليه. للمشغلات بنصف العرض حد أدنى من 24px؛ تحقق من حجم الهدف الناتج عند تجاوز أبعاد الزر. تستخدم الأزرار المعطّلة ألوان النظام مع `prefers-contrast: more`."
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: less, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+#~ msgstr " مع prefers-contrast: less، تسقط خمس قطع نصية تحت الحد الأدنى للتباين. الأسوأ هو \"معطل محدد\" عند 1:1 (يحتاج 4.5:1). يكون التباين الناعم مقبولاً فقط عندما يبقى النص قابلاً للقراءة."
 
-msgctxt "docs.api:prose"
-msgid "All 31 measured pieces of text pass with more contrast. two other pieces can't be reduced to one color. \"Draft\" can't be measured because a background image or gradient sits behind it."
-msgstr "جميع 31 قطعة نصية مقاسة تجتاز بتباين أفضل. قطعتان أخريان لا يمكن تقليلهما إلى لون واحد. لا يمكن قياس \"Draft\" لأن صورة خلفية أو تدرج يقف خلفها."
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
+#~ msgstr " مع prefers-contrast: less، تسقط قطعة واحدة من النص تحت الحد الأدنى للتباين. الأسوأ هو \"معطل محدد\" عند 1:1 (يحتاج 4.5:1). يكون التباين الناعم مقبولاً فقط عندما يبقى النص قابلاً للقراءة."
 
-msgctxt "docs.api:prose"
-msgid "Drive the `-toggle` variant's pressed state with `aria-pressed`; pressed toggles also underline their label as a non-color cue. Prefer native `disabled` for unavailable buttons. In `prefers-contrast: more`, disabled buttons use system colors to keep their labels readable. `aria-disabled=\"true\"` only communicates and styles the state: it doesn't prevent activation or form submission. If using it to keep a control focusable, the application must suppress every activation and related action."
-msgstr "أدر حالة الضغط المتغيرة `-toggle` مع `aria-pressed`؛ تقوم حالات التبديل المضغوطة أيضاً بوضع خط تحتي على العلامة كإشارة غير لونية. فضّل `disabled` الأصلي للأزرار غير المتاحة. في `prefers-contrast: more`، تستخدم الأزرار المعطّلة ألوان النظام للحفاظ على قابلية قراءة العلامات. `aria-disabled=\"true\"` يتواصل فقط وينمّق الحالة: لا يمنع التنشيط أو إرسال النموذج. إذا تم استخدامه للحفاظ على التحكم قابل للتركيز، يجب على التطبيق قمع كل تنشيط وعمل ذي صلة."
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+#~ msgstr " مع prefers-contrast: more، تسقط خمس قطع نصية تحت الحد الأدنى للتباين. الأسوأ هو \"معطل محدد\" عند 1:1 (يحتاج 4.5:1)."
 
-msgctxt "docs.api:prose"
-msgid " With forced colors on, the focus indicator is weak: only 96 of 417 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 122."
-msgstr " عند تفعيل الألوان القسرية، يكون مؤشر التركيز ضعيفاً: فقط 96 من 417 بكسل متغير يصل إلى 3:1 مقابل لونه غير المركز، وما يكفي للعد هو حوالي نصف محيط التحكم، 122."
-
-msgctxt "docs.api:prose"
-msgid " With forced colors on, the focus indicator is weak: only 59 of 299 changed pixels reach 3:1 against their unfocused color, and enough to count is about half the control's perimeter, 110."
-msgstr " عند تفعيل الألوان القسرية، يكون مؤشر التركيز ضعيفاً: فقط 59 من 299 بكسل متغير يصل إلى 3:1 مقابل لونه غير المركز، وما يكفي للعد هو حوالي نصف محيط التحكم، 110."
-
-msgctxt "docs.api:prose"
-msgid "All 24 measured pieces of text pass with more contrast. three other pieces can't be reduced to one color. \"Summarize notes\" can't be measured because a background image or gradient sits behind it."
-msgstr "جميع 24 قطعة نصية مقاسة تمر بتباين أكبر. لا يمكن تقليل ثلاث قطع أخرى إلى لون واحد. لا يمكن قياس \"ملخص الملاحظات\" لأن صورة خلفية أو تدرج يقع خلفها."
-
-msgctxt "docs.api:prose"
-msgid "Mark today with `aria-current=\"date\"` and give each day a full-date accessible name, since the day number alone is ambiguous. For static table cells, include the selected state in the accessible name. For an interactive ARIA grid, use `aria-selected` on the gridcell and provide the required grid keyboard behavior."
-msgstr "حدد اليوم الحالي بـ `aria-current=\"date\"` وأعط كل يوم اسماً سهل الوصول يتضمن التاريخ الكامل، لأن رقم اليوم وحده غير محدد بوضوح. بالنسبة لخلايا الجدول الثابتة، أدرج حالة التحديد في الاسم سهل الوصول. بالنسبة لشبكة ARIA التفاعلية، استخدم `aria-selected` على خلية الشبكة وقدّم سلوك لوحة المفاتيح المطلوب."
-
-msgctxt "docs.api:prose"
-msgid "Expose a static grid as a named table with rows, column headers, and cells. Give each day a full-date accessible name, identify today with `aria-current=\"date\"`, and include the selected state in its name. Give each navigation button its own `aria-label`."
-msgstr "كشف شبكة ثابتة كجدول مسمى بصفوف ورؤوس أعمدة وخلايا. أعطِ كل يوم اسماً سهل الوصول بتاريخ كامل، وحدّد اليوم الحالي بـ `aria-current=\"date\"`، وأضف حالة الاختيار في اسمه. أعطِ كل زر تنقل اسماً خاصاً به `aria-label`."
-
-msgctxt "docs.api:prose"
-msgid "Wrap the native `<input type=\"checkbox\">` and its visible text in a `<label>` to supply its accessible name. For `-variant-toggle`, add `role=\"switch\"` to the input; switches don't support a mixed state. The input drives `:checked`, `:indeterminate`, and `:disabled`; set `el.indeterminate = true` in JavaScript for a mixed checkbox. `-readonly` is styling only since checkboxes have no native readonly attribute. Disabled label text uses `CanvasText` when `prefers-contrast: more` is set."
-msgstr "لف العنصر الأصلي `<input type=\"checkbox\">` ونصه المرئي في `<label>` لتوفير اسمه المتاح. بالنسبة لـ `-variant-toggle`، أضف `role=\"switch\"` للإدخال؛ لا تدعم المحولات حالة مختلطة. يحرك الإدخال `:checked`، `:indeterminate`، و `:disabled`؛ عيّن `el.indeterminate = true` في جافا سكريبت لخانة اختيار مختلطة. `-readonly` هو تصميم فقط لأن خانات الاختيار لا تحتوي على سمة readonly أصلية. يستخدم نص التصنيف المعطل `CanvasText` عندما `prefers-contrast: more` معيّن."
-
-msgctxt "docs.api:prose"
-msgid "Shown inline but not editable."
-msgstr "معروض في السطر لكن غير قابل للتحرير."
-
-msgctxt "docs.api:prose"
-msgid "Give the editable element `role=\"textbox\"` and an accessible name (`aria-label`). A readonly textbox also needs `aria-readonly=\"true\"` and `tabindex=\"0\"`."
-msgstr "امنح العنصر القابل للتحرير `role=\"textbox\"` واسم يمكن الوصول إليه (`aria-label`). يحتاج صندوق النص للقراءة فقط أيضًا إلى `aria-readonly=\"true\"` و`tabindex=\"0\"`."
-
-msgctxt "docs.api:prose"
-msgid "Mark a disabled link with `aria-disabled=\"true\"`. Check inverse link contrast against the actual background; not every brand or accent background is dark enough. With `prefers-contrast: more`, disabled links use `CanvasText` on a `Canvas` surface."
-msgstr "ضع علامة على رابط معطل بـ `aria-disabled=\"true\"`. تحقق من تباين الرابط العكسي مقابل الخلفية الفعلية؛ ليس كل خلفية علامة تجارية أو لون تركيز داكنة بما يكفي. مع `prefers-contrast: more`، تستخدم الروابط المعطلة `CanvasText` على `Canvas` السطح."
-
-msgctxt "docs.api:prose"
-msgid "A contained spinner honors reduced motion without hiding the overlay or loading indicator. Keep its status role and meaningful loading label. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading the content beneath it."
-msgstr "يحترم المؤشر المحتوى الحركة المختزلة دون إخفاء الطبقة العلوية أو مؤشر التحميل. احتفظ بدور الحالة والتسمية الهادفة للتحميل. تقلل الشاشة شبه الشفافة التباين للنص المغطى؛ استخدم سطحًا معتمًا إذا احتاج المستخدمون إلى الاستمرار في قراءة المحتوى تحتها."
-
-msgctxt "docs.api:prose"
-msgid "A mask covers content visually but doesn't block assistive tech or the keyboard: make the covered region `inert` (or mark it `aria-busy`), keep the mask's own message as real text, and don't hide the focus indicator behind it. The translucent scrim lowers contrast for covered text; use an opaque surface if users must keep reading that content."
-msgstr "القناع يغطي المحتوى بصريًا لكنه لا يحجب التقنيات المساعدة أو لوحة المفاتيح: اجعل المنطقة المغطاة `inert` (أو ضع علامة عليها `aria-busy`)، احفظ رسالة القناع الخاصة كنص حقيقي، ولا تخفِ مؤشر التركيز خلفه. يقلل الستار الشفاف التباين للمحتوى المغطى؛ استخدم سطحًا معتمًا إذا كان يتعين على المستخدمين الاستمرار في قراءة هذا المحتوى."
-
-msgctxt "docs.api:prose"
-msgid "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\">\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\">&lt;strong>More information&lt;/strong>&lt;/h2>\n  &lt;div class=\"body\">This example shows the large modal surface.&lt;/div>\n&lt;/dialog>"
-msgstr "&lt;dialog class=\"instui-modal -size-lg\" aria-labelledby=\"details-title\"&gt;\n  &lt;h2 class=\"header\" id=\"details-title\" style=\"margin: 0; font: inherit\"&gt;&lt;strong&gt;معلومات إضافية&lt;/strong&gt;&lt;/h2&gt;\n  &lt;div class=\"body\"&gt;يوضح هذا المثال سطح النموذج الكبير.&lt;/div&gt;\n&lt;/dialog&gt;"
-
-msgctxt "docs.api:prose"
-msgid "Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values. In `prefers-contrast: more`, inverse value labels use system colors."
-msgstr "استخدم native `<progress>` لنطاق إكمال المهام من الصفر و `<meter>` عندما يكون الحد الأدنى غير صفري. أعط أي عنصر اسماً يمكن الوصول إليه عن طريق دمجه في `<label>` أو ربط `<label>` منفصل من خلال مطابقة `for` و `id` القيم. في `prefers-contrast: more`, تستخدم تسميات القيم المعكوسة ألوان النظام."
-
-msgctxt "docs.api:prose"
-msgid "A native `<input type=\"radio\">` drives `:checked` and `:disabled`; `-readonly` is styling only, since radios have no native readonly attribute. Disabled choices stay readable under `prefers-contrast: more` and `less`; selected disabled toggles retain an underline cue."
-msgstr "أصلي `<input type=\"radio\">` يقود `:checked` و `:disabled`؛ `-readonly` هو التصميم فقط، لأن أزرار الراديو لا تحتوي على سمة readonly أصلية. تبقى الخيارات المعطلة مقروءة تحت `prefers-contrast: more` و `less`؛ تحتفظ الخيارات المحددة المعطلة بإشارة تسطير."
-
-msgctxt "docs.api:prose"
-msgid "Rebrand (light), Canvas:"
-msgstr "إعادة العلامة التجارية (فاتح)، Canvas:"
-
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr " مع prefers-contrast: less، تسقط خمس قطع نصية تحت الحد الأدنى للتباين. الأسوأ هو \"معطل محدد\" عند 1:1 (يحتاج 4.5:1). يكون التباين الناعم مقبولاً فقط عندما يبقى النص قابلاً للقراءة."
-
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: less, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1). Softer contrast is fine only while text stays readable."
-msgstr " مع prefers-contrast: less، تسقط قطعة واحدة من النص تحت الحد الأدنى للتباين. الأسوأ هو \"معطل محدد\" عند 1:1 (يحتاج 4.5:1). يكون التباين الناعم مقبولاً فقط عندما يبقى النص قابلاً للقراءة."
-
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, five pieces of text fall below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
-msgstr " مع prefers-contrast: more، تسقط خمس قطع نصية تحت الحد الأدنى للتباين. الأسوأ هو \"معطل محدد\" عند 1:1 (يحتاج 4.5:1)."
-
-msgctxt "docs.api:prose"
-msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
-msgstr " مع prefers-contrast: more، تسقط قطعة واحدة من النص تحت الحد الأدنى للتباين. الأسوأ هو \"معطل محدد\" عند 1:1 (يحتاج 4.5:1)."
-
-msgctxt "docs.api:prose"
-msgid "Use a fieldset with a visible legend and one shared radio name with a checked default. Native radios\n  announce their checked state; overflow buttons need labels describing their scroll direction. In\n  `prefers-contrast: less`, segment labels retain readable system colors and the selected segment is underlined."
-msgstr "استخدم fieldset مع legend مرئية واسم راديو مشترك واحد مع حالة افتراضية مفحوصة. أزرار الراديو الأصلية\n  تعلن حالتها المفحوصة؛ أزرار الفائض تحتاج إلى تسميات توضح اتجاه التمرير. في\n  `prefers-contrast: less`، تحتفظ تسميات القطاع بألوان النظام المقروءة والقطاع المحدد مسطر."
-
-msgctxt "docs.api:prose"
-msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
-msgstr " في نافذة بحجم 320px، تتمرر الصفحة أفقياً (عرضها 327px في نافذة بحجم 320px)، و12 عنصراً يمتد خارج الحافة اليمنى: "
-
-msgctxt "docs.api:prose"
-msgid " ends at 327px; "
-msgstr " ينتهي عند 327px; "
-
-msgctxt "docs.api:prose"
-msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
-msgstr " ينتهي عند 327px; thead ينتهي عند 326px; و5 عناصر أخرى. WCAG 1.4.10 Reflow (level AA) يستثني المحتوى ثنائي الأبعاد مثل جداول البيانات والخرائط، لذا يجب على الشخص الحكم على ما إذا كان ذلك ينطبق."
-
-msgctxt "docs.api:prose"
-msgid "All three measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Billing\" can't be measured because an element behind it is partly transparent."
-msgstr "جميع قطع النصوص الثلاث المقاسة تمر بتباين أفضل. قطعة أخرى واحدة لا يمكن تقليلها إلى لون واحد. \"Billing\" لا يمكن قياسها لأن العنصر خلفها شفاف جزئياً."
-
-msgctxt "docs.api:prose"
-msgid "Disabled styling only; also use `[aria-disabled=\"true\"]` or `disabled`."
-msgstr "التنسيق المعطّل فقط؛ استخدم أيضاً `[aria-disabled=\"true\"]` أو `disabled`."
-
-msgctxt "docs.api:prose"
-msgid "Associate the field with a visible `<label>`, use `aria-invalid` and `disabled` for state, and explain errors in text, not border color alone. Disabled text areas use system colors when `prefers-contrast: more` is set."
-msgstr "ربط الحقل برؤية `<label>`، واستخدم `aria-invalid` و `disabled` للحالة، واشرح الأخطاء في النص وليس في لون الحد فقط. تستخدم مناطق النص المعطلة ألوان النظام عند تعيين `prefers-contrast: more`."
-
-msgctxt "docs.api:prose"
-msgid "<!-- pantoken-value-scope:css%2Ftray.md -->\nThis component's CSS renders and works on its own; pair it with {{ptk_code_0}} to add the interactive behavior. See the [modifier table below]({{ptk_code_1}})."
-msgstr "<!-- pantoken-value-scope:css%2Ftray.md -->\nCSS هذا المكون يعمل بشكل مستقل؛ قم بإقرانه مع {{ptk_code_0}} لإضافة السلوك التفاعلي. راجع [جدول المعدِّلات أدناه]({{ptk_code_1}})."
-
-msgctxt "docs.api:prose"
-msgid "The tray is a dialog or popover surface, so name it with `aria-label` or `aria-labelledby`, and its close control carries an `aria-label` (the `.instui-close-button` in the example uses `aria-label=\"Close\"`). When the interaction bundle is loaded, focus moves into an opened popover tray; it remains free to leave, and the tray closes only if the next focus target would be obscured."
-msgstr "الدرج عبارة عن سطح حوار أو منبثق، لذا قم بتسميته باستخدام `aria-label` أو `aria-labelledby`، وعنصر التحكم بالإغلاق يحمل `aria-label` (ال`.instui-close-button` في المثال يستخدم `aria-label=\"Close\"`). عند تحميل حزمة التفاعل، ينتقل التركيز إلى درج منبثق مفتوح؛ يبقى حراً في المغادرة، والدرج يُغلق فقط إذا كان هدف التركيز التالي سيكون محجوباً."
-
-msgctxt "docs.api:prose"
-msgid "Wire a contenteditable field for click-to-edit commit/revert behaviour.\nEnter commits, Escape reverts; blur also commits if the value changed.\nFires a bubbling `change` CustomEvent with `detail.value` on commit.\nThe optional input type configures the editing hint only; consumers validate committed values.\nReturns a cleanup function that removes the editing listeners."
-msgstr "ربط حقل contenteditable لسلوك commit/revert بنقرة واحدة.\nيؤكد Enter، يلغي Escape؛ فقدان التركيز أيضاً يؤكد إذا تغيرت القيمة.\nيطلق حدثاً فقاعياً `change` CustomEvent مع `detail.value` عند التأكيد.\nنوع input الاختياري يعين تلميح التحرير فقط؛ المستهلكون يتحققون من صحة القيم المؤكدة.\nتعيد دالة تنظيف تزيل مستمعي التحرير."
-
-msgctxt "docs.api:prose"
-msgid "Move focus into an open tray and dismiss it if traversal would hide the next focus target."
-msgstr "انقل التركيز إلى درج مفتوح واغلقه إذا كان الانتقال سيخفي هدف التركيز التالي."
-
-msgctxt "docs.api:prose"
-msgid "Controls whether moving focus selects a tab."
-msgstr "يتحكم في ما إذا كان نقل التركيز يختار علامة التبويب."
-
-msgctxt "docs.api:prose"
-msgid "`<instui-tabs>` — a light-DOM tabbed panel set. It keeps the existing `.instui-tabs` CSS contract\nintact while adding selection, panel visibility, and keyboard behavior through the shared tabs\ninteraction. Load `@pantoken/components/components.css` for the tab visuals.\nAdd `manual-activation` to move focus with arrow keys without selecting until Enter or Space."
-msgstr "`<instui-tabs>` — مجموعة لوحات بتبويب light-DOM. فهي تحافظ على الموجود `.instui-tabs` عقد CSS\nسليماً مع إضافة التحديد وظهور اللوحة وسلوك لوحة المفاتيح من خلال الألسنة المشتركة\nالتفاعل. تحميل `@pantoken/components/components.css` لمظهر الألسنة.\nأضف `manual-activation` لتحريك التركيز باستخدام مفاتيح الأسهم دون التحديد حتى الضغط على Enter أو Space."
-
-msgctxt "docs.api:prose"
-msgid "Language tag for the isolated document's `<html>`, when known."
-msgstr "وسم اللغة للمستند المعزول `<html>`، عند معرفته."
+#~ msgctxt "docs.api:prose"
+#~ msgid " With prefers-contrast: more, one piece of text falls below the minimum contrast. The worst is \"Disabled selected\" at 1:1 (needs 4.5:1)."
+#~ msgstr " مع prefers-contrast: more، تسقط قطعة واحدة من النص تحت الحد الأدنى للتباين. الأسوأ هو \"معطل محدد\" عند 1:1 (يحتاج 4.5:1)."
 
 #, pantoken-verbatim
 msgctxt "docs.api:text"
@@ -26121,10 +26092,12 @@ msgctxt "docs.api:text"
 msgid "initTray"
 msgstr "initTray"
 
-msgctxt "docs.api:prose"
-msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
-msgstr "جميع 12 قطعة نصية مقاسة تجتاز بتباين أعلى. قطعة أخرى لا يمكن تقليلها إلى لون واحد. لا يمكن قياس \"Sam Kim\" لأن صورة خلفية أو تدرج يقع خلفها."
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "syncSpinner"
+msgstr "syncSpinner"
 
-msgctxt "docs.api:prose"
-msgid "`<instui-in-place-edit>` — a click-to-edit field. `value` shows as text; on click/focus it becomes\neditable, Enter or blur commits (and fires a bubbling `change` event with `detail.value`), and\nEscape reverts to the pre-edit value. `readonly` disables editing. An external `value` change\nreflects into the field while it isn't being edited. Name the field with `aria-label` on the host.\n`input-type` accepts `text`, `number`,\n`email`, `url`, `tel`, or `search` as a non-validating editing hint."
-msgstr "`<instui-in-place-edit>` — حقل قابل للتعديل بالنقر. `value` يُعرض كنص؛ عند النقر/التركيز يصبح قابلاً للتعديل، Enter أو blur يحفظ (وينطلق حدث فقاعي `change` حدث مع `detail.value`), و\nEscape يعود إلى القيمة قبل التعديل. `readonly` يعطل التعديل. تغيير خارجي `value` تغيير\nينعكس في الحقل بينما لا يتم تحرير الحقل. سمّ الحقل باستخدام `aria-label` على المضيف.\n`input-type` يقبل `text`, `number`,\n`email`, `url`, `tel`, أو `search` كتلميح تعديل بدون تحقق."
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initSpinner"
+msgstr "initSpinner"

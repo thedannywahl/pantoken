@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-16 12:04+0000\n"
+"PO-Revision-Date: 2026-12-17 18:43+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -37056,3 +37056,29 @@ msgstr "initTray"
 msgctxt "docs.api:prose"
 msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
 msgstr "Les 12 éléments de texte mesurés réussissent tous avec plus de contraste. Un autre élément ne peut pas être réduit à une seule couleur. « Sam Kim » ne peut pas être mesuré parce qu'une image de fond ou un dégradé se trouve derrière."
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:\n  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` \n  for the curated semantic palette. Every one of these also has a component-attached alias \n  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "Utilitaires de couleur sémantique :\n  `.--bg-<name>`, `.--text-<name>` (dont l’alias est `.--color-<name>`), et `.--border-<name>` \n  pour la palette sémantique sélectionnée. Chacun possède aussi un modificateur d’alias associé à un composant \n  (par exemple `-bg-danger` sur tout `.instui-<component>`)."
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:<br>  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` <br>  for the curated semantic palette. Every one of these also has a component-attached alias <br>  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "Utilitaires de couleurs sémantiques:<br>  `.--bg-<name>`, `.--text-<name>` (aussi appelés `.--color-<name>`), et `.--border-<name>` <br>  pour la palette sémantique sélectionnée. Chacun de ces utilitaires possède également un alias associé au composant <br>  modificateur (par exemple `-bg-danger` sur n’importe quel `.instui-<component>`)."
+
+msgctxt "docs.api:prose"
+msgid "Keep a spinner synchronized when its CSS animation starts or restarts."
+msgstr "Gardez un indicateur de chargement synchronisé lorsque son animation CSS démarre ou redémarre."
+
+msgctxt "docs.api:prose"
+msgid "Synchronize a spinner's running, infinite CSS rotation to its document's timeline."
+msgstr "Synchronisez la rotation CSS infinie en cours d’un indicateur avec la chronologie de son document."
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "syncSpinner"
+msgstr "syncSpinner"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initSpinner"
+msgstr "initSpinner"

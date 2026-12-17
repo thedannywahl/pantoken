@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-16 11:46+0000\n"
+"PO-Revision-Date: 2026-12-17 19:12+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -12270,9 +12270,9 @@ msgstr "Gumb, ki se ob premiku miške prikaže kot \"prikaži celozaslonsko\", p
 #~ msgstr "`.--text-danger` — Semantični pripomočki za barve: `.--bg-<name>`, `.--text-<name>` (z vzdevkom `.--color-<name>`), in `.--border-<name>` za izbrano semantično paleto. Vsak od teh ima tudi pripono aliasa, pritrjeno na komponento (na primer `-bg-danger` na katerikoli `.instui-<component>`)."
 
 #, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Something went wrong."
-#~ msgstr "Nekaj je šlo narobe."
+msgctxt "docs.api:prose"
+msgid "Something went wrong."
+msgstr "Prišlo je do napake."
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -33136,3 +33136,25 @@ msgstr "initTray"
 msgctxt "docs.api:prose"
 msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
 msgstr "Vseh 12 izmerjenih besedilnih kosov prestanejo s povečanim kontrastom. En drug kos se ne more zmanjšati na eno barvo. \"Sam Kim\" ni mogoče meriti, ker je za njim slika ali gradient ozadja."
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:\n  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` \n  for the curated semantic palette. Every one of these also has a component-attached alias \n  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "Pripomočki za semantične barve:\n  `.--bg-<name>`, `.--text-<name>` (z aliasom `.--color-<name>`), in `.--border-<name>` \n  za skrbno izbrano semantično paleto. Vsak od teh ima tudi komponentno povezan alias \n  modifikator (na primer `-bg-danger` na katerem koli `.instui-<component>`)."
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:<br>  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` <br>  for the curated semantic palette. Every one of these also has a component-attached alias <br>  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "Semantične barvne pripomočke:<br>  `.--bg-<name>`, `.--text-<name>` (vzdevek `.--color-<name>`), in `.--border-<name>` <br>  za izbrano semantično paleto. Vsaka od njih ima tudi vzdevek <br>  modifikatorja, pritrjenega na komponento (na primer `-bg-danger` pri katerem koli `.instui-<component>`)."
+
+msgctxt "docs.api:prose"
+msgid "Synchronize a spinner's running, infinite CSS rotation to its document's timeline."
+msgstr "Sinhroniziraj tekoče, neskončno vrtenje spinnerja po CSS s časovnico dokumenta."
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "syncSpinner"
+msgstr "syncSpinner"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initSpinner"
+msgstr "initSpinner"

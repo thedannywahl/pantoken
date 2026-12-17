@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-16 11:51+0000\n"
+"PO-Revision-Date: 2026-12-17 19:18+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -36239,3 +36239,29 @@ msgstr "Ölçülen 12 metin parçasının tamamı daha fazla kontrast ile başar
 msgctxt "docs.api:prose"
 msgid "Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values. In `prefers-contrast: more`, inverse value labels use system colors."
 msgstr "Yerel kullan `<progress>` sıfır tabanlı bir görev tamamlama aralığı için ve `<meter>` minimum sıfırdan farklı olduğunda. Her iki öğeye de erişilebilir bir ad vererek yerleştirerek `<label>` veya ayrı bir `<label>` eşleşen aracılığıyla `for` ve `id` değerleri. İçinde `prefers-contrast: more`, ters değer etiketleri sistem renklerini kullanır."
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:\n  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` \n  for the curated semantic palette. Every one of these also has a component-attached alias \n  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "Semantik renk yardımcıları:\n  `.--bg-<name>`, `.--text-<name>` (şu adlarla da bilinir: `.--color-<name>`) ve `.--border-<name>` \n  seçilmiş semantik palet için. Bunların her birinin ayrıca bileşene bağlı bir takma ad \n  değiştiricisi vardır (örneğin `-bg-danger` herhangi bir `.instui-<component>`)."
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:<br>  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` <br>  for the curated semantic palette. Every one of these also has a component-attached alias <br>  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "Anlamsal renk yardımcı sınıfları:<br>  `.--bg-<name>`, `.--text-<name>` (özenle seçilmiş anlamsal palet için `.--color-<name>`) ve `.--border-<name>` olarak da adlandırılır). Bunların her birinin ayrıca bileşene bağlı bir takma ad <br>  değiştiricisi vardır (örneğin, herhangi bir `.instui-<component>`) üzerinde `-bg-danger`)."
+
+msgctxt "docs.api:prose"
+msgid "Keep a spinner synchronized when its CSS animation starts or restarts."
+msgstr "CSS animasyonu başladığında veya yeniden başladığında bir döndürücüyü senkronize edin."
+
+msgctxt "docs.api:prose"
+msgid "Synchronize a spinner's running, infinite CSS rotation to its document's timeline."
+msgstr "Bir döndürücünün çalışan, sonsuz CSS dönüşünü belgesinin zaman çizelgesine senkronize edin."
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "syncSpinner"
+msgstr "syncSpinner"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initSpinner"
+msgstr "initSpinner"

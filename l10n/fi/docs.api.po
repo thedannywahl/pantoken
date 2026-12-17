@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-16 11:24+0000\n"
+"PO-Revision-Date: 2026-12-17 18:41+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -36237,3 +36237,25 @@ msgstr "initTray"
 msgctxt "docs.api:prose"
 msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
 msgstr "Kaikki 12 mitattua tekstiosaista läpäisevät paremmalla kontrastilla. Yhtä muuta osaa ei voida vähentää yhteen väriin. \"Sam Kim\" ei voida mitata, koska sen takana on taustakuva tai gradientti."
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:\n  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` \n  for the curated semantic palette. Every one of these also has a component-attached alias \n  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "Semanttiset väriapuohjelmat:\n  `.--bg-<name>`, `.--text-<name>` (aliasoituina nimillä `.--color-<name>`), ja `.--border-<name>` \n  kuratoitua semanttista palettia varten. Jokaisella näistä on myös komponenttiin liitetty alias \n  -modifioija (esimerkiksi `-bg-danger` missä tahansa `.instui-<component>`)."
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:<br>  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` <br>  for the curated semantic palette. Every one of these also has a component-attached alias <br>  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "Semanttiset väriapuohjelmat:<br>  `.--bg-<name>`, `.--text-<name>` (aliasnimellä `.--color-<name>`), ja `.--border-<name>` <br>  kuratoitua semanttista palettia varten. Jokaisella näistä on myös komponenttiin liitetty alias <br>  muunnin (esimerkiksi `-bg-danger` missä tahansa `.instui-<component>`)."
+
+msgctxt "docs.api:prose"
+msgid "Synchronize a spinner's running, infinite CSS rotation to its document's timeline."
+msgstr "Synkronoi spinnerin käynnissä oleva, ääretön CSS-kierto dokumentin aikajanalle."
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "syncSpinner"
+msgstr "syncSpinner"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initSpinner"
+msgstr "initSpinner"

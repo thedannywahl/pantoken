@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-16 11:21+0000\n"
+"PO-Revision-Date: 2026-12-17 18:34+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -32984,3 +32984,29 @@ msgstr "<!-- pantoken-value-scope:css%2Ftray.md -->\nԱյս բաղադրիչի C
 msgctxt "docs.api:prose"
 msgid "The tray is a dialog or popover surface, so name it with `aria-label` or `aria-labelledby`, and its close control carries an `aria-label` (the `.instui-close-button` in the example uses `aria-label=\"Close\"`). When the interaction bundle is loaded, focus moves into an opened popover tray; it remains free to leave, and the tray closes only if the next focus target would be obscured."
 msgstr "Տրեյը երկխոսման կամ կպչուն մակերես է, այնպես որ անվանեք այն `aria-label` կամ `aria-labelledby`, և դրա փակման վերահսկումը կրում է `aria-label` (այն `.instui-close-button` օրինակում օգտագործում է `aria-label=\"Close\"`). Երբ ինտերակցիայի փաղ բեռնվում է, ֆոկուսը շարժվում է բացված կպչուն տրեյի մեջ; այն մնում է ազատ հեռանալու համար, և տրեյը փակվում է միայն այն դեպքում, եթե հաջորդ ֆոկուս թիրախը վահանված կլինի:"
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:\n  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` \n  for the curated semantic palette. Every one of these also has a component-attached alias \n  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "Իմաստային գույնի գործիքներ:\n  `.--bg-<name>`, `.--text-<name>` (այլանվանված որպես `.--color-<name>`), և `.--border-<name>` \n  ընտրված իմաստային գունապնակի համար։ Դրանցից յուրաքանչյուրն ունի նաև բաղադրիչին կցված այլանուն \n  ձևափոխիչ (օրինակ՝ `-bg-danger` ցանկացած `.instui-<component>`)."
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:<br>  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` <br>  for the curated semantic palette. Every one of these also has a component-attached alias <br>  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "Իմաստային գույնի օգտակար դասեր:<br>  `.--bg-<name>`, `.--text-<name>` (նաև հայտնի է որպես `.--color-<name>`), իսկ `.--border-<name>` <br> ՝ ընտրված իմաստային գունապնակի համար: Դրանցից յուրաքանչյուրն ունի նաև բաղադրիչին կցված այլանվան <br>  ձևափոխիչ (օրինակ՝ `-bg-danger` ցանկացած `.instui-<component>`)-ի վրա:"
+
+msgctxt "docs.api:prose"
+msgid "Keep a spinner synchronized when its CSS animation starts or restarts."
+msgstr "Պահպանեք պտտիչի համաժամացումը, երբ նրա CSS անիմացիան սկսվում կամ վերագործարկվում է."
+
+msgctxt "docs.api:prose"
+msgid "Synchronize a spinner's running, infinite CSS rotation to its document's timeline."
+msgstr "Սինխրոնացրեք պտտիչի աշխատանքային, անսահման CSS ռոտացիան իր փաստաթղթի ժամանակացույցին։"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "syncSpinner"
+msgstr "syncSpinner"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initSpinner"
+msgstr "initSpinner"

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-16 11:50+0000\n"
+"PO-Revision-Date: 2026-12-17 19:13+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -12270,9 +12270,9 @@ msgstr "Un botón \"ver en pantalla completa\" que aparece al pasar el cursor, s
 #~ msgstr "`.--text-danger` — Utilidades de color semántico: `.--bg-<name>`, `.--text-<name>` (alias como `.--color-<name>`), y `.--border-<name>` para la paleta semántica seleccionada. Cada una de estas también tiene un modificador de alias asociado al componente (por ejemplo `-bg-danger` en cualquier `.instui-<component>`)."
 
 #, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Something went wrong."
-#~ msgstr "Algo salió mal."
+msgctxt "docs.api:prose"
+msgid "Something went wrong."
+msgstr "Algo salió mal."
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -33141,3 +33141,29 @@ msgstr "`<instui-in-place-edit>`_ — un campo editable al hacer clic. `value` s
 msgctxt "docs.api:prose"
 msgid "`<instui-tabs>` — a light-DOM tabbed panel set. It keeps the existing `.instui-tabs` CSS contract\nintact while adding selection, panel visibility, and keyboard behavior through the shared tabs\ninteraction. Load `@pantoken/components/components.css` for the tab visuals.\nAdd `manual-activation` to move focus with arrow keys without selecting until Enter or Space."
 msgstr "`<instui-tabs>` — un conjunto de paneles con pestañas de light-DOM. Mantiene el `.instui-tabs` contrato CSS\nintacto mientras agrega selección, visibilidad del panel y comportamiento del teclado a través de las pestañas compartidas\ninteracción. Cargar `@pantoken/components/components.css` para los elementos visuales de pestañas.\nAgregar `manual-activation` para mover el enfoque con las teclas de flecha sin seleccionar hasta presionar Intro o Espacio."
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:\n  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` \n  for the curated semantic palette. Every one of these also has a component-attached alias \n  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "Utilidades de color semántico:\n  `.--bg-<name>`, `.--text-<name>` (con el alias `.--color-<name>`), y `.--border-<name>` \n  para la paleta semántica seleccionada. Cada una de ellas también tiene un modificador de alias asociado a un componente \n  (por ejemplo, `-bg-danger` en cualquier `.instui-<component>`)."
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:<br>  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` <br>  for the curated semantic palette. Every one of these also has a component-attached alias <br>  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "Utilidades de color semántico:<br>  `.--bg-<name>`, `.--text-<name>` (con alias `.--color-<name>`), y `.--border-<name>` <br>  para la paleta semántica seleccionada. Cada uno de estos también tiene un modificador de alias asociado al componente <br>  (por ejemplo, `-bg-danger` en cualquier `.instui-<component>`)."
+
+msgctxt "docs.api:prose"
+msgid "Keep a spinner synchronized when its CSS animation starts or restarts."
+msgstr "Mantén un indicador de carga sincronizado cuando comienza o se reinicia su animación CSS."
+
+msgctxt "docs.api:prose"
+msgid "Synchronize a spinner's running, infinite CSS rotation to its document's timeline."
+msgstr "Sincroniza la rotación CSS infinita en ejecución de un spinner con la línea de tiempo de su documento."
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "syncSpinner"
+msgstr "syncSpinner"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initSpinner"
+msgstr "initSpinner"

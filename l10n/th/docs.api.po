@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-16 11:50+0000\n"
+"PO-Revision-Date: 2026-12-17 19:16+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -36363,3 +36363,29 @@ msgstr "initTray"
 msgctxt "docs.api:prose"
 msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
 msgstr "ชิ้นข้อความที่วัดได้ทั้ง 12 ชิ้นผ่านการทดสอบด้วยความคมชัดมากขึ้น ชิ้นอื่นหนึ่งไม่สามารถลดให้เหลือสีเดียวได้ \"Sam Kim\" ไม่สามารถวัดได้เพราะมีรูปภาพพื้นหลังหรือการไล่สีอยู่เบื้องหลัง"
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:\n  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` \n  for the curated semantic palette. Every one of these also has a component-attached alias \n  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "ยูทิลิตีสีเชิงความหมาย:\n  `.--bg-<name>`, `.--text-<name>` (มีชื่อแทนเป็น `.--color-<name>`), และ `.--border-<name>` \n  สำหรับชุดสีเชิงความหมายที่คัดสรรไว้ ทุกรายการยังมีชื่อแทนที่ผูกกับคอมโพเนนต์เป็นตัวปรับแต่ง \n  (เช่น `-bg-danger` บน `.instui-<component>`)"
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:<br>  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` <br>  for the curated semantic palette. Every one of these also has a component-attached alias <br>  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "ยูทิลิตีสีเชิงความหมาย:<br>  `.--bg-<name>`, `.--text-<name>` (ใช้นามแฝงเป็น `.--color-<name>`), และ `.--border-<name>` <br>  สำหรับชุดสีเชิงความหมายที่คัดสรรไว้ แต่ละรายการยังมีนามแฝงที่ผูกกับคอมโพเนนต์เป็นตัวปรับแต่ง <br>  (เช่น `-bg-danger` บน `.instui-<component>`)."
+
+msgctxt "docs.api:prose"
+msgid "Keep a spinner synchronized when its CSS animation starts or restarts."
+msgstr "รักษาการซิงโครไนซ์ของสปินเนอร์เมื่อแอนิเมชัน CSS เริ่มต้นหรือเริ่มใหม่"
+
+msgctxt "docs.api:prose"
+msgid "Synchronize a spinner's running, infinite CSS rotation to its document's timeline."
+msgstr "ซิงโครไนซ์การหมุน CSS แบบไม่มีที่สิ้นสุดขณะทำงานของสปินเนอร์ให้ตรงกับไทม์ไลน์ของเอกสาร"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "syncSpinner"
+msgstr "syncSpinner"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initSpinner"
+msgstr "initSpinner"

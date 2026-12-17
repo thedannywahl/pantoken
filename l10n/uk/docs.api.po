@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-16 11:52+0000\n"
+"PO-Revision-Date: 2026-12-17 19:19+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -12270,9 +12270,9 @@ msgstr "Кнопка «переглянути на весь екран», яка
 #~ msgstr "`.--text-danger` — Семантичні утиліти кольору: `.--bg-<name>`, `.--text-<name>` (аліас `.--color-<name>`), та `.--border-<name>` для відібраної семантичної палітри. Кожен із них також має модифікатор-аліас, прикріплений до компонента (наприклад `-bg-danger` на будь-якому `.instui-<component>`)."
 
 #, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Something went wrong."
-#~ msgstr "Щось пішло не так."
+msgctxt "docs.api:prose"
+msgid "Something went wrong."
+msgstr "Щось пішло не так."
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -33140,3 +33140,29 @@ msgstr "initTray"
 msgctxt "docs.api:prose"
 msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
 msgstr "Усі 12 виміряних текстових частин проходять з більшим контрастом. Одна інша частина не може бути зменшена до одного кольору. \"Sam Kim\" не може бути виміряна, тому що позаду неї розташоване фонове зображення або градієнт."
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:\n  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` \n  for the curated semantic palette. Every one of these also has a component-attached alias \n  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "Утиліти семантичних кольорів:\n  `.--bg-<name>`, `.--text-<name>` (псевдонім: `.--color-<name>`), і `.--border-<name>` \n  для добірної семантичної палітри. Кожна з них також має прикріплений до компонента псевдонім \n  модифікатора (наприклад, `-bg-danger` на будь-якому `.instui-<component>`)."
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:<br>  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` <br>  for the curated semantic palette. Every one of these also has a component-attached alias <br>  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "Утиліти семантичних кольорів:<br>  `.--bg-<name>`, `.--text-<name>` (також відомі як `.--color-<name>`), і `.--border-<name>` <br>  для підібраної семантичної палітри. Кожен із них також має псевдонім-модифікатор <br>  для компонента (наприклад, `-bg-danger` для будь-якого `.instui-<component>`)."
+
+msgctxt "docs.api:prose"
+msgid "Keep a spinner synchronized when its CSS animation starts or restarts."
+msgstr "Тримайте індикатор завантаження синхронізованим, коли починається або перезапускається його CSS-анімація."
+
+msgctxt "docs.api:prose"
+msgid "Synchronize a spinner's running, infinite CSS rotation to its document's timeline."
+msgstr "Синхронізуйте нескінченне обертання CSS спінера в стані виконання із часовою шкалою документа."
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "syncSpinner"
+msgstr "syncSpinner"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initSpinner"
+msgstr "initSpinner"

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-16 11:50+0000\n"
+"PO-Revision-Date: 2026-12-17 19:17+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -12270,9 +12270,9 @@ msgstr "一個可在懸停時顯示的「檢視全螢幕」按鈕，覆蓋在示
 #~ msgstr "`.--text-danger` — 語義色彩工具：`.--bg-<name>`、`.--text-<name>`（別名為 `.--color-<name>`）以及 `.--border-<name>`，用於精選語義調色盤。這些每一項也都有組件附加的別名修飾符（例如在任一 `.instui-<component>` 上使用 `-bg-danger`）。"
 
 #, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Something went wrong."
-#~ msgstr "發生錯誤。"
+msgctxt "docs.api:prose"
+msgid "Something went wrong."
+msgstr "發生錯誤。"
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -33133,3 +33133,29 @@ msgstr "initTray"
 msgctxt "docs.api:prose"
 msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
 msgstr "全部 12 個測量的文本片段都以更高對比度通過。另一個片段無法化簡為單一顏色。「Sam Kim」無法測量，因為其背後有背景圖像或漸變效果。"
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:\n  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` \n  for the curated semantic palette. Every one of these also has a component-attached alias \n  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "語意色彩工具：\n  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` \n  for the curated semantic palette. Every one of these also has a component-attached alias \n  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:<br>  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` <br>  for the curated semantic palette. Every one of these also has a component-attached alias <br>  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "語意色彩工具類別：<br>  `.--bg-<name>`、`.--text-<name>`（別名為 `.--color-<name>`)，以及 `.--border-<name>` <br>  適用於精選的語意色盤。這些類別也各自有一個附加至元件的別名 <br>  修飾符（例如任何 `.instui-<component>`) 上的 `-bg-danger`。"
+
+msgctxt "docs.api:prose"
+msgid "Keep a spinner synchronized when its CSS animation starts or restarts."
+msgstr "當 CSS 動畫開始或重新開始時，保持旋轉指示器同步。"
+
+msgctxt "docs.api:prose"
+msgid "Synchronize a spinner's running, infinite CSS rotation to its document's timeline."
+msgstr "將 spinner 的執行中、無限 CSS 旋轉與其文件的時間軸同步。"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "syncSpinner"
+msgstr "syncSpinner"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initSpinner"
+msgstr "initSpinner"

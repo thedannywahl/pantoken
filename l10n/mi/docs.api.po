@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-16 11:38+0000\n"
+"PO-Revision-Date: 2026-12-17 19:00+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -36236,3 +36236,29 @@ msgstr "initTray"
 msgctxt "docs.api:prose"
 msgid "All 12 measured pieces of text pass with more contrast. one other piece can't be reduced to one color. \"Sam Kim\" can't be measured because a background image or gradient sits behind it."
 msgstr "E 12 ngā kopa kupu i te ine kua tutuki me te ahuatanga-mura. kāore tetahi atu kopa e taea te whakaitiiti ki te tae kotahi. Kāore \"Sam Kim\" e taea te ine i te mea he āhua whakamuuri nō te ahuatanga rānei e noho ana i muri."
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:\n  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` \n  for the curated semantic palette. Every one of these also has a component-attached alias \n  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "Ngā taputapu tae arorau:\n  `.--bg-<name>`, `.--text-<name>` (kua ingoa anō hei `.--color-<name>`), me `.--border-<name>` \n  mō te pae tae arorau kua whiriwhiria. Kei ia o ēnei hoki tētahi ingoa riterite e piri ana ki te wāhanga \n  (hei tauira, `-bg-danger` i runga i tētahi `.instui-<component>`)."
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:<br>  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` <br>  for the curated semantic palette. Every one of these also has a component-attached alias <br>  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "Ngā taputapu tae aronga:<br>  `.--bg-<name>`, `.--text-<name>` (kua tāhuhua hei `.--color-<name>`), me `.--border-<name>` <br>  mō te papatae aronga kua whakaritea. Kei ia o ēnei hoki tētahi whakarerekētanga ingoa kōaro e piri ana ki te wāhanga <br>  (hei tauira `-bg-danger` i runga i tētahi `.instui-<component>`)."
+
+msgctxt "docs.api:prose"
+msgid "Keep a spinner synchronized when its CSS animation starts or restarts."
+msgstr "Puritia kia ōrite te takahuri ina tīmata, ina tīmata anō rānei, tōna hākoritanga CSS."
+
+msgctxt "docs.api:prose"
+msgid "Synchronize a spinner's running, infinite CSS rotation to its document's timeline."
+msgstr "Tukutahingia te hurihanga CSS mutunga kore e rere ana a te spinner ki te rārangi wā o tōna tuhinga."
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "syncSpinner"
+msgstr "syncSpinner"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initSpinner"
+msgstr "initSpinner"

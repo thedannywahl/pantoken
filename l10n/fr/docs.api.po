@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-16 12:04+0000\n"
+"PO-Revision-Date: 2026-12-17 18:42+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -37037,3 +37037,25 @@ msgstr "Un `<input type=\"radio\">` natif pilote `:checked` et `:disabled` ; `-r
 msgctxt "docs.api:prose"
 msgid "`<instui-in-place-edit>` — a click-to-edit field. `value` shows as text; on click/focus it becomes\neditable, Enter or blur commits (and fires a bubbling `change` event with `detail.value`), and\nEscape reverts to the pre-edit value. `readonly` disables editing. An external `value` change\nreflects into the field while it isn't being edited. Name the field with `aria-label` on the host.\n`input-type` accepts `text`, `number`,\n`email`, `url`, `tel`, or `search` as a non-validating editing hint."
 msgstr "`<instui-in-place-edit>` — un champ modifiable au clic. `value` s'affiche en tant que texte ; au clic/focus il devient\nmodifiable, Entrée ou blur confirme (et déclenche un événement bubbling `change` avec `detail.value`), et\nÉchap revient à la valeur précédente. `readonly` désactive l'édition. Un changement externe `value` changement\nse reflète dans le champ alors qu'il n'est pas en cours d'édition. Nommez le champ avec `aria-label` sur l'hôte.\n`input-type` accepte `text`, `number`,\n`email`, `url`, `tel`, ou `search` comme conseil d'édition non-validant."
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:\n  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` \n  for the curated semantic palette. Every one of these also has a component-attached alias \n  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "Utilitaires de couleurs sémantiques:\n  `.--bg-<name>`, `.--text-<name>` (aliasés sous les noms `.--color-<name>`), et `.--border-<name>` \n  pour la palette sémantique sélectionnée. Chacun d’eux possède également un alias attaché au composant \n  modifier (par exemple `-bg-danger` sur n’importe quel `.instui-<component>`)."
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:<br>  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` <br>  for the curated semantic palette. Every one of these also has a component-attached alias <br>  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "Utilitaires de couleur sémantique:<br>  `.--bg-<name>`, `.--text-<name>` (alias sous `.--color-<name>`), et `.--border-<name>` <br>  pour la palette sémantique sélectionnée. Chacun de ces éléments possède également un modificateur d’alias <br>  rattaché au composant (par exemple `-bg-danger` sur n’importe quel `.instui-<component>`)."
+
+msgctxt "docs.api:prose"
+msgid "Synchronize a spinner's running, infinite CSS rotation to its document's timeline."
+msgstr "Synchronise la rotation CSS infinie en cours d'un indicateur avec la timeline de son document."
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "syncSpinner"
+msgstr "syncSpinner"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initSpinner"
+msgstr "initSpinner"

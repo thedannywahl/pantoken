@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-16 11:37+0000\n"
+"PO-Revision-Date: 2026-12-17 18:57+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -36225,3 +36225,29 @@ msgstr "測定された24個のテキスト部分はすべてコントラスト�
 msgctxt "docs.api:prose"
 msgid "`<instui-in-place-edit>` — a click-to-edit field. `value` shows as text; on click/focus it becomes\neditable, Enter or blur commits (and fires a bubbling `change` event with `detail.value`), and\nEscape reverts to the pre-edit value. `readonly` disables editing. An external `value` change\nreflects into the field while it isn't being edited. Name the field with `aria-label` on the host.\n`input-type` accepts `text`, `number`,\n`email`, `url`, `tel`, or `search` as a non-validating editing hint."
 msgstr "`<instui-in-place-edit>` — クリック編集フィールド。 `value` テキストとして表示されます。クリック/フォーカスで\n編集可能になり、Enterキーまたはblurで確定し（バブリングする `change` イベント（ `detail.value`)を含む）を発火し、そして\nEscapeキーで編集前の値に戻ります。 `readonly` 編集を無効化します。 外部の `value` 変更が\nフィールドが編集中でない間にフィールドに反映されます。 フィールドに `aria-label` ホストで名前を付けてください。\n`input-type` は `text`、 `number`,\n`email`、 `url`、 `tel`、 または `search` を（検証なし）編集ヒントとして受け入れます。"
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:\n  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` \n  for the curated semantic palette. Every one of these also has a component-attached alias \n  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "セマンティックカラー ユーティリティ:\n  `.--bg-<name>`, `.--text-<name>` (別名は `.--color-<name>`), および `.--border-<name>` \n で、厳選されたセマンティックパレットに使用します。これらにはすべて、コンポーネントに付属する別名 \n  修飾子もあります（例: `-bg-danger` は任意の `.instui-<component>`) に適用できます。"
+
+msgctxt "docs.api:prose"
+msgid "Semantic colour utilities:<br>  `.--bg-<name>`, `.--text-<name>` (aliased as `.--color-<name>`), and `.--border-<name>` <br>  for the curated semantic palette. Every one of these also has a component-attached alias <br>  modifier (for example `-bg-danger` on any `.instui-<component>`)."
+msgstr "セマンティックカラーのユーティリティ:<br>  `.--bg-<name>`, `.--text-<name>` （`.--color-<name>`)、および `.--border-<name>` <br> として別名設定され、厳選されたセマンティックパレットに使用されます。これらにはすべて、コンポーネントに付属するエイリアス <br> もあります。これは修飾子であり、たとえば任意の `-bg-danger` を `.instui-<component>`) に適用できます。"
+
+msgctxt "docs.api:prose"
+msgid "Keep a spinner synchronized when its CSS animation starts or restarts."
+msgstr "スピナーを、CSSアニメーションの開始時または再開時に同期させる。"
+
+msgctxt "docs.api:prose"
+msgid "Synchronize a spinner's running, infinite CSS rotation to its document's timeline."
+msgstr "スピナーの実行中の無限CSS回転を、ドキュメントのタイムラインに同期します。"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "syncSpinner"
+msgstr "syncSpinner"
+
+#, pantoken-verbatim
+msgctxt "docs.api:text"
+msgid "initSpinner"
+msgstr "initSpinner"
