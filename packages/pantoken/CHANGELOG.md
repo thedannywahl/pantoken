@@ -1,5 +1,142 @@
 # CHANGELOG
 
+## 1.0.0
+
+### Major Changes
+
+- 264f682: Migrate cssdoc integration to 1.0.0-rc.2. Published provider models now use the
+  versioned cssdoc model envelope instead of an array. TinyMCE and the example
+  audits consume structured examples and their labels.
+
+### Patch Changes
+
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+  - @pantoken/components@3.0.0
+  - @pantoken/plugin-custom-components@1.0.0
+  - @pantoken/tokens@0.9.0
+  - @pantoken/css@0.5.0
+  - @pantoken/web-components@0.10.0
+  - @pantoken/icons@0.4.0
+  - @pantoken/plugin-layouts@1.0.0
+  - @pantoken/tinymce@0.9.0
+  - @pantoken/pendo@0.4.20
+  - @pantoken/vitepress@0.3.1
+  - @pantoken/interactions@0.8.0
+  - @pantoken/android@0.1.32
+  - @pantoken/flutter@0.1.32
+  - @pantoken/swift@0.1.32
+  - @pantoken/dtcg@0.2.0
+  - @pantoken/less@0.2.0
+  - @pantoken/scss@0.2.0
+  - @pantoken/stylus@0.2.0
+  - @pantoken/wordpress@0.4.0
+  - @pantoken/shadcn@0.4.1
+  - @pantoken/drupal@0.3.3
+  - @pantoken/email@0.1.30
+  - @pantoken/hugo@0.2.9
+  - @pantoken/jekyll@0.3.2
+  - @pantoken/angular@0.5.2
+  - @pantoken/astro@0.2.9
+  - @pantoken/bootstrap@0.3.0
+  - @pantoken/css-in-js@0.2.7
+  - @pantoken/docusaurus@0.2.0
+  - @pantoken/foundation@0.2.7
+  - @pantoken/mui@0.3.1
+  - @pantoken/react@0.3.4
+  - @pantoken/storybook@0.3.1
+  - @pantoken/svelte@0.3.4
+  - @pantoken/vue@0.3.4
+  - @pantoken/panda@0.3.1
+  - @pantoken/figma@0.1.23
+  - @pantoken/swatches@0.1.27
+  - @pantoken/scope@0.4.9
+  - @pantoken/vanilla@0.1.23
+  - @pantoken/plugin-primitives@1.0.12
+  - @pantoken/mintlify@0.2.8
+  - @pantoken/react-native@0.1.27
+  - @pantoken/tailwind@0.3.1
+  - @pantoken/vite@0.4.2
+  - @pantoken/cli@0.1.59
+  - @pantoken/compose@0.1.32
+  - @pantoken/plugin-custom-theme-colors@0.3.10
+  - @pantoken/plugin-stacking@1.0.18
+  - @pantoken/plugin-theme-custom-media@0.2.14
+  - @pantoken/postcss@0.3.2
+  - @pantoken/webpack@0.3.2
+  - @pantoken/markdown-it@0.3.1
+  - @pantoken/react-markdown@0.3.1
+  - @pantoken/rehype@0.2.7
+  - @pantoken/plugin-custom-icons@0.3.22
+  - @pantoken/plugin-logos@0.5.10
+  - @pantoken/plugin-simple-icons@0.3.19
+  - @pantoken/plugin-transition@1.0.16
+  - @pantoken/plugin-visual-debug@0.1.27
+
 ## 0.2.41
 
 ### Patch Changes

@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 0.6.0
+
+### Minor Changes
+
+- 264f682: Upgrade cssdoc to 0.18.1 with new visibility and stage tags for enhanced CSS documentation. This version introduces improved TypeDoc plugin integration with fixes for includeInternal option precedence and stale entry cleanup. Updated CssRecordKind type to match cssdoc's removal of the "rule" kind (now aliased to "component") and added support for the new "layout" kind.
+
+### Patch Changes
+
+- 264f682: Allow isolated example previews to declare their content language and apply the documentation page locale.
+- 264f682: Use cssdoc 0.17.1 example labels instead of Pantoken audience flags. The docs generator filters examples before preview rendering and localization, and Canvas and the accessibility audit select examples from the parsed labels.
+- 264f682: Preserve the host language in the self-hosted demo runner and its result frame, including live language changes.
+
 ## 0.5.6
 
 ### Patch Changes

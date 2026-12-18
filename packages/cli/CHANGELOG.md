@@ -1,5 +1,48 @@
 # CHANGELOG
 
+## 0.1.59
+
+### Patch Changes
+
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+  - @pantoken/tokens@0.9.0
+  - @pantoken/scaffold@1.7.6
+  - @pantoken/pendo@0.4.20
+  - @pantoken/icon-font@0.1.31
+  - @pantoken/android@0.1.32
+  - @pantoken/flutter@0.1.32
+  - @pantoken/swift@0.1.32
+  - @pantoken/wordpress@0.4.0
+  - @pantoken/drupal@0.3.3
+  - @pantoken/email@0.1.30
+  - @pantoken/hugo@0.2.9
+  - @pantoken/jekyll@0.3.2
+  - @pantoken/swatches@0.1.27
+  - @pantoken/rust@0.1.30
+  - @pantoken/vanilla@0.1.23
+  - @pantoken/mintlify@0.2.8
+  - @pantoken/compose@0.1.32
+
 ## 0.1.58
 
 ### Patch Changes

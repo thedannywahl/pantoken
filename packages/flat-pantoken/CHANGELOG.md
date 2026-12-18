@@ -1,5 +1,13 @@
 # pantoken
 
+## 0.1.27
+
+### Patch Changes
+
+- Updated dependencies [264f682]
+  - @pantoken/pantoken@1.0.0
+  - @pantoken/cli@0.1.59
+
 ## 0.1.26
 
 ### Patch Changes

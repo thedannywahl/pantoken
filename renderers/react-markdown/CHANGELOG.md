@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies [264f682]
+  - @pantoken/icons@0.4.0
+  - @pantoken/rehype@0.2.7
+
 ## 0.3.0
 
 ### Minor Changes

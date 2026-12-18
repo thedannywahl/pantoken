@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## 0.6.8
+
+### Patch Changes
+
+- 264f682: chore: bump design tokens to v2.6.0
+
+  Updated component token mappings to align with instructure-design-tokens v2.6.0.
+
+- 264f682: Upgrade to Instructure design tokens v3.0.0, update resolved token values and icons, retain removed GlobalNav tokens and Lucide icons as deprecated shims, and retire the previously deprecated --instui-component-pill-padding-vertical token at its v3 deadline.
+- 264f682: Update the InstUI icon dependency to 11.7.11.
+- 264f682: Update the InstUI icon dependency to 11.7.12.
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+  - @pantoken/utils@1.5.0
+  - @pantoken/plugin-kit@0.3.11
+
 ## 0.6.7
 
 ### Patch Changes

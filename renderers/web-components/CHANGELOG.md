@@ -1,5 +1,84 @@
 # CHANGELOG
 
+## 0.10.0
+
+### Minor Changes
+
+- 264f682: Add opt-in manual tab activation and roving keyboard focus while preserving automatic selection by default.
+
+### Patch Changes
+
+- 264f682: Preserve Lucide and Feather license notices in standalone icon-bearing stylesheets and browser bundles.
+- 264f682: Migrate cssdoc integration to 1.0.0-rc.2. Published provider models now use the
+  versioned cssdoc model envelope instead of an array. TinyMCE and the example
+  audits consume structured examples and their labels.
+- 264f682: Allow A2UI in-place edit controls to receive accessible labels.
+- 264f682: Add focus management for nonmodal Tray popovers
+- 264f682: Expose and synchronize readonly in-place-edit state and accessible names; document the host label.
+- 264f682: Keep nested tab sets independent when selecting and navigating tabs.
+- 264f682: Preserve keyboard focus when navigating or selecting calendar dates and return focus from the date picker.
+- 264f682: Prevent selection of ARIA-disabled tabs and skip them during keyboard navigation; clarify that the disabled CSS modifier only changes styling.
+- 264f682: Distinguish pressed toggle buttons with a double border in forced colors without shifting layout.
+- 264f682: Restore the keyboard focus outline on editable in-place-edit fields.
+- 264f682: Expose localized full dates and distinguish selected dates from today in the Calendar web component.
+- 264f682: chore: bump design tokens to v2.6.0
+
+  Updated component exports and styling to align with instructure-design-tokens v2.6.0.
+
+- 264f682: Include the Lucide and Feather license notices with packages that distribute icon artwork.
+- 264f682: Use modern and legacy Intl locale week information to align Calendar weekday headers and dates with the locale's first day of the week.
+- 264f682: Synchronize spinner animation phases across sequential mounts.
+- 264f682: Restore Banner icon and dismiss-control layout.
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+  - @pantoken/components@3.0.0
+  - @pantoken/icons@0.4.0
+  - @pantoken/scaffold-base@0.3.14
+  - @pantoken/interactions@0.8.0
+
 ## 0.9.2
 
 ### Patch Changes

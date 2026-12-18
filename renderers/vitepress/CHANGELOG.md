@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 0.3.1
+
+### Patch Changes
+
+- 264f682: Migrate cssdoc integration to 1.0.0-rc.2. Published provider models now use the
+  versioned cssdoc model envelope instead of an array. TinyMCE and the example
+  audits consume structured examples and their labels.
+
 ## 0.3.0
 
 ### Minor Changes

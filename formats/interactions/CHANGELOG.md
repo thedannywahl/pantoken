@@ -1,5 +1,29 @@
 # @pantoken/interactions
 
+## 0.8.0
+
+### Minor Changes
+
+- 264f682: Add focus management for nonmodal Tray popovers
+- 264f682: Add opt-in manual tab activation and roving keyboard focus while preserving automatic selection by default.
+- 264f682: Synchronize spinner animation phases across sequential mounts.
+
+### Patch Changes
+
+- 264f682: Expose and synchronize readonly in-place-edit state and accessible names; document the host label.
+- 264f682: Keep nested tab sets independent when selecting and navigating tabs.
+- 264f682: Prevent selection of ARIA-disabled tabs and skip them during keyboard navigation; clarify that the disabled CSS modifier only changes styling.
+- 264f682: chore: bump design tokens to v2.6.0
+
+  Updated interaction behavior and styling to align with instructure-design-tokens v2.6.0.
+
+- 264f682: Force layout before starting the progress-circle completion transition.
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+  - @pantoken/utils@1.5.0
+
 ## 0.7.0
 
 ### Minor Changes

@@ -1,5 +1,72 @@
 # CHANGELOG
 
+## 3.0.0
+
+### Major Changes
+
+- 264f682: Migrate cssdoc integration to 1.0.0-rc.2. Published provider models now use the
+  versioned cssdoc model envelope instead of an array. TinyMCE and the example
+  audits consume structured examples and their labels.
+
+### Minor Changes
+
+- 264f682: Upgrade cssdoc to 0.18.1 with new visibility and stage tags for enhanced CSS documentation. This version introduces improved TypeDoc plugin integration with fixes for includeInternal option precedence and stale entry cleanup. Updated CssRecordKind type to match cssdoc's removal of the "rule" kind (now aliased to "component") and added support for the new "layout" kind.
+
+### Patch Changes
+
+- 264f682: Use semantic headings for modal example titles.
+- 264f682: Use system colors for forced-colors focus rings and scope the Tabs accessibility fixture to one tablist.
+- 264f682: Use canonical Button disabled styles in the View example, and switch disabled Buttons to system colors when users request more contrast.
+- 264f682: Clarify the contrast impact of translucent loading masks and keep the accessibility example from presenting dimmed text.
+- 264f682: Mark Banner as beta because it is not exported by InstUI 11.7.
+- 264f682: Preserve Lucide and Feather license notices in standalone icon-bearing stylesheets and browser bundles.
+- 264f682: Use switch semantics for checkbox toggle examples and generated projects.
+- 264f682: Distinguish pressed toggle buttons without relying on color and preserve AI-secondary labels.
+- 264f682: chore: bump design tokens to v2.6.0
+
+  Updated component token mappings to align with instructure-design-tokens v2.6.0.
+
+- 264f682: Document base and prose as boilerplates using a custom cssdoc tag and a separate API group, preserving their CSS and exports.
+- 264f682: Use cssdoc 0.17.1 example labels instead of Pantoken audience flags. The docs generator filters examples before preview rendering and localization, and Canvas and the accessibility audit select examples from the parsed labels.
+- 264f682: Generate compatible modifier aliases from cssdoc 1.0 metadata without adding a Node-only parser to browser bundles.
+- 264f682: Correct the clickable Billboard accessibility example so its accessible name includes the visible message.
+- 264f682: Clarify that the Alert base-text override requires a contrast check against its surface.
+- 264f682: Add focus management for nonmodal Tray popovers
+- 264f682: Correct breadcrumb arrow direction in right-to-left layouts.
+- 264f682: Wire the NumberInput accessibility example arrows and retain focus on the native number input.
+- 264f682: Clarify that aria-disabled buttons require application-managed activation suppression.
+- 264f682: Prevent selection of ARIA-disabled tabs and skip them during keyboard navigation; clarify that the disabled CSS modifier only changes styling.
+- 264f682: Distinguish disabled options in customizable selects.
+- 264f682: Improve floating warning Alert contrast by using on-color text, icons, and action treatments.
+- 264f682: Distinguish pressed toggle buttons with a double border in forced colors without shifting layout.
+- 264f682: Document inverse Link background contrast and use a dark surface in its accessibility example.
+- 264f682: Document keyboard-focusable readonly in-place-edit textboxes and retain their focus indicator without editing chrome.
+- 264f682: Fix customizable select option indicators, keyboard focus, and long-label overflow, and document the icon dependency.
+- 264f682: Make the View audit example exercise a keyboard-scrollable region.
+- 264f682: Restore the keyboard focus outline on editable in-place-edit fields.
+- 264f682: Respect contrast preferences in disabled controls and selected segmented controls.
+- 264f682: Hide viewport-fit dialogs when they are closed.
+- 264f682: Include the Lucide and Feather license notices with packages that distribute icon artwork.
+- 264f682: Document a readable text pairing for AI gradient backgrounds.
+- 264f682: Add a non-color underline cue to pressed toggle buttons.
+- 264f682: Correct Calendar day accessibility guidance for static tables and interactive grids.
+- 264f682: Wrap the table accessibility audit examples in a named, keyboard-focusable overflow region.
+- 264f682: Correct the Calendar example table semantics and date alignment.
+- 264f682: Restore Banner icon and dismiss-control layout.
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+  - @pantoken/utils@1.5.0
+  - @pantoken/tokens@0.9.0
+  - @pantoken/scaffold-base@0.3.14
+
 ## 2.2.3
 
 ### Patch Changes

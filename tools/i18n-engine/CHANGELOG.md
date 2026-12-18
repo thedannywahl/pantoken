@@ -1,5 +1,11 @@
 # @pantoken/i18n-engine
 
+## 0.5.0
+
+### Minor Changes
+
+- 264f682: Add exact-unit catalog patching that preserves unrelated formatting and review flags, and let drift repair stop on provider failures.
+
 ## 0.4.2
 
 ### Patch Changes
