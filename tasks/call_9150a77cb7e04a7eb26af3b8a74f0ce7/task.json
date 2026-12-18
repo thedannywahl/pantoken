@@ -1,0 +1,9 @@
+{
+  "tool_use_id": "call_9150a77cb7e04a7eb26af3b8a74f0ce7",
+  "agent_id": "b7da56ad-dbdc-4a1e-a6c7-17c18d99359a",
+  "subagent_type": "security-review",
+  "task_description": "Verify Figma security findings",
+  "started_at": "2026-12-17T15:21:25.582088-07:00",
+  "completed_at": "2026-12-17T15:21:25.582676-07:00",
+  "transcript_unavailable_reason": "transcript path unresolvable"
+}
