@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.1.27
+
+### Patch Changes
+
+- @pantoken/plugin-kit@0.3.11
+
 ## 0.1.26
 
 ### Patch Changes

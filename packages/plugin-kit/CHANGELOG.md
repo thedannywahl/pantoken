@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 0.3.11
+
+### Patch Changes
+
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+  - @pantoken/utils@1.5.0
+
 ## 0.3.10
 
 ### Patch Changes

@@ -1,5 +1,24 @@
 # @pantoken/plugin-layouts
 
+## 1.0.0
+
+### Major Changes
+
+- 264f682: Migrate cssdoc integration to 1.0.0-rc.2. Published provider models now use the
+  versioned cssdoc model envelope instead of an array. TinyMCE and the example
+  audits consume structured examples and their labels.
+
+### Minor Changes
+
+- 264f682: Upgrade cssdoc to 0.18.1 with new visibility and stage tags for enhanced CSS documentation. This version introduces improved TypeDoc plugin integration with fixes for includeInternal option precedence and stale entry cleanup. Updated CssRecordKind type to match cssdoc's removal of the "rule" kind (now aliased to "component") and added support for the new "layout" kind.
+
+### Patch Changes
+
+- 264f682: Use cssdoc 0.17.1 example labels instead of Pantoken audience flags. The docs generator filters examples before preview rendering and localization, and Canvas and the accessibility audit select examples from the parsed labels.
+- 264f682: Preserve layout rules when stripping cssdoc comments from generated runtime CSS.
+- 264f682: Read cssdoc 1.0 component headers when generating layout metadata.
+- @pantoken/plugin-kit@0.3.11
+
 ## 0.5.9
 
 ### Patch Changes

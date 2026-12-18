@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 0.1.31
+
+### Patch Changes
+
+- 264f682: Embed Lucide and Feather notices in generated fonts containing their glyphs.
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+  - @pantoken/tokens@0.9.0
+  - @pantoken/core@0.6.8
+
 ## 0.1.30
 
 ### Patch Changes

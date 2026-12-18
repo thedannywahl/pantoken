@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## 0.1.30
+
+### Patch Changes
+
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+  - @pantoken/utils@1.5.0
+  - @pantoken/tokens@0.9.0
+  - @pantoken/core@0.6.8
+
 ## 0.1.29
 
 ### Patch Changes

@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "fallow_version": "3.43.2",
-  "timestamp": "2026-11-19T23:03:59Z",
-  "git_sha": "e687579d7be0d72a60a260069b78695b7ba52392",
+  "fallow_version": "3.57.0",
+  "timestamp": "2026-12-18T02:56:57Z",
+  "git_sha": "264f6821aba0e7836c7f92b4fcd7d9cb23f8a9de",
   "analysis_identity": {
     "mode": "syntactic",
     "semantic_schema_version": 1,
@@ -12,11 +12,11 @@
     "completeness": "complete"
   },
   "check": {
-    "total_issues": 6,
+    "total_issues": 1,
     "unused_files": 0,
     "unused_exports": 0,
     "unused_types": 0,
-    "unused_dependencies": 5,
+    "unused_dependencies": 0,
     "unused_dev_dependencies": 0,
     "unused_optional_dependencies": 0,
     "unused_enum_members": 0,

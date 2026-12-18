@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 0.2.9
+
+### Patch Changes
+
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+  - @pantoken/tokens@0.9.0
+  - @pantoken/css@0.5.0
+
 ## 0.2.8
 
 ### Patch Changes
