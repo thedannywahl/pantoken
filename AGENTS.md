@@ -28,10 +28,10 @@ Applies to every agent persona below.
   add a changeset for test-only, internal-only, or docs-only changes, unless the docs-only change
   documents a behavior change made in the same PR; that behavior change requires a changeset.
 
-## Figma MCP integration
+## Figma design evidence
 
 Apply this section to Figma-driven work. pantoken adapts upstream contracts into multiple outputs;
-MCP-generated code is design evidence, not the implementation format.
+the read-only API capture is design evidence, not the implementation format.
 
 ### Sources of truth
 
@@ -55,16 +55,16 @@ doesn't establish that InstUI exports a component.
 
 Use the library's page groups to bound discovery:
 
-| Page group                   | Use                                                                                                                                                                                                          |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `● COMPONENTS`               | The actual component inventory.                                                                                                                                                                              |
-| `● INTERNALS`                | Mixed utilities and components; classify each target as a component only if `@instructure/ui` exports it under that name in the workspace's released version, otherwise treat it as a utility and report it. |
-| `● GUIDES`                   | Developer guidance, not component inventory.                                                                                                                                                                 |
-| `● NATIVE MOBILE COMPONENTS` | Ignore for this workflow.                                                                                                                                                                                    |
-| `Native resources`           | Ignore for this workflow.                                                                                                                                                                                    |
-| `● ICONS`                    | Ignore; Lucide-only. Use pantoken's existing icon pipeline.                                                                                                                                                  |
-| `● OTHERS`                   | Ignore for this workflow.                                                                                                                                                                                    |
-| `Draft`                      | Ignore for this workflow.                                                                                                                                                                                    |
+| Page group                   | Use                                                                                                                        |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `● COMPONENTS`               | The actual component inventory.                                                                                            |
+| `● INTERNALS`                | Mixed utilities and components; verify each target's actual role against its design, tokens, and versioned InstUI exports. |
+| `● GUIDES`                   | Developer guidance, not component inventory.                                                                               |
+| `● NATIVE MOBILE COMPONENTS` | Ignore for this workflow.                                                                                                  |
+| `Native resources`           | Ignore for this workflow.                                                                                                  |
+| `● ICONS`                    | Ignore; Lucide-only. Use pantoken's existing icon pipeline.                                                                |
+| `● OTHERS`                   | Ignore for this workflow.                                                                                                  |
+| `Draft`                      | Ignore for this workflow.                                                                                                  |
 
 These are default discovery boundaries, not instructions to remove corresponding repo outputs.
 Only inspect an excluded group when the user explicitly targets it.
@@ -72,60 +72,53 @@ Only inspect an excluded group when the user explicitly targets it.
 ### Component status and ownership
 
 Figma's `Completed` and `Ready for dev` labels describe design status, not upstream availability.
-`Ready for dev` covers both refreshed existing components and new components; never use it alone
-to identify a new component.
+Neither a design label nor a token family alone proves that a target is a standalone component.
 
-- Check whether the component is exported by the workspace's released version of `@instructure/ui`.
-  Verify exports by inspecting the installed `@instructure/ui` package in `node_modules` at the
-  version locked in the lockfile, checking its public entry points. If `node_modules` does not
-  contain that version, report the missing evidence and stop until the user confirms how to proceed.
-  Do not rely on memory or the GitHub `main` branch.
-  If it is, it belongs in `formats/components`, including when Figma marks a refresh `Ready for dev`.
-- If it's `Ready for dev` and isn't exported by that version of `@instructure/ui`, it belongs in
-  `plugins/pantoken/custom-components`.
-- Once released upstream and adopted by the workspace, move the implementation into
-  `formats/components` and retain a functional deprecated alias in custom-components for the
-  existing specified compatibility period. Follow the
-  [promotion and alias-retirement policy](docs/conventions/build-and-docs.md#upstream-component-follow-up);
-  don't invent a new retirement window.
-- An unavailable export lookup isn't proof of absence. Report missing evidence; don't infer
-  ownership from `Completed`, token presence, or Figma status alone.
-  If the export lookup cannot be completed, report the missing evidence with the node ID and stop
-  until the user confirms which output layer to use before implementing.
-- If a component is not exported by the workspace's released `@instructure/ui` and is not marked
-  `Ready for dev`, stop, report the node ID and the export evidence, and ask the user which output
-  layer to use before implementing.
+- Real components represented in the Instructure design tokens belong in `formats/components`,
+  including components not yet released in InstUI. Shared or internal token families aren't
+  automatically standalone components. The custom-components plugin is for genuinely custom
+  components rather than a staging area for token-backed components.
+- Check the installed, lockfile-pinned `@instructure/ui` version's `./v11_7` export graph to
+  determine stability. Mark a verified nonexport with cssdoc `@stage beta`; an untagged component
+  is stable. Don't infer exports from Figma status, token presence, memory, or GitHub `main`.
+- An unavailable export lookup isn't proof of absence. Report the missing evidence and node ID;
+  don't classify stability until the installed export graph can be verified.
+- Move token-backed plugin implementations to the canonical package and remove their plugin exports
+  and stylesheets without forwarders. Follow the migration review in
+  [Upstream Component Follow-Up](docs/conventions/build-and-docs.md#upstream-component-follow-up).
 
 ### Required flow
 
-1. Run `get_design_context` for the exact node and variant. If the response is truncated, use
-   `get_metadata` to narrow the node map, then fetch only the required nodes again. If
-   `get_design_context` fails or the Figma MCP server is unavailable, report the error and node ID;
-   do not infer the design from memory or other sources, and stop until the user confirms how to
-   proceed.
-   2a. Run `get_screenshot` for the matching variant before visual implementation or asset downloads.
-   If `get_screenshot` fails or returns an error, report the error and the node ID, do not infer
-   the visual from the design context alone, and stop until the user confirms how to proceed.
-   2b. If no screenshot exists for the requested variant, stop, report the missing variant with its
-   node ID, and ask the user which variant to use before implementing.
-   2c. Read each `● GUIDES` page whose title names the target component. List the pages read in the
-   PR description. If no page matches, report that and stop until the user confirms how to proceed.
-   2d. Run `get_variable_defs` for every variable used by the target node before comparing tokens in
-   step 3, and record the returned binding for each one. If it fails or returns no binding for
-   a used variable, report the error and the node ID, do not infer the token value from the design
-   context or screenshot, and stop until the user confirms how to proceed.
-2. Compare the target's semantic aliases, theme/mode, and values with the version-matched upstream
+1. Capture the exact node and variant with `scripts/capture-figma.ts`, using `--nodes`, `--images`,
+   and `--variables`. Follow [Figma design evidence](docs/conventions/build-and-docs.md#figma-design-evidence)
+   for credentials, permissions, rate limits, output handling, and version limitations. Narrow the
+   node selection if the response is too large; don't claim a filtered capture covers the library.
+2. Inspect the captured node tree and matching PNG. Resolve used `boundVariables` and their aliases
+   through the captured variable definitions, and record their modes and any missing definitions.
+   Record the file version and capture time; the variable response isn't version-pinned. Don't
+   infer the active mode from a matching color or the collection default.
+3. Read each matching `● GUIDES` page from a targeted capture or the Figma UI and list the pages
+   read in the PR description. If none matches, use the matching component page and record that
+   the guide is missing. Capture other states and interaction or motion evidence as needed; the
+   REST capture doesn't itself establish interaction behavior or a complete animation timeline.
+4. Report missing nodes, images, bindings, modes, and source/version disagreements explicitly. Use
+   manually inspected evidence where available, and ask the user how to proceed when a missing
+   fact is necessary for the proposed change; don't claim parity for unverified facts.
+5. Compare the target's semantic aliases, theme/mode, and values with the version-matched upstream
    tokens and current IR. Surface missing evidence and version or binding drift instead of guessing.
-3. Verify component ownership against `@instructure/ui` as described above, then choose the existing
-   output layer below. Reuse its components, tokens, utilities, and helpers;
-   don't copy generated JSX, Tailwind classes, or absolute positioning as a mandated architecture.
-   5a. Compare theme, mode, size, variant, and state against the screenshot.
-   5b. Test keyboard and focus behavior.
-   5c. Test with the integrated automa11y tool using Guidepup as a virtual screen reader, and record
-   the report. If the tool cannot be run, record the check as not tested and state that in the PR
-   description.
-   5d. Confirm user preferences (reduced motion, color scheme, font size) are respected.
-   5e. Record a pass/fail result for each WCAG 2.2 success criterion listed for the component in `docs/conventions/authoring.md`, plus 2.1.1 Keyboard, 2.4.7 Focus Visible, 1.4.3 Contrast (Minimum), and 1.4.11 Non-text Contrast for any interactive element. Mark a criterion as not applicable only with a stated reason.
+6. Verify the component's ownership and InstUI stability as described above, then choose the
+   existing output layer below. Reuse its components, tokens, utilities, and helpers; don't treat
+   generated code or absolute positioning as a mandated architecture.
+   - Compare theme, mode, size, variant, and state against the screenshot.
+   - Test keyboard and focus behavior.
+   - Test with the integrated automa11y tool using Guidepup as a virtual screen reader, and record
+     the report. If the tool cannot be run, record the check as not tested and state that in the PR
+     description.
+   - Confirm user preferences (reduced motion, color scheme, font size) are respected.
+   - Record a pass/fail result for each WCAG 2.2 success criterion listed for the component in
+     `docs/conventions/authoring.md`, plus 2.1.1 Keyboard, 2.4.7 Focus Visible, 1.4.3 Contrast
+     (Minimum), and 1.4.11 Non-text Contrast for any interactive element. Mark a criterion as not
+     applicable only with a stated reason.
 
 ### Downstream implementation
 
@@ -135,13 +128,12 @@ to identify a new component.
 - **Semantic CSS:** use token-backed RSCSS records, modifiers, functional aliases, and co-located
   CSS/cssdoc under `formats/components`. Follow the
   [authoring conventions and per-component checklist](docs/conventions/authoring.md), including
-  tests, guides, demos, and browser verification. Use the component-status and ownership rules above
-  for unreleased components and promotion; neither tokens nor `Ready for dev` alone establish
-  canonical ownership.
+  tests, guides, demos, and browser verification. Apply the component-status and ownership rules
+  above; neither a token family nor `Ready for dev` alone establishes a standalone component.
 - **Behavior and renderers:** reuse [interactions](docs/conventions/interactions.md) and respect
   [web-component shadow boundaries](docs/conventions/web-components.md). Keep browser runtime graphs
   Node-free and framework wrappers consistent with their existing APIs. Don't add upstream React
-  dependencies to wrappers merely because MCP returned React code.
+  dependencies to wrappers merely to reproduce design evidence.
 - **Other targets:** retain each target's existing conventions and tests. A Figma change doesn't
   require implementing every output. The [Figma Variables exporter](design/figma/README.md) is an
   IR-to-Figma output, not a reverse-import pipeline.
@@ -151,12 +143,11 @@ to identify a new component.
 - Use an existing pantoken glyph or icon API when one matches the Figma icon. Download an asset
   only when it is a raster or illustrative image with no glyph equivalent. If neither applies,
   report the unmatched icon instead of copying the Figma SVG or adding a new icon dependency.
-- Retrieve needed assets through MCP's provided endpoint after fetching context and screenshots.
-  Use supplied localhost URLs for retrieval/preview, not permanent production references. Don't
-  substitute placeholders; persist required assets through the target's normal asset workflow and
-  retain attribution required by the asset's license or the Figma file's terms: copy the license
-  name and source URL into the asset's directory README or the docs credits page. Report unavailable
-  assets explicitly.
+- Retrieve needed assets through Figma's API or the Figma UI after capturing the relevant node and
+  image. Don't substitute placeholders or treat a rendered node screenshot as an original asset;
+  persist required assets through the target's normal asset workflow and retain attribution
+  required by the asset's license or the Figma file's terms: copy the license name and source URL
+  into the asset's directory README or the docs credits page. Report unavailable assets explicitly.
 - The Figma URL isn't a filesystem destination. Write implementation files into the owning repo
   package. Editing or syncing the upstream Figma file requires an explicit user request.
 
@@ -297,11 +288,11 @@ for using graph retrieval, focused source inspection, and verification.
 
 <!--VITE PLUS START-->
 
-### Using Vite+, the Unified Toolchain for the Web
+# Using Vite+, the Unified Toolchain for the Web
 
 This project is using Vite+, a unified toolchain built on top of Vite, Rolldown, Vitest, tsdown, Oxlint, Oxfmt, and Vite Task. Vite+ wraps runtime management, package management, and frontend tooling in a single global CLI called `vp`. Vite+ is distinct from Vite, and it invokes Vite through `vp dev` and `vp build`. Run `vp help` to print a list of commands and `vp <command> --help` for information about a specific command.
 
-Docs are local at `node_modules/vite-plus/docs` or online at [https://viteplus.dev/guide/](https://viteplus.dev/guide/).
+Docs are local at `node_modules/vite-plus/docs` or online at https://viteplus.dev/guide/.
 
 ## Built-in Commands vs Scripts
 

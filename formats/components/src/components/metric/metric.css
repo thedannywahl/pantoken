@@ -1,15 +1,14 @@
 /**
- * @component metric
+ * @component metric - A labelled statistic — a large value over a caption.
  * @selector .pfx-metric
- * @a11y The `.value` and `.label` are separate elements, so keep them adjacent in source order to read together, and don't convey meaning through size alone.
- * @summary A labelled statistic — a large value over a caption.
- * @remarks Sets its own `gap` between the value and label, and its own horizontal `padding`; chaining a `-gap-*`/`-p-*`/`-padding-*` spacing utility modifier overrides those built-in values.
+ * @remarks a11y - The `.value` and `.label` are separate elements, so keep them adjacent in source order to read together, and don't convey meaning through size alone.
+ * @remarks - Sets its own `gap` between the value and label, and its own horizontal `padding`; chaining a `-gap-*`/`-p-*`/`-padding-*` spacing utility modifier overrides those built-in values.
  * @modifier -text-align-start — Start-align the value and label.
  * @modifier -text-align-center — Centre the value and label.
  * @modifier -text-align-end — End-align the value and label.
  * @part .value — The large metric number.
  * @part .label — The caption beneath the value.
- * @example -canvas-rce -docs
+ * @example canvas-rce,docs -
  * ```html
  * <div class="pfx-metric">
  *   <span class="value">1,284</span>
@@ -21,7 +20,7 @@
  *   .value {}
  *   .label {}
  * }
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <div class="pfx-metric -text-align-start"><span class="value">1,284</span><span class="label">Start-aligned users</span></div>
  * <div class="pfx-metric -text-align-center"><span class="value">1,284</span><span class="label">Centered users</span></div>

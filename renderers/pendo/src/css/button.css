@@ -1,8 +1,7 @@
 /**
- * @component pendo-button
+ * @component pendo-button - Styles `._pendo-button` elements as InstUI BaseButton (small size).
  * @selector [class*="instui"]
- * @summary Styles `._pendo-button` elements as InstUI BaseButton (small size).
- * @remarks Applies to all three layout types (tooltipBlank, lightboxBlank, surveys).
+ * @remarks - Applies to all three layout types (tooltipBlank, lightboxBlank, surveys).
  *   In surveys, a lone primary button in its container is centred via a `:has()` rule.
  *   Adjacent button spacing belongs to the owning row wrapper, using the shared button-group gap.
  * @part ._pendo-button — Shared button base; always small-height.
@@ -84,7 +83,7 @@
       color: var(--instui-component-base-button-secondary-active-text-color);
     }
 
-    &:disabled {
+    &:is(:disabled, [aria-disabled="true"]) {
       background: var(--instui-component-base-button-secondary-disabled-background-color);
       border-color: var(--instui-component-base-button-secondary-disabled-border-color);
       color: var(--instui-component-base-button-secondary-disabled-text-color);
@@ -110,7 +109,7 @@
       color: var(--instui-component-base-button-tertiary-active-text-color);
     }
 
-    &:disabled {
+    &:is(:disabled, [aria-disabled="true"]) {
       background: transparent;
       border-color: var(--instui-component-base-button-tertiary-disabled-border-color);
       color: var(--instui-component-base-button-tertiary-disabled-text-color);
@@ -245,5 +244,25 @@
         cursor: not-allowed;
       }
     }
+  }
+}
+
+@media (prefers-contrast: more) {
+  :is(
+      :scope,
+      [class*="instui"],
+      :is(
+          :scope,
+          [class*="instui"]
+        )[class*="instui-alert"][data-layout="lightboxBlank"][class*="-warning"]
+    )
+    :is(
+      ._pendo-button-primaryButton,
+      ._pendo-button-secondaryButton,
+      ._pendo-button-tertiaryButton
+    ):not(._pendo-button-custom):is(:disabled, [aria-disabled="true"]) {
+    background: Canvas;
+    border-color: CanvasText;
+    color: CanvasText;
   }
 }

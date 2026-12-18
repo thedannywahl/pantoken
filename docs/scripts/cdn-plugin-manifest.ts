@@ -6,10 +6,7 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import {
-  agentShellRules,
-  bannerRules,
-} from "../../plugins/pantoken/custom-components/src/components/index.ts";
+import { agentShellRules } from "../../plugins/pantoken/custom-components/src/components/index.ts";
 import { icons as vendoredCustomIcons } from "../../plugins/pantoken/custom-icons/src/index.ts";
 import { logos, products } from "../../plugins/pantoken/logos/src/index.ts";
 
@@ -21,10 +18,7 @@ mkdirSync(publicDir, { recursive: true });
 
 // ── Custom components ────────────────────────────────────────────────────────
 // Mirrors the `[name, rules]` tuple `scripts/build-entries.ts` uses to emit per-component sheets.
-const customComponents = [
-  ["agent-shell", agentShellRules],
-  ["banner", bannerRules],
-].map(([name]) => ({ name }));
+const customComponents = [["agent-shell", agentShellRules]].map(([name]) => ({ name }));
 
 // ── Custom icons ──────────────────────────────────────────────────────────────
 // Vendored icons in the same --instui-icon-<name> namespace as the InstUI icon set — one checkbox

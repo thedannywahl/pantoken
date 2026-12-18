@@ -54,6 +54,10 @@ export function sharedAuditInput(root: string = repositoryRoot): string {
     readFileSync(join(packageRoot, "scripts/audit-matrix.ts")),
     readFileSync(join(packageRoot, "scripts/audit-plugin-components.ts")),
     hashDirectory(join(root, "formats/css/dist"), ".css"),
+    hashDirectory(join(root, "formats/components/dist"), ".css"),
+    hashDirectory(join(root, "formats/components/assets/fonts"), ".woff2"),
+    hashDirectory(join(root, "plugins/pantoken/custom-components/dist"), ".css"),
+    hashDirectory(join(root, "formats/interactions/dist"), ".iife.js"),
     base.rules("instui-"),
     ...DECLARATIONS.map((declaration) => declaration.rules("instui-")),
   );
@@ -67,9 +71,19 @@ export function auditFingerprints(root: string = repositoryRoot): Record<string,
       .map((record) => {
         const dist = join(root, "formats/components/dist", `${record.name}.css`);
         const behavior = join(root, "formats/interactions/dist", `${record.name}.iife.js`);
+        const logoStyles =
+          record.name === "logo"
+            ? hashDirectory(join(root, "plugins/pantoken/logos/dist"), ".css")
+            : "";
         return [
           record.name,
-          digest(shared, record.rules("instui-"), readIfPresent(dist), readIfPresent(behavior)),
+          digest(
+            shared,
+            record.rules("instui-"),
+            readIfPresent(dist),
+            readIfPresent(behavior),
+            logoStyles,
+          ),
         ] as const;
       })
       .sort(([a], [b]) => a.localeCompare(b)),

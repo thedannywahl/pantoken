@@ -53,12 +53,15 @@ import { GLOSSARY_TERMS } from "./glossary.ts";
 import { readPartialPages, walkFiles } from "./lib/files.ts";
 import { escapeBareHtmlTags } from "./markdown-structure.ts";
 import { renderGeneratedValues } from "./render-generated-values.ts";
+import { isRequiredVerbatimApiUnit } from "./api-verbatim.ts";
+export { isRequiredVerbatimApiUnit } from "./api-verbatim.ts";
 export { escapeBareHtmlTags } from "./markdown-structure.ts";
 
 const docsRoot = join(import.meta.dirname, "..");
 const enApiDir = join(docsRoot, "api");
 const apiDirFor = (locale: string): string => join(docsRoot, locale, "api");
 const locales = parseRequestedLocales(process.env.DOCS_TRANSLATION_LOCALE, NON_ROOT_LOCALES);
+const renderOnly = process.env.DOCS_API_RENDER_ONLY === "1";
 const GLOSSARY_TEXT = new Set(GLOSSARY_TERMS.map(({ term }) => term));
 
 const partialPages = existsSync(process.env.DOCS_CHANGED_PAGES_FILE ?? "")
@@ -75,57 +78,6 @@ const partialApiPagesFor = (locale: string): Set<string> | undefined => {
 
 const hasPartialApiPages = (): boolean =>
   partialPages ? [...partialPages].some((page) => /^api\/|^[^/]+\/api\//u.test(page)) : true;
-
-const isAsciiLetter = (char: string): boolean =>
-  (char >= "A" && char <= "Z") || (char >= "a" && char <= "z");
-
-const isIdentifierChar = (char: string): boolean =>
-  isAsciiLetter(char) || (char >= "0" && char <= "9") || char === "_" || char === "$";
-
-const isIdentifierSegmentChar = (char: string): boolean => isIdentifierChar(char) || char === "-";
-
-const isIdentifierStart = (char: string): boolean =>
-  isAsciiLetter(char) || char === "_" || char === "$";
-
-const identifierEnd = (
-  value: string,
-  start: number,
-  accepts: (char: string) => boolean,
-): number => {
-  let index = start;
-  while (index < value.length && accepts(value[index])) index += 1;
-  return index;
-};
-
-const isCodeShapedIdentifier = (value: string): boolean => {
-  if (!isIdentifierStart(value[0])) return false;
-  let index = identifierEnd(value, 1, isIdentifierChar);
-  while ([".", "-"].includes(value[index])) {
-    const segmentStart = index + 1;
-    index = identifierEnd(value, segmentStart, isIdentifierSegmentChar);
-    if (index === segmentStart) return false;
-  }
-  return /^(?:\(\))?\??$/u.test(value.slice(index));
-};
-
-/**
- * API identifiers, literal URLs, declarations, and other code-shaped fragments must remain English.
- * Mark them as required verbatim so the translation memory records the deliberate passthrough instead
- * of asking the model to translate them on every build.
- */
-export const isRequiredVerbatimApiUnit = (source: string): boolean => {
-  const text = source.trim();
-  const withoutListMarker = text.replace(/^(?:-|\*)\s+/u, "");
-  const unwrapped = withoutListMarker.replace(/^\*\*(.+)\*\*$/u, "$1");
-  if (unwrapped === "Token") return true;
-  if (/^(?:https?:\/\/|www\.)\S+$/iu.test(unwrapped)) return true;
-  if (/^\*\*Source:\*\*\s+\[[^\]]+\]\(https?:\/\//u.test(text)) return true;
-  if (/^@(?:import|supports|media|scope)\b/u.test(unwrapped)) return true;
-  if (/^(?:--[a-z][\w-]*|[a-z-]+):\s*[^\n]+\.?$/iu.test(unwrapped)) return true;
-  if (/^readonly\s+`[^`]+`(?:\[\])?$/u.test(unwrapped)) return true;
-
-  return !GLOSSARY_TEXT.has(unwrapped) && isCodeShapedIdentifier(unwrapped);
-};
 
 const requiredVerbatimSources = (units: readonly TranslationUnit[]): ReadonlySet<string> =>
   new Set(
@@ -276,7 +228,13 @@ const translateMarkdownFiles = async (
       .map((unit) => ({ kind: "prose", source: unit.text }));
     if (adapter.translatesProse === false) {
       for (const unit of proseUnits) {
-        if (unit.source.includes("{{ptk_code_") && memory.get("prose", unit.source) === undefined)
+        if (
+          (unit.source.includes("{{ptk_code_") || renderOnly) &&
+          memory.get("prose", unit.source) === undefined &&
+          !potVerbatimSources.has(unit.source) &&
+          !isRequiredVerbatimApiUnit(unit.source) &&
+          !(LOCALE_VERBATIM_API_PROSE.get(locale) ?? []).includes(unit.source)
+        )
           throw new Error(
             `${locale} ${relative(docsRoot, filePath)}: missing reviewed generated-value translation`,
           );
@@ -287,7 +245,7 @@ const translateMarkdownFiles = async (
     const beforeHits = memory.hits;
 
     const proseTranslations = await translateUnits(adapter, memory, proseUnits, {
-      autosave: true,
+      autosave: !renderOnly,
       locale,
       defaultVerbatim: { allow: ["en*"] },
       requiredVerbatimSources: new Set([
@@ -409,7 +367,9 @@ const buildLocale = async (
   locale: string,
   potVerbatimSources: ReadonlySet<string>,
 ): Promise<void> => {
-  const adapter = createTranslationAdapter(locale);
+  const adapter = renderOnly
+    ? new GlossaryTranslationAdapter(locale)
+    : createTranslationAdapter(locale);
   const memory = TranslationMemory.load(locale, "api");
   const localeApiDir = apiDirFor(locale);
 
@@ -455,7 +415,7 @@ const buildLocale = async (
       `(${labelCached} cached, ${labelTranslated} translated)`,
   );
 
-  memory.save();
+  if (!renderOnly) memory.save();
   const totalTranslated = proseTranslated + labelTranslated;
   const totalCached = proseCached + labelCached;
   console.log(
@@ -472,16 +432,20 @@ const build = async (): Promise<void> => {
     return;
   }
 
-  if (!partialPages) await renderGeneratedValues({ guidesOnly: true });
+  if (renderOnly) {
+    if (!existsSync(enApiDir)) throw new Error("Render-only API build requires prepared docs/api");
+  } else {
+    if (!partialPages) await renderGeneratedValues({ guidesOnly: true });
 
-  rmSync(enApiDir, { recursive: true, force: true });
-  for (const locale of locales) {
-    rmSync(apiDirFor(locale), { recursive: true, force: true });
+    rmSync(enApiDir, { recursive: true, force: true });
+    for (const locale of locales) {
+      rmSync(apiDirFor(locale), { recursive: true, force: true });
+    }
+
+    generateBaseApiDocs();
+    await (await import("./write-api-compatibility.ts")).writeApiCompatibility();
+    refreshApiPot({ force: true });
   }
-
-  generateBaseApiDocs();
-  await (await import("./write-api-compatibility.ts")).writeApiCompatibility();
-  refreshApiPot({ force: true });
 
   const potPath = join(docsRoot, "..", "l10n", "docs.api.pot");
   const potVerbatimSources = new Set(

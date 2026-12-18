@@ -1,5 +1,63 @@
 # Build, release, and the docs site
 
+## Figma design evidence
+
+The read-only capture script saves a complete Figma file as key-sorted `design.json`, with volatile
+file metadata in `capture.json` so snapshots of the same file can be diffed. It uses a new output
+directory and never overwrites an existing one. From the repository root, store a token with the
+`file_content:read` scope using dotenvx's masked prompt:
+
+```sh
+vp exec dotenvx set FIGMA_TOKEN -f .env.local --no-armor --no-native --no-1password --no-bitwarden
+```
+
+Don't pass the token as a command argument, paste it into a chat, or commit it. Dotenvx encrypts the
+value in `.env.local` and stores its private key in `.env.keys`. Both files are Git-ignored. Protect
+the private key: anyone with both files can decrypt the token. Alternatively, keep the key outside
+the checkout and provide `DOTENV_PRIVATE_KEY_LOCAL` through a trusted environment.
+
+If `.env.local` already contains a plaintext token, encrypt it in place with
+`vp exec dotenvx encrypt -f .env.local --no-armor --no-native --no-1password --no-bitwarden`.
+The capture CLI rejects plaintext `FIGMA_TOKEN` entries in `.env.local` and `.env`; other variables
+aren't checked for encryption. Inherited environment variables take precedence, followed by
+`.env.local` and then `.env`. The files are optional, but a token is required.
+
+Dotenvx can expand variables and execute command substitutions from env files, so only load files
+you trust. The capture CLI disables dotenvx's external secret-store integrations.
+
+```sh
+vpx scripts/capture-figma.ts --file-key FILE_KEY --output /path/to/new-capture
+vpx scripts/capture-figma.ts --file-key FILE_KEY --output /path/to/filtered-capture \
+  --nodes 10843:12955,32177:2504 --images 10843:12955,32177:2504
+vpx scripts/capture-figma.ts --file-key FILE_KEY --output /path/to/another-capture \
+  --images 10843:12955,32177:2504 --variables
+git --no-pager diff --no-index /path/to/old/design.json /path/to/new/design.json
+```
+
+`--nodes` limits the file request to the selected nodes. Figma also includes their ancestors,
+top-level pages, and sometimes dependencies; this is a partial capture, not a whole-library snapshot.
+The requested node IDs are recorded in `capture.json`. Use it when an unfiltered file request is too
+large. Filtering may still exceed Figma's response limit; reduce the selection if needed.
+
+`--images` adds a single Figma image-render request for the selected nodes, pinned to the captured
+file version, then downloads the PNGs. `--variables` adds a request for local and used remote
+variables and their modes; Figma requires the `file_variables:read` scope and full membership in an
+Enterprise organization for this endpoint. Variable data is current at its request time, not
+version-pinned. A 403 or 429 stops the capture without retrying; honor Figma's rate limits. A failed
+run may leave partial files and won't write `capture.json`; choose a fresh destination to retry. The
+CLI reports each capture stage and displays Figma's error message when available, with the token and
+URLs redacted. Review any diagnostic output before sharing it.
+
+Snapshots can contain private designs and must be stored and shared according to their owner's
+policy. Component IDs may differ across copies, and snapshots can't replace theme/mode review,
+interaction testing, or visual comparisons. Images are accepted only from HTTPS Figma or AWS hosts.
+The API capture is the Figma evidence workflow; it doesn't require MCP. Inspect `boundVariables`
+in the captured node tree against `variables.json`, including aliases and collection modes. The
+captured version applies to the file and PNGs, not the variables request. An absent mode binding or
+a matching color doesn't prove the active mode. Capture component guides separately or inspect them
+in Figma; the script doesn't reproduce an interaction or motion timeline. Record missing evidence
+and don't claim parity for unverified details.
+
 ## Catalog browser localization
 
 The A2UI and shadcn registry browsers use `docs.chrome` for their labels and visible catalog prose.
@@ -13,7 +71,12 @@ and code examples remain unchanged.
 ## Generated values and translation identity
 
 Compatibility Markdown is formatted through `vite-plus/fmt` before it is written, so running
-`sync:compatibility` doesn't need a later table-format repair commit.
+`sync:compatibility` or rendering translated compatibility pages doesn't need a later table-format
+repair commit.
+
+CSS API metadata with a known glossary group translates the `Group` label and group name through
+the glossary, separately from its source link. Adding `Boilerplates` therefore retains the existing
+`**Source:** …` translation keys instead of invalidating reviewed source-link translations.
 
 Generated package compatibility paragraphs opt in with `<!-- pantoken-generated-values -->`.
 Their code spans and link destinations become stable `{{ptk_code_N}}` placeholders during
@@ -21,11 +84,27 @@ extraction and lookup. Generated JS callouts use the same contract; authored des
 examples, and prose numbers don't opt in automatically. CSS value/code columns and HTML `<code>`
 content already stay outside translatable units.
 
-The compatibility page opts in at whole-file level. Its generated tables normalize padding before
-keying, and the **Current format** column treats numeric version metadata as bindings while keeping
-its explanatory words translatable. Status, limitations, reasons, new rows, and grammatical changes
-still need translations. Generated API templates include a stable page scope so existing translations
-with different wording aren't merged just because their machine values differ.
+The compatibility page keeps its prose, table headers, and table rows in separate catalog units.
+Each row uses its table and code identifier as its scope, so a reordered or inserted row can't attach
+another row's translation to it. Its **Current format** column treats numeric version metadata as
+bindings while keeping explanatory words translatable. Version-only changes don't require a
+translation; changed claims and new wording do. Generated API templates include a stable page scope
+so existing translations with different wording aren't merged just because their machine values
+differ.
+
+To migrate reviewed whole-page compatibility entries to the row-based catalog without a provider:
+
+```sh
+vp exec node scripts/release/migrate-compatibility-translations.ts --write
+vp exec node scripts/release/migrate-compatibility-translations.ts --check
+```
+
+For catalogs whose old reviewed entry no longer matches the current source, both commands accept
+optional Git refs for the matching English source and historical catalogs, in that order. The
+migration preserves existing catalog bytes and doesn't approve fuzzy entries. It can reuse identical
+reviewed row wording within a table only when all matching translations agree. Ambiguous or genuinely
+new wording remains incomplete and requires review. Run `docs:values:render` after migration to
+refresh localized pages; `docs:values:check` reports stale pages without changing them.
 
 After generating English API pages, migrate existing catalogs without invoking a provider:
 
@@ -43,6 +122,8 @@ It preserves fuzzy/empty entries as incomplete and rejects conflicting or ambigu
 Review those entries separately; don't clear their flags just to pass the gate.
 The renderer also refuses incomplete generated templates. These commands never start an AI adapter.
 The normal API locale build refreshes compatibility guide values before rendering package pages.
+Compatibility units participate in the guide drift check, and guide translation reports missing
+reviewed units as a failure rather than letting an API build fail later.
 
 The guide translation command retries nonempty fuzzy generated templates through the configured
 provider. It validates restored placeholders before saving a response or clearing fuzzy flags.
@@ -420,22 +501,34 @@ unchanged until an administrator follows these activation steps.
 ## Upstream Component Follow-Up
 
 Weekly maintenance also produces a separate `maintenance/component-reviews` draft and deduplicated
-issues for new component token families, new tokens/variants on existing components, unresolved
-reference-map changes, and custom components newly exported by InstUI. These authoring tasks do
-not auto-merge with dependency updates. Raw token families and source directories determine
-ownership: token-only components go to `plugins/pantoken/custom-components`; existing canonical
-components, such as Card, retain their owner under `formats/components`.
+issues for new component token families, added or changed component tokens, unresolved reference-map
+changes, and token-backed custom components that need an ownership review. Value, resolved-value,
+syntax, inheritance, and theme-scope changes trigger review even when the token name is stable. These
+authoring tasks do not auto-merge with dependency updates. Review whether a token family represents
+a real component rather than shared infrastructure before adding it under `formats/components`.
+Token-backed components already in the custom-components plugin are migration candidates.
+The inventory requires the generated raw Canvas and Rebrand component families; maintenance fails
+explicitly if that evidence is missing or empty instead of treating it as an empty inventory.
+Empty source directories aren't component records; a nonempty directory without an `index.ts` record
+stops the inventory rather than being classified as an owner.
+It compares the family inventory with the built baseline and flags additions and removals for review,
+even when the IR contains no uniquely named tokens for that family.
+Known nonmatching families route to their existing records: `BaseButton` to `button`,
+`FormFieldLayout` to `form-field`, `FormFieldMessage` to `form-field-messages`, `ProgressBar` to
+`progress`, `RadioInput` to `radio`, and `RatingIcon` to `rating`. Review all other consumers of a
+changed family too; the destination isn't an exhaustive impact analysis.
 
 Stable token names follow changed upstream references through the existing core resolver when
 registration and target evidence agree. Ambiguous changes list their before/after references and
 themes for manual mapping review. A failed version-pinned InstUI export lookup is itself reported;
 automation never treats a token's existence as proof of upstream component availability.
 
-For promotions, the draft includes an unapplied patch moving the custom CSS into the canonical
-component directory and replacing the custom function with a functional deprecated forwarder,
-following `cardRules` and `cardCss`. The patch records the upstream adoption and alias retirement
-boundaries. Registry order, exports, focused drift tests, guides, demos, browser verification, and
-actual InstUI parity remain mandatory human-reviewed work before applying and merging it.
+For migrations, the draft includes an unapplied patch moving custom CSS into the canonical component
+directory without generating a deprecated plugin forwarder. Remove the old plugin export, aggregate
+rules, and CSS subpath as part of the reviewed migration. Verify the versioned InstUI export before
+classifying a component as stable or using `@stage beta`; unavailable evidence isn't proof of
+absence. Registry order, exports, focused drift tests, guides, demos, and browser verification remain
+mandatory human-reviewed work before applying and merging the patch.
 
 ## Linting CSS
 
@@ -629,12 +722,42 @@ CI wiring: the `i18n-drift` job runs `vp run gate:i18n` when catalog, source, or
 that gate generates the English API tree and checks every surface. `gate:i18n` also runs before npm
 publishing. AI translation is never wired into CI; fill drift locally with `vp run i18n:translate`.
 
+### Repair all drift with one command
+
+Run `vp run i18n:drift:fix` to prepare current English sources and templates, translate
+outstanding units, render localized content, and verify that no drift remains. Copilot is the
+default; `i18n:drift:fix:copilot`, `i18n:drift:fix:claude`, and `i18n:drift:fix:agy` select a provider
+explicitly. That provider applies to every translation surface, including docs, TinyMCE, and layouts.
+The task leaves changes uncommitted; review and commit the updated catalogs and tracked output.
+
+The repair prepares the English API tree before translating it and renders locales from that same
+source snapshot. It also repairs stale templates and missing or stale generated locale files.
+It doesn't disable checks, approve fuzzy entries without translation, or force retranslation of
+valid catalog entries. Existing locale exclusions and disabled checks keep their policy meaning.
+
+Each translation pass is followed by a fresh drift check. Only remaining units are retried, with
+at most three passes, stopping early if no findings are resolved. Provider process failures stop
+the task immediately. Completed translations persist, and unresolved findings are saved with exact
+unit selectors in `.i18n/drift-fix.remaining.json`. An incomplete repair exits nonzero rather than
+asking you to alternate between translation commands. Success requires zero remaining findings,
+including advisory drift, plus catalog validation and structural parity.
+
+For a smaller repair, pass `--surfaces docs.api` (or a comma-separated list) to the task. This checks
+and repairs only the selected surfaces; its success message names that scope. Selecting
+`docs.parity` also selects the docs translation surfaces needed to rebuild the locale trees.
+Running the full task again on an unchanged, repaired tree must make no provider calls.
+
 To translate only homepage frontmatter and regenerate localized home pages, run
 `vp run @pantoken/docs#docs:home:locales:claude` (or `:agy` / `:copilot`). The aggregate
 `docs:locales:translate` commands select the same provider for the homepage as for other surfaces.
 Homepage synchronization honors `DOCS_TRANSLATION_LOCALE`, `DOCS_TRANSLATION_UNITS`, and
 `DOCS_TRANSLATION_FORCE`, reports each locale's translation counts, and fails if entries remain
 untranslated rather than silently rendering English fallback.
+
+API drift requires active, reviewed catalog entries; obsolete and fuzzy translations don't count.
+The API fixer reports incomplete or unavailable selected units as an error so they can be retried.
+It preserves code-shaped declarations marked verbatim in the generated template instead of sending
+them to a translation provider.
 
 `translate` re-extracts a space's `l10n/<space>.pot` from its source before merging, so a newly added
 key reaches the PO catalogs without a separate step, and `check` reports a stale template as drift in

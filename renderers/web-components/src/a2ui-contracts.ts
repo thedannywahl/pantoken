@@ -19,7 +19,7 @@ export interface A2uiPropertyContract {
 }
 
 /** Maps a Pantoken interaction event to an A2UI property update. */
-export interface A2uiValueChange {
+interface A2uiValueChange {
   event: string;
   property: string;
   detailProperty?: string;
@@ -429,6 +429,7 @@ const A2UI_COMPONENT_OVERRIDES: Partial<Record<ElementName, A2uiComponentContrac
     description: "An inline editable value with A2UI state updates.",
     properties: {
       value: text("value"),
+      label: text("aria-label"),
       readOnly: boolean("readonly"),
       inputType: enumeration(["text", "number", "email", "url", "tel", "search"], "input-type"),
     },

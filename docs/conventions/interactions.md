@@ -63,13 +63,37 @@ still considers the dialog modal.
 Native Escape/cancel policy stays with the browser and application listeners. A queued close event
 can't clear a newer open state; separate hosts still receive a bubbling `close` notification.
 
+### Nonmodal trays
+
+`initTray(host)` moves focus to the first available focusable descendant when a native tray popover
+opens. If focus later leaves the tray for a target covered by its surface, the tray closes without
+moving focus back or trapping traversal. A target that remains visible doesn't dismiss the tray.
+The behavior doesn't intercept native popover dismissal or force focus back to the trigger.
+
 ## Shared helpers
+
+### Spinner animation phase
+
+Load `spinner.iife.js` (or the combined IIFE) to synchronize CSS spinners, including ones inserted
+later, to the document timeline. Without JavaScript, each spinner still animates independently.
+`initSpinner(element)` provides the same behavior for a specific element and returns a cleanup
+handle; web components use it inside their shadow roots. Synchronization only affects the running,
+infinite spinner rotation, leaving paused animations, other timelines, and reduced motion alone.
 
 ### Tab selection notifications
 
 `initTabs(host)` emits a bubbling `change` event with `detail.index` when pointer or keyboard
 interaction changes the selected tab. Initialization and reselection don't emit it. A2UI uses this
 event for two-way `activeIndex` bindings, so keyboard navigation updates the model as well as panels.
+
+Tabs use a roving tab stop and select on arrow navigation by default. Set `manual-activation` on
+`.instui-tabs` or `<instui-tabs>`, or pass `{ activationMode: "manual" }` to `initTabs`, to move
+focus without selecting until Enter or Space. Leaving the tab list returns its tab stop to the
+selected tab. Arrow keys respect RTL; Home and End move to the first and last enabled tabs.
+Tabs inside a controlled panel belong to their nested tab set and don't change the parent set.
+Native-disabled and `aria-disabled="true"` tabs are skipped and can't be selected by this
+behavior. A `-disabled` class alone only changes styling; use a disabled attribute as well.
+Applications must also suppress any actions attached to ARIA-disabled tabs by their own listeners.
 
 ### Progressively enhanced tooltips
 

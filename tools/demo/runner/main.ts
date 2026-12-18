@@ -2,6 +2,8 @@ import { createHighlighterCore } from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import type { LanguageRegistration } from "@shikijs/types";
 import DOMPurify from "dompurify";
+import { escapeSrcdoc } from "../src/srcdoc.ts";
+import { observeParentPresentation, parentLanguage } from "./host.ts";
 import "./runner.css";
 
 type PartKey = "html" | "css" | "js";
@@ -23,6 +25,7 @@ const cssUrls = (params.get("css") ?? "").split(",").filter(Boolean);
 const srcUrl = params.get("src");
 const mount = document.getElementById("runner");
 const serializedLabels = params.get("labels") ?? "{}";
+const defaultLanguage = document.documentElement.lang;
 
 const isHostLabel = ([key, value]: [string, unknown]): boolean =>
   typeof value === "string" && ["result", "html", "css", "js"].includes(key);
@@ -343,9 +346,11 @@ function createRunnerContext(
 /** Render the demo into the sandboxed result iframe (chrome scheme, sanitized markup, size reporter). */
 function render(ctx: RunnerCtx): void {
   const scheme = schemeName();
+  const language = parentLanguage(window, defaultLanguage);
   // The chrome stays on the inherited (page) scheme; only the rendered result follows the toggle.
   document.documentElement.style.colorScheme = isDark() ? "dark" : "light";
   document.documentElement.dir = isRtl() ? "rtl" : "ltr";
+  document.documentElement.lang = language;
   const links = cssUrls.map((href) => `<link rel="stylesheet" href="${href}">`).join("");
   // The markup can be arbitrary (edited live, or a shared ?src= URL), so sanitize it — strip
   // scripts and event handlers, keep HTML + SVG. The demo's own JS runs from the JS tab below.
@@ -367,7 +372,7 @@ function render(ctx: RunnerCtx): void {
   const sizeReporter = `<script>(function(){var p=window.parent;function r(){p.postMessage({type:"pantoken-demo-result-size",height:Math.ceil(document.body.getBoundingClientRect().height)},"*");}addEventListener("load",r);if(window.ResizeObserver){new ResizeObserver(r).observe(document.body);}addEventListener("message",function(e){if(e&&e.data&&e.data.type==="pantoken-demo-freeze"){document.documentElement.style.overflow=e.data.value?"hidden":"";}});r();})()</script>`;
   const customStyle = customScaleStyle(ctx.customScale);
   ctx.resultFrame.srcdoc =
-    `<!doctype html><html dir="${isRtl() ? "rtl" : "ltr"}" data-pantoken-theme="${ctx.currentTheme}" data-pantoken-color="${ctx.currentColor}" style="color-scheme:${scheme}${customStyle}"><head><meta charset="utf-8">${links}${gutter}` +
+    `<!doctype html><html lang="${escapeSrcdoc(language)}" dir="${isRtl() ? "rtl" : "ltr"}" data-pantoken-theme="${ctx.currentTheme}" data-pantoken-color="${ctx.currentColor}" style="color-scheme:${scheme}${customStyle}"><head><meta charset="utf-8">${links}${gutter}` +
     `<style>${ctx.original.css}</style></head><body class="pantoken-prose">${safeHtml}` +
     `<script>${ctx.original.js}</script>${sizeReporter}</body></html>`;
 }
@@ -731,20 +736,6 @@ function requestTheme(ctx: RunnerCtx): void {
   }
 }
 
-/** Keep the demo in sync with later light/dark or direction toggles on the embedding page. */
-function observeParentTheme(ctx: RunnerCtx): void {
-  try {
-    if (window.parent && window.parent !== window) {
-      new MutationObserver(() => applyTheme(ctx)).observe(window.parent.document.documentElement, {
-        attributes: true,
-        attributeFilter: ["class", "dir"],
-      });
-    }
-  } catch {
-    // Cross-origin — no live theme sync.
-  }
-}
-
 async function main(): Promise<void> {
   if (!mount) return;
   const requiredSrcUrl = requireSourceUrl();
@@ -797,8 +788,8 @@ async function main(): Promise<void> {
   ]);
   reveal(ctx);
 
-  // Keep the demo in sync with later light/dark toggles on the embedding page.
-  observeParentTheme(ctx);
+  // Keep the demo in sync with later presentation changes on the embedding page.
+  observeParentPresentation(window, ctx.resultFrame, defaultLanguage, () => applyTheme(ctx));
 }
 
 void main();

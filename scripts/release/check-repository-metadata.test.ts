@@ -26,8 +26,8 @@ function validManifest(dir: string) {
     sideEffects: false,
     engines: ENGINES,
     publishConfig: { provenance: true },
-    license: "MIT",
-    files: ["dist"],
+    license: dir === "formats/css" ? "MIT AND ISC" : "MIT",
+    files: dir === "formats/css" ? ["dist", "LUCIDE-LICENSE"] : ["dist"],
     description: "A pantoken package.",
   };
 }
@@ -59,6 +59,7 @@ test("passes when every publishable manifest carries the canonical metadata", as
   });
   readFile.mockImplementation(async (...args: unknown[]) => {
     const p = args[0] as string;
+    if (p.endsWith("LUCIDE-LICENSE")) return "Lucide notice";
     return JSON.stringify(validManifest(p.includes("formats/css") ? "formats/css" : "docs"));
   });
 
@@ -101,7 +102,11 @@ test("accepts a string repository field and a CSS-shipping sideEffects glob", as
   const m = validManifest("formats/css");
   // repository as a bare string still satisfies repository.url; but directory then reads undefined →
   // one violation. Confirm the check distinguishes the two repository sub-fields.
-  readFile.mockResolvedValue(JSON.stringify({ ...m, repository: REPOSITORY_URL }));
+  readFile.mockImplementation(async (...args: unknown[]) =>
+    String(args[0]).endsWith("LUCIDE-LICENSE")
+      ? "Lucide notice"
+      : JSON.stringify({ ...m, repository: REPOSITORY_URL }),
+  );
 
   await import("./check-repository-metadata.ts");
   await vi.waitFor(() => expect(process.exitCode).toBe(1));
@@ -109,4 +114,35 @@ test("accepts a string repository field and a CSS-shipping sideEffects glob", as
   const messages = errSpy.mock.calls.map((c: unknown[]) => String(c[0])).join("\n");
   expect(messages).toContain("repository.directory");
   expect(messages).not.toContain("repository.url is");
+});
+
+test("rejects a Lucide package without its license notice", async () => {
+  loadWorkspacePackages.mockResolvedValue({ packages: [pkg("@pantoken/css", "formats/css")] });
+  readFile.mockImplementation(async (...args: unknown[]) =>
+    String(args[0]).endsWith("LUCIDE-LICENSE")
+      ? "Lucide notice"
+      : JSON.stringify({ ...validManifest("formats/css"), files: ["dist"] }),
+  );
+
+  await import("./check-repository-metadata.ts");
+  await vi.waitFor(() => expect(process.exitCode).toBe(1));
+  expect(errSpy.mock.calls.map((call: unknown[]) => String(call[0])).join("\n")).toContain(
+    "files must include LUCIDE-LICENSE",
+  );
+});
+
+test("rejects a package notice that differs from the canonical notice", async () => {
+  loadWorkspacePackages.mockResolvedValue({ packages: [pkg("@pantoken/css", "formats/css")] });
+  readFile.mockImplementation(async (...args: unknown[]) => {
+    const file = String(args[0]);
+    if (file.endsWith("LUCIDE-LICENSE"))
+      return file.includes("formats/css") ? "stale notice" : "Lucide notice";
+    return JSON.stringify(validManifest("formats/css"));
+  });
+
+  await import("./check-repository-metadata.ts");
+  await vi.waitFor(() => expect(process.exitCode).toBe(1));
+  expect(errSpy.mock.calls.map((call: unknown[]) => String(call[0])).join("\n")).toContain(
+    "notice differs from tokens",
+  );
 });

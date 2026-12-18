@@ -31,10 +31,14 @@ export const calendar: ElementDefinition = {
         connectedCallback(): void {
           this.paint();
         }
-        attributeChangedCallback(): void {
-          this.paint();
+        attributeChangedCallback(
+          _name: string,
+          previous: string | null,
+          next: string | null,
+        ): void {
+          if (previous !== next) this.paint();
         }
-        #shiftMonth(delta: number): void {
+        #shiftMonth(delta: number, preserveFocus: boolean): void {
           const base =
             parseIsoDate(this.getAttribute("view") ?? "") ??
             parseIsoDate(this.getAttribute("value") ?? "") ??
@@ -43,10 +47,18 @@ export const calendar: ElementDefinition = {
             "view",
             isoDate(new Date(base.getFullYear(), base.getMonth() + delta, 1)),
           );
+          if (preserveFocus) {
+            const command = delta < 0 ? "--calendar-prev" : "--calendar-next";
+            this.shadowRoot
+              ?.querySelector<HTMLButtonElement>(`button[command="${command}"]`)
+              ?.focus();
+          }
         }
-        #select(value: string): void {
+        #select(value: string, preserveFocus: boolean): void {
           this.setAttribute("value", value);
           this.setAttribute("view", value);
+          if (preserveFocus)
+            this.shadowRoot?.querySelector<HTMLButtonElement>("button.-selected")?.focus();
           this.dispatchEvent(
             new CustomEvent("change", { detail: { value }, bubbles: true, composed: true }),
           );
@@ -60,6 +72,7 @@ export const calendar: ElementDefinition = {
           const year = view.getFullYear();
           const month = view.getMonth();
           const label = view.toLocaleDateString(ctx.locale, { month: "long", year: "numeric" });
+          const dateLabel = new Intl.DateTimeFormat(ctx.locale, { dateStyle: "full" });
           const today = isoDate(new Date());
           // Leading blank cells: offset from the locale's first-day-of-week.
           const lead = (new Date(year, month, 1).getDay() - ctx.firstDay + 7) % 7;
@@ -75,8 +88,8 @@ export const calendar: ElementDefinition = {
               if (date.getMonth() !== month) classes.push("-outside-month");
               if (iso === today) classes.push("-today");
               if (iso === selected) classes.push("-selected");
-              const current = iso === selected ? ' aria-current="date"' : "";
-              return `<button type="button" class="${classes.join(" ")}" data-value="${iso}" command="--calendar-select" commandfor="cal"${current}>${String(date.getDate())}</button>`;
+              const current = iso === today ? ' aria-current="date"' : "";
+              return `<button type="button" class="${classes.join(" ")}" data-value="${iso}" command="--calendar-select" commandfor="cal" aria-label="${esc(dateLabel.format(date))}" aria-pressed="${String(iso === selected)}"${current}>${String(date.getDate())}</button>`;
             })
             .join("");
           const weekdays = ctx.strings.weekdays
@@ -95,11 +108,12 @@ export const calendar: ElementDefinition = {
           const cal = root.getElementById("cal");
           if (cal) {
             ctx.onCommand(cal, (command, source) => {
-              if (command === "--calendar-prev") this.#shiftMonth(-1);
-              else if (command === "--calendar-next") this.#shiftMonth(1);
+              const preserveFocus = source !== null && root.activeElement === source;
+              if (command === "--calendar-prev") this.#shiftMonth(-1, preserveFocus);
+              else if (command === "--calendar-next") this.#shiftMonth(1, preserveFocus);
               else if (command === "--calendar-select") {
                 const value = source?.getAttribute("data-value");
-                if (value) this.#select(value);
+                if (value) this.#select(value, preserveFocus);
               }
             });
           }

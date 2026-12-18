@@ -39,7 +39,7 @@ export interface BucketObjectBodyLike extends BucketObjectHeaderLike {
 }
 
 /** Minimal interface representing the asset bucket binding. */
-export interface BucketLike {
+interface BucketLike {
   /** Retrieve an object with body from the bucket. */
   get: (
     key: string,
@@ -50,7 +50,7 @@ export interface BucketLike {
 }
 
 /** Minimal interface representing the static site assets binding. */
-export interface FetcherLike {
+interface FetcherLike {
   /** Fetch a resource from the static assets binding. */
   fetch: (request: Request | string) => Promise<Response>;
 }

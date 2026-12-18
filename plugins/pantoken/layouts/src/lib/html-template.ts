@@ -81,13 +81,14 @@ function extractMetadata(css: string): { name: string; summary: string } {
 
   const docBlock = docMatch[1];
 
-  // Extract @layout name
-  const layoutMatch = docBlock.match(/@layout\s+([\w-]+)/);
+  const layoutMatch = docBlock.match(
+    /@(?:layout|component)[ \t]+([\w-]+)(?:[ \t]+-[ \t]+([^\r\n]*))?/,
+  );
   const name = layoutMatch ? layoutMatch[1] : "";
 
   // Extract @summary
-  const summaryMatch = docBlock.match(/@summary\s+(.+?)(?=\n\s*\*|$)/);
-  const summary = summaryMatch ? summaryMatch[1].trim() : "";
+  const summaryMatch = docBlock.match(/@summary[ \t]+([^\r\n]*)/);
+  const summary = layoutMatch?.[2]?.trim() ?? (summaryMatch ? summaryMatch[1].trim() : "");
 
   return { name, summary };
 }

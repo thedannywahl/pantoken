@@ -11,14 +11,14 @@ Figma library provides visual evidence and is expected to share that upstream to
 versions, bindings, and modes can drift. Report discrepancies and ask before changing public
 contracts; don't hide differences with invented tokens or hardcoded values. For library navigation,
 MCP retrieval, output ownership, and visual validation, follow the
-[Figma workflow in AGENTS.md](../../AGENTS.md#figma-mcp-integration).
+[Figma workflow in AGENTS.md](../../AGENTS.md#figma-design-evidence).
 
-Component ownership follows exports in the workspace's released version of `@instructure/ui`, not
-Figma's `Completed` or `Ready for dev` labels. Released components belong in `formats/components`;
-`Ready for dev` components absent from those exports belong in `plugins/pantoken/custom-components`.
-When adopted upstream, promote them with a functional deprecated custom-components alias for the
-existing compatibility period, following the
-[promotion policy](build-and-docs.md#upstream-component-follow-up).
+Real components represented in Instructure design tokens belong in `formats/components`; the
+custom-components plugin is for genuinely custom components. A token family or Figma status alone
+doesn't establish a standalone component. Check the installed, lockfile-pinned InstUI `./v11_7`
+export graph: mark verified nonexports with cssdoc `@stage beta`, and leave stable components
+untagged. An unavailable export lookup isn't evidence of absence. Follow the
+[migration review](build-and-docs.md#upstream-component-follow-up) for existing plugin components.
 
 ## Automatic user preferences
 
@@ -43,6 +43,8 @@ in the token preference generator and a real-browser check.
 In forced colors, keep browser adjustment on surrounding components and text. Masked glyphs can use
 `forced-color-adjust: preserve-parent-color` on the painter itself, with system-color fills. Give
 gradient text a solid system-color fallback, and keep selected states visible without shadows.
+Toggle buttons use solid and double borders for unpressed and pressed states, respectively, in
+forced colors; both states reserve the same border width so toggling doesn't shift the layout.
 Native progress needs authored value parts and a CSS-owned indeterminate segment: suppressing CSS
 animations alone doesn't stop the browser's built-in loading animation. Check actual rendered pixels,
 native range semantics, and live preference changes, including RTL.
@@ -59,6 +61,12 @@ native range semantics, and live preference changes, including RTL.
   `define.ts` (`defineComponent`/`defineUtility`/`defineRule`/`defineDeclaration`), `aliases.ts`
   (`withSizeAliases`/`withAliases`), `css.ts` (the identity `css` tag), `headings.ts`,
   `field-controls.ts`.
+
+Base and prose are boilerplates, not UI components. Open their cssdoc records with
+`@boilerplate <name>` and `@group Boilerplates`. The repository's `cssdoc.jsonc` registers the custom
+record tag using cssdoc's `component` kind; the group separates them in the CSS API index and sidebar.
+Keep their existing exports, `RULES` registry, and accessibility examples. Build scripts and tests
+that parse these records must use the shared configuration from `CssDocConfigFile.loadForFolder()`.
 
 ## Sub-components (`@memberOf`)
 
@@ -142,19 +150,39 @@ export const fooCss = foo.css;
 
 ## Example Audiences
 
-Use `-canvas-rce` for the HTML inserted when Include interactions is enabled, and
-`-canvas-rce-no-interactions` for its static counterpart when interactions are disabled. For
-example, a banner or alert can include a close button in the first example and omit it in the
-second. The selector reads the current setting at insertion time and leaves existing content alone.
-Components without the new flag retain their previous example fallback. Add `-docs` to examples
-that should also render in documentation; `-automatica11y` remains independent.
+Start a labeled example with `@example labels=[label]`. Use commas for shared examples. Put the
+caption and HTML fence on the following lines. Docs Markdown includes `docs` and unlabeled examples
+via `render.exampleFilters` in `cssdoc.jsonc`. Use `reference` for examples kept in the model but not
+routed to the docs site, Canvas, or the audit.
+
+Use `canvas-rce` for the example inserted in Canvas and `canvas-rce-no-interactions` for its static
+counterpart. When interactions are disabled, the editor prefers the static example. Otherwise it
+uses the `canvas-rce` example, falling back to the first unlabeled example if needed.
+
+````css
+/**
+ * @example labels=[canvas-rce,docs]
+ * Primary button
+ * ```html
+ * <button class="pfx-button">Primary</button>
+ * ```
+ *
+ * @example labels=[automatica11y]
+ * ```html
+ * <button class="pfx-button -toggle" aria-pressed="false">Toggle</button>
+ * ```
+ */
+````
+
+All fences in one `@example` share its labels. Use separate blocks if examples need different
+audiences. Preview controls such as `-nocard` affect presentation, not audience selection.
 
 ### Accessibility audit examples
 
 Every record in the component registry, including member records, has an explicit
-`@example -automatica11y` block. The audit never falls back to Canvas or docs examples. Keep a
+`@example labels=[automatica11y]` block. The audit never falls back to Canvas or docs examples. Keep a
 member's required parent markup in its example, and give controls real labels and ID relationships. Include only markup the component owns or requires: a bare container audits as an empty container with its accessible name, so findings on slotted content don't get attributed to it.
-Use fenced HTML so audience flags remain metadata, not visible page content.
+Use fenced HTML so each fixture's markup is unambiguous.
 
 Keep one audit example per record, with distinct visual variants together: canonical colors, sizes,
 and supported states. Use separate audit examples for modal dialogs and other overlays whose
@@ -182,8 +210,8 @@ The page suite runs both axe-core and IBM Equal Access against WCAG 2.2 AA, cond
 computed checks. Page fixtures expand dialogs, native popovers, and disclosures and focus tooltip
 triggers so their expanded surfaces are measured; npm fixtures preserve authored initial states
 for interaction checks.
-Audit-only fixture text stays verbatim in generated API sources and doesn't enter translation
-catalogs; add `-docs` only when the example should also appear in documentation.
+Audit-only fixtures are omitted from generated API Markdown and translation catalogs; include `docs`
+in the label list only when the example should also appear in documentation.
 Closed surfaces aren't evidence that their hidden contents passed. Findings are
 advisory; failed targets, missing fixtures/assets, and incomplete execution are errors.
 

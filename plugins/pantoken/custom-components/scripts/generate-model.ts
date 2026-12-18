@@ -1,5 +1,5 @@
 /**
- * Build and write `dist/model.json` — the cssdoc `CssDocEntry[]` model for `generated/custom-components.css`
+ * Build and write `dist/model.json` — the versioned cssdoc model for `generated/custom-components.css`
  * (unminified, comments intact), published as a stable provider path for downstream `cssdoc` configs
  * (e.g. `@pantoken/plugin-custom-components/model.json`). Run after `vp pack` (`dist/` is otherwise
  * cleaned by the build).

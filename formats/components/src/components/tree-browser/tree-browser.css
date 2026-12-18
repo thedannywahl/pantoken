@@ -1,16 +1,15 @@
 /**
- * @component tree-browser
+ * @component tree-browser - A tree of nested collections and leaf items, with rotating chevrons.
  * @selector .pfx-tree-browser
- * @summary A tree of nested collections and leaf items, with rotating chevrons.
- * @remarks Load the tree-browser interaction bundle for ARIA-tree keyboard navigation and expansion. Native `<details>` markup remains a CSS-only disclosure fallback; don't give that fallback ARIA-tree roles.
+ * @remarks - Load the tree-browser interaction bundle for ARIA-tree keyboard navigation and expansion. Native `<details>` markup remains a CSS-only disclosure fallback; don't give that fallback ARIA-tree roles.
  * @modifier -icon-* — Render folder/file glyph icons in summaries and leaf items.
  * @modifier -size-sm — Small.
  * @modifier -size-lg — Large.
  * @part .item — A leaf entry in the tree.
- * @pseudo ::before — Draws each collection's disclosure chevron, a masked glyph that rotates to point down when the branch is open.
+ * @remarks - Each collection's `::before` draws the disclosure chevron, a masked glyph that rotates to point down when the branch is open.
  * @cssstate open
- * @a11y Name the `role="tree"` root, use focusable `role="treeitem"` nodes, and associate each collection with its `role="group"` via `aria-owns`. Load `@pantoken/interactions/tree-browser.iife.js` for one tab stop and synchronized expansion. Add `aria-selected` to opt into single selection; focus alone doesn't select.
- * @example -canvas-rce -docs
+ * @remarks a11y - Name the `role="tree"` root, use focusable `role="treeitem"` nodes, and associate each collection with its `role="group"` via `aria-owns`. Load `@pantoken/interactions/tree-browser.iife.js` for one tab stop and synchronized expansion. Add `aria-selected` to opt into single selection; focus alone doesn't select.
+ * @example canvas-rce,docs -
  * ```html
  * <div class="pfx-tree-browser" role="tree" aria-label="Course files">
  *   <div role="none">
@@ -43,7 +42,7 @@
  *   }
  * }
  * @related menu — Both present nested, selectable entries.
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <div class="pfx-tree-browser" role="tree" aria-label="Course files">
  *   <div role="none">

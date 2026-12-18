@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vite-plus/test";
+import { describe, expect, test, vi } from "vite-plus/test";
 import {
   formatDate,
   formatList,
@@ -7,6 +7,7 @@ import {
   formatRelativeTime,
   isolate,
 } from "../src/lib/runtime.ts";
+import { resolveFirstDay } from "../src/lib/strings.ts";
 
 describe("formatMessage", () => {
   test("formats a plain MF2 pattern message", () => {
@@ -52,6 +53,37 @@ describe("isolate", () => {
 });
 
 describe("Intl wrappers", () => {
+  test.each([
+    [{ firstDay: 6 }, 6],
+    [{ firstDay: 7 }, 0],
+    [undefined, 0],
+  ])("uses legacy week information or falls back to Sunday", (weekInfo, expected) => {
+    const NativeLocale = Intl.Locale;
+    const spy = vi.spyOn(Intl, "Locale").mockImplementation(function (locale) {
+      const instance = new NativeLocale(locale);
+      Object.defineProperty(instance, "getWeekInfo", { value: undefined });
+      Object.defineProperty(instance, "weekInfo", { value: weekInfo });
+      return instance;
+    });
+    try {
+      expect(resolveFirstDay("en-US")).toBe(expected);
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  test("falls back for an invalid locale without hiding other errors", () => {
+    expect(resolveFirstDay("invalid_tag")).toBe(0);
+    const spy = vi.spyOn(Intl, "Locale").mockImplementation(function () {
+      throw new Error("locale initialization failed");
+    });
+    try {
+      expect(() => resolveFirstDay("en-US")).toThrow("locale initialization failed");
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
   test("formatNumber is locale-bound", () => {
     expect(formatNumber("en-US", 1234.5)).toBe("1,234.5");
     expect(formatNumber("de-DE", 1234.5)).toBe("1.234,5");

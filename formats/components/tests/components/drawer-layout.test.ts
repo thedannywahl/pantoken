@@ -26,7 +26,7 @@ test("all drawer-layout and member examples use named regions on valid elements"
     for (const example of record!.examples) {
       const window = new Window();
       try {
-        window.document.body.innerHTML = exampleHtml(example);
+        window.document.body.innerHTML = exampleHtml(example.text);
         const regions = [...window.document.querySelectorAll('[role="region"]')];
         expect(regions.length).toBeGreaterThan(0);
         for (const region of regions) {

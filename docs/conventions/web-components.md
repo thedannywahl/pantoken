@@ -94,6 +94,10 @@ date/datetime pickers. The consistent declarative layer is the **Invoker Command
 - `instui-popover`/`instui-tray`/`instui-context-view`: already native `[popover]`, so the built-in
   `command="toggle-popover"` works with no code.
 
+`instui-tray` also uses the shared focus behavior: opening moves focus into the tray, and leaving
+focus on an obscured target dismisses it without trapping keyboard traversal or forcing focus back
+to the trigger.
+
 Drawer-layout keeps InstUI-style regions for its tray and content. Supply nonempty `tray-label`
 and `content-label` attributes on the host; they name the corresponding shadow-DOM panes and
 update when the attributes change. A label on a slotted heading or navigation element doesn't
@@ -103,6 +107,11 @@ A shared `onCommand(target, handler)` helper adds the `command` listener and, wh
 (`!("command" in HTMLButtonElement.prototype)`), falls back to a click delegate reading the same
 attributes. It listens on `target.getRootNode()` so it covers a light-DOM host (document) and the
 calendar grid (shadow root). Date helpers use **local** dates (avoid `toISOString` UTC shift).
+Calendar day buttons expose a locale-formatted full date, `aria-pressed` for selection, and
+`aria-current="date"` for today. Keyboard selection and month navigation keep focus in the calendar;
+the date input returns focus to its trigger after selection unless a change handler moved it.
+Calendar weekday headers and dates follow the locale's first day of the week when the browser
+provides `Intl.Locale.getWeekInfo()` or the older `weekInfo` property; otherwise they start on Sunday.
 
 ## Universal spacing
 

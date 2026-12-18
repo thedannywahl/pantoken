@@ -276,7 +276,7 @@ export default defineConfig({
       },
       "lint:cssdoc": {
         command:
-          'vp exec cssdoc lint --max-warnings 0 "renderers/web-components/src/**/*.css" "formats/components/src/{components,utilities,rules}/*.css" "formats/components/generated/*.css" "plugins/pantoken/*/generated/*.css"',
+          'vp exec cssdoc lint --max-warnings 0 "renderers/web-components/src/**/*.css" "formats/components/src/{components,utilities,rules}/**/*.css" "plugins/pantoken/{custom-components,layouts}/src/**/*.css" "formats/components/generated/*.css" "plugins/pantoken/*/generated/*.css"',
         dependsOn: ["build:all"],
       },
       // ── Property-based testing ────────────────────────────────────────────────────────────────
@@ -542,18 +542,23 @@ export default defineConfig({
           "vp run @pantoken/translation-adapters#build && vp run @pantoken/i18n-engine#build && vp run @pantoken/web-components#check:drift && vp run @pantoken/tinymce#check:drift && vp run @pantoken/plugin-layouts#check:drift && vp run @pantoken/scaffold#check:drift && vp run @pantoken/ai#check:drift",
       },
       "i18n:drift:fix": {
+        command: "vpx scripts/i18n-drift-fix.ts --provider copilot",
+        dependsOn: ["build:all"],
+        cache: false,
+      },
+      "i18n:drift:fix:claude": {
         command: "vpx scripts/i18n-drift-fix.ts --provider claude",
-        dependsOn: ["@pantoken/translation-adapters#build", "@pantoken/i18n-engine#build"],
+        dependsOn: ["build:all"],
         cache: false,
       },
       "i18n:drift:fix:agy": {
         command: "vpx scripts/i18n-drift-fix.ts --provider agy",
-        dependsOn: ["@pantoken/translation-adapters#build", "@pantoken/i18n-engine#build"],
+        dependsOn: ["build:all"],
         cache: false,
       },
       "i18n:drift:fix:copilot": {
         command: "vpx scripts/i18n-drift-fix.ts --provider copilot",
-        dependsOn: ["@pantoken/translation-adapters#build", "@pantoken/i18n-engine#build"],
+        dependsOn: ["build:all"],
         cache: false,
       },
       // Generate the local, git-ignored language coverage report. Keep this uncached so the report

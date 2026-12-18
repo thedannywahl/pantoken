@@ -15,6 +15,7 @@ const state = vi.hoisted(() => ({
   manifestMode: "ok" as "ok" | "bypass" | "none",
   componentSource: "/** cssdoc */\n.x{}",
   componentFinal: ".x{}",
+  missingNotice: false,
 }));
 
 const dirent = (name: string, isDir: boolean) => ({ name, isDirectory: () => isDir });
@@ -49,16 +50,21 @@ const utf8Fixture = (pathName: string): string | null => {
     if (pathName.endsWith(key)) return getValue();
   }
 
-  return ":root{--instui-x:1}";
+  if (pathName.endsWith("LUCIDE-LICENSE")) return "ISC test notice";
+  if (state.missingNotice && pathName.endsWith("formats/css/dist/style.css"))
+    return ":root{--instui-x:1}";
+  return "ISC test notice\n:root{--instui-x:1}";
 };
 
 vi.mock("node:fs", () => ({
   existsSync: () => state.exists,
   mkdtempSync: () => "/tmp/pantoken-validate-xyz",
   readdirSync: (dir: string) =>
-    String(dir).includes("/__sub")
-      ? [dirent("leaf.css", false)]
-      : [dirent("__sub", true), dirent("gen.css", false)],
+    String(dir).endsWith("/renderers/web-components/dist")
+      ? [dirent("web-components.iife.js", false), dirent("gen.css", false)]
+      : String(dir).includes("/__sub")
+        ? [dirent("leaf.css", false)]
+        : [dirent("__sub", true), dirent("gen.css", false)],
   readFileSync: (path: string, enc?: string) => {
     const pathName = String(path);
     if (pathName.endsWith("package.json")) return manifestJson();
@@ -75,7 +81,7 @@ vi.mock("node:child_process", () => ({
 }));
 
 vi.mock(import("node:os"), () => ({ tmpdir: () => "/tmp" }));
-vi.mock("@pantoken/tokens", () => ({ tokens: {} }));
+vi.mock("@pantoken/tokens", () => ({ tokens: [] }));
 vi.mock(import("@pantoken/utils"), () => ({
   danglingReferences: () => state.dangling,
   unknownReferences: () => state.unknown,
@@ -100,6 +106,7 @@ beforeEach(() => {
   state.manifestMode = "ok";
   state.componentSource = "/** cssdoc */\n.x{}";
   state.componentFinal = ".x{}";
+  state.missingNotice = false;
   exitSpy = vi.spyOn(process, "exit").mockImplementation(((code?: number) => {
     throw new ExitError(code);
   }) as never);
@@ -126,9 +133,9 @@ async function run(): Promise<number | undefined> {
 
 test("all checks pass: no exit, success line printed", async () => {
   const code = await run();
+  expect(errSpy.mock.calls.flat()).toEqual([]);
   expect(code).toBeUndefined();
   expect(logSpy.mock.calls.flat().join("\n")).toContain("all checks passed");
-  expect(errSpy).not.toHaveBeenCalled();
 });
 
 test("failures across every check exit 1", async () => {
@@ -162,4 +169,10 @@ test("a package with no CSS exports exits 1", async () => {
   const code = await run();
   expect(code).toBe(1);
   expect(errSpy.mock.calls.flat().join("\n")).toContain("no CSS exports found");
+});
+
+test("a standalone icon artifact missing its license notice exits 1", async () => {
+  state.missingNotice = true;
+  expect(await run()).toBe(1);
+  expect(errSpy.mock.calls.flat().join("\n")).toContain("standalone icon notices missing");
 });

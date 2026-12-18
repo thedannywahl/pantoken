@@ -1,4 +1,5 @@
 <div class="instui-card">
+  <!-- Checked and mixed glyphs retain the system foreground in forced colors, including disabled inputs. -->
   <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
     <label class="instui-checkbox"><input type="checkbox" checked /> محدد</label>
     <label class="instui-checkbox"><input type="checkbox" /> غير محدد</label>
@@ -7,18 +8,18 @@
     <label class="instui-checkbox -invalid"><input type="checkbox" /> حالة الخطأ</label>
     <label class="instui-checkbox"><input type="checkbox" checked disabled /> معطّل</label>
     <label class="instui-checkbox -variant-toggle">
-      <input type="checkbox" checked /> مفتاح التبديل
+      <input type="checkbox" role="switch" checked /> مفتاح التبديل
     </label>
 
     <div style="display: flex; gap: 24px; align-items: flex-start; margin-top: 4px">
       <label class="instui-checkbox -variant-toggle -label-placement-top">
-        <input type="checkbox" checked /> تسمية في الأعلى
+        <input type="checkbox" role="switch" checked /> تسمية في الأعلى
       </label>
       <label class="instui-checkbox -variant-toggle -label-placement-start">
-        <input type="checkbox" /> تسمية في البداية
+        <input type="checkbox" role="switch" /> تسمية في البداية
       </label>
       <label class="instui-checkbox -variant-toggle -label-placement-end">
-        <input type="checkbox" checked /> التسمية في النهاية
+        <input type="checkbox" role="switch" checked /> التسمية في النهاية
       </label>
     </div>
   </div>

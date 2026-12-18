@@ -36,6 +36,8 @@ pantoken generate android --out ./app/src/main --theme canvas --icons add,check
 - `res/values/dimens.xml` — dimension tokens as `<dimen name="…">…dp</dimen>`.
 - `res/drawable/ic_<name>.xml` — one VectorDrawable per requested icon (only when `icons` is set).
 
+Lucide-derived VectorDrawables include the Lucide and Feather license notices as XML comments.
+
 Reference the values from layouts and themes as `@color/…` and `@dimen/…`. Use this package for
 Android View-system (XML) UIs; for Jetpack Compose, use `@pantoken/compose`.
 

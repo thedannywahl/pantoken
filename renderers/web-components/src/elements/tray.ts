@@ -1,4 +1,5 @@
 import { trayCss } from "@pantoken/components";
+import { initTray } from "@pantoken/interactions";
 import type { ElementDefinition } from "../lib/context.ts";
 import popoverReset from "../lib/popover-reset.css?inline";
 
@@ -22,6 +23,7 @@ export const tray: ElementDefinition = {
       "instui-tray",
       class extends HTMLElement {
         static observedAttributes = ["placement", "size"];
+        private cleanupTray?: () => void;
         constructor() {
           super();
           this.attachShadow({ mode: "open" });
@@ -29,6 +31,13 @@ export const tray: ElementDefinition = {
         connectedCallback(): void {
           if (!this.hasAttribute("popover")) this.setAttribute("popover", "auto");
           this.paint();
+          this.cleanupTray?.();
+          const handle = initTray(this);
+          this.cleanupTray = () => handle.cleanup();
+        }
+        disconnectedCallback(): void {
+          this.cleanupTray?.();
+          this.cleanupTray = undefined;
         }
         attributeChangedCallback(): void {
           this.paint();

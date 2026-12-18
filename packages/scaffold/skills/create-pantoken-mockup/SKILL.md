@@ -29,6 +29,8 @@ workflow; it is for package-managed projects.
 2. Discover plugin styles from `https://pantoken.app/cdn-plugin-manifest.json`.
 3. Use canonical HTML from `https://pantoken.app/demos/<component>.html` or the component's cssdoc
    documentation. Preserve native elements, nesting, ARIA attributes, and documented state classes.
+   For `.instui-checkbox.-variant-toggle`, put `role="switch"` on the labeled checkbox input;
+   switches don't support a mixed state.
 4. Load a version-pinned token foundation first:
 
    ```html
@@ -41,12 +43,15 @@ workflow; it is for package-managed projects.
 5. Load only the required `@pantoken/components/dist/<name>.css` and plugin CSS files. Put base CSS
    before components and utilities after components. Use jsDelivr's combine endpoint when several
    stylesheets are needed.
-6. If any selected component has `needsIcons: true`, add
+6. If any selected component has `needsIcons: true`, or you load the optional `select.css`, add
    `@pantoken/components/dist/component-icons.css`. Use the full token sheet only when arbitrary
    icon tokens are required.
 7. If a component has JavaScript capability, load its per-component
    `@pantoken/interactions/dist/<name>.iife.js` after the markup and include entries from `requires`
    first. Do not load the aggregate interaction bundle unless many interactive components need it.
+   Tabs select on arrow navigation by default; add `manual-activation` to the tabs host to require
+   Enter or Space to select the focused tab. Spinner JavaScript synchronizes animation phases;
+   spinners remain usable without it and respect reduced motion.
 8. Use `var(--instui-*)` for custom styling and never invent token names.
 
 For a disposable preview, a major-version CDN pin is acceptable. Use exact versions for an artifact

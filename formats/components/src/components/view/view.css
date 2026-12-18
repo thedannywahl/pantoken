@@ -1,7 +1,6 @@
 /**
- * @component view
- * @a11y It's a neutral box with no semantics, so use semantic elements or ARIA roles for meaning and keep sufficient contrast between its background, border, and content.
- * @summary The View primitive: a neutral box with key-value modifiers for background, border, radius, shadow, display, position, overflow, and cursor. Every one of these modifiers is also available globally (bare, or chained onto any other component) — see the `background`/`border`/`shadow`/`display`/`position`/`overflow`/`cursor` utilities.
+ * @component view - The View primitive: a neutral box with key-value modifiers for background, border, radius, shadow, display, position, overflow, and cursor. Every one of these modifiers is also available globally (bare, or chained onto any other component) — see the `background`/`border`/`shadow`/`display`/`position`/`overflow`/`cursor` utilities.
+ * @remarks a11y - It's a neutral box with no semantics, so use semantic elements or ARIA roles for meaning and keep sufficient contrast between its background, border, and content.
  * @selector .pfx-view
  * @modifier -background-primary — Primary surface background.
  * @modifier -background-secondary — Secondary surface background.
@@ -59,13 +58,13 @@
  * @modifier -cursor-move — cursor: move.
  * @modifier -cursor-grab — cursor: grab.
  * @modifier -cursor-wait — cursor: wait.
- * @example -canvas-rce -docs
+ * @example canvas-rce,docs -
  * ```html
  * <div class="pfx-view -background-secondary -border-radius-medium -shadow-resting">
  *   A card-like surface.
  * </div>
  * ```
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <div class="pfx-view -background-primary --p-md">Primary surface.</div>
  * <div class="pfx-view -background-secondary --p-md">Secondary surface.</div>
@@ -104,12 +103,16 @@
  * <div class="pfx-view -overflow-x-visible -overflow-y-visible">Visible overflow.</div>
  * <div class="pfx-view -overflow-x-hidden -overflow-y-hidden">Hidden overflow.</div>
  * <div class="pfx-view -overflow-x-auto -overflow-y-auto">Automatic overflow.</div>
- * <div class="pfx-view -overflow-x-scroll -overflow-y-scroll" tabindex="0" role="region" aria-label="Scrollable course notes">Scrollable notes.</div>
+ * <div class="pfx-view -overflow-x-scroll -overflow-y-scroll" tabindex="0" role="region" aria-label="Scrollable course notes" style="max-block-size: 3rem">
+ *   <p>Review the course outline.</p>
+ *   <p>Complete the first assignment.</p>
+ *   <p>Bring questions to the next meeting.</p>
+ * </div>
  * <div class="pfx-view -overflow-x-clip -overflow-y-clip">Clipped overflow.</div>
  * <div class="pfx-view -cursor-auto">Automatic cursor.</div>
  * <div class="pfx-view -cursor-default">Default cursor.</div>
  * <button class="pfx-view -cursor-pointer" type="button">Open notes</button>
- * <button class="pfx-view -cursor-not-allowed" type="button" disabled>Notes unavailable</button>
+ * <button class="pfx-view pfx-button -cursor-not-allowed" type="button" disabled>Notes unavailable</button>
  * <p class="pfx-view -cursor-text">Select this text.</p>
  * <div class="pfx-view -cursor-move">Move cursor preview.</div>
  * <div class="pfx-view -cursor-grab">Grab cursor preview.</div>

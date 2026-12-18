@@ -2,18 +2,229 @@
   "version": 1,
   "entries": [
     {
-      "token": "--instui-component-side-nav-bar-new-insitution-logo-gap",
-      "deprecatedIn": "ui@11.7.7",
-      "removeIn": "ui@11.8.0",
-      "replacement": "--instui-component-side-nav-bar-new-institution-logo-gap",
-      "note": "The upstream token corrected the institution spelling."
+      "token": "--instui-component-collapse-button-inner-focus-outline-color",
+      "deprecatedIn": "design-tokens@v3.0.0",
+      "removeIn": "design-tokens@3.2.0",
+      "frozen": {
+        "rebrand": {
+          "value": "#00000000",
+          "syntax": "*",
+          "inherits": true
+        },
+        "canvas": {
+          "value": "#ffffff",
+          "syntax": "*",
+          "inherits": true
+        },
+        "canvasHighContrast": {
+          "value": "#ffffff",
+          "syntax": "*",
+          "inherits": true
+        }
+      },
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
     },
     {
-      "token": "--instui-component-side-nav-bar-new-insitution-logo-padding",
-      "deprecatedIn": "ui@11.7.7",
-      "removeIn": "ui@11.8.0",
-      "replacement": "--instui-component-side-nav-bar-new-institution-logo-padding",
-      "note": "The upstream token corrected the institution spelling."
+      "token": "--instui-component-collapse-button-outer-focus-outline-color",
+      "deprecatedIn": "design-tokens@v3.0.0",
+      "removeIn": "design-tokens@3.2.0",
+      "frozen": {
+        "rebrand": {
+          "value": "light-dark(#2B7ABC, #4798E3)",
+          "syntax": "*",
+          "inherits": true
+        },
+        "canvas": {
+          "value": "#00000000",
+          "syntax": "*",
+          "inherits": true
+        },
+        "canvasHighContrast": {
+          "value": "#00000000",
+          "syntax": "*",
+          "inherits": true
+        }
+      },
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-component-sub-nav-item-icon-color",
+      "deprecatedIn": "design-tokens@v3.0.0",
+      "removeIn": "design-tokens@3.2.0",
+      "frozen": {
+        "rebrand": {
+          "value": "light-dark(#273540, #ffffff)",
+          "syntax": "*",
+          "inherits": true
+        },
+        "canvas": {
+          "value": "#2B7ABC",
+          "syntax": "*",
+          "inherits": true
+        },
+        "canvasHighContrast": {
+          "value": "#1E5C90",
+          "syntax": "*",
+          "inherits": true
+        }
+      },
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-component-sub-nav-item-inner-focus-outline-color",
+      "deprecatedIn": "design-tokens@v3.0.0",
+      "removeIn": "design-tokens@3.2.0",
+      "frozen": {
+        "rebrand": {
+          "value": "#00000000",
+          "syntax": "*",
+          "inherits": true
+        },
+        "canvas": {
+          "value": "#2B7ABC",
+          "syntax": "*",
+          "inherits": true
+        },
+        "canvasHighContrast": {
+          "value": "#2369A4",
+          "syntax": "*",
+          "inherits": true
+        }
+      },
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-component-sub-nav-item-outer-focus-outline-color",
+      "deprecatedIn": "design-tokens@v3.0.0",
+      "removeIn": "design-tokens@3.2.0",
+      "frozen": {
+        "rebrand": {
+          "value": "light-dark(#2B7ABC, #4798E3)",
+          "syntax": "*",
+          "inherits": true
+        },
+        "canvas": {
+          "value": "#00000000",
+          "syntax": "*",
+          "inherits": true
+        },
+        "canvasHighContrast": {
+          "value": "#00000000",
+          "syntax": "*",
+          "inherits": true
+        }
+      },
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-component-sub-nav-item-selected-icon-color",
+      "deprecatedIn": "design-tokens@v3.0.0",
+      "removeIn": "design-tokens@3.2.0",
+      "frozen": {
+        "rebrand": {
+          "value": "light-dark(#ffffff, #1C222B)",
+          "syntax": "*",
+          "inherits": true
+        },
+        "canvas": {
+          "value": "#ffffff",
+          "syntax": "*",
+          "inherits": true
+        },
+        "canvasHighContrast": {
+          "value": "#ffffff",
+          "syntax": "*",
+          "inherits": true
+        }
+      },
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-component-sub-nav-item-selected-inner-focus-outline-color",
+      "deprecatedIn": "design-tokens@v3.0.0",
+      "removeIn": "design-tokens@3.2.0",
+      "frozen": {
+        "rebrand": {
+          "value": "#00000000",
+          "syntax": "*",
+          "inherits": true
+        },
+        "canvas": {
+          "value": "#ffffff",
+          "syntax": "*",
+          "inherits": true
+        },
+        "canvasHighContrast": {
+          "value": "#ffffff",
+          "syntax": "*",
+          "inherits": true
+        }
+      },
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-component-sub-nav-item-selected-outer-focus-outline-color",
+      "deprecatedIn": "design-tokens@v3.0.0",
+      "removeIn": "design-tokens@3.2.0",
+      "frozen": {
+        "rebrand": {
+          "value": "light-dark(#2B7ABC, #4798E3)",
+          "syntax": "*",
+          "inherits": true
+        },
+        "canvas": {
+          "value": "#00000000",
+          "syntax": "*",
+          "inherits": true
+        },
+        "canvasHighContrast": {
+          "value": "#00000000",
+          "syntax": "*",
+          "inherits": true
+        }
+      },
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-icon-accessibility",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "frozen": {
+        "rebrand": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%224%22%20r%3D%221%22%2F%3E%3Cpath%20d%3D%22m18%2019%201-7-6%201%22%2F%3E%3Cpath%20d%3D%22m5%208%203-3%205.5%203-2.36%203.5%22%2F%3E%3Cpath%20d%3D%22M4.24%2014.5a5%205%200%200%200%206.88%206%22%2F%3E%3Cpath%20d%3D%22M13.76%2017.5a5%205%200%200%200-6.88-6%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvas": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%224%22%20r%3D%221%22%2F%3E%3Cpath%20d%3D%22m18%2019%201-7-6%201%22%2F%3E%3Cpath%20d%3D%22m5%208%203-3%205.5%203-2.36%203.5%22%2F%3E%3Cpath%20d%3D%22M4.24%2014.5a5%205%200%200%200%206.88%206%22%2F%3E%3Cpath%20d%3D%22M13.76%2017.5a5%205%200%200%200-6.88-6%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvasHighContrast": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%224%22%20r%3D%221%22%2F%3E%3Cpath%20d%3D%22m18%2019%201-7-6%201%22%2F%3E%3Cpath%20d%3D%22m5%208%203-3%205.5%203-2.36%203.5%22%2F%3E%3Cpath%20d%3D%22M4.24%2014.5a5%205%200%200%200%206.88%206%22%2F%3E%3Cpath%20d%3D%22M13.76%2017.5a5%205%200%200%200-6.88-6%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        }
+      },
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
     },
     {
       "token": "--instui-icon-angry",
@@ -26,6 +237,47 @@
       "deprecatedIn": "ui@11.7.6",
       "removeIn": "ui@11.8.0",
       "note": "The upstream icon was removed and has no pantoken implementation reference."
+    },
+    {
+      "token": "--instui-icon-bike",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "frozen": {
+        "rebrand": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2218.5%22%20cy%3D%2217.5%22%20r%3D%223.5%22%2F%3E%3Ccircle%20cx%3D%225.5%22%20cy%3D%2217.5%22%20r%3D%223.5%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%225%22%20r%3D%221%22%2F%3E%3Cpath%20d%3D%22M12%2017.5V14l-3-3%204-3%202%203h2%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvas": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2218.5%22%20cy%3D%2217.5%22%20r%3D%223.5%22%2F%3E%3Ccircle%20cx%3D%225.5%22%20cy%3D%2217.5%22%20r%3D%223.5%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%225%22%20r%3D%221%22%2F%3E%3Cpath%20d%3D%22M12%2017.5V14l-3-3%204-3%202%203h2%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvasHighContrast": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2218.5%22%20cy%3D%2217.5%22%20r%3D%223.5%22%2F%3E%3Ccircle%20cx%3D%225.5%22%20cy%3D%2217.5%22%20r%3D%223.5%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%225%22%20r%3D%221%22%2F%3E%3Cpath%20d%3D%22M12%2017.5V14l-3-3%204-3%202%203h2%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        }
+      },
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
     },
     {
       "token": "--instui-icon-frown",
@@ -47,10 +299,215 @@
       "note": "The upstream icon was removed and has no pantoken implementation reference."
     },
     {
+      "token": "--instui-icon-link-2",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "frozen": {
+        "rebrand": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2017H7A5%205%200%200%201%207%207h2%22%2F%3E%3Cpath%20d%3D%22M15%207h2a5%205%200%201%201%200%2010h-2%22%2F%3E%3Cline%20x1%3D%228%22%20x2%3D%2216%22%20y1%3D%2212%22%20y2%3D%2212%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvas": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2017H7A5%205%200%200%201%207%207h2%22%2F%3E%3Cpath%20d%3D%22M15%207h2a5%205%200%201%201%200%2010h-2%22%2F%3E%3Cline%20x1%3D%228%22%20x2%3D%2216%22%20y1%3D%2212%22%20y2%3D%2212%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvasHighContrast": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2017H7A5%205%200%200%201%207%207h2%22%2F%3E%3Cpath%20d%3D%22M15%207h2a5%205%200%201%201%200%2010h-2%22%2F%3E%3Cline%20x1%3D%228%22%20x2%3D%2216%22%20y1%3D%2212%22%20y2%3D%2212%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        }
+      },
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-icon-link-2-off",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "frozen": {
+        "rebrand": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2017H7A5%205%200%200%201%207%207%22%2F%3E%3Cpath%20d%3D%22M15%207h2a5%205%200%200%201%204%208%22%2F%3E%3Cline%20x1%3D%228%22%20x2%3D%2212%22%20y1%3D%2212%22%20y2%3D%2212%22%2F%3E%3Cline%20x1%3D%222%22%20x2%3D%2222%22%20y1%3D%222%22%20y2%3D%2222%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvas": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2017H7A5%205%200%200%201%207%207%22%2F%3E%3Cpath%20d%3D%22M15%207h2a5%205%200%200%201%204%208%22%2F%3E%3Cline%20x1%3D%228%22%20x2%3D%2212%22%20y1%3D%2212%22%20y2%3D%2212%22%2F%3E%3Cline%20x1%3D%222%22%20x2%3D%2222%22%20y1%3D%222%22%20y2%3D%2222%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvasHighContrast": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2017H7A5%205%200%200%201%207%207%22%2F%3E%3Cpath%20d%3D%22M15%207h2a5%205%200%200%201%204%208%22%2F%3E%3Cline%20x1%3D%228%22%20x2%3D%2212%22%20y1%3D%2212%22%20y2%3D%2212%22%2F%3E%3Cline%20x1%3D%222%22%20x2%3D%2222%22%20y1%3D%222%22%20y2%3D%2222%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        }
+      },
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
       "token": "--instui-icon-meh",
       "deprecatedIn": "ui@11.7.6",
       "removeIn": "ui@11.8.0",
       "note": "The upstream icon was removed and has no pantoken implementation reference."
+    },
+    {
+      "token": "--instui-icon-navigation-2",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "frozen": {
+        "rebrand": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolygon%20points%3D%2212%202%2019%2021%2012%2017%205%2021%2012%202%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvas": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolygon%20points%3D%2212%202%2019%2021%2012%2017%205%2021%2012%202%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvasHighContrast": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolygon%20points%3D%2212%202%2019%2021%2012%2017%205%2021%2012%202%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        }
+      },
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-icon-navigation-2-off",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "frozen": {
+        "rebrand": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9.31%209.31%205%2021l7-4%207%204-1.17-3.17%22%2F%3E%3Cpath%20d%3D%22M14.53%208.88%2012%202l-1.17%203.17%22%2F%3E%3Cline%20x1%3D%222%22%20x2%3D%2222%22%20y1%3D%222%22%20y2%3D%2222%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvas": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9.31%209.31%205%2021l7-4%207%204-1.17-3.17%22%2F%3E%3Cpath%20d%3D%22M14.53%208.88%2012%202l-1.17%203.17%22%2F%3E%3Cline%20x1%3D%222%22%20x2%3D%2222%22%20y1%3D%222%22%20y2%3D%2222%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvasHighContrast": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9.31%209.31%205%2021l7-4%207%204-1.17-3.17%22%2F%3E%3Cpath%20d%3D%22M14.53%208.88%2012%202l-1.17%203.17%22%2F%3E%3Cline%20x1%3D%222%22%20x2%3D%2222%22%20y1%3D%222%22%20y2%3D%2222%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        }
+      },
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-icon-person-standing",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "frozen": {
+        "rebrand": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%225%22%20r%3D%221%22%2F%3E%3Cpath%20d%3D%22m9%2020%203-6%203%206%22%2F%3E%3Cpath%20d%3D%22m6%208%206%202%206-2%22%2F%3E%3Cpath%20d%3D%22M12%2010v4%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvas": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%225%22%20r%3D%221%22%2F%3E%3Cpath%20d%3D%22m9%2020%203-6%203%206%22%2F%3E%3Cpath%20d%3D%22m6%208%206%202%206-2%22%2F%3E%3Cpath%20d%3D%22M12%2010v4%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvasHighContrast": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%225%22%20r%3D%221%22%2F%3E%3Cpath%20d%3D%22m9%2020%203-6%203%206%22%2F%3E%3Cpath%20d%3D%22m6%208%206%202%206-2%22%2F%3E%3Cpath%20d%3D%22M12%2010v4%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        }
+      },
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
     },
     {
       "token": "--instui-icon-podcast",
@@ -71,10 +528,174 @@
       "note": "The upstream icon was removed and has no pantoken implementation reference."
     },
     {
+      "token": "--instui-icon-square-split-horizontal",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "frozen": {
+        "rebrand": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202v20%22%2F%3E%3Cpath%20d%3D%22M16%203h3a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202h-3%22%2F%3E%3Cpath%20d%3D%22M8%2021H5a2%202%200%200%201-2-2V5a2%202%200%200%201%202-2h3%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvas": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202v20%22%2F%3E%3Cpath%20d%3D%22M16%203h3a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202h-3%22%2F%3E%3Cpath%20d%3D%22M8%2021H5a2%202%200%200%201-2-2V5a2%202%200%200%201%202-2h3%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvasHighContrast": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202v20%22%2F%3E%3Cpath%20d%3D%22M16%203h3a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202h-3%22%2F%3E%3Cpath%20d%3D%22M8%2021H5a2%202%200%200%201-2-2V5a2%202%200%200%201%202-2h3%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        }
+      },
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-icon-square-split-vertical",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "frozen": {
+        "rebrand": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%2012h20%22%2F%3E%3Cpath%20d%3D%22M21%2016v3a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-3%22%2F%3E%3Cpath%20d%3D%22M3%208V5a2%202%200%200%201%202-2h14a2%202%200%200%201%202%202v3%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvas": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%2012h20%22%2F%3E%3Cpath%20d%3D%22M21%2016v3a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-3%22%2F%3E%3Cpath%20d%3D%22M3%208V5a2%202%200%200%201%202-2h14a2%202%200%200%201%202%202v3%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvasHighContrast": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%2012h20%22%2F%3E%3Cpath%20d%3D%22M21%2016v3a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-3%22%2F%3E%3Cpath%20d%3D%22M3%208V5a2%202%200%200%201%202-2h14a2%202%200%200%201%202%202v3%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        }
+      },
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
       "token": "--instui-icon-trash-2",
       "deprecatedIn": "ui@11.7.6",
       "removeIn": "ui@11.8.0",
       "note": "The upstream icon was removed and has no pantoken implementation reference."
+    },
+    {
+      "token": "--instui-icon-unlink",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "frozen": {
+        "rebrand": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m18.84%2012.25%201.72-1.71h-.02a5.004%205.004%200%200%200-.12-7.07%205.006%205.006%200%200%200-6.95%200l-1.72%201.71%22%2F%3E%3Cpath%20d%3D%22m5.17%2011.75-1.71%201.71a5.004%205.004%200%200%200%20.12%207.07%205.006%205.006%200%200%200%206.95%200l1.71-1.71%22%2F%3E%3Cline%20x1%3D%228%22%20x2%3D%228%22%20y1%3D%222%22%20y2%3D%225%22%2F%3E%3Cline%20x1%3D%222%22%20x2%3D%225%22%20y1%3D%228%22%20y2%3D%228%22%2F%3E%3Cline%20x1%3D%2216%22%20x2%3D%2216%22%20y1%3D%2219%22%20y2%3D%2222%22%2F%3E%3Cline%20x1%3D%2219%22%20x2%3D%2222%22%20y1%3D%2216%22%20y2%3D%2216%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvas": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m18.84%2012.25%201.72-1.71h-.02a5.004%205.004%200%200%200-.12-7.07%205.006%205.006%200%200%200-6.95%200l-1.72%201.71%22%2F%3E%3Cpath%20d%3D%22m5.17%2011.75-1.71%201.71a5.004%205.004%200%200%200%20.12%207.07%205.006%205.006%200%200%200%206.95%200l1.71-1.71%22%2F%3E%3Cline%20x1%3D%228%22%20x2%3D%228%22%20y1%3D%222%22%20y2%3D%225%22%2F%3E%3Cline%20x1%3D%222%22%20x2%3D%225%22%20y1%3D%228%22%20y2%3D%228%22%2F%3E%3Cline%20x1%3D%2216%22%20x2%3D%2216%22%20y1%3D%2219%22%20y2%3D%2222%22%2F%3E%3Cline%20x1%3D%2219%22%20x2%3D%2222%22%20y1%3D%2216%22%20y2%3D%2216%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvasHighContrast": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m18.84%2012.25%201.72-1.71h-.02a5.004%205.004%200%200%200-.12-7.07%205.006%205.006%200%200%200-6.95%200l-1.72%201.71%22%2F%3E%3Cpath%20d%3D%22m5.17%2011.75-1.71%201.71a5.004%205.004%200%200%200%20.12%207.07%205.006%205.006%200%200%200%206.95%200l1.71-1.71%22%2F%3E%3Cline%20x1%3D%228%22%20x2%3D%228%22%20y1%3D%222%22%20y2%3D%225%22%2F%3E%3Cline%20x1%3D%222%22%20x2%3D%225%22%20y1%3D%228%22%20y2%3D%228%22%2F%3E%3Cline%20x1%3D%2216%22%20x2%3D%2216%22%20y1%3D%2219%22%20y2%3D%2222%22%2F%3E%3Cline%20x1%3D%2219%22%20x2%3D%2222%22%20y1%3D%2216%22%20y2%3D%2216%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        }
+      },
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
+    },
+    {
+      "token": "--instui-icon-unlink-2",
+      "deprecatedIn": "lucide@1.90.0",
+      "removeIn": "lucide@1.92.0",
+      "frozen": {
+        "rebrand": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%207h2a5%205%200%200%201%200%2010h-2m-6%200H7A5%205%200%200%201%207%207h2%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvas": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%207h2a5%205%200%200%201%200%2010h-2m-6%200H7A5%205%200%200%201%207%207h2%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        },
+        "canvasHighContrast": {
+          "value": "url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%207h2a5%205%200%200%201%200%2010h-2m-6%200H7A5%205%200%200%201%207%207h2%22%2F%3E%3C%2Fsvg%3E')",
+          "syntax": "<image>",
+          "inherits": true,
+          "meta": {
+            "kind": "icon",
+            "source": "lucide",
+            "viewBox": "0 0 24 24",
+            "bidirectional": false
+          }
+        }
+      },
+      "note": "Frozen from the last verified upstream build; no replacement inferred."
     }
   ]
 }

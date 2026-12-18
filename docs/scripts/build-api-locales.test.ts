@@ -166,6 +166,7 @@ beforeEach(() => {
 
 afterEach(() => {
   process.exitCode = savedExit;
+  vi.unstubAllEnvs();
   vi.restoreAllMocks();
 });
 
@@ -286,7 +287,8 @@ test.each([
   ["Fr", ["de"]],
   ["Pastel", ["cy", "es", "fr", "fr-CA", "id", "ms", "nl", "pt", "pt-BR", "tr"]],
   ["Menu", ["da", "fr", "fr-CA", "id", "ms", "nl", "pl", "pt", "pt-BR"]],
-  ["Design", ["da", "nb", "pt", "pt-BR", "sv"]],
+  ["Design", ["da", "de", "nb", "pt", "pt-BR", "sv"]],
+  ["Options", ["fr", "fr-CA"]],
   ["link", ["da", "de", "pt", "pt-BR"]],
   ["Guides", ["fr", "fr-CA"]],
   ["General", ["ca", "es"]],
@@ -416,6 +418,48 @@ test("incomplete compatibility translations fail before removing generated API t
   expect(spawnSync).not.toHaveBeenCalled();
 });
 
+test("render-only mode uses prepared sources and cached prose without generating or spawning", async () => {
+  vi.stubEnv("DOCS_API_RENDER_ONLY", "1");
+  vi.stubEnv("DOCS_TRANSLATION_ADAPTER", "ai");
+  readFileSync.mockImplementation((path) => {
+    if (path.endsWith("docs.api.pot")) return POT;
+    if (path.endsWith("docs.api.po"))
+      return [
+        GLOSSARY_PO,
+        'msgctxt "docs.api:prose"',
+        'msgid "A short description of the button component."',
+        'msgstr "A gomb rövid leírása."',
+        "",
+        'msgctxt "docs.api:prose"',
+        'msgid "Regular prose describing how to use the component."',
+        'msgstr "A komponens használata."',
+        "",
+      ].join("\n");
+    return path.endsWith("typedoc-sidebar.json") ? SIDEBAR : MARKDOWN;
+  });
+  const { buildPromise } = await import("./build-api-locales.ts");
+  await buildPromise;
+  expect(process.exitCode).toBeUndefined();
+  expect(spawnSync).not.toHaveBeenCalled();
+  expect(spawn).not.toHaveBeenCalled();
+  expect(refreshApiPot).not.toHaveBeenCalled();
+  expect(renderGeneratedValues).not.toHaveBeenCalled();
+  expect(rmSync.mock.calls.some((args) => args[0] === "/api")).toBe(false);
+  expect(writtenTo("index.md")).toContain("A komponens használata.");
+});
+
+test("render-only mode fails on missing prose instead of rendering English fallback", async () => {
+  vi.stubEnv("DOCS_API_RENDER_ONLY", "1");
+  const { buildPromise } = await import("./build-api-locales.ts");
+  await buildPromise;
+  expect(process.exitCode).toBe(1);
+  expect(errSpy).toHaveBeenCalledWith(
+    expect.objectContaining({ message: expect.stringContaining("missing reviewed") }),
+  );
+  expect(spawnSync).not.toHaveBeenCalled();
+  expect(spawn).not.toHaveBeenCalled();
+});
+
 test("escapes stray prose tags without changing Markdown code or balanced HTML", async () => {
   const { escapeBareHtmlTags } = await import("./build-api-locales.ts");
 
@@ -491,4 +535,16 @@ test("keeps API identifiers and code-shaped prose verbatim", async () => {
   ]) {
     expect(isRequiredVerbatimApiUnit(source), source).toBe(false);
   }
+});
+
+test.each([
+  ["WCAG 2.2 1.4.3", true],
+  ["WCAG 2.2 1.4.11, 2.4.7", true],
+  ["WCAG 2.2 2.3.3, 2.2.2", true],
+  ["WCAG 2.2 1.4.3 explains contrast", false],
+  ["WCAG 2.2 1.4", false],
+  ["WCAG 2.2 1.4.3, invalid", false],
+])("classifies WCAG reference %j as verbatim: %s", async (source, expected) => {
+  const { isRequiredVerbatimApiUnit } = await import("./build-api-locales.ts");
+  expect(isRequiredVerbatimApiUnit(source)).toBe(expected);
 });

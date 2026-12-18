@@ -12,7 +12,7 @@
  *
  * @module
  */
-import { copyFileSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { NON_ROOT_LOCALES } from "../.vitepress/i18n.ts";
 import { loadDemoI18n, renderDemoI18n } from "./demo-i18n.ts";
@@ -21,17 +21,23 @@ const docsRoot = join(import.meta.dirname, "..");
 const demosSrc = join(docsRoot, "demos");
 const demosOut = join(docsRoot, "public", "demos");
 
-/** Copy every `.html` file from `srcDir` into `outDir` (creating it if needed). Returns the count. */
-function copyHtmlDir(srcDir: string, outDir: string): number {
+/** Stage localized HTML and its optional CSS and JavaScript siblings. Returns the HTML count. */
+export function copyLocalizedDemos(srcDir: string, outDir: string): number {
   mkdirSync(outDir, { recursive: true });
   if (!existsSync(srcDir)) return 0;
-  let count = 0;
-  for (const file of readdirSync(srcDir)) {
-    if (!file.endsWith(".html")) continue;
+  const files = readdirSync(srcDir).filter((file) => file.endsWith(".html"));
+  for (const file of files) {
     copyFileSync(join(srcDir, file), join(outDir, file));
-    count += 1;
+    const name = file.slice(0, -".html".length);
+    for (const extension of ["css", "js"]) {
+      const sibling = `${name}.${extension}`;
+      const source = join(srcDir, sibling);
+      const destination = join(outDir, sibling);
+      if (existsSync(source)) copyFileSync(source, destination);
+      else rmSync(destination, { force: true });
+    }
   }
-  return count;
+  return files.length;
 }
 
 /** Render and stage component-local demo files to the runner's stable flat URLs. */
@@ -73,7 +79,7 @@ export function stageDemoSnippets(): number {
   let count = copyRootDemos(demosSrc, demosOut);
   for (const locale of NON_ROOT_LOCALES) {
     const localeOut = join(docsRoot, "public", locale, "demos");
-    count += copyHtmlDir(join(docsRoot, locale, "demos"), localeOut);
+    count += copyLocalizedDemos(join(docsRoot, locale, "demos"), localeOut);
   }
   return count;
 }

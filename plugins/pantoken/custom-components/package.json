@@ -34,7 +34,6 @@
     "check": "vp run generate && vp check"
   },
   "dependencies": {
-    "@pantoken/components": "workspace:*",
     "@pantoken/model": "workspace:*",
     "@pantoken/plugin-kit": "workspace:*"
   },

@@ -44,6 +44,7 @@ export interface RegisterContext {
       invoker?: boolean;
       valueChange?: "value" | "checked";
       childrenChange?: boolean;
+      hideEmptySlots?: readonly string[];
     },
   ) => void;
   /** Build a `.instui-<name>` class with an optional `-color-<variant>` modifier from `variant`. */

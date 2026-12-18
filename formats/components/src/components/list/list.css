@@ -1,19 +1,21 @@
 /**
- * @component list
+ * @component list - A list with token-driven item spacing.
  * @selector .pfx-list
- * @a11y Use a real `<ul>` or `<ol>` with `<li>` children. Removing markers with `-unstyled` can make some screen readers drop the list semantics, so add `role="list"` when the list structure matters.
- * @summary A list with token-driven item spacing.
- * @remarks Sets its own `padding-inline-start` for list indentation; chaining a `-p*`/`-padding*` spacing utility modifier overrides that built-in value. See the `list.item` member for the individual items.
+ * @remarks a11y - Use a real `<ul>` or `<ol>` with `<li>` children. Removing markers with `-unstyled` can make some screen readers drop the list semantics, so add `role="list"` when the list structure matters.
+ * @remarks - Sets its own `padding-inline-start` for list indentation; chaining a `-p*`/`-padding*` spacing utility modifier overrides that built-in value. See the `list.item` member for the individual items.
  * @modifier -inline — Lay items out inline (horizontal).
  * @modifier -unstyled — Remove markers and padding.
- * @modifier -size-sm — Small. @affects list.item — Scales the item spacing to match.
- * @modifier -size-md — Medium (default). @affects list.item — Scales the item spacing to match.
- * @modifier -size-lg — Large. @affects list.item — Scales the item spacing to match.
+ * @modifier -size-sm — Small.
+ * @modifier -size-md — Medium (default).
+ * @modifier -size-lg — Large.
+ * @affects modifier(.-size-sm) -> component:list.item — Scales the item spacing to match.
+ * @affects modifier(.-size-md) -> component:list.item — Scales the item spacing to match.
+ * @affects modifier(.-size-lg) -> component:list.item — Scales the item spacing to match.
  * @structure
  * .pfx-list {
  *   li:many {}
  * }
- * @example -canvas-rce -docs
+ * @example canvas-rce,docs -
  * ```html
  * <ul class="pfx-list">
  *   <li>First item</li>
@@ -21,7 +23,7 @@
  *   <li>Third item</li>
  * </ul>
  * ```
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <ul class="pfx-list -size-sm"><li>Small first item</li><li>Small second item</li></ul>
  * <ul class="pfx-list -size-md"><li>Medium first item</li><li>Medium second item</li></ul>

@@ -92,6 +92,7 @@ test("imports exact authored targets, preserves separate engine/check results an
   expect(row.digest).toMatch(/^[a-f0-9]{64}$/u);
   expect(row.warnings).toContain("Outdated browser: results may be unreliable");
   expect(loadAccessibilitySnapshot(JSON.parse(JSON.stringify(snapshot)))).toEqual(snapshot);
+  expect(JSON.stringify(loadAccessibilitySnapshot(snapshot))).toBe(JSON.stringify(snapshot));
 });
 
 test("keeps missing supplemental npm tiers visible instead of turning them into passes", () => {
@@ -287,7 +288,7 @@ test("handles pages without tokens and skips unrelated unaudited utilities", () 
 
 test("checked-in evidence has supported coverage and retains real review/failure gaps", () => {
   const snapshot = loadAccessibilitySnapshot(snapshotJson);
-  expect(Object.keys(snapshot.records)).toHaveLength(97);
+  expect(Object.keys(snapshot.records)).toHaveLength(99);
   expect(snapshot.records.badge).toHaveLength(4);
   expect(snapshot.records.alert).toHaveLength(8);
   const details = Object.values(snapshot.records).flatMap((rows) =>
@@ -298,6 +299,8 @@ test("checked-in evidence has supported coverage and retains real review/failure
   expect(snapshot.records.modal).toHaveLength(72);
   expect(snapshot.records["agent-shell"]).toHaveLength(4);
   expect(snapshot.records["ai-gradient"]).toHaveLength(4);
+  expect(snapshot.records["global-nav-bar"]).toHaveLength(4);
+  expect(snapshot.records["global-nav-bar.item"]).toHaveLength(4);
   expect(snapshot.records.truncate).toHaveLength(4);
 });
 

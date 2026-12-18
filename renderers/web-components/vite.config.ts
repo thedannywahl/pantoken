@@ -41,4 +41,4 @@ export default extendBase({
     // Exports are hand-managed so the static ./components.css export survives.
     exports: false,
   },
-});
+}) as ReturnType<typeof extendBase>;

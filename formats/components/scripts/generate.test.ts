@@ -12,7 +12,9 @@ vi.mock("node:fs", () => ({ mkdirSync, writeFileSync, readFileSync }));
 
 // Stub heavy data deps so the script is fast and hermetic.
 vi.mock("@pantoken/icons", () => ({ icons: [] }));
-vi.mock("@pantoken/tokens", () => ({ tokens: [] }));
+vi.mock("@pantoken/tokens", () => ({
+  tokens: [{ name: "--instui-icon-check", value: "url(check.svg)" }],
+}));
 vi.mock("@pantoken/utils", () => ({
   colorUtilitiesCss: () => "/* color-utilities */",
   tokenUtilitiesCss: () => "/* token-utilities */",
@@ -24,7 +26,7 @@ vi.mock("../src/index.ts", () => ({
   baseCss: () => "/* base */",
   componentsCss: () => "/* components */",
   proseCss: () => "/* prose */",
-  selectCss: () => "/* select */",
+  selectCss: () => "option::checkmark { mask: var(--instui-icon-check); }",
   iconGlyphsCss: () => "/* icons */",
   layoutUtilitiesCss: () => "/* layout */",
   responsiveUtilitiesCss: () => "/* responsive */",
@@ -73,6 +75,13 @@ test("writes prose.css via applyMinify", () => {
 
 test("writes select.css via applyMinify", () => {
   expect(writtenFiles()).toContain("select.css");
+});
+
+test("includes icons referenced only by the optional select sheet", () => {
+  const iconSheet = writeFileSync.mock.calls.find(
+    ([p]) => basename(String(p)) === "component-icons.css",
+  );
+  expect(iconSheet?.[1]).toContain("--instui-icon-check: url(check.svg)");
 });
 
 test("does not rewrite the generated records sheet when its contents are unchanged", async () => {

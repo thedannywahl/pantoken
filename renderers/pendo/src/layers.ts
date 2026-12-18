@@ -47,7 +47,7 @@ export const LAYER_ORDER = [
 ] as const;
 
 /** A component's authored CSS and the cascade layer it belongs in. */
-export interface ComponentLayer {
+interface ComponentLayer {
   layer: (typeof LAYER_ORDER)[number];
   css: string;
 }

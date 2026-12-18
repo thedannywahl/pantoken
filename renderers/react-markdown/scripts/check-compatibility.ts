@@ -5,7 +5,9 @@ import { InstuiMarkdown } from "../dist/index.mjs";
 import { commandTargetVersions, targetVersions } from "../../../scripts/release/target-versions.ts";
 
 /** Render Markdown through the installed react-markdown and Instructure component pipeline. */
-export function checkCompatibility(version = targetVersions("@pantoken/react-markdown")[0]): void {
+export function checkCompatibility(
+  version: string = targetVersions("@pantoken/react-markdown")[0],
+): void {
   if (!/^\d+\.\d+\.\d+$/u.test(version))
     throw new Error(`Invalid react-markdown release: ${version}`);
   const html = renderToStaticMarkup(

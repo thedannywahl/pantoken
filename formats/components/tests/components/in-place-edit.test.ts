@@ -15,4 +15,13 @@ test("in-place-edit reads as text, gets input chrome on focus, and has a readonl
   expect(css).toMatch(/&:focus/u);
   expect(css).toContain("var(--instui-component-text-input-border-color)");
   expect(css).toMatch(/&\.-readonly/u);
+  expect(css).toContain("&:focus:not(.-readonly)");
+  expect(css).toContain("&:focus-visible");
+});
+
+test("editable focus chrome doesn't override the keyboard focus outline", () => {
+  const css = inPlaceEditCss({ prefix: "instui" });
+  const focusRule = css.match(/&:focus:not\(\.-readonly\)\s*\{([^}]*)\}/u);
+  expect(focusRule).not.toBeNull();
+  expect(focusRule?.[1]).not.toMatch(/outline\s*:/u);
 });

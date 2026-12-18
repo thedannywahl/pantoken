@@ -9,6 +9,20 @@ test("button: emits exactly one well-formed cssdoc record with no token drift", 
   validate(button);
 });
 
+test("button guidance distinguishes aria-disabled styling from preventing activation", () => {
+  const css = buttonCss({ prefix: "instui" });
+  expect(css).toContain("doesn't prevent activation or form submission");
+  expect(css).toContain("the application must suppress every activation");
+});
+
+test("disabled buttons use system colors when more contrast is requested", () => {
+  const css = buttonCss({ prefix: "instui" });
+  expect(css).toContain("@media (prefers-contrast: more)");
+  expect(css).toContain("background: Canvas;");
+  expect(css).toContain("border-color: CanvasText;");
+  expect(css).toContain("color: CanvasText;");
+});
+
 test("button has primary default plus secondary and danger variants", () => {
   const css = buttonCss({ prefix: "instui" });
   expect(css).toContain("@scope (.instui-button)");
@@ -70,6 +84,25 @@ test("button gains icon, condensed, and toggle modifiers", () => {
   expect(css).toContain("&.-condensed");
   expect(css).toContain('&.-toggle[aria-pressed="true"]');
   expect(css).toContain("&.-without-border"); // InstUI withBorder={false}
+});
+
+test("pressed toggle buttons retain a non-color cue in forced colors", () => {
+  const css = buttonCss({ prefix: "instui" });
+  expect(css).toMatch(
+    /@media \(forced-colors: active\) \{\s*&\.-toggle \{\s*border: 3px solid currentColor;\s*\}\s*&\.-toggle\[aria-pressed="true"\] \{\s*border-style: double;/u,
+  );
+});
+
+test("pressed toggle buttons have a visible non-color state cue", () => {
+  const css = buttonCss({ prefix: "instui" });
+  const toggleRule = css.match(/&\.-toggle\[aria-pressed="true"\] \{[^}]*\}/u)?.[0];
+  const pressedRule = css.match(/&\[aria-pressed="true"\] \{[^}]*\}/u)?.[0];
+  expect(toggleRule).toContain("box-shadow: inset 0 -3px 0 currentColor;");
+  expect(toggleRule).toContain("-webkit-text-fill-color: currentColor;");
+  expect(toggleRule).toContain("background-clip: border-box;");
+  expect(pressedRule).toContain("text-decoration-line: underline;");
+  expect(pressedRule).toContain("text-decoration-thickness: 2px;");
+  expect(pressedRule).toContain("text-underline-offset: 0.2em;");
 });
 
 test("button icon modifiers center the glyph and add the expected gap", () => {

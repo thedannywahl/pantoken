@@ -80,3 +80,14 @@ test("input type hints do not validate committed values", () => {
   field.dispatchEvent(new Event("blur", { bubbles: true }));
   expect(field.getAttribute("value")).toBe("not a number");
 });
+
+test("cleanup removes editing listeners", () => {
+  const { field } = setup(true);
+  const cleanup = initInPlaceEdit(field, field);
+  cleanup();
+  const enter = new KeyboardEvent("keydown", { key: "Enter", cancelable: true });
+  field.dispatchEvent(enter);
+  field.dispatchEvent(new Event("blur"));
+  expect(enter.defaultPrevented).toBe(false);
+  expect(field.hasAttribute("value")).toBe(false);
+});

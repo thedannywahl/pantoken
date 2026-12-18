@@ -5,6 +5,7 @@
  * @module
  */
 import { checkPlugins } from "@pantoken/plugin-kit";
+import { lucideLicenseComment } from "@pantoken/tokens/license";
 import { buildCssFile } from "./emit.ts";
 import { systemSchemeCss, tokenPreferenceCss } from "./preferences.ts";
 import type { CssContribution, PantokenPlugin, PropertyRule, Token } from "@pantoken/model";
@@ -90,9 +91,16 @@ export function toCss(tokens: readonly Token[], options: ToCssOptions = {}): str
   const properties: PropertyRule[] = [];
   const declarations: [string, string][] = [];
   for (const token of tokens) {
-    if (declareAll || isContextual(token.value)) declarations.push([token.name, token.value]);
+    const declaration = declareAll || isContextual(token.value);
+    if (declaration) declarations.push([token.name, token.value]);
     else properties.push({ name: token.name, syntax: token.syntax, value: token.value });
   }
+  const includesLucide = tokens.some((token) => {
+    if (token.meta?.kind !== "icon" || token.meta.source !== "lucide") return false;
+    return declareAll || isContextual(token.value)
+      ? emit !== "properties"
+      : emit !== "declarations";
+  });
 
   let css = buildCssFile({
     comments: [
@@ -113,6 +121,7 @@ export function toCss(tokens: readonly Token[], options: ToCssOptions = {}): str
   }
 
   return [
+    includesLucide ? lucideLicenseComment() : "",
     emit !== "properties" && tokens.some((token) => token.name.startsWith("--instui-"))
       ? systemSchemeCss()
       : "",

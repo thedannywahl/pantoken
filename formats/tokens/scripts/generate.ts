@@ -26,6 +26,13 @@ mkdirSync(outDir, { recursive: true });
 const DESIGN_TOKENS = "@instructure/instructure-design-tokens";
 const UI_ICONS = "@instructure/ui-icons";
 const LUCIDE = "lucide";
+const lucideLicense = readFileSync(resolve(import.meta.dirname, "../LUCIDE-LICENSE"), "utf8");
+const upstreamLucideLicense = readFileSync(
+  join(dirname(require.resolve("lucide/package.json")), "LICENSE"),
+  "utf8",
+);
+if (lucideLicense !== upstreamLucideLicense)
+  throw new Error("Lucide license changed; review and update the distributed notices");
 
 /** The ledger of removed/renamed upstream tokens and pantoken's policy for each. */
 const ledger = JSON.parse(
@@ -234,6 +241,7 @@ if (unblessedModifierIssues.size > 0) {
   for (const [theme, json] of generatedThemes) {
     writeFileSync(join(outDir, `${theme}.json`), json);
   }
+  writeFileSync(join(outDir, "lucide-license.json"), `${JSON.stringify(lucideLicense)}\n`);
 }
 
 // Raw Tokens Studio JSON, re-published verbatim (npm + semver access without GitHub pinning).
@@ -313,7 +321,9 @@ const meta = {
     resolved: resolvedVersion(LUCIDE),
   },
 };
-writeFileSync(join(outDir, "meta.json"), `${JSON.stringify(meta)}\n`);
-console.log(
-  `✓ raw.json + meta.json (design-tokens ${meta.designTokens.ref}@${meta.designTokens.commit.slice(0, 7)}, ui-icons ${meta.uiIcons.resolved}, lucide ${meta.lucide.resolved})`,
-);
+if (unblessedModifierIssues.size === 0) {
+  writeFileSync(join(outDir, "meta.json"), `${JSON.stringify(meta)}\n`);
+  console.log(
+    `✓ raw.json + meta.json (design-tokens ${meta.designTokens.ref}@${meta.designTokens.commit.slice(0, 7)}, ui-icons ${meta.uiIcons.resolved}, lucide ${meta.lucide.resolved})`,
+  );
+}

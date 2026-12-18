@@ -1,13 +1,13 @@
 {
-  "$schema": "https://cssdoc.dev/cssdoc.schema.json",
+  "configVersion": 1,
+  "$schema": "https://cssdoc.dev/schemas/1.0.0-rc.2/cssdoc.schema.json",
   "modifierConvention": "rscss",
   "inlineComments": "ignore",
   "globalPrecedence": "base",
   "render": {
     "sectionOrder": [
-      "accessibility",
-      "usage",
-      "demo",
+      "remarks:a11y",
+      "remarks:usage",
       "examples",
       "structure",
       "slots",
@@ -22,10 +22,10 @@
       "layers",
       "conditions",
       "tokensConsumed",
-      "compat",
+      "remarks:compat",
       "subcomponents",
       "related",
-      "see"
+      "remarks:see"
     ],
     "headingPrefix": "CSS:",
     "structureView": "both"

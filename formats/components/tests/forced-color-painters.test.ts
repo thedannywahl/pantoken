@@ -44,6 +44,6 @@ test("native progress uses themed value parts and a CSS-owned indeterminate segm
 
 test("selected toggle radios retain a non-shadow state indicator in forced colors", () => {
   expect(radioCss({ prefix: "instui" })).toMatch(
-    /&\.-variant-toggle:has\(input:checked\)\s*\{[^}]*@media \(forced-colors: active\)\s*\{\s*outline: 2px solid Highlight;/u,
+    /&:is\(\.-variant-toggle,\s*\.-toggle\):has\(input:checked\)\s*\{[^}]*@media \(forced-colors: active\)\s*\{\s*outline: 2px solid Highlight;/u,
   );
 });

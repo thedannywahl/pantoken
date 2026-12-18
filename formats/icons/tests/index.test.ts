@@ -8,6 +8,7 @@ import {
   resolve,
 } from "../src/index.ts";
 import { sanitizeSvg } from "@pantoken/utils";
+import { lucideLicense, withLucideLicense } from "@pantoken/tokens/license";
 
 test("exposes the full icon set derived from the IR", () => {
   expect(icons.length).toBeGreaterThan(500);
@@ -30,6 +31,17 @@ test("arrow-left is bidirectional and decodes to inline SVG", () => {
   expect(arrow?.bidirectional).toBe(true);
   expect(arrow?.svg.startsWith("<svg")).toBe(true);
 });
+
+test.each(["arrow-left", "link-2"])(
+  "provides the upstream notice when redistributing the extracted %s SVG",
+  (name) => {
+    const icon = getIcon(name);
+    expect(icon?.source).toBe("lucide");
+    const svg = withLucideLicense(icon!.svg);
+    expect(svg).toContain(lucideLicense.replace("\n---\n", "\n"));
+    expect(svg).toContain(icon!.svg);
+  },
+);
 
 test("a Custom (Instructure-authored) glyph is present and sourced", () => {
   const logo = getIcon("canvas-logo");

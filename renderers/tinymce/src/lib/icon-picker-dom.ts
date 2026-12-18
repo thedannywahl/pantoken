@@ -15,12 +15,12 @@ import {
 export { renderPickerShell } from "./tile-picker-dom.js";
 
 /** Localized labels the picker renders. */
-export interface IconPickerStrings extends TilePickerStrings {
+interface IconPickerStrings extends TilePickerStrings {
   allSourcesLabel: string;
 }
 
 /** Options for {@link mountIconPicker}. */
-export interface IconPickerOptions {
+interface IconPickerOptions {
   strings: IconPickerStrings;
   /** Double-click (or Enter) on a tile: insert it immediately and close the dialog. */
   onPick: (icon: TaggedIcon) => void;
@@ -29,7 +29,7 @@ export interface IconPickerOptions {
 }
 
 /** A mounted picker; call `destroy` when the dialog closes. */
-export type MountedIconPicker = MountedTilePicker<TaggedIcon>;
+type MountedIconPicker = MountedTilePicker<TaggedIcon>;
 
 /**
  * Build the picker inside `root` and wire its behavior.

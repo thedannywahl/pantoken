@@ -1,7 +1,7 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, beforeEach, describe, expect, test } from "vite-plus/test";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
 import { CONFIG_DEFAULTS } from "../src/config.ts";
 import {
   aiProviderConfigured,
@@ -21,6 +21,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   rmSync(testDir, { recursive: true, force: true });
   if (originalCommand === undefined) delete process.env.I18N_TRANSLATION_COMMAND;
   else process.env.I18N_TRANSLATION_COMMAND = originalCommand;
@@ -142,6 +143,18 @@ describe("fillUntranslatedEntries", () => {
     expect(entries.find((e) => e.msgid === "Back")?.msgstr).toBe("");
   });
 
+  test("repair mode reports malformed provider JSON as an error", async () => {
+    vi.stubEnv("I18N_TRANSLATION_FAIL_FAST", "1");
+    installFakeProvider("not json");
+    writePo();
+    await expect(fillUntranslatedEntries(poPath(), "hu", CONFIG_DEFAULTS.provider)).rejects.toThrow(
+      "Invalid translation JSON",
+    );
+    expect(
+      parsePo(readFileSync(poPath(), "utf8")).find((entry) => entry.msgid === "Back")?.msgstr,
+    ).toBe("");
+  });
+
   test("does not touch an already-translated entry", async () => {
     installFakeProvider('{"0":"Vissza"}');
     writePo();
@@ -240,6 +253,31 @@ describe("fillUntranslatedMarkdownEntries generated values", () => {
     expect(entry.msgstr).toBe("Legacy wording with `pkg`.\n");
     expect(entry.fuzzy).toBe(true);
     expect(entry.flags).toContain("fuzzy");
+  });
+
+  test("retries fuzzy compatibility rows and preserves their protected scope and columns", async () => {
+    installFakeProvider("__PTK_SCOPE_0__\n| __PTK_VAR_0__ | Ellenőrizve |\n");
+    const path = join(testDir, "row.po");
+    writeFileSync(
+      path,
+      serializePo([
+        {
+          msgid:
+            "<!-- pantoken-value-scope:compatibility%2F0%2Fpkg -->\n| {{ptk_code_0}} | Verified |",
+          msgstr: "old",
+          references: ["compatibility.md"],
+          flags: ["fuzzy"],
+          fuzzy: true,
+          obsolete: false,
+        },
+      ]),
+    );
+    await fillUntranslatedMarkdownEntries(path, "hu", CONFIG_DEFAULTS.provider);
+    const [entry] = parsePo(readFileSync(path, "utf8"));
+    expect(entry.fuzzy).toBe(false);
+    expect(entry.msgstr).toBe(
+      "<!-- pantoken-value-scope:compatibility%2F0%2Fpkg -->\n| {{ptk_code_0}} | Ellenőrizve |",
+    );
   });
 });
 

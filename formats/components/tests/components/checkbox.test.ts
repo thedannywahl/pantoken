@@ -26,11 +26,11 @@ test("checkbox has a toggle-switch variant driven by the toggle tokens", () => {
 test("checkbox examples retain native label associations even when a label matches a role word", () => {
   const [record] = parseCssDocs(checkboxCss({ prefix: "instui" }));
   expect(record!.examples.length).toBeGreaterThan(0);
-  const auditExamples = resolveExampleTargets(record!.examples).automatica11y;
+  const auditExamples = resolveExampleTargets(record!).automatica11y;
   for (const [index, example] of record!.examples.entries()) {
     const window = new Window();
     try {
-      window.document.body.innerHTML = exampleHtml(example);
+      window.document.body.innerHTML = exampleHtml(example.text);
       const inputs = [...window.document.querySelectorAll("input")];
       if (auditExamples.includes(index)) {
         expect(inputs.length).toBeGreaterThan(2);
@@ -51,6 +51,9 @@ test("checkbox examples retain native label associations even when a label match
       }
       for (const input of inputs) {
         expect(input.type).toBe("checkbox");
+        expect(input.getAttribute("role")).toBe(
+          input.closest(".instui-checkbox.-variant-toggle") ? "switch" : null,
+        );
         expect(input.labels).toHaveLength(1);
         expect(input.labels![0]!.textContent.trim()).toBeTruthy();
         expect(input.closest('[aria-hidden="true"]')).toBeNull();
@@ -81,4 +84,11 @@ test("checkbox is a custom-appearance control with sizes, error and readonly sta
   expect(css).toContain(".instui-checkbox.-label-placement-start");
   expect(css).toContain(".instui-checkbox.-label-placement-top");
   expect(css).toContain("row-reverse");
+});
+
+test("disabled checkbox labels use system text color with more contrast", () => {
+  const css = checkboxCss({ prefix: "instui" });
+  expect(css).toContain("@media (prefers-contrast: more)");
+  expect(css).toContain(".instui-checkbox:has(input:disabled)");
+  expect(css).toContain("color: CanvasText;");
 });

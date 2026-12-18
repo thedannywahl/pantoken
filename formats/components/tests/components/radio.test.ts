@@ -1,4 +1,5 @@
 import { expect, test } from "vite-plus/test";
+import { parseCssDocs } from "@cssdoc/core";
 import { radioCss } from "../../src/index.ts";
 import { radio } from "../../src/components/radio/index.ts";
 import { validate } from "../_validate.ts";
@@ -23,12 +24,32 @@ test("radio has a variant=toggle segmented-button form with context colours and 
   // Dot-control rules are scoped away from the toggle variant (and its deprecated -toggle alias).
   expect(css).toMatch(/&:not\(\.-variant-toggle\):not\(\.-toggle\)\s+input\[type="radio"\]/u);
   // Toggle button + the four context fills.
-  expect(css).toMatch(/&\.-variant-toggle/u);
+  expect(css).toContain("&:is(.-variant-toggle, .-toggle)");
   expect(css).toContain("var(--instui-component-radio-input-toggle-background-off)");
-  expect(css).toMatch(/&\.-variant-toggle\.-context-success/u);
+  expect(css).toContain("&:is(.-variant-toggle, .-toggle).-context-success");
+  expect(parseCssDocs(radio.rules("instui-"))[0]?.modifiers).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({
+        name: "-toggle",
+        alias: expect.objectContaining({ canonical: "-variant-toggle" }),
+      }),
+    ]),
+  );
   expect(css).toContain("var(--instui-component-radio-input-toggle-background-danger)");
   expect(css).toContain("var(--instui-component-radio-input-toggle-background-warning)");
   expect(css).toContain("var(--instui-component-radio-input-toggle-handle-text)");
   // Readonly (standard form).
   expect(css).toContain("var(--instui-component-radio-input-label-readonly-color)");
+});
+
+test("disabled radios retain readable labels and selected toggles under contrast preferences", () => {
+  const css = radioCss({ prefix: "instui" });
+  expect(css).toContain("@media (prefers-contrast: more), (prefers-contrast: less)");
+  expect(css).toContain(":scope:not(.-variant-toggle):not(.-toggle):has(input:disabled)");
+  expect(css).toContain(":scope:is(.-variant-toggle, .-toggle):has(input:checked:disabled)");
+  expect(css).toContain(":scope:not(.-variant-toggle):not(.-toggle):has(input:disabled):hover");
+  expect(css).toContain("color: CanvasText;");
+  expect(css).toContain("background: Canvas;");
+  expect(css).toContain("-webkit-text-fill-color: currentColor;");
+  expect(css).toContain("text-decoration: underline;");
 });

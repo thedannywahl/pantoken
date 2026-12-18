@@ -57,7 +57,7 @@ export function initProgressCircle(
     if (motion?.matches) finish();
     else {
       // Resolve the mount state before releasing it on a later task.
-      void target.offsetWidth;
+      target.getBoundingClientRect();
       timer = setTimeout(finish, delay);
       motion?.addEventListener("change", onMotion);
     }

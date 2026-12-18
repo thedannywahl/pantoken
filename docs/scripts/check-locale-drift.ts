@@ -11,7 +11,7 @@
  * This check derives the keys the current English needs and asserts each is in its catalog. It is
  * adapter-free — it never constructs an adapter or spawns `claude` — so it is safe to run in CI
  * (`docs/conventions/build-and-docs.md`: never wire the `:claude` cold pass into CI). Fill drift
- * locally with `vp run docs:locales:translate`, then commit the updated cache.
+ * locally with `vp run i18n:drift:fix`, then commit the updated catalogs.
  *
  * Guides drift is pure (the English source is committed). API drift needs the generated EN tree
  * (`docs/api/**`), so run it after `docs:api:en`; if `docs/api` is absent it is skipped with a note.
@@ -37,6 +37,13 @@ import {
   assertGeneratedTranslation,
   generatedFileMarkdown,
 } from "../../tools/translation-adapters/src/generated-values.ts";
+import {
+  assertCompatibilityHeader,
+  assertCompatibilityRow,
+  assertCompatibilityScaffold,
+  compatibilityMarkdown,
+  compatibilityUnits,
+} from "../../tools/translation-adapters/src/compatibility-markdown.ts";
 
 const docsRoot = join(import.meta.dirname, "..");
 const cacheDir = join(docsRoot, "i18n-cache");
@@ -47,6 +54,9 @@ const homeIndex = join(docsRoot, "index.md");
 const l10nDir = join(docsRoot, "..", "l10n");
 
 const targets = NON_ROOT_LOCALES;
+const selectedSurfaces = process.env.I18N_DRIFT_SURFACES?.split(",");
+const includesSurface = (surface: string): boolean =>
+  selectedSurfaces === undefined || selectedSurfaces.includes(surface);
 
 interface Missing {
   file: string;
@@ -60,12 +70,14 @@ const loadPoTranslatedSet = (
   keyFn: (entry: { msgctxt?: string; msgid: string; msgstr: string }) => string | undefined = (
     entry,
   ) => entry.msgid,
+  requireReviewed = false,
 ): Set<string | undefined> => {
   return new Set(
     parsePo(readFileSync(poPath, "utf8"))
       .filter(
         (entry) =>
           entry.msgstr !== "" &&
+          (!requireReviewed || (!entry.obsolete && !entry.fuzzy)) &&
           (!entry.msgid.includes("{{ptk_code_") || (!entry.obsolete && !entry.fuzzy)),
       )
       .map((entry) => {
@@ -99,26 +111,53 @@ export const walkMarkdown = (dir: string): string[] => {
 const preview = (text: string): string =>
   text.replace(/\s+/g, " ").trim().slice(0, 60) + (text.length > 60 ? "…" : "");
 
-/** Guide drift: each guide and the compatibility page is one whole-file `markdown` unit. */
+/** Guide drift: whole-file guides and independently reviewed compatibility units. */
 const guideDrift = (locale: string): Missing[] => {
   const poPath = join(l10nDir, locale, "docs.guides.po");
-  const guideFiles = [...walkMarkdown(guideDir), join(docsRoot, "compatibility.md")].filter(
-    existsSync,
-  );
-  if (existsSync(poPath)) {
-    const translated = loadPoTranslatedSet(poPath);
-    return guideFiles
-      .map((file) => ({
-        file: relative(docsRoot, file),
-        source: generatedFileMarkdown(readFileSync(file, "utf8")).template,
-      }))
-      .filter(({ source }) => !translated.has(source))
-      .map(({ file, source }) => ({
-        file,
+  const guideFiles = walkMarkdown(guideDir).filter(existsSync);
+  const compatibilityPath = join(docsRoot, "compatibility.md");
+  const compatibility = existsSync(compatibilityPath)
+    ? compatibilityUnits(compatibilityMarkdown(readFileSync(compatibilityPath, "utf8")))
+    : [];
+  const missingCompatibility = (translated: Set<string | undefined>): Missing[] =>
+    compatibility
+      .filter((source) => !translated.has(source))
+      .map((source) => ({
+        file: "compatibility.md",
         kind: "markdown",
         sample: preview(source),
         unit: { msgid: source },
       }));
+  if (existsSync(poPath)) {
+    const translated = loadPoTranslatedSet(poPath);
+    const reviewed = new Set(
+      parsePo(readFileSync(poPath, "utf8"))
+        .filter((entry) => !entry.obsolete && !entry.fuzzy && entry.msgstr !== "")
+        .map((entry) => {
+          if (entry.msgid.includes("{{ptk_code_"))
+            assertGeneratedTranslation(entry.msgid, entry.msgstr);
+          assertCompatibilityScaffold(entry.msgid, entry.msgstr);
+          assertCompatibilityRow(entry.msgid, entry.msgstr);
+          if (entry.references.includes("compatibility.md") && entry.msgid.startsWith("|"))
+            assertCompatibilityHeader(entry.msgid, entry.msgstr);
+          return entry.msgid;
+        }),
+    );
+    return [
+      ...guideFiles
+        .map((file) => ({
+          file: relative(docsRoot, file),
+          source: generatedFileMarkdown(readFileSync(file, "utf8")).template,
+        }))
+        .filter(({ source }) => !translated.has(source))
+        .map(({ file, source }) => ({
+          file,
+          kind: "markdown",
+          sample: preview(source),
+          unit: { msgid: source },
+        })),
+      ...missingCompatibility(reviewed),
+    ];
   }
   const cached = loadCacheKeys(locale, "guides");
   const missing: Missing[] = [];
@@ -133,6 +172,11 @@ const guideDrift = (locale: string): Missing[] => {
       });
     }
   }
+  missing.push(
+    ...missingCompatibility(
+      new Set(compatibility.filter((source) => cached.has(keyFor("markdown", source)))),
+    ),
+  );
   return missing;
 };
 
@@ -143,6 +187,7 @@ export const apiDrift = (locale: string): Missing[] => {
     const translated = loadPoTranslatedSet(
       poPath,
       (entry) => `${entry.msgctxt ?? ""}\0${entry.msgid}`,
+      true,
     );
     const missing: Missing[] = [];
     for (const file of walkMarkdown(apiDir)) {
@@ -300,7 +345,7 @@ const demosDrift = (locale: string): Missing[] => {
 
 const reporter = new DriftReporter({
   label: "@pantoken/docs",
-  fixCommand: "vp run docs:locales:translate",
+  fixCommand: "vp run i18n:drift:fix",
 });
 
 /**
@@ -327,11 +372,11 @@ if (!apiGenerated) {
 }
 
 for (const locale of targets) {
-  record("docs.guides", locale, guideDrift(locale));
-  record("docs.home", locale, homeDrift(locale));
-  record("docs.chrome", locale, chromeDrift(locale));
-  record("docs.demos", locale, demosDrift(locale));
-  if (apiGenerated) record("docs.api", locale, apiDrift(locale));
+  if (includesSurface("docs.guides")) record("docs.guides", locale, guideDrift(locale));
+  if (includesSurface("docs.home")) record("docs.home", locale, homeDrift(locale));
+  if (includesSurface("docs.chrome")) record("docs.chrome", locale, chromeDrift(locale));
+  if (includesSurface("docs.demos")) record("docs.demos", locale, demosDrift(locale));
+  if (apiGenerated && includesSurface("docs.api")) record("docs.api", locale, apiDrift(locale));
 }
 
 process.exitCode = reporter.report();

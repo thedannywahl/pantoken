@@ -10,6 +10,26 @@ afterEach(() => {
   document.body.innerHTML = "";
 });
 
+test("tabs support manual activation through their host attribute", () => {
+  const host = document.createElement("instui-tabs");
+  host.setAttribute("manual-activation", "");
+  host.innerHTML = `
+    <div role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="first">First</button>
+      <button role="tab" aria-selected="false" aria-controls="second">Second</button>
+    </div>
+    <div role="tabpanel" id="first">First panel</div>
+    <div role="tabpanel" id="second">Second panel</div>`;
+  document.body.append(host);
+  const tabs = host.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+  tabs[0].focus();
+  tabs[0].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+  expect(document.activeElement).toBe(tabs[1]);
+  expect(tabs[0].getAttribute("aria-selected")).toBe("true");
+  tabs[1].dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true }));
+  expect(tabs[1].getAttribute("aria-selected")).toBe("true");
+});
+
 test("every root CSS component has a web-component export", () => {
   const exported = new Set<string>(ELEMENTS);
   const missing = COMPONENTS.map(({ name }) => name).filter(
@@ -72,6 +92,67 @@ test.each([
   document.body.append(heading);
   expect(heading.shadowRoot!.querySelector(tag)).not.toBeNull();
   expect(heading.shadowRoot!.querySelector("[onclick]")).toBeNull();
+});
+
+test("banner maps attributes to modifiers and exposes its named slots", () => {
+  const banner = document.createElement("instui-banner");
+  banner.setAttribute("size", "compact");
+  banner.setAttribute("theme", "violet");
+  banner.innerHTML = `
+    <span slot="icon">Info</span>
+    <span slot="heading">Heading</span>
+    <span slot="content">Message</span>
+    <button slot="close-button">Close</button>`;
+  const fallback = document.createElement("instui-banner");
+  fallback.setAttribute("size", "unknown");
+  fallback.setAttribute("theme", "unknown");
+  const defaultBanner = document.createElement("instui-banner");
+  document.body.append(banner, fallback, defaultBanner);
+
+  const root = banner.shadowRoot!;
+  const styled = root.querySelector('[part="banner"]')!;
+  expect(styled.classList.contains("-size-compact")).toBe(true);
+  expect(styled.classList.contains("-theme-violet")).toBe(true);
+  for (const name of ["icon", "heading", "content", "close-button"]) {
+    expect(root.querySelector(`[part="${name}"] slot[name="${name}"]`)).not.toBeNull();
+  }
+
+  const fallbackStyled = fallback.shadowRoot!.querySelector('[part="banner"]')!;
+  expect(fallbackStyled.classList.contains("-size-relaxed")).toBe(true);
+  expect(fallbackStyled.classList.contains("-theme-sea")).toBe(true);
+
+  const defaultStyled = defaultBanner.shadowRoot!.querySelector('[part="banner"]')!;
+  expect(defaultStyled.classList.contains("-size-relaxed")).toBe(true);
+  expect(defaultStyled.classList.contains("-theme-sea")).toBe(true);
+});
+
+test("banner hides empty optional slots and updates them without repainting content", () => {
+  const banner = document.createElement("instui-banner");
+  banner.innerHTML = '<span slot="heading">Heading</span>';
+  document.body.append(banner);
+  const root = banner.shadowRoot!;
+  const icon = root.querySelector<HTMLSlotElement>('slot[name="icon"]')!;
+  const close = root.querySelector<HTMLSlotElement>('slot[name="close-button"]')!;
+  const heading = root.querySelector('slot[name="heading"]')!;
+  expect(icon.parentElement?.hidden).toBe(true);
+  expect(close.parentElement?.hidden).toBe(true);
+
+  const child = document.createElement("span");
+  child.slot = "icon";
+  banner.append(child);
+  icon.dispatchEvent(new Event("slotchange"));
+  expect(icon.parentElement?.hidden).toBe(false);
+  expect(root.querySelector('slot[name="heading"]')).toBe(heading);
+
+  child.slot = "close-button";
+  icon.dispatchEvent(new Event("slotchange"));
+  close.dispatchEvent(new Event("slotchange"));
+  expect(icon.parentElement?.hidden).toBe(true);
+  expect(close.parentElement?.hidden).toBe(false);
+
+  child.remove();
+  close.dispatchEvent(new Event("slotchange"));
+  expect(close.parentElement?.hidden).toBe(true);
 });
 
 test("text input reports value changes and preserves the native control on model updates", () => {

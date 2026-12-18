@@ -1,6 +1,7 @@
 import { expect, test } from "vite-plus/test";
 import { danglingReferences } from "@pantoken/utils";
 import { definePlugin } from "@pantoken/plugin-kit";
+import { lucideLicense } from "@pantoken/tokens/license";
 import { css, leanCss } from "../src/index.ts";
 import { toCss } from "../src/to-css.ts";
 import type { Token } from "@pantoken/model";
@@ -32,6 +33,23 @@ test("concrete tokens become @property, contextual tokens become declarations", 
   expect(css).toContain("--instui-color-bg: light-dark(#fff, #000);");
   // A contextual value must never be registered with @property.
   expect(css).not.toContain("@property --instui-color-bg");
+});
+
+test("includes the icon notice only when Lucide artwork is emitted", () => {
+  const icon: Token = {
+    name: "--instui-icon-example",
+    syntax: "<image>",
+    inherits: true,
+    value: "url(example.svg)",
+    meta: { kind: "icon", source: "lucide" },
+  };
+  expect(toCss([icon])).toContain(lucideLicense);
+  expect(toCss([icon], { emit: "properties" })).toContain(lucideLicense);
+  expect(toCss([icon], { emit: "declarations" })).not.toContain(lucideLicense);
+  expect(toCss([icon], { emit: "declarations", declareAll: true })).toContain(lucideLicense);
+  expect(toCss([{ ...icon, meta: { kind: "icon", source: "custom" } }])).not.toContain(
+    lucideLicense,
+  );
 });
 
 test("a css-stage plugin can inject a focus rule after the base", () => {

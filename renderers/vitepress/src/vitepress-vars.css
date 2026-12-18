@@ -1,16 +1,15 @@
 /**
- * @declaration vitepress-vars
- * @summary VitePress CSS variables mapped to Instructure tokens.
- * @remarks https://vitepress.dev/guide/extending-default-theme#customizing-css
- * @usage Add to .vitepress/theme/custom.css
+ * @declaration vitepress-vars - VitePress CSS variables mapped to Instructure tokens.
+ * @remarks - https://vitepress.dev/guide/extending-default-theme#customizing-css
+ * @remarks usage - Add to .vitepress/theme/custom.css
  * @selector :root
- * @example
+ * @example -
  * ```css
  * :root {
  *   --vp-c-text-1: var(--instui-color-text-base);
  * }
  * ```
- * @alpha
+ * @stage alpha
  */
 
 :root {

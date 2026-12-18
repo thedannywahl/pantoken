@@ -53,13 +53,19 @@ test("emits an Icons.xcassets imageset when icons are requested", async () => {
       syntax: "<image>",
       inherits: true,
       value: `url('data:image/svg+xml;utf8,${encodeURIComponent(arrowSvg)}')`,
-      meta: { kind: "icon" },
+      meta: { kind: "icon", source: "lucide" },
     },
   ];
   await toSwift(iconTokens, { outDir, icons: ["arrow-left"] });
   expect(existsSync(join(outDir, "Icons.xcassets", "arrow-left.imageset", "arrow-left.svg"))).toBe(
     true,
   );
+  const svg = readFileSync(
+    join(outDir, "Icons.xcassets", "arrow-left.imageset", "arrow-left.svg"),
+    "utf8",
+  );
+  expect(svg).toContain("Copyright (c) 2026 Lucide Icons and Contributors");
+  expect(svg).toContain("Copyright (c) 2013-present Cole Bemis");
   expect(existsSync(join(outDir, "Icons.xcassets", "arrow-left.imageset", "Contents.json"))).toBe(
     true,
   );

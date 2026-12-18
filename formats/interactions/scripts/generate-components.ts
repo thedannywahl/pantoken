@@ -60,8 +60,10 @@ const BEHAVIORAL_COMPONENTS = new Set([
   "progress-circle",
   "truncate",
   "tabs",
+  "tray",
   "skeleton-loader",
   "segmented-control",
+  "spinner",
 ]);
 
 // Components that require command event handling

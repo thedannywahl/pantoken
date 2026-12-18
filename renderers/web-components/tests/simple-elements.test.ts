@@ -75,6 +75,45 @@ test("spinner maps AI variants to color modifiers", () => {
   );
 });
 
+test("spinner retains its animation element across variant changes and reconnects", () => {
+  const el = mount(`<instui-spinner></instui-spinner>`, "instui-spinner");
+  const span = el.shadowRoot?.querySelector("span");
+  el.setAttribute("variant", "ai");
+  expect(el.shadowRoot?.querySelector("span")).toBe(span);
+  expect(span?.className).toBe("instui-spinner -color-ai");
+  el.remove();
+  document.body.append(el);
+  expect(el.shadowRoot?.querySelector("span")).toBe(span);
+});
+
+test("spinner synchronizes its shadow animation after reconnecting", () => {
+  class FakeCSSAnimation {
+    animationName = "pantoken-spinner-rotate";
+    playState = "running";
+    timeline = document.timeline;
+    effect = { getTiming: () => ({ iterations: Infinity }) };
+    startTime = 100;
+  }
+  vi.stubGlobal("CSSAnimation", FakeCSSAnimation);
+  const el = mount(`<instui-spinner></instui-spinner>`, "instui-spinner");
+  const span = el.shadowRoot!.querySelector("span")!;
+  const animation = new FakeCSSAnimation();
+  Object.defineProperty(span, "getAnimations", { value: () => [animation] });
+  const start = () => {
+    const event = new Event("animationstart");
+    Object.defineProperty(event, "animationName", { value: "pantoken-spinner-rotate" });
+    span.dispatchEvent(event);
+  };
+  start();
+  expect(animation.startTime).toBe(0);
+  el.remove();
+  animation.startTime = 100;
+  start();
+  expect(animation.startTime).toBe(100);
+  document.body.append(el);
+  expect(animation.startTime).toBe(0);
+});
+
 test("avatar composes color/size/shape modifiers from attributes", () => {
   const el = mount(
     `<instui-avatar variant="green" size="lg" shape="rectangle">AB</instui-avatar>`,

@@ -17,9 +17,11 @@ import { reassemble, segmentMarkdown } from "./segment-markdown.ts";
 import { parseRequestedGuideFiles } from "./translation-scope.ts";
 import { NON_ROOT_LOCALES, parseRequestedLocales } from "../.vitepress/i18n.ts";
 import {
-  generatedFileMarkdown,
-  restoreGeneratedMarkdown,
-} from "../../tools/translation-adapters/src/generated-values.ts";
+  compatibilityMarkdown,
+  compatibilityUnits,
+  renderCompatibility,
+} from "../../tools/translation-adapters/src/compatibility-markdown.ts";
+import { formatGeneratedFile } from "../../scripts/release/format-generated.ts";
 
 const repoRoot = new URL("../../", import.meta.url).pathname;
 const config = loadConfig(join(repoRoot, "i18n.config.json"));
@@ -39,7 +41,7 @@ if (process.env.DOCS_TRANSLATION_COMMAND) {
 
 runExtractContent(config, repoRoot, "docs.guides");
 const files = parseRequestedGuideFiles(process.env.DOCS_TRANSLATION_FILE, listGuideFiles(docsRoot));
-const compatibility = generatedFileMarkdown(
+const compatibility = compatibilityMarkdown(
   readFileSync(join(docsRoot, "compatibility.md"), "utf8"),
 );
 
@@ -51,14 +53,31 @@ for (const locale of locales) {
   await runTranslateContent(config, repoRoot, "docs.guides", locale);
   const poPath = join(repoRoot, "l10n", locale, "docs.guides.po");
   const entries = parsePo(readFileSync(poPath, "utf8"));
-  const compatibilityEntry = entries.find(
-    (item) => !item.obsolete && !item.fuzzy && item.msgid === compatibility.template,
+  const reviewed = new Map(
+    entries
+      .filter((entry) => !entry.obsolete && !entry.fuzzy && entry.msgstr !== "")
+      .map((entry) => [entry.msgid, entry.msgstr]),
   );
-  if (compatibilityEntry?.msgstr) {
+  const missing = compatibilityUnits(compatibility).filter((unit) => !reviewed.has(unit));
+  if (missing.length === 0) {
+    const guidePath = join(docsRoot, locale, "compatibility.md");
     writeFileSync(
-      join(docsRoot, locale, "compatibility.md"),
-      `${normalizeRenderedGuide(restoreGeneratedMarkdown(compatibilityEntry.msgstr, compatibility))}\n`,
+      guidePath,
+      await formatGeneratedFile(
+        `${normalizeRenderedGuide(
+          renderCompatibility(compatibility, (unit) => {
+            const translation = reviewed.get(unit);
+            if (translation === undefined)
+              throw new Error(`${locale}: missing reviewed compatibility translation`);
+            return translation;
+          }),
+        )}\n`,
+        guidePath,
+      ),
     );
+  } else {
+    console.warn(`  ! ${locale} compatibility.md: ${missing.length} reviewed unit(s) missing`);
+    process.exitCode = process.env.DOCS_TRANSLATION_ALLOW_PARTIAL === "1" ? 2 : 1;
   }
   const adapter = new AiTranslationAdapter(locale);
 
@@ -88,6 +107,7 @@ for (const locale of locales) {
         promptBodies.map((text, index) => ({ id: `prompt:${index}`, text })),
       );
     } catch (error) {
+      if (process.env.DOCS_TRANSLATION_FAIL_FAST === "1") throw error;
       console.warn(
         `  ! ${locale} ${file}: ${error instanceof Error ? error.message : String(error)}`,
       );

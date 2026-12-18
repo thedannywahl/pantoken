@@ -1,8 +1,7 @@
 /**
- * @component pendo-inputs
+ * @component pendo-inputs - All Pendo survey form input controls: open-text textarea, dropdown select, radio groups, and number-scale/NPS buttons.
  * @selector [class*="instui"]
- * @summary All Pendo survey form input controls: open-text textarea, dropdown select, radio groups, and number-scale/NPS buttons.
- * @remarks Four input types in one layer:
+ * @remarks - Four input types in one layer:
  *   (1) Textarea — `._pendo-open-text-poll-input`; full-width with auto height between min/max.
  *   (2) Select — `._pendo-multi-choice-poll-select`; custom-appearance dropdown with chevron icon; opts
  *       into Chromium's base-select model under `@supports (appearance: base-select)`.
@@ -14,20 +13,18 @@
  * @part ._pendo-open-text-poll-input — Open-text textarea; full-width with auto height.
  * @part ._pendo-multi-choice-poll-select-border — Select wrapper; supplies the chevron via `::after`.
  * @part select._pendo-multi-choice-poll-select — The `<select>` element.
- * @part select._pendo-multi-choice-poll-select option select-option — The dropdown options (via `::picker(select)` in Chromium base-select mode).
- * @part label.pendo-radio radio-label — Radio label; maps to `instui-component-radio-input` tokens in groups, or button tokens in scale polls.
- * @part input.pendo-radio radio-input — Radio control; custom appearance.
- * @part input[type="radio"] radio — Hidden radio in scale polls; stretched to cover container for click area.
+ * @part select._pendo-multi-choice-poll-select option {@as select-option} — The dropdown options (via `::picker(select)` in Chromium base-select mode).
+ * @part label.pendo-radio {@as radio-label} — Radio label; maps to `instui-component-radio-input` tokens in groups, or button tokens in scale polls.
+ * @part input.pendo-radio {@as radio-input} — Radio control; custom appearance.
+ * @part input[type="radio"] {@as radio} — Hidden radio in scale polls; stretched to cover container for click area.
  * @part ._pendo-number-scale-poll-wrapper — Number-scale poll wrapper.
  * @part ._pendo-nps-poll-wrapper — NPS (0–10) poll wrapper.
  * @part .pendo-survey-wrapper — Generic survey wrapper.
  * @part [class$="-description"] — Scale endpoint description label.
- * @part [class$="-poll-question"] poll-label — Form-field label container above a poll group.
+ * @part [class$="-poll-question"] {@as poll-label} — Form-field label container above a poll group.
  * @pseudo ::after — Chevron-down icon on the select wrapper (base-select); check icon on selected option (base-select only).
  * @pseudo ::placeholder — Placeholder text colour on textarea.
- * @pseudo ::picker(select) — Chromium only: customizable dropdown panel for `base-select` (appearance: base-select).
- * @pseudo ::picker-icon — Chromium only: browser-generated picker icon (hidden via `display: none`).
- * @pseudo ::checkmark — Chromium only: check mark icon on selected option (hidden for custom implementation).
+ * @remarks compat - Chromium only: `::picker(select)` is the customizable dropdown panel for `base-select` (appearance: base-select). The select's `::picker-icon` and selected option's `::checkmark` are hidden in favor of custom icons.
  * @related pendo-button — Standard CTA buttons using the same button tokens.
  * @related pendo-card — Provides the row/flexbox context that inputs live in.
  * @related pendo-vars — Defines textarea min/max-height local tokens.
@@ -50,6 +47,7 @@
 }
 
 ._pendo-open-text-poll-input {
+  box-sizing: border-box;
   border-radius: var(--instui-component-text-area-border-radius);
   border-width: var(--instui-component-text-area-border-width);
   border-style: var(--pendo-input-border-style);
@@ -66,6 +64,7 @@
   letter-spacing: normal;
   font-style: normal;
   margin: var(--pendo-space-0);
+  resize: vertical;
   background-color: var(--instui-component-text-area-background-color);
   color: var(--instui-component-text-area-text-color);
   border-color: var(--instui-component-text-area-border-color);
@@ -78,6 +77,13 @@
   &:focus {
     background-color: var(--instui-component-text-area-background-color);
     border-color: var(--instui-component-text-area-border-color);
+  }
+
+  &:disabled {
+    background-color: var(--instui-component-text-area-background-disabled-color);
+    border-color: var(--instui-component-text-area-border-disabled-color);
+    color: var(--instui-component-text-area-text-disabled-color);
+    cursor: not-allowed;
   }
 
   &::placeholder {
@@ -110,6 +116,7 @@
     justify-content: start;
     align-items: center;
     text-align: left;
+    min-height: 24px;
   }
 }
 
@@ -171,6 +178,13 @@ select._pendo-multi-choice-poll-select {
 
   &:focus {
     background-color: var(--instui-component-text-input-background-color);
+  }
+
+  &:disabled {
+    background-color: var(--instui-component-text-input-background-disabled-color);
+    border-color: var(--instui-component-text-input-border-disabled-color);
+    color: var(--instui-component-text-input-text-disabled-color);
+    cursor: not-allowed;
   }
 }
 
@@ -327,7 +341,7 @@ select._pendo-multi-choice-poll-select option {
 
   &:hover {
     background-color: var(--instui-component-radio-input-background-hover-color);
-    border-color: var(--instui-component-radio-input-border-readonly-color);
+    border-color: var(--instui-component-radio-input-border-hover-color);
   }
 
   &:checked {
@@ -338,6 +352,17 @@ select._pendo-multi-choice-poll-select option {
     + label {
       background: var(--instui-color-transparent-color);
       color: var(--instui-component-radio-input-label-base-color);
+    }
+  }
+
+  &:disabled {
+    background-color: var(--instui-component-radio-input-background-disabled-color);
+    border-color: var(--instui-component-radio-input-border-disabled-color);
+    cursor: not-allowed;
+
+    + label {
+      color: var(--instui-component-radio-input-label-disabled-color);
+      cursor: not-allowed;
     }
   }
 
@@ -381,7 +406,8 @@ select._pendo-multi-choice-poll-select option {
 
 ._pendo-number-scale-poll-wrapper > div[role*="radiogroup"],
 ._pendo-nps-poll-wrapper > div[role*="radiogroup"],
-.pendo-survey-wrapper > div:not([id*="survey-single-choice"]):has(input[type="radio"]) {
+.pendo-survey-wrapper
+  > div:not([id*="survey-single-choice"], [id*="survey-pmf-answers"]):has(input[type="radio"]) {
   gap: var(--instui-component-shared-tokens-spacing-gap-buttons);
   display: flex;
   flex-direction: row;
@@ -395,12 +421,14 @@ select._pendo-multi-choice-poll-select option {
  * between input and label. Expand the hidden input to cover its container
  * so clicking the visible label area actually activates the radio.
  */
-.pendo-survey-wrapper > div:not([id*="survey-single-choice"]):has(input[type="radio"]) > span {
+.pendo-survey-wrapper
+  > div:not([id*="survey-single-choice"], [id*="survey-pmf-answers"]):has(input[type="radio"])
+  > span {
   position: relative;
 }
 
 .pendo-survey-wrapper
-  > div:not([id*="survey-single-choice"]):has(input[type="radio"])
+  > div:not([id*="survey-single-choice"], [id*="survey-pmf-answers"]):has(input[type="radio"])
   > span
   > input[type="radio"] {
   inset: 0;
@@ -417,7 +445,7 @@ select._pendo-multi-choice-poll-select option {
 
 label.pendo-radio[class*="_pendo-number-scale-poll-"],
 label.pendo-radio[class*="_pendo-nps-poll-"],
-.pendo-survey-wrapper > :not([id*="survey-single-choice"]) label {
+.pendo-survey-wrapper > :not([id*="survey-single-choice"], [id*="survey-pmf-answers"]) label {
   height: var(--instui-component-base-button-small-height);
   min-height: var(--instui-component-base-button-small-height);
   width: var(--instui-component-base-button-small-height);
@@ -456,7 +484,7 @@ label.pendo-radio[class*="_pendo-nps-poll-"],
 
 /* Number scale description */
 label.pendo-radio[class*="_pendo-number-scale-poll-"] + [class$="-description"],
-.pendo-survey-wrapper > :not([id*="survey-single-choice"]) label + div {
+.pendo-survey-wrapper > :not([id*="survey-single-choice"], [id*="survey-pmf-answers"]) label + div {
   width: var(--instui-component-base-button-small-height);
   margin: var(--pendo-space-0);
   font-weight: var(--instui-component-metric-label-font-weight);
@@ -467,13 +495,15 @@ label.pendo-radio[class*="_pendo-number-scale-poll-"] + [class$="-description"],
 
 /* Right-align the last description so it anchors to the last button's right edge */
 [class*="-wrapper"]:last-child,
-.pendo-survey-wrapper > div:not([id*="survey-single-choice"]):has(> span) > span:last-child {
+.pendo-survey-wrapper
+  > div:not([id*="survey-single-choice"], [id*="survey-pmf-answers"]):has(> span)
+  > span:last-child {
   position: relative;
 }
 
 [class*="-wrapper"]:last-child > [class$="-description"],
 .pendo-survey-wrapper
-  div:not([id*="survey-single-choice"]):has(> span):last-child
+  div:not([id*="survey-single-choice"], [id*="survey-pmf-answers"]):has(> span):last-child
   > span:last-child
   > div {
   position: absolute;
@@ -491,11 +521,11 @@ label.pendo-radio[class*="_pendo-number-scale-poll-"] + [class$="-description"],
 input.pendo-radio:focus-visible + label.pendo-radio[class*="_pendo-number-scale-poll-"],
 input.pendo-radio:focus-visible + label.pendo-radio[class*="_pendo-nps-poll-"],
 .pendo-survey-wrapper
-  > :not([id*="survey-single-choice"])
+  > :not([id*="survey-single-choice"], [id*="survey-pmf-answers"])
   input.pendo-radio:focus-visible
   + label.pendo-radio,
 .pendo-survey-wrapper
-  > :not([id*="survey-single-choice"])
+  > :not([id*="survey-single-choice"], [id*="survey-pmf-answers"])
   input[type="radio"]:focus-visible
   + label {
   outline-color: light-dark(
@@ -508,24 +538,67 @@ input.pendo-radio:focus-visible + label.pendo-radio[class*="_pendo-nps-poll-"],
 input.pendo-radio:checked + label.pendo-radio[class*="_pendo-number-scale-poll-"],
 input.pendo-radio:checked + label.pendo-radio[class*="_pendo-nps-poll-"],
 .pendo-survey-wrapper
-  > :not([id*="survey-single-choice"])
+  > :not([id*="survey-single-choice"], [id*="survey-pmf-answers"])
   input.pendo-radio:checked
   + label.pendo-radio,
-.pendo-survey-wrapper > :not([id*="survey-single-choice"]) input[type="radio"]:checked + label {
-  background: var(--instui-component-base-button-primary-background);
-  border-color: var(--instui-component-base-button-primary-border-color);
-  color: var(--instui-component-base-button-primary-color);
+.pendo-survey-wrapper
+  > :not([id*="survey-single-choice"], [id*="survey-pmf-answers"])
+  input[type="radio"]:checked
+  + label {
+  background: var(--instui-color-background-interactive-action-primary-base);
+  border-color: var(--instui-color-stroke-interactive-action-primary-base);
+  color: var(--instui-color-text-interactive-action-primary-base);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
 
   &:hover {
-    background: var(--instui-component-base-button-primary-hover-background);
-    border-color: var(--instui-component-base-button-primary-hover-border-color);
-    color: var(--instui-component-base-button-primary-hover-text-color);
+    background: var(--instui-color-background-interactive-action-primary-hover);
+    border-color: var(--instui-color-stroke-interactive-action-primary-hover);
   }
 
   &:active {
-    background: var(--instui-component-base-button-primary-active-background);
-    border-color: var(--instui-component-base-button-primary-active-border-color);
-    color: var(--instui-component-base-button-primary-active-text-color);
+    background: var(--instui-color-background-interactive-action-primary-active);
+    border-color: var(--instui-color-stroke-interactive-action-primary-active);
+  }
+}
+
+@media (forced-colors: active) {
+  ._pendo-multi-choice-poll-select-border[id^="pendo-select-container-"]:has(> select)::after,
+  select._pendo-multi-choice-poll-select option:checked::after {
+    background-color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  ._pendo-multi-choice-poll-select-border[id^="pendo-select-container-"]:has(
+      > select:disabled
+    )::after {
+    background-color: GrayText;
+  }
+
+  ._pendo-multi-choice-poll-select-border input.pendo-radio,
+  :is(:scope, [class*="instui"])._pendo-guide-walkthrough_:not(
+      [data-layout="tooltipBlank"],
+      [data-layout="lightboxBlank"]
+    )
+    :is([id*="survey-pmf-answers"], [id*="survey-single-choice"])
+    input.pendo-radio {
+    appearance: auto;
+    -webkit-appearance: auto;
+  }
+}
+
+@media (prefers-contrast: more) {
+  ._pendo-multi-choice-poll-select-border input.pendo-radio:disabled + label,
+  :is(:scope, [class*="instui"])._pendo-guide-walkthrough_:not(
+      [data-layout="tooltipBlank"],
+      [data-layout="lightboxBlank"]
+    )
+    :is([id*="survey-pmf-answers"], [id*="survey-single-choice"])
+    input.pendo-radio:disabled
+    + label {
+    background: Canvas;
+    color: CanvasText;
   }
 }
 
@@ -545,11 +618,11 @@ input.pendo-radio:checked + label.pendo-radio[class*="_pendo-nps-poll-"],
       input.pendo-radio:focus-visible + label.pendo-radio[class*="_pendo-number-scale-poll-"],
       input.pendo-radio:focus-visible + label.pendo-radio[class*="_pendo-nps-poll-"],
       .pendo-survey-wrapper
-        > :not([id*="survey-single-choice"])
+        > :not([id*="survey-single-choice"], [id*="survey-pmf-answers"])
         input.pendo-radio:focus-visible
         + label.pendo-radio,
       .pendo-survey-wrapper
-        > :not([id*="survey-single-choice"])
+        > :not([id*="survey-single-choice"], [id*="survey-pmf-answers"])
         input[type="radio"]:focus-visible
         + label
     ) {
@@ -566,13 +639,16 @@ input.pendo-radio:checked + label.pendo-radio[class*="_pendo-nps-poll-"],
     }
 
     label.pendo-radio[class*="_pendo-number-scale-poll-"] + [class$="-description"],
-    .pendo-survey-wrapper > :not([id*="survey-single-choice"]) label + div {
+    .pendo-survey-wrapper
+      > :not([id*="survey-single-choice"], [id*="survey-pmf-answers"])
+      label
+      + div {
       color: var(--instui-component-text-muted-on-color);
     }
 
     label.pendo-radio[class*="_pendo-number-scale-poll-"],
     label.pendo-radio[class*="_pendo-nps-poll-"],
-    .pendo-survey-wrapper > :not([id*="survey-single-choice"]) label {
+    .pendo-survey-wrapper > :not([id*="survey-single-choice"], [id*="survey-pmf-answers"]) label {
       background: transparent;
       border-color: var(--instui-component-base-button-primary-inverse-ghost-border-color);
       color: var(--instui-component-base-button-primary-inverse-ghost-color);
@@ -593,10 +669,13 @@ input.pendo-radio:checked + label.pendo-radio[class*="_pendo-nps-poll-"],
     input.pendo-radio:checked + label.pendo-radio[class*="_pendo-number-scale-poll-"],
     input.pendo-radio:checked + label.pendo-radio[class*="_pendo-nps-poll-"],
     .pendo-survey-wrapper
-      > :not([id*="survey-single-choice"])
+      > :not([id*="survey-single-choice"], [id*="survey-pmf-answers"])
       input.pendo-radio:checked
       + label.pendo-radio,
-    .pendo-survey-wrapper > :not([id*="survey-single-choice"]) input[type="radio"]:checked + label {
+    .pendo-survey-wrapper
+      > :not([id*="survey-single-choice"], [id*="survey-pmf-answers"])
+      input[type="radio"]:checked
+      + label {
       background: var(--instui-component-base-button-primary-inverse-background);
       border-color: var(--instui-component-base-button-primary-inverse-border-color);
       color: var(--instui-component-base-button-primary-inverse-color);
@@ -615,7 +694,7 @@ input.pendo-radio:checked + label.pendo-radio[class*="_pendo-nps-poll-"],
     }
   }
 
-  [id*="survey-single-choice"] label.pendo-radio {
+  :is([id*="survey-single-choice"], [id*="survey-pmf-answers"]) label.pendo-radio {
     color: var(--_alert-text-color);
 
     &:hover {

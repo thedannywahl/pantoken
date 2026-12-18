@@ -1,17 +1,17 @@
 /**
- * @component table.col-header
+ * @component table.col-header - A column-header cell (InstUI `Table.ColHeader`); the default `th` styling, overridden by `table.row-header` for `th[scope="row"]`.
  * @memberOf table
  * @selector th
- * @a11y Use `<th scope="col">` so each column header is associated with the cells beneath it.
- * @summary A column-header cell (InstUI `Table.ColHeader`); the default `th` styling, overridden by `table.row-header` for `th[scope="row"]`.
+ * @remarks a11y - Use `<th scope="col">` so each column header is associated with the cells beneath it.
  * @structure
  * @component table {
  *   thead {
  *     th {}
  *   }
  * }
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
+ * <div class="pfx-view --overflow-x-auto -focus-position-inset -without-focus-animation" role="region" aria-labelledby="table-col-header-caption" tabindex="0">
  * <table class="pfx-table -hover">
  *   <caption id="table-col-header-caption">Top-rated films</caption>
  *   <thead>
@@ -43,6 +43,7 @@
  *     </tr>
  *   </tbody>
  * </table>
+ * </div>
  * <table class="pfx-table -layout-stacked"><caption>Stacked column headers</caption><thead><tr><th scope="col">Title</th><th scope="col">Rating</th></tr></thead><tbody><tr><th scope="row" data-label="Title">The Godfather</th><td data-label="Rating">9.2</td></tr></tbody></table>
  * <div class="pfx-container"><table class="pfx-table -layout-responsive"><caption>Responsive column headers</caption><thead><tr><th scope="col">Title</th><th scope="col">Rating</th></tr></thead><tbody><tr><th scope="row" data-label="Title">The Godfather</th><td data-label="Rating">9.2</td></tr></tbody></table></div>
  * ```

@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import postcss, { type Declaration, type Rule } from "postcss";
 import { expect, test } from "vite-plus/test";
 import { danglingReferences } from "@pantoken/utils";
+import { lucideLicense } from "@pantoken/tokens/license";
 import {
   buttonCss,
   cardCss,
@@ -13,6 +15,193 @@ import {
 import { buildPendoCss } from "../src/build.ts";
 import { COMPONENTS, LAYER_ORDER, PENDO_VARS_CSS } from "../src/layers.ts";
 
+function findRule(css: string, predicate: (rule: Rule) => boolean): Rule {
+  let match: Rule | undefined;
+  postcss.parse(css).walkRules((rule) => {
+    if (!match && predicate(rule)) match = rule;
+  });
+  if (!match) throw new Error("Expected CSS rule was not found");
+  return match;
+}
+
+function findDeclaration(rule: Rule, property: string): Declaration | undefined {
+  return rule.nodes.find(
+    (node): node is Declaration => node.type === "decl" && node.prop === property,
+  );
+}
+
+function declaration(rule: Rule, property: string): string | undefined {
+  return findDeclaration(rule, property)?.value;
+}
+
+test.each(["secondaryButton", "tertiaryButton"])(
+  "native and ARIA-disabled %s buttons share their disabled appearance",
+  (variant) => {
+    const rule = findRule(
+      buttonCss,
+      (candidate) =>
+        candidate.selector === '&:is(:disabled, [aria-disabled="true"])' &&
+        candidate.parent?.type === "rule" &&
+        candidate.parent.selector.includes(`._pendo-button-${variant}`),
+    );
+    expect(declaration(rule, "cursor")).toBe("not-allowed");
+    expect(declaration(rule, "color")).toContain("disabled-text-color");
+  },
+);
+
+test("selected survey ratings use the same primary colors as guide buttons", () => {
+  const primary = findRule(buttonCss, (rule) =>
+    rule.selector.startsWith("._pendo-button-primaryButton:not"),
+  );
+  const selected = findRule(inputsCss, (rule) =>
+    rule.selector.includes(
+      'input.pendo-radio:checked + label.pendo-radio[class*="_pendo-number-scale-poll-"]',
+    ),
+  );
+  for (const property of ["background", "border-color", "color"]) {
+    expect(declaration(selected, property)).toBe(declaration(primary, property));
+  }
+  expect(declaration(selected, "text-decoration")).toBe("underline");
+});
+
+test("italic text and disabled links retain their text states", () => {
+  expect(
+    declaration(
+      findRule(textCss, (rule) => rule.selector === "._pendo-text-italic"),
+      "font-style",
+    ),
+  ).toBe("italic");
+  const disabled = findRule(
+    textCss,
+    (rule) =>
+      rule.selector === '&:is(:disabled, [aria-disabled="true"])' &&
+      rule.parent?.type === "rule" &&
+      rule.parent.selector === "._pendo-text-link",
+  );
+  expect(declaration(disabled, "cursor")).toBe("not-allowed");
+});
+
+test("forced-colors glyph overrides beat the important base backgrounds", () => {
+  const overrides: Rule[] = [];
+  postcss.parse(buildPendoCss()).walkRules((rule) => {
+    if (
+      rule.parent?.type === "atrule" &&
+      rule.parent.name === "media" &&
+      rule.parent.params === "(forced-colors: active)" &&
+      declaration(rule, "background") === "CanvasText"
+    ) {
+      overrides.push(rule);
+    }
+  });
+  expect(overrides).toHaveLength(2);
+  for (const rule of overrides) {
+    expect(findDeclaration(rule, "background")?.important).toBe(true);
+  }
+});
+
+test("increased contrast styles apply to disabled guide buttons", () => {
+  const rule = findRule(
+    buildPendoCss(),
+    (candidate) =>
+      candidate.parent?.type === "atrule" &&
+      candidate.parent.name === "media" &&
+      candidate.parent.params === "(prefers-contrast: more)" &&
+      candidate.selector.includes("._pendo-button-secondaryButton"),
+  );
+  expect(findDeclaration(rule, "background")?.value).toBe("Canvas");
+  expect(findDeclaration(rule, "color")?.value).toBe("CanvasText");
+  expect(findDeclaration(rule, "color")?.important).toBe(true);
+});
+
+test("forced colors preserve survey radio selections", () => {
+  const normalRadio = findRule(
+    inputsCss,
+    (rule) =>
+      rule.parent?.type === "atrule" &&
+      rule.parent.params === "(forced-colors: active)" &&
+      rule.selector.includes("._pendo-multi-choice-poll-select-border input.pendo-radio"),
+  );
+  expect(declaration(normalRadio, "appearance")).toBe("auto");
+});
+
+test("survey radios use the current component hover and disabled states", () => {
+  const radioRule = (rule: Rule) =>
+    rule.parent?.type === "rule" &&
+    rule.parent.selector.includes("._pendo-multi-choice-poll-select-border input.pendo-radio");
+  const hover = findRule(inputsCss, (rule) => rule.selector === "&:hover" && radioRule(rule));
+  const disabled = findRule(inputsCss, (rule) => rule.selector === "&:disabled" && radioRule(rule));
+  expect(declaration(hover, "border-color")).toBe(
+    "var(--instui-component-radio-input-border-hover-color)",
+  );
+  expect(declaration(disabled, "background-color")).toBe(
+    "var(--instui-component-radio-input-background-disabled-color)",
+  );
+  expect(declaration(disabled, "border-color")).toBe(
+    "var(--instui-component-radio-input-border-disabled-color)",
+  );
+  expect(declaration(disabled, "cursor")).toBe("not-allowed");
+  const contrast = findRule(
+    buildPendoCss(),
+    (rule) =>
+      rule.parent?.type === "atrule" &&
+      rule.parent.params === "(prefers-contrast: more)" &&
+      rule.selector.includes("input.pendo-radio:disabled"),
+  );
+  expect(findDeclaration(contrast, "color")?.value).toBe("CanvasText");
+  expect(findDeclaration(contrast, "color")?.important).toBe(true);
+});
+
+test("PMF radio groups are excluded from generic rating-scale styles", () => {
+  const scaleRules: Rule[] = [];
+  postcss.parse(inputsCss).walkRules((rule) => {
+    if (rule.selector.includes(':not([id*="survey-single-choice"]')) scaleRules.push(rule);
+  });
+  expect(scaleRules.length).toBeGreaterThan(0);
+  for (const rule of scaleRules) {
+    expect(rule.selector).toContain(
+      ':not([id*="survey-single-choice"], [id*="survey-pmf-answers"])',
+    );
+  }
+  const rows = findRule(
+    inputsCss,
+    (rule) =>
+      rule.selector.includes('[id*="survey-pmf-answers"]') &&
+      rule.selector.includes("span:has(.pendo-radio)"),
+  );
+  expect(declaration(rows, "min-height")).toBe("24px");
+});
+
+test("forced colors preserve masked select indicators", () => {
+  const indicators = findRule(
+    buildPendoCss(),
+    (rule) =>
+      rule.parent?.type === "atrule" &&
+      rule.parent.params === "(forced-colors: active)" &&
+      rule.selector.includes("select._pendo-multi-choice-poll-select option:checked::after"),
+  );
+  expect(indicators.selector).toContain(
+    '._pendo-multi-choice-poll-select-border[id^="pendo-select-container-"]',
+  );
+  expect(findDeclaration(indicators, "background-color")?.value).toBe("CanvasText");
+  expect(findDeclaration(indicators, "background-color")?.important).toBe(true);
+  expect(findDeclaration(indicators, "forced-color-adjust")?.value).toBe("none");
+});
+
+test.each([
+  ["._pendo-open-text-poll-input", "text-area"],
+  ["select._pendo-multi-choice-poll-select", "text-input"],
+])("disabled %s controls use the component state", (selector, token) => {
+  const rule = findRule(
+    inputsCss,
+    (candidate) =>
+      candidate.selector === "&:disabled" &&
+      candidate.parent?.type === "rule" &&
+      candidate.parent.selector === selector,
+  );
+  expect(declaration(rule, "color")).toBe(`var(--instui-component-${token}-text-disabled-color)`);
+  expect(declaration(rule, "cursor")).toBe("not-allowed");
+});
+
 test("generated global.css starts with the exact package version", () => {
   const root = resolve(import.meta.dirname, "..");
   const packageJson = JSON.parse(readFileSync(resolve(root, "package.json"), "utf8")) as {
@@ -20,8 +209,18 @@ test("generated global.css starts with the exact package version", () => {
     version: string;
   };
   const css = readFileSync(resolve(root, "generated/global.css"), "utf8");
-  expect(css.startsWith(`/*! ${packageJson.name}@${packageJson.version} */\n`)).toBe(true);
+  expect(css.startsWith(`/*! ${packageJson.name}@${packageJson.version}\n`)).toBe(true);
+  expect(css).toContain(lucideLicense);
 });
+
+test.each([{}, { scope: false, prune: false }, { flatten: true, mangle: true }])(
+  "retains icon notices in composed CSS for %j",
+  (options) => {
+    const css = buildPendoCss(options);
+    expect(css.startsWith(`/*!\n${lucideLicense}*/\n`)).toBe(true);
+    expect(css).toContain("data:image/svg+xml");
+  },
+);
 
 test("composes token layer, layer order, and all component layers", () => {
   const css = buildPendoCss();
@@ -107,6 +306,20 @@ test("scope + important are on by default and toggle off", () => {
   expect(off).not.toMatch(/!important\s*[;}]/);
 });
 
+test("unscoped builds still target alert containers", () => {
+  const css = buildPendoCss({ scope: false, important: false });
+  const alert = findRule(css, (rule) =>
+    rule.selector.includes(
+      ':is(:not(*)[class*="instui-alert"], [class*="instui-alert"])[data-layout="lightboxBlank"]',
+    ),
+  );
+  expect(
+    alert.nodes.some(
+      (node) => node.type === "rule" && node.selector.includes("._pendo-step-container-styles"),
+    ),
+  ).toBe(true);
+});
+
 test("!important skips custom properties and @property descriptors", () => {
   const css = buildPendoCss();
   // custom-property declarations must not get !important.
@@ -128,7 +341,7 @@ test("the composed stylesheet has no dangling --instui-* references (self-contai
 
 test("flatten option converts @property at-rules to :scope declarations", () => {
   const css = buildPendoCss({ flatten: true });
-  expect(css).not.toContain("@property --instui-");
+  expect(css).not.toMatch(/^\s*@property --instui-/mu);
   // Flattened declarations land on :scope inside the @scope block.
   expect(css).toContain(":scope");
 });
@@ -162,7 +375,9 @@ test("compact theme class suffixes select banner color and glyph treatments", ()
   expect(containerCss).toContain('&[class*="-danger"]');
   expect(containerCss).toContain('&[class*="-success"]');
   expect(containerCss).toContain('&[class*="-warning"]');
-  expect(containerCss).toContain(':scope[class*="instui-alert"][data-layout="lightboxBlank"]');
+  expect(containerCss).toContain(
+    ':is(:scope[class*="instui-alert"], [class*="instui-alert"])[data-layout="lightboxBlank"]',
+  );
   expect(PENDO_VARS_CSS).toContain("--instui-logo-canvas-icon-reversed");
   expect(PENDO_VARS_CSS).toContain("--instui-logo-parchment-icon-reversed");
   expect(PENDO_VARS_CSS).toContain("--instui-logo-mastery-icon-reversed");
@@ -184,6 +399,26 @@ test("banner sizing follows the guide container at the InstUI sm breakpoint", ()
   expect(textCss).toContain("@container pantoken-pendo-guide (max-width: 30em)");
   expect(textCss).toContain("--instui-component-heading-title-card-regular-font-size");
   expect(textCss).toContain("--instui-component-heading-title-card-mini-font-size");
+});
+
+test("banner alignment targets the first text path after an optional close button", () => {
+  const alignment = findRule(
+    textCss,
+    (rule) => declaration(rule, "padding-block-start")?.includes("1lh") === true,
+  );
+  expect(declaration(alignment, "margin-block-start")).toBe("0");
+  expect(declaration(alignment, "padding-block-start")).toBe(
+    "max(0px, (var(--_banner-icon-size) - 1lh) / 2)",
+  );
+  expect(alignment.selector).toContain(":first-child:not(");
+  expect(alignment.selector).toMatch(/:not\(:first-child\)\s+\*/u);
+  expect(alignment.parent?.type).toBe("rule");
+  if (alignment.parent?.type !== "rule") throw new Error("Missing first-content selector");
+  expect(alignment.parent.selector).toContain(":nth-child(1 of :not(._pendo-close-guide))");
+  expect(alignment.parent.parent?.type).toBe("rule");
+  if (alignment.parent.parent?.type !== "rule") throw new Error("Missing banner selector");
+  expect(alignment.parent.parent.selector).toContain(':not([class*="instui-alert"])');
+  expect(alignment.parent.parent.selector).toContain('[class*="instui-banner"]');
 });
 
 test("an instui-banner class gives popovers and surveys the banner surface with overlay elevation", () => {
@@ -255,13 +490,22 @@ test("alerts retain four elevated colour treatments without inline variants", ()
   expect(containerCss).not.toContain('[class*="-has-shadow-false"]');
 });
 
-test("popover cards retain their border and small padding on every edge", () => {
+test("popover cards retain their border and padding without overflowing narrow containers", () => {
   expect(containerCss).toContain(
     "border: var(--instui-border-width-sm) solid var(--instui-component-popover-border-color);",
   );
   expect(containerCss).toContain(
     "padding: var(--instui-component-shared-tokens-spacing-padding-card-sm);",
   );
+  const popover = findRule(
+    containerCss,
+    (rule) =>
+      rule.selector === "._pendo-step-container-styles" &&
+      rule.parent?.type === "rule" &&
+      rule.parent.selector === '&[data-layout="tooltipBlank"]',
+  );
+  expect(declaration(popover, "box-sizing")).toBe("border-box");
+  expect(declaration(popover, "width")).toBe("min(var(--pendo-overlay-width), 100%)");
 });
 
 test("banner and alert buttons map Pendo variants without restyling the close button", () => {

@@ -1,16 +1,15 @@
 /**
- * @component pagination.page
+ * @component pagination.page - A page link or button (InstUI `Pagination.Page`); the current page carries `[aria-current]`.
  * @memberOf pagination
  * @selector .page
- * @a11y Mark the current page with `aria-current="page"`, give each page an accessible name that includes the page number, and wrap the set in a `<nav>` with an `aria-label`.
- * @summary A page link or button (InstUI `Pagination.Page`); the current page carries `[aria-current]`.
+ * @remarks a11y - Mark the current page with `aria-current="page"`, give each page an accessible name that includes the page number, and wrap the set in a `<nav>` with an `aria-label`.
  * @modifier -current — The current page; same styling as `[aria-current]`.
  * @cssstate current
  * @structure
  * @component pagination {
  *   .page {}
  * }
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <nav class="pfx-pagination" aria-label="Pagination">
  *   <button class="arrow" type="button" aria-label="First page" disabled><span class="pfx-icon -icon-chevrons-left"></span></button>

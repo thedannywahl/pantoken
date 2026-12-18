@@ -1,5 +1,5 @@
 /**
- * Build and write `dist/model.json` — the cssdoc `CssDocEntry[]` model for `generated/components.css`
+ * Build and write `dist/model.json` — the versioned cssdoc model for `generated/components.css`
  * + `generated/utilities.css` (unminified, comments intact), published as a stable provider path for
  * downstream `cssdoc` configs and runtime consumers (e.g. `@pantoken/tinymce`'s components/icons
  * pickers). Run after `vp pack` (`dist/` is otherwise cleaned by the build).

@@ -1,12 +1,11 @@
 /**
- * @component tabs
- * @summary A tabbed panel set: a tab list, selectable tabs, and their panels.
- * @remarks See the `tabs.tab` and `tabs.panel` members for the individual tab buttons and their content panels.
- * @modifier -variant-secondary — Rounded "folder" tabs with a selected tab that visually connects into the panel below. @affects tabs.tab — Restyles the tab buttons into the rounded "folder" look.
+ * @component tabs - A tabbed panel set: a tab list, selectable tabs, and their panels.
+ * @remarks - See the `tabs.tab` and `tabs.panel` members for the individual tab buttons and their content panels.
+ * @remarks - Apply `-variant-secondary` to the tabs to give the `tabs.tab` buttons a rounded "folder" look, with the selected tab visually connected to the panel below. The tab member supplies the styling.
  * @modifier -overflow-scroll — Keep the tab list on one line and let it scroll horizontally instead of wrapping, hiding the scrollbar.
  * @part .list — The row of tabs.
- * @a11y Wire the tab list with role="tablist", each tab with role="tab" and aria-selected, and each panel with role="tabpanel".
- * @example -canvas-rce
+ * @remarks a11y - Wire the tab list with role="tablist", each tab with role="tab" and aria-selected, and each panel with role="tabpanel".
+ * @example canvas-rce -
  * ```html
  * <div class="pfx-tabs">
  *   <div class="list" role="tablist" aria-label="Default tabs">
@@ -21,41 +20,32 @@
  *   <div class="panel" id="history-panel" role="tabpanel" hidden>The History tab's content shows here.</div>
  * </div>
  * ```
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <div class="pfx-tabs" data-a11y-root>
  *   <div class="list" role="tablist" aria-label="Account settings">
  *     <button class="tab -selected" id="profile-tab" role="tab" aria-selected="true" aria-controls="profile-panel" tabindex="0" data-a11y-trigger>Profile</button>
  *     <button class="tab" id="security-tab" role="tab" aria-selected="false" aria-controls="security-panel" tabindex="-1">Security</button>
  *     <button class="tab -disabled" id="billing-tab" role="tab" aria-selected="false" aria-controls="billing-panel" tabindex="-1" disabled>Billing</button>
+ *     <button class="tab" id="notifications-tab" role="tab" aria-selected="false" aria-controls="notifications-panel" tabindex="-1">Notifications</button>
  *   </div>
  *   <div class="panel" id="profile-panel" role="tabpanel" aria-labelledby="profile-tab"></div>
  *   <div class="panel" id="security-panel" role="tabpanel" aria-labelledby="security-tab" hidden></div>
  *   <div class="panel" id="billing-panel" role="tabpanel" aria-labelledby="billing-tab" hidden></div>
- * </div>
- * <div class="pfx-tabs -variant-secondary">
- *   <div class="list" role="tablist" aria-label="Secondary settings">
- *     <button class="tab -selected" id="secondary-profile-tab" role="tab" aria-selected="true" aria-controls="secondary-profile-panel" tabindex="0">Profile</button>
- *     <button class="tab" id="secondary-security-tab" role="tab" aria-selected="false" aria-controls="secondary-security-panel" tabindex="-1">Security</button>
- *     <button class="tab -disabled" id="secondary-billing-tab" role="tab" aria-selected="false" aria-controls="secondary-billing-panel" tabindex="-1" disabled>Billing</button>
- *   </div>
- *   <div class="panel" id="secondary-profile-panel" role="tabpanel" aria-labelledby="secondary-profile-tab"></div>
- *   <div class="panel" id="secondary-security-panel" role="tabpanel" aria-labelledby="secondary-security-tab" hidden></div>
- *   <div class="panel" id="secondary-billing-panel" role="tabpanel" aria-labelledby="secondary-billing-tab" hidden></div>
- * </div>
- * <div class="pfx-tabs -overflow-scroll">
- *   <div class="list" role="tablist" aria-label="Scrollable settings">
- *     <button class="tab -selected" id="scroll-profile-tab" role="tab" aria-selected="true" aria-controls="scroll-profile-panel" tabindex="0">Profile</button>
- *     <button class="tab" id="scroll-security-tab" role="tab" aria-selected="false" aria-controls="scroll-security-panel" tabindex="-1">Security</button>
- *   </div>
- *   <div class="panel" id="scroll-profile-panel" role="tabpanel" aria-labelledby="scroll-profile-tab"></div>
- *   <div class="panel" id="scroll-security-panel" role="tabpanel" aria-labelledby="scroll-security-tab" hidden></div>
+ *   <div class="panel" id="notifications-panel" role="tabpanel" aria-labelledby="notifications-tab" hidden></div>
  * </div>
  * ```
- * @example -docs
+ * @example docs -
  * ```html
  * <div class="pfx-tabs -variant-secondary">
  *   <div class="list" role="tablist" aria-label="Project views">
+ *     <button class="tab -selected" role="tab" aria-selected="true">Overview</button>
+ *     <button class="tab" role="tab" aria-selected="false">Activity</button>
+ *   </div>
+ *   <div class="panel" role="tabpanel">Project overview</div>
+ * </div>
+ * <div class="pfx-tabs -overflow-scroll">
+ *   <div class="list" role="tablist" aria-label="Scrollable project views">
  *     <button class="tab -selected" role="tab" aria-selected="true">Overview</button>
  *     <button class="tab" role="tab" aria-selected="false">Activity</button>
  *   </div>

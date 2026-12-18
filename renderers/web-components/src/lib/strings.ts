@@ -42,13 +42,16 @@ export const ENGLISH_STRINGS: WebComponentStrings = {
 
 /** First day of week as a JS `Date.getDay()` index (0=Sunday … 6=Saturday). */
 export function resolveFirstDay(locale: string): number {
+  if (typeof Intl === "undefined" || typeof Intl.Locale !== "function") return 0;
   try {
-    // weekInfo.firstDay: 1=Mon…7=Sun; convert to JS 0=Sun…6=Sat
-    const fi = (new Intl.Locale(locale) as unknown as { weekInfo?: { firstDay?: number } }).weekInfo
-      ?.firstDay;
-    if (typeof fi === "number") return fi === 7 ? 0 : fi;
-  } catch {
-    // Intl.Locale or weekInfo unavailable in this environment
+    const parsed: Intl.Locale & {
+      getWeekInfo?: () => { firstDay: number };
+      weekInfo?: { firstDay: number };
+    } = new Intl.Locale(locale);
+    const firstDay = parsed.getWeekInfo?.().firstDay ?? parsed.weekInfo?.firstDay;
+    if (typeof firstDay === "number") return firstDay === 7 ? 0 : firstDay;
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
   }
   return 0;
 }

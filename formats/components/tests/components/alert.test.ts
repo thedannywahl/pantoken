@@ -51,9 +51,7 @@ test("alert supports token-backed floating and inline status treatments", () => 
   expect(css).toContain("--instui-component-base-button-primary-inverse-hover-background");
   expect(css).toContain("--instui-component-base-button-secondary-on-color-disabled-border-color");
   expect(css).toContain("--instui-component-base-button-tertiary-hover-border-color");
-  expect(css).toMatch(
-    /&:is\(\.-inline,\s*\.-variant-warning,\s*\.-color-warning\)\s*>\s*\.instui-button/u,
-  );
+  expect(css).toMatch(/&\.-inline\s*>\s*\.instui-button/u);
   expect(css).toContain("&.-screen-reader-only");
   expect(css).toMatch(/>\s*\.instui-close-button:not\(\[class\*="-size-"\]\)/u);
   expect(css).toContain("var(--instui-component-base-button-small-height)");
@@ -64,4 +62,30 @@ test("alert supports token-backed floating and inline status treatments", () => 
   expect(css).toContain("--timeout: 0");
   expect(css).not.toContain(".instui-alert.-removing");
   expect(css).not.toContain("transition: opacity");
+});
+
+test("floating warning alerts use on-color text and actions, while inline alerts use base colors", () => {
+  const css = alertCss({ prefix: "instui" });
+  const warning = css.match(/&:is\(\.-variant-warning,\s*\.-color-warning\)\s*\{([^}]*)\}/u);
+
+  expect(warning?.[1]).toContain("--instui-component-alert-warning-background");
+  expect(warning?.[1]).not.toMatch(/(?:^|[;{])\s*color\s*:/u);
+  expect(warning?.[1]).not.toContain("--pantoken-alert-icon-color:");
+  expect(css).toMatch(/&\.-inline\s*\{[^}]*color:\s*var\(--instui-color-text-base\)/u);
+  expect(css).not.toMatch(/&:is\(\.-inline,\s*\.-variant-warning/u);
+});
+
+test("alert supports text color and inline icon variants from v2.6.0", () => {
+  const css = alertCss({ prefix: "instui" });
+  // Text color variants.
+  expect(css).toContain("&.-text-color-base");
+  expect(css).toContain("--instui-component-alert-text-base");
+  expect(css).toContain("&.-text-color-on-color");
+  expect(css).toContain("--instui-component-alert-text-on-color");
+  // Inline icon variants.
+  expect(css).toContain("&.-icon-inline");
+  expect(css).toContain("--instui-component-alert-info-icon-inline");
+  expect(css).toContain("--instui-component-alert-success-icon-inline");
+  expect(css).toContain("--instui-component-alert-warning-icon-inline");
+  expect(css).toContain("--instui-component-alert-danger-icon-inline");
 });

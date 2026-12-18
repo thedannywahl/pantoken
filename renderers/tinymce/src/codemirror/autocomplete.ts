@@ -9,7 +9,7 @@ import type { CssDocEntry } from "../cssdoc/model.js";
 import { findEntryByClassToken, getApplicableModifiers } from "../cssdoc/model.js";
 
 /** Configuration options for the pantoken HTML autocomplete extension. */
-export interface AutocompleteOptions {
+interface AutocompleteOptions {
   /** Cssdoc component and global utility records available to the editor. */
   model: CssDocEntry[];
 }

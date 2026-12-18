@@ -1,8 +1,7 @@
 /**
- * @component progress-circle
+ * @component progress-circle - A circular progress ring driven by `--value` and `--value-max` custom properties.
  * @selector .pfx-progress-circle
- * @summary A circular progress ring driven by `--value` and `--value-max` custom properties.
- * @remarks The ring is a `conic-gradient` donut painted on `::before` and clipped with a radial-gradient mask; `--value` divided by `--value-max` drives the arc. Add `-should-animate` and load the interactions entry point to animate it from zero on mount. InstUI has no indeterminate state; `:indeterminate` is a pantoken-only best guess (native `<progress>` without a `value` attribute), spinning the ring at a fixed arc and hiding `.value` since there's no meaningful number to show. `<meter>` has no indeterminate state, so it's unaffected.
+ * @remarks - The ring is a `conic-gradient` donut painted on `::before` and clipped with a radial-gradient mask; `--value` divided by `--value-max` drives the arc. Add `-should-animate` and load the interactions entry point to animate it from zero on mount. InstUI has no indeterminate state; `:indeterminate` is a pantoken-only best guess (native `<progress>` without a `value` attribute), spinning the ring at a fixed arc and hiding `.value` since there's no meaningful number to show. `<meter>` has no indeterminate state, so it's unaffected.
  * @element progress, meter
  * @modifier -color-brand — Brand meter colour.
  * @modifier -color-info — Informational meter colour.
@@ -14,36 +13,38 @@
  * @modifier -size-sm — Small.
  * @modifier -size-md — Medium (default).
  * @modifier -size-lg — Large.
- * @modifier -should-animate — @interaction Animate the meter, ring, and centered value into place on mount.
- * @modifier -should-animate-on-mount — @alias {@link -should-animate}
- * @modifier -shold-animate-on-mount — @alias {@link -should-animate}
- * @modifier -meter-color-brand — @deprecated {@link -color-brand}
- * @modifier -meter-color-info — @deprecated {@link -color-info}
- * @modifier -meter-color-success — @deprecated {@link -color-success}
- * @modifier -meter-color-warning — @deprecated {@link -color-warning}
- * @modifier -meter-color-alert — @deprecated {@link -color-warning}
- * @modifier -meter-color-danger — @deprecated {@link -color-danger}
+ * @modifier -should-animate {@interaction} — Animate the meter, ring, and centered value into place on mount.
+ * @modifier -should-animate-on-mount {@alias -should-animate}
+ * @modifier -shold-animate-on-mount {@alias -should-animate}
+ * @modifier -meter-color-brand {@deprecated} {@replacement -color-brand}
+ * @modifier -meter-color-info {@deprecated} {@replacement -color-info}
+ * @modifier -meter-color-success {@deprecated} {@replacement -color-success}
+ * @modifier -meter-color-warning {@deprecated} {@replacement -color-warning}
+ * @modifier -meter-color-alert {@deprecated} {@replacement -color-warning}
+ * @modifier -meter-color-danger {@deprecated} {@replacement -color-danger}
  * @part .value — The value text centred in the ring's hole.
  * @pseudo ::before — Draws the ring itself: a conic-gradient donut clipped with a radial mask, whose arc tracks the `--value` custom property.
- * @pseudo :indeterminate — Custom, not part of InstUI. Applies only to a native `<progress>` missing its `value` attribute; spins `::before` at a fixed arc and hides `.value`.
- * @cssproperty --value <number> — The current progress value; registered with @property so it can transition.
- * @cssproperty --value-now <number> — @alias Alias for `--value`.
- * @cssproperty --min <number> — The minimum meter value (default `0`).
- * @cssproperty --max <number> — The maximum progress value (default `100`).
- * @cssproperty --value-max <number> — @alias {@link --max} The maximum progress value (default `100`).
- * @cssproperty --animation-delay <number> — Milliseconds to wait before starting the mount animation (default `0`).
- * @cssproperty --pantoken-pc-fill <color> — The filled arc (meter) colour; the -color-* modifiers set it.
- * @cssproperty --pantoken-pc-track <color> — The unfilled track colour.
- * @cssproperty --pantoken-pc-stroke <length> — The ring's stroke width; the -size-* modifiers set it.
- * @a11y Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values.
- * @compat Registers the numeric progress properties with `@property` and paints with CSS `mask` and `conic-gradient`; where custom-property transitions are unsupported the ring still renders but won't animate.
- * @example -canvas-rce -docs
+ * @cssstate :indeterminate — Custom, not part of InstUI. Applies only to a native `<progress>` missing its `value` attribute; spins `::before` at a fixed arc and hides `.value`.
+ * @keyframes pantoken-progress-circle-indeterminate — Rotates the indeterminate progress ring.
+ * @property --value {@syntax "<number>"} — The current progress value; registered with @property so it can transition.
+ * @property --value-now {@syntax "<number>"} — @alias Alias for `--value`.
+ * @property --min {@syntax "<number>"} — The minimum meter value (default `0`).
+ * @property --max {@syntax "<number>"} — The maximum progress value (default `100`).
+ * @property --value-max {@syntax "<number>"} — @alias {@link --max} The maximum progress value (default `100`).
+ * @property --animation-delay {@syntax "<number>"} — Milliseconds to wait before starting the mount animation (default `0`).
+ * @property --pantoken-pc-fill {@syntax "<color>"} — The filled arc (meter) colour; the -color-* modifiers set it.
+ * @property --pantoken-pc-track {@syntax "<color>"} — The unfilled track colour.
+ * @property --pantoken-pc-stroke {@syntax "<length>"} — The ring's stroke width; the -size-* modifiers set it.
+ * @remarks a11y - Use native `<progress>` for a zero-based task completion range and `<meter>` when the minimum is non-zero. Give either element an accessible name by nesting it in `<label>` or associating a separate `<label>` through matching `for` and `id` values.
+ * @remarks compat - Registers the numeric progress properties with `@property` and paints with CSS `mask` and `conic-gradient`; where custom-property transitions are unsupported the ring still renders but won't animate.
+ * @example canvas-rce,docs -
  * ### Nested label
- * ```html -canvas-rce -docs
+ * ```html
  * <label>
  *   Uploading Document: <progress class="pfx-progress-circle -size-sm" value="70">70%</progress>
  * </label>
  * ```
+ * @example reference -
  * ### External label
  * ```html
  * <label for="score">Score</label>
@@ -64,9 +65,9 @@
  *   }
  * }
  * @related progress — The linear bar form of the same determinate progress.
- * @stable
+ * @stage stable
  * @sealed
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <div><label>Uploading notes <progress class="pfx-progress-circle -color-brand -size-xs" value="70" max="100" style="--value: 70">70%</progress></label></div>
  * <div><label>Preparing files <progress class="pfx-progress-circle -color-info -size-sm" value="40" max="100" style="--value: 40">40%</progress></label></div>

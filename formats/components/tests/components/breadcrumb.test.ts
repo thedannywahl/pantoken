@@ -24,6 +24,7 @@ test("breadcrumb.link separators scale with the parent's size modifiers", () => 
   expect(css).toContain("&.-size-sm li:not(:last-child)::after");
   expect(css).toContain("&.-size-lg li:not(:last-child)::after");
   expect(css).toContain("li:not(:last-child)::after");
+  expect(css).toMatch(/&:dir\(rtl\)\s+li:not\(:last-child\)::after/u);
 });
 
 test("breadcrumb.link collapses to a back-link at a shared breakpoint", () => {
@@ -38,5 +39,5 @@ test("breadcrumb.link collapses to a back-link at a shared breakpoint", () => {
   expect(css).toContain(
     "-webkit-mask: var(--instui-icon-chevron-left) center / contain no-repeat;",
   );
-  expect(css).toMatch(/\[dir="rtl"\]\s*&\s*>\s*li:nth-last-child\(2\)\s*>\s*a::before/u);
+  expect(css).toMatch(/&:dir\(rtl\)\s+li:nth-last-child\(2\)::before/u);
 });

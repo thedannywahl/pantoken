@@ -38,6 +38,8 @@ pantoken generate flutter --out ./lib/tokens --theme canvas --icons add,check
   `pantoken_icons.dart` manifest (a `PanTokensIcons` class) for use with `flutter_svg`. Register the
   asset directory in your `pubspec.yaml`.
 
+Lucide-derived SVGs include the Lucide and Feather license notices as XML comments.
+
 ## API
 
 - **`generateFlutter(options): Promise<string>`** — emit Dart for a named theme (from the vendored

@@ -46,8 +46,14 @@ pantoken generate pendo --out ./pendo --theme canvas --no-scope --no-important
 
 Writes `global.css`.
 
-The first line is a minifier-preserved package coordinate such as
-`/*! @pantoken/pendo@0.3.13 */`, so deployed styles can be traced to their exact release.
+The stylesheet styles disabled buttons and links, including those marked with `aria-disabled="true"`,
+and natively disabled selects, text areas, and survey radios. ARIA alone doesn't prevent activation;
+Pendo or the host application must block the action. Select indicators and radio selections remain
+visible in forced-colour mode. Selected rating buttons are also underlined so their state doesn't
+rely on colour alone.
+
+The first preserved comment starts with a package coordinate such as
+`/*! @pantoken/pendo@0.3.13` and contains the Lucide and Feather notices for the bundled glyphs.
 
 ## Banner guides
 
@@ -102,6 +108,10 @@ full-width one renders relaxed.
 
 Every `var(--instui-*)` the ported CSS references resolves against pantoken's token layer — a test asserts full coverage.
 
+For local checks, `tests/fixtures/accessibility.html` loads `generated/global.css` from a server
+rooted at the workspace. Run `vp run @pantoken/pendo#embed` and `vp run @pantoken/pendo#generate`
+first. The fixture exercises representative markup, not Pendo's runtime.
+
 ## Not included yet
 
 These are deployment concerns handled downstream in pendo-styles and are left to the consumer:
@@ -116,4 +126,4 @@ Component CSS ported from [`@instructure/pendo-global-css`](https://github.com/i
 
 ## License
 
-MIT
+MIT AND ISC. See `LUCIDE-LICENSE` for the Lucide and Feather notices.

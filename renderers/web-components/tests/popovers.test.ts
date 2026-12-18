@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
-import { afterEach, expect, test } from "vite-plus/test";
+import { afterEach, expect, test, vi } from "vite-plus/test";
 import { register } from "../src/index.ts";
 
 register();
 afterEach(() => {
   document.body.innerHTML = "";
+  vi.restoreAllMocks();
 });
 
 test("context-view sets popover=auto and renders a slotted callout span", () => {
@@ -62,4 +63,31 @@ test("tray sanitizes junk out of placement/size", () => {
   // placement keeps letters + hyphen; size keeps letters only.
   expect(cls).toContain("-placement-strt");
   expect(cls).toContain("-size-smll");
+});
+
+test("tray removes focus listeners when disconnected", () => {
+  document.body.innerHTML = `
+    <instui-tray id="tray"><button id="inside">Inside</button></instui-tray>
+    <button id="outside">Outside</button>`;
+  const tray = document.querySelector<HTMLElement>("#tray")!;
+  const inside = tray.querySelector<HTMLElement>("#inside")!;
+  const outside = document.querySelector<HTMLElement>("#outside")!;
+  const surface = tray.shadowRoot?.querySelector<HTMLElement>('[part="tray"]');
+  if (!surface) throw new Error("tray surface not rendered");
+  const nativeMatches = tray.matches.bind(tray);
+  const hidePopover = vi.fn();
+  vi.spyOn(tray, "matches").mockImplementation((selector) =>
+    selector === ":popover-open" ? true : nativeMatches(selector),
+  );
+  Object.defineProperty(tray, "hidePopover", { configurable: true, value: hidePopover });
+  vi.spyOn(surface, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 100, 100));
+  vi.spyOn(outside, "getBoundingClientRect").mockReturnValue(new DOMRect(20, 20, 20, 20));
+  vi.spyOn(document, "elementFromPoint").mockReturnValue(tray);
+
+  inside.dispatchEvent(new FocusEvent("focusout", { bubbles: true, relatedTarget: outside }));
+  expect(hidePopover).toHaveBeenCalledOnce();
+
+  tray.remove();
+  inside.dispatchEvent(new FocusEvent("focusout", { bubbles: true, relatedTarget: outside }));
+  expect(hidePopover).toHaveBeenCalledOnce();
 });

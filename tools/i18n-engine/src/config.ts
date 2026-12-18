@@ -9,9 +9,9 @@
  * @module
  */
 import { readFileSync } from "node:fs";
+import type { DriftSeverity } from "@pantoken/translation-adapters";
 
-/** How severely a drift finding blocks CI. Mirrors `DriftSeverity` in `tools/translation-adapters`. */
-export type DriftSeverity = "block" | "warn" | "off";
+export type { DriftSeverity } from "@pantoken/translation-adapters";
 
 /** Intent: whether a message/unit is ever sent to a translator. */
 export type TranslateIntent = "always" | "optional" | "never";

@@ -16,13 +16,26 @@ pantoken is a design-token transformation and distribution system. It converts I
 - Generated output is reproducible from the repository source and pinned dependencies.
 - Tokens Studio colour modifiers from the pinned upstream source are validated for structure,
   operation, colour space, numeric range, reference integrity, and colour type before publication.
-  Malformed modifiers are recorded for review and block replacement of generated artifacts until an
-  explicit rewrite is supplied.
+  Malformed modifiers are recorded for review and block replacement of generated artifacts,
+  including provenance metadata, until an explicit rewrite is supplied.
 - npm releases include provenance linking the package to its source commit and GitHub Actions workflow.
 - The project tests token resolution, output generation, reference integrity, package exports, and supported integrations in continuous integration.
 - Reported vulnerabilities affecting the latest release will be investigated and, when confirmed, fixed in a subsequent release.
 
 ### Security boundaries and limitations
+
+- The contributor Figma capture script sends its environment token only to Figma's fixed API origin,
+  refuses redirects, and writes evidence into a newly created, owner-restricted directory. Captures
+  can contain private design data; contributors must protect them and follow the file owner's sharing
+  policy. The script accepts rendered image URLs only from HTTPS Figma or AWS hosts and doesn't send
+  the token to image hosts. Error diagnostics redact the token and URLs, but may contain other Figma
+  response details and should be reviewed before sharing. The script isn't a sanitizer or an
+  authorization boundary.
+  The capture CLI rejects plaintext `FIGMA_TOKEN` entries in dotenvx files, and the documented setup
+  encrypts the token. The ignored `.env.keys` file contains the decryption key and must be protected
+  separately; other environment variables aren't checked for encryption. Dotenvx can execute command
+  substitutions in env files, so contributors must use trusted files; external secret-store
+  integrations are disabled for this script.
 
 - Component accessibility audits execute trusted repository examples and locally built browser
   bundles through automatica11y and Chrome/Chromium. They aren't a sandbox for untrusted fixtures
@@ -62,6 +75,11 @@ pantoken is a design-token transformation and distribution system. It converts I
   duplicated, unknown, or malformed slots fail validation; the bindings don't evaluate expressions
   or follow object paths. Source Markdown and URLs remain trusted inputs, not sanitized content.
   Migration preserves fuzzy status and rejects ambiguous mappings rather than approving translations.
+  Compatibility table rows are scoped by identifier and reject values moved between columns.
+  Historical revisions supplied to the local migration must come from a trusted checkout; the
+  structural checks don't establish translation quality or authenticate those revisions.
+  Scope-comment masking excludes nested `<` characters so repeated unterminated prefixes don't
+  cause quadratic matching; Markdown is still trusted input, not sanitized content.
 - The CLI translation HTTP shim can listen only on `127.0.0.1`. It rejects browser `Origin`
   headers and unexpected `Host` headers before invoking a provider. It is an unencrypted local
   development endpoint, not a remote service or an authentication boundary against local processes.
@@ -69,6 +87,9 @@ pantoken is a design-token transformation and distribution system. It converts I
   explicitly sandboxed `srcdoc` previews without `allow-same-origin`; malformed and other opaque
   frame URLs are skipped. These messages carry public presentation settings, never credentials or
   confidential application state.
+- The self-hosted demo runner reads its same-origin embedding document's language and escapes it
+  before inserting it into the result iframe's HTML. Cross-origin hosts aren't read. Static example
+  previews also escape their caller-supplied language tag.
 - `@pantoken/tinymce-save` persists trusted author snapshots in origin-local localStorage. Presets
   may contain HTML, CSS, JavaScript, and host application state; they are schema-validated before
   restoration but are not sanitized. localStorage is not secret or synchronized storage, and other
@@ -94,7 +115,7 @@ pantoken is a design-token transformation and distribution system. It converts I
   rejects undeclared properties, allowlists icon names and variants, excludes raw HTML, sanitizes
   `MediaUrl` values before assigning image sources, and restricts link URLs to safe schemes and
   same-origin relative references (not protocol-relative URLs or raw backslashes). Lit adapters
-  render text as text and route declared actions through A2UI;
+  render text as text, assign InPlaceEdit labels as attribute values, and route declared actions through A2UI;
   these controls are not an authorization boundary. The published catalog JSON is mutable and
   unsigned, so clients should review the versioned schema, apply their own media-source and link
   policies, and authorize action effects in the host application.
@@ -167,6 +188,9 @@ know what's in place:
   disposable gem home; no candidate version is interpolated into a shell command. Images and gem
   registries remain trusted build inputs. Unsupported TypeScript compiler majors remain excluded
   while the installed TypeDoc release's peer contract and import checks reject them.
+  Component follow-ups require generated Canvas and Rebrand family inventories and report added or
+  removed families against the built base. This comparison flags review work; it doesn't establish
+  component ownership or visual parity.
 - **Resumable maintenance evidence.** Validation groups carry the immutable base and proposal SHAs,
   trusted validator identity, coupled-group identity, and run attempt. Integration rejects missing,
   stale, duplicate, malformed, symlinked, or oversized result files and requires the newest attempt
@@ -195,9 +219,13 @@ know what's in place:
   upstream minors or the next major, whichever comes first. Existing earlier deadlines remain.
   Automated tests do not establish visual equivalence or guarantee dependency safety. Unrecognized
   failures remain excluded for investigation rather than being treated as compatible.
-- **Component follow-up evidence.** Component review automation statically parses the ES export
-  entry from a fixed HTTPS endpoint pinned to the adopted InstUI version. It does not import or
-  execute the downloaded JavaScript. Missing evidence, ambiguous references, variants, and proposed
+- **Component follow-up evidence.** Component review automation statically parses the installed,
+  version-matched ES export entry, or a fixed HTTPS entry when it isn't installed; it does not execute
+  upstream JavaScript. Its installed icons wildcard traversal is package-contained and bounded.
+  Empty source directories aren't treated as components, and nonempty directories without an
+  `index.ts` record fail inventory collection. Missing or ambiguous export evidence remains unknown.
+  Variants, component-token value,
+  resolved-value, syntax, inheritance, and theme-scope changes, and proposed
   custom-to-canonical promotions produce human-reviewed issues/scaffold drafts, never automatic
   component implementations. Promotion patches are published as text and are not applied by the
   write-enabled publication job.

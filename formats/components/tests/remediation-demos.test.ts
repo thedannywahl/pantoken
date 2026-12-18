@@ -1,5 +1,5 @@
 import { expect, test } from "vite-plus/test";
-import { Window } from "happy-dom";
+import { Window, type HTMLButtonElement } from "happy-dom";
 import { loadDemoI18n, renderDemoI18n } from "../../../docs/scripts/demo-i18n.ts";
 
 function withDemo(name: string, check: (window: Window) => void): void {
@@ -104,6 +104,126 @@ test("the localized table demo provides named scrolling and matching responsive 
     for (const row of table.querySelectorAll("tbody tr"))
       expect([...row.children].map((cell) => cell.getAttribute("data-label"))).toEqual(headings);
   });
+});
+
+test("the localized calendar demo groups correctly aligned days into table rows", () => {
+  withDemo("calendar", ({ document }) => {
+    const table = document.querySelector('.instui-calendar [role="table"]')!;
+    const label = document.getElementById(table.getAttribute("aria-labelledby")!)!;
+    expect(label.textContent?.trim()).toBe("March 2026");
+    const rows = [...table.querySelectorAll('[role="row"]')];
+    expect(rows).toHaveLength(6);
+    expect(rows[0].querySelectorAll('[role="columnheader"]')).toHaveLength(7);
+    const days = rows.slice(1).flatMap((row) => {
+      const cells = [...row.querySelectorAll('[role="cell"]')];
+      expect(cells).toHaveLength(7);
+      return cells;
+    });
+    expect(days.map((day) => Number(day.textContent))).toEqual([
+      ...Array.from({ length: 31 }, (_, index) => index + 1),
+      1,
+      2,
+      3,
+      4,
+    ]);
+    for (const [index, day] of days.entries()) {
+      const date = new Date(`${day.getAttribute("datetime")}T00:00:00Z`);
+      expect(date.getUTCDay()).toBe(index % 7);
+      expect(date.getUTCDate()).toBe(Number(day.textContent));
+    }
+    expect(table.querySelector("[aria-current]")).toBeNull();
+    expect(table.querySelector(".-selected")).toBeNull();
+    expect(days.slice(31).every((day) => day.classList.contains("-outside-month"))).toBe(true);
+  });
+});
+
+test.each([
+  ["en-US", "2026-03-01", "Sunday"],
+  ["hu", "2026-02-23", "hétfő"],
+])("the calendar demo localizes and navigates its dates in %s", (locale, firstDate, weekday) => {
+  const demo = loadDemoI18n(new URL("../../../docs/demos/calendar/", import.meta.url).pathname);
+  const window = new Window();
+  try {
+    window.document.documentElement.lang = locale;
+    window.document.body.innerHTML = renderDemoI18n(demo.template, demo.strings);
+    window.eval(demo.assets["script.js"]!);
+    const { document } = window;
+    const grid = document.querySelector('.grid[role="table"]')!;
+    const previous = document.querySelector<HTMLButtonElement>("[data-calendar-previous]")!;
+    const next = document.querySelector<HTMLButtonElement>("[data-calendar-next]")!;
+    expect(grid.querySelector('[role="columnheader"]')?.getAttribute("aria-label")).toBe(weekday);
+    expect(grid.querySelector("button[data-date]")?.getAttribute("data-date")).toBe(firstDate);
+    const selected = grid.querySelector<HTMLButtonElement>('button[data-date="2026-03-12"]')!;
+    expect(selected.getAttribute("aria-pressed")).toBe("true");
+    expect(selected.getAttribute("aria-label")).toBe(
+      new Intl.DateTimeFormat(locale, { calendar: "gregory", dateStyle: "full" }).format(
+        new Date(2026, 2, 12),
+      ),
+    );
+    const other = grid.querySelector<HTMLButtonElement>('button[data-date="2026-03-13"]')!;
+    other.focus();
+    other.click();
+    expect(document.activeElement).toBe(other);
+    expect(other.getAttribute("aria-pressed")).toBe("true");
+    expect(selected.getAttribute("aria-pressed")).toBe("false");
+    next.focus();
+    next.click();
+    expect(document.activeElement).toBe(next);
+    expect(document.querySelector("#calendar-demo-month")?.textContent).toBe(
+      new Intl.DateTimeFormat(locale, {
+        calendar: "gregory",
+        month: "long",
+        year: "numeric",
+      }).format(new Date(2026, 3, 1)),
+    );
+    previous.click();
+    expect(grid.querySelector('button[data-date="2026-03-13"]')?.getAttribute("aria-pressed")).toBe(
+      "true",
+    );
+  } finally {
+    void window.happyDOM.abort();
+  }
+});
+
+test("the calendar demo remains usable without Intl.Locale", () => {
+  const demo = loadDemoI18n(new URL("../../../docs/demos/calendar/", import.meta.url).pathname);
+  const window = new Window();
+  try {
+    window.document.documentElement.lang = "hu";
+    window.document.body.innerHTML = renderDemoI18n(demo.template, demo.strings);
+    window.eval(
+      `{ const Intl = Object.create(globalThis.Intl); Intl.Locale = undefined;\n${demo.assets["script.js"]!}\n}`,
+    );
+    expect(window.document.querySelector("[data-calendar-next]:not([disabled])")).not.toBeNull();
+    expect(window.document.querySelector('button[data-date="2026-03-12"]')).not.toBeNull();
+  } finally {
+    void window.happyDOM.abort();
+  }
+});
+
+test("the calendar demo distinguishes today from its selected date", () => {
+  const demo = loadDemoI18n(new URL("../../../docs/demos/calendar/", import.meta.url).pathname);
+  const window = new Window();
+  try {
+    window.document.body.innerHTML = renderDemoI18n(demo.template, demo.strings);
+    window.eval(`{
+      const OriginalDate = globalThis.Date;
+      class Date extends OriginalDate {
+        constructor(...args) {
+          super(...(args.length ? args : [2026, 2, 20, 12]));
+        }
+      }
+      ${demo.assets["script.js"]!}
+    }`);
+    const today = window.document.querySelector('button[aria-current="date"]')!;
+    const selected = window.document.querySelector('button[aria-pressed="true"]')!;
+    expect(today.getAttribute("data-date")).toBe("2026-03-20");
+    expect(today.getAttribute("aria-pressed")).toBe("false");
+    expect(selected.getAttribute("data-date")).toBe("2026-03-12");
+    expect(selected.hasAttribute("aria-current")).toBe(false);
+  } finally {
+    void window.happyDOM.abort();
+  }
 });
 
 test("spinner and mask demos keep named loading statuses when their animation is reduced", () => {

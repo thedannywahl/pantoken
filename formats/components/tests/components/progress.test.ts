@@ -3,6 +3,10 @@ import { progressCss } from "../../src/index.ts";
 import { progress } from "../../src/components/progress/index.ts";
 import { validate } from "../_validate.ts";
 import { norm } from "../_css.ts";
+import { parseCssDocs } from "@cssdoc/core";
+import { Window } from "happy-dom";
+import { resolveExampleTargets } from "@pantoken/utils/example-targets";
+import { exampleHtml } from "../../scripts/audit-accessibility.ts";
 
 test("progress: emits exactly one well-formed cssdoc record with no token drift", () => {
   validate(progress);
@@ -68,4 +72,30 @@ test("progress bar falls back to a custom :indeterminate state for a valueless <
   expect(css).toMatch(/&:indeterminate\s*>\s*\.bar/u);
   expect(css).toContain("animation: pantoken-progress-indeterminate");
   expect(css).toMatch(/&:indeterminate\s*>\s*\.value \{ visibility: hidden; \}/u);
+});
+
+test("inverse progress values use a readable system-color surface with more contrast", () => {
+  const css = norm(progressCss({ prefix: "instui" }));
+  expect(css).toContain("@media (prefers-contrast: more)");
+  expect(css).toContain("color: CanvasText;");
+  expect(css).toContain("background: Canvas;");
+  expect(css).toContain("-webkit-text-fill-color: currentColor;");
+  expect(css).toContain("&.-color-inverse:is(progress,meter)");
+  expect(css).toContain("&.-color-primary-inverse:is(progress,meter)");
+});
+
+test("indeterminate progress audit example uses a visible label, not fallback text", () => {
+  const [record] = parseCssDocs(progressCss({ prefix: "instui" }));
+  const exampleIndex = resolveExampleTargets(record!).automatica11y[0]!;
+  const example = exampleHtml(record!.examples[exampleIndex]!.text);
+  const window = new Window();
+  try {
+    window.document.body.innerHTML = example;
+    const indicator = window.document.querySelector("progress:not([value])");
+    expect(indicator).not.toBeNull();
+    expect(indicator!.textContent.trim()).toBe("");
+    expect(indicator!.closest("label")?.textContent).toContain("Finding files");
+  } finally {
+    void window.happyDOM.abort();
+  }
 });

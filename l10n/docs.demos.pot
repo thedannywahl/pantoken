@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-10-29 02:49+0000\n"
+"PO-Revision-Date: 2026-12-15 14:58+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -655,6 +655,18 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.demos:byline:text7"
 msgid "constrains the max width."
+msgstr ""
+
+#: docs/demos/calendar/i18n.json#prevMonth
+#, no-c-format
+msgctxt "docs.demos:calendar:prevMonth"
+msgid "Previous month"
+msgstr ""
+
+#: docs/demos/calendar/i18n.json#nextMonth
+#, no-c-format
+msgctxt "docs.demos:calendar:nextMonth"
+msgid "Next month"
 msgstr ""
 
 #: docs/demos/calendar/i18n.json#text1

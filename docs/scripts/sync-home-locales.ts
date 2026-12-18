@@ -34,7 +34,12 @@ for (const locale of parseRequestedLocales(process.env.DOCS_TRANSLATION_LOCALE, 
     `docs.home (${locale}): ${result.translated} translated, ${result.untranslated} untranslated`,
   );
   if (result.untranslated > 0) {
+    if (process.env.DOCS_TRANSLATION_ALLOW_PARTIAL === "1") {
+      console.error(`docs.home (${locale}): ${result.untranslated} entries remain untranslated.`);
+      process.exitCode = 2;
+      continue;
+    }
     throw new Error(`docs.home (${locale}): ${result.untranslated} entries remain untranslated.`);
   }
-  runRenderContent(config, repoRoot, "docs.home", locale);
+  await runRenderContent(config, repoRoot, "docs.home", locale);
 }

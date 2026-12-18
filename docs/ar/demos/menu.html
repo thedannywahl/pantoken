@@ -1,7 +1,25 @@
-<div class="instui-menu" style="max-width: 220px">
-  <div class="group">إجراءات</div>
-  <div class="item">تحرير</div>
-  <div class="item -active">تكرار</div>
-  <div class="separator"></div>
-  <div class="item">حذف</div>
+<button
+  id="demo-menu-button"
+  class="instui-button"
+  type="button"
+  popovertarget="demo-menu"
+  aria-haspopup="menu"
+  aria-controls="demo-menu"
+  aria-expanded="false"
+>
+  إجراءات
+</button>
+<div
+  id="demo-menu"
+  class="instui-menu"
+  role="menu"
+  popover="auto"
+  aria-labelledby="demo-menu-button"
+  data-menu-navigation
+  style="max-width: 220px"
+>
+  <button class="item" type="button" role="menuitem">تحرير</button>
+  <button class="item" type="button" role="menuitem">تكرار</button>
+  <div class="separator" role="separator"></div>
+  <button class="item" type="button" role="menuitem">حذف</button>
 </div>

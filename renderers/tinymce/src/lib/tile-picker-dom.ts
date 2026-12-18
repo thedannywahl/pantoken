@@ -23,13 +23,13 @@ export interface TilePickerStrings {
 }
 
 /** One tab above the grid; the first one starts selected. */
-export interface TilePickerTab {
+interface TilePickerTab {
   value: string;
   label: string;
 }
 
 /** Options for {@link mountTilePicker}. */
-export interface TilePickerOptions<T> {
+interface TilePickerOptions<T> {
   strings: TilePickerStrings;
   tabs: readonly TilePickerTab[];
   /** The items matching `query` under the tab whose value is `tab`. */

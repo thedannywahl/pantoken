@@ -21,6 +21,8 @@ npm i @pantoken/demo
 - **`demoMarkdownIt(md, options)`** — a markdown-it plugin that turns `demo` fences into the
   panel HTML via `resolveDemo`.
 - **`renderDemoFigure(resolved)`** — the panel HTML for a resolved demo (bar + sandboxed iframe).
+- **`buildExampleSrcdoc(html, options)`** — an isolated example document; set `lang` to the
+  content's language and `dir` to its text direction.
 - **`@pantoken/demo/runner.html`** — the self-hosted runner: a same-origin page that fetches a demo
   snippet (`?src=`) and injects your stylesheets (`?css=`), so bare HTML/CSS/JS demos render themed.
 - **`@pantoken/demo/demo.css`** — styles for the panel.
@@ -38,6 +40,8 @@ md.use(demoMarkdownIt, {
 
 Serve `runner.html` at `<base>play/`, put demo snippets at `<base>demos/<id>.html`, and import
 `@pantoken/demo/demo.css`. Then a `@demo self:button` tag renders `demos/button.html` live.
+The runner and its result inherit the embedding document's language when it's same-origin. A
+cross-origin or unlabelled host uses the runner's own language.
 
 ## License
 

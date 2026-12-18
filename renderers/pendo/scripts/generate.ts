@@ -5,6 +5,7 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { lucideLicense, lucideLicenseComment } from "@pantoken/tokens/license";
 import { buildPendoCss } from "../src/index.ts";
 
 const packageJson = JSON.parse(
@@ -13,7 +14,9 @@ const packageJson = JSON.parse(
 
 // Static global.css: flatten @property and mangle --instui-* for maximum size reduction.
 const minified = buildPendoCss({ flatten: true, mangle: true });
-const css = `/*! ${packageJson.name}@${packageJson.version} */\n${minified}`;
+const notice = lucideLicenseComment();
+if (!minified.startsWith(notice)) throw new Error("Pendo CSS is missing the Lucide notice");
+const css = `/*! ${packageJson.name}@${packageJson.version}\n${lucideLicense}*/\n${minified.slice(notice.length)}`;
 const out = resolve(import.meta.dirname, "../generated/global.css");
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, css);

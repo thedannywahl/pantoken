@@ -1,18 +1,18 @@
 /**
- * @component table.row
+ * @component table.row - A table row (InstUI `Table.Row`).
  * @memberOf table
  * @selector tr
- * @a11y Use a native `<tr>`. The `-hover` styling is visual only, so give a clickable row a real control rather than relying on the highlight.
- * @summary A table row (InstUI `Table.Row`).
- * @remarks The parent `table`'s `-hover` and `-layout-stacked` modifiers restyle this member — see `table`'s own doc for those modifiers.
+ * @remarks a11y - Use a native `<tr>`. The `-hover` styling is visual only, so give a clickable row a real control rather than relying on the highlight.
+ * @remarks - The parent `table`'s `-hover` and `-layout-stacked` modifiers restyle this member — see `table`'s own doc for those modifiers.
  * @structure
  * @component table {
  *   tbody {
  *     tr {}
  *   }
  * }
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
+ * <div class="pfx-view --overflow-x-auto -focus-position-inset -without-focus-animation" role="region" aria-labelledby="table-row-caption" tabindex="0">
  * <table class="pfx-table -hover">
  *   <caption id="table-row-caption">Top-rated films</caption>
  *   <thead>
@@ -44,6 +44,7 @@
  *     </tr>
  *   </tbody>
  * </table>
+ * </div>
  * <table class="pfx-table -layout-stacked"><caption>Stacked rows</caption><thead><tr><th scope="col">Title</th><th scope="col">Rating</th></tr></thead><tbody><tr><th scope="row" data-label="Title">The Godfather</th><td data-label="Rating">9.2</td></tr></tbody></table>
  * <div class="pfx-container"><table class="pfx-table -layout-responsive"><caption>Responsive rows</caption><thead><tr><th scope="col">Title</th><th scope="col">Rating</th></tr></thead><tbody><tr><th scope="row" data-label="Title">The Godfather</th><td data-label="Rating">9.2</td></tr></tbody></table></div>
  * ```

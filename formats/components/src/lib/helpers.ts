@@ -93,7 +93,7 @@ export const SPACING_STEPS: readonly SpacingStep[] = SHARED_SPACING_STEPS;
 export const SPACING_AUTO_STEP: SpacingStep = SHARED_SPACING_AUTO_STEP;
 
 /** One logical side: short/long keys plus the CSS logical-property suffix (RTL-safe). */
-export interface SpacingSide {
+interface SpacingSide {
   /** Short side key (`""` for "all sides"). */
   short: string;
   /** Long, word-spelled side key (`""` for "all sides"). */

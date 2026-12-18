@@ -34,6 +34,10 @@ provenance; // designTokens + uiIcons + lucide source versions
 The themes are `rebrand` (default), `canvas`, and `canvasHighContrast`. The `rebrand` theme resolves
 light and dark into `light-dark()` where they differ; `canvas` variants are single-mode.
 
+When redistributing Lucide icon values extracted from the IR, include the notices in
+`LUCIDE-LICENSE` with the copy. Raw icon data URIs don't embed the notices; the `./license` entry
+also exposes them for generated assets.
+
 ## API
 
 - **`tokens: Token[]`** — the `rebrand` theme IR (also the default export).
@@ -44,6 +48,8 @@ light and dark into `light-dark()` where they differ; `canvas` variants are sing
 - **`./raw`** — the raw Tokens Studio JSON tree, plus `provenance` (the upstream sources it was
   vendored from: the design-tokens ref + commit, the ui-icons version, and the Lucide version).
 - **`./meta`** — `provenance` on its own (the upgrade pipeline reads this to know the vendored source).
+- **`./license`** — the Lucide and Feather notice text, Lucide icon-name discovery, and
+  XML/CSS/JavaScript comment helpers for icon outputs.
 
 ## Related
 
@@ -52,4 +58,4 @@ light and dark into `light-dark()` where they differ; `canvas` variants are sing
 
 ## License
 
-MIT
+MIT AND ISC. See `LUCIDE-LICENSE` for the Lucide and Feather notices.

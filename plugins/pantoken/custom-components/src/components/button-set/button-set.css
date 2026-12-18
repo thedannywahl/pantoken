@@ -1,7 +1,6 @@
 /**
- * @component button-set
- * @summary A non-wrapping, flush row of buttons joined by 1px seams, with only its outer two corners rounded.
- * @remarks Its own chained modifiers (`-color-*`, `-size-*`, `-shape-*`, `-toggle`, `-condensed`,
+ * @component button-set - A non-wrapping, flush row of buttons joined by 1px seams, with only its outer two corners rounded.
+ * @remarks - Its own chained modifiers (`-color-*`, `-size-*`, `-shape-*`, `-toggle`, `-condensed`,
  *   `-without-background`, `-without-border`, `-display-block`) set a default for every child
  *   `.pfx-button` that doesn't carry its own modifier in that same category — a button's own
  *   modifier class always wins over the group's default. `-icon-*` is always per-button; it's
@@ -12,7 +11,7 @@
  *   `-without-seam` is group-only: it hides that seam so the buttons read as
  *   one continuous control.
  *   Put `-width-half` on an individual icon-only child button for a split-action
- *   trigger with half the standard square width and the full button height.
+ *   trigger with half the standard square width, a 24px minimum width, and the full button height.
  * @modifier -without-seam — Hide the 1px seam between buttons.
  * @modifier -color-primary — Default every unmodified child to the primary color.
  * @modifier -color-secondary — Default every unmodified child to the secondary color.
@@ -31,20 +30,21 @@
  * @modifier -condensed — Default every unmodified child to tighter padding.
  * @modifier -without-background — Default every unmodified child to no fill.
  * @modifier -without-border — Default every unmodified child to no border.
- * @modifier -display-block — Lay every unmodified child out full-width.
- * @a11y Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Give icon-only buttons an accessible name. Half-width triggers are narrow targets (16px, 20px, or 24px at the standard sizes); ensure sufficient target spacing or use a full-width square button for touch interfaces.
+ * @modifier -display-block — Expand unmodified children to share the available row width.
+ * @remarks a11y - Use a labelled group for related actions; when buttons represent a toggle choice, expose each state with aria-pressed. Pressed buttons also underline their labels as a non-color cue. Give icon-only buttons an accessible name. Half-width triggers have a 24px minimum width; check the resulting target size when overriding button dimensions. Disabled buttons use system colors with `prefers-contrast: more`.
  * @structure
  * .pfx-button-set {
  *   @component button:one-or-more {}
  * }
- * @example
+ * @example canvas-rce -
  * ```html
  * <div class="pfx-button-set -size-sm -toggle">
  *   <button class="pfx-button">Left</button>
  *   <button class="pfx-button">Right</button>
  * </div>
  * ```
- * @example -automatica11y -nocard
+ * @example automatica11y -
+ * -nocard
  * ```html
  * <div class="pfx-button-set -toggle" role="group" aria-label="Calendar view" data-a11y-root>
  *   <button class="pfx-button" aria-pressed="true" data-a11y-trigger>Week</button>
@@ -108,6 +108,7 @@
  *   <button class="pfx-button -width-half -icon-chevron-down" type="button" aria-label="More save actions"></button>
  * </div>
  * ```
+ * @example docs -
  * ### Per-button override
  * ```html
  * <div class="pfx-button-set -color-secondary">
@@ -125,7 +126,7 @@
  * ```
  * ### Split action
  * Put `-width-half` on only the icon-only trigger to give it half the standard
- * square button's width, keeping the full height. The main action can have a text
+ * square button's width, with a 24px minimum, keeping the full height. The main action can have a text
  * label or be an icon-only square button. Group sizes and per-button size
  * overrides apply; the width isn't a fraction of the main action. Give the icon-only
  * button an accessible name. This example shows layout only: wire the trigger
@@ -536,10 +537,14 @@
   border-radius: 50%;
 }
 
-.pfx-button-set.-toggle > .pfx-button:not(.-toggle)[aria-pressed="true"] {
+.pfx-button-set.-toggle > .pfx-button[aria-pressed="true"],
+.pfx-button-set > .pfx-button.-toggle[aria-pressed="true"] {
   background: var(--instui-color-background-interactive-action-secondary-active);
+  background-clip: border-box;
   border-color: var(--instui-color-stroke-interactive-action-secondary-active);
   color: var(--instui-color-text-interactive-action-secondary-base);
+  -webkit-text-fill-color: currentColor;
+  box-shadow: inset 0 -3px 0 currentColor;
 }
 
 .pfx-button-set.-condensed > .pfx-button:not(.-condensed) {
@@ -574,12 +579,15 @@
 
 .pfx-button-set.-display-block > .pfx-button:not(.-display-block) {
   display: flex;
+  flex-shrink: 1;
+  min-inline-size: 0;
   width: 100%;
 }
 
 /* Outrank the button's tooltip-aware icon-only selectors as well as group defaults. */
 .pfx-button-set.pfx-button-set > .pfx-button.pfx-button.pfx-button.-width-half {
   inline-size: calc(var(--instui-component-base-button-medium-height) / 2);
+  min-inline-size: 24px;
   aspect-ratio: auto;
   padding-inline: 0;
   gap: 0;
@@ -651,4 +659,25 @@
     :last-child
   ) {
   border-inline-end-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+@media (forced-colors: active) {
+  .pfx-button-set.pfx-button-set.-toggle > .pfx-button,
+  .pfx-button-set.pfx-button-set > .pfx-button.-toggle {
+    border: 3px solid currentColor;
+  }
+
+  .pfx-button-set.pfx-button-set.-toggle > .pfx-button[aria-pressed="true"],
+  .pfx-button-set.pfx-button-set > .pfx-button.-toggle[aria-pressed="true"] {
+    border-style: double;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .pfx-button-set.pfx-button-set > .pfx-button.pfx-button:is(:disabled, [aria-disabled="true"]) {
+    background: Canvas;
+    border-color: CanvasText;
+    color: CanvasText;
+    -webkit-text-fill-color: currentColor;
+  }
 }

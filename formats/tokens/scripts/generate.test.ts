@@ -65,11 +65,9 @@ test("generate.ts records and fails on an unblessed modifier without replacing a
     String(path).endsWith("known-syntax-issues.json"),
   ) as [string, string];
   expect(JSON.parse(ledgerWrite[1])).toEqual([{ kind: "modifier", ...modifierIssue }]);
-  expect(
-    writeFileSync.mock.calls.some(([path]) =>
-      /generated\/(?:rebrand|canvas|raw)\.json$/u.test(String(path)),
-    ),
-  ).toBe(false);
+  expect(writeFileSync.mock.calls.some(([path]) => /[\\/]generated[\\/]/u.test(String(path)))).toBe(
+    false,
+  );
 });
 
 test("generate.ts keeps an unblessed known modifier fatal", async () => {
@@ -113,6 +111,9 @@ test("generate.ts applies an exact blessed modifier rewrite and writes artifacts
   expect(rewrites).toEqual(["#123456", "#123456", "#123456"]);
   expect(
     writeFileSync.mock.calls.some(([path]) => String(path).endsWith("generated/rebrand.json")),
+  ).toBe(true);
+  expect(
+    writeFileSync.mock.calls.some(([path]) => /[\\/]generated[\\/]meta\.json$/u.test(String(path))),
   ).toBe(true);
 });
 

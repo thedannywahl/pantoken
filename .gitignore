@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Local environment files and dotenvx private keys
+.env*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/settings.json

@@ -1,4 +1,5 @@
 <div class="instui-card">
+  <!-- Checked and mixed glyphs retain the system foreground in forced colors, including disabled inputs. -->
   <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
     <label class="instui-checkbox"><input type="checkbox" checked /> Aangevinkt</label>
     <label class="instui-checkbox"><input type="checkbox" /> Niet aangevinkt</label>
@@ -7,18 +8,18 @@
     <label class="instui-checkbox -invalid"><input type="checkbox" /> Fouttoestand</label>
     <label class="instui-checkbox"><input type="checkbox" checked disabled /> Uitgeschakeld</label>
     <label class="instui-checkbox -variant-toggle">
-      <input type="checkbox" checked /> Toggle-schakelaar
+      <input type="checkbox" role="switch" checked /> Toggle-schakelaar
     </label>
 
     <div style="display: flex; gap: 24px; align-items: flex-start; margin-top: 4px">
       <label class="instui-checkbox -variant-toggle -label-placement-top">
-        <input type="checkbox" checked /> Label bovenaan
+        <input type="checkbox" role="switch" checked /> Label bovenaan
       </label>
       <label class="instui-checkbox -variant-toggle -label-placement-start">
-        <input type="checkbox" /> Label aan het begin
+        <input type="checkbox" role="switch" /> Label aan het begin
       </label>
       <label class="instui-checkbox -variant-toggle -label-placement-end">
-        <input type="checkbox" checked /> Label aan het einde
+        <input type="checkbox" role="switch" checked /> Label aan het einde
       </label>
     </div>
   </div>

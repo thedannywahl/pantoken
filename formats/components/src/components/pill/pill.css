@@ -1,9 +1,8 @@
 /**
- * @component pill
+ * @component pill - A compact status label; add a leading glyph with the shared `-icon-<name>` form.
  * @selector .pfx-pill
- * @a11y The status colors are visual only, so state the status in the label text or a visually hidden label. The leading glyph is a masked `::before` and isn't announced.
- * @summary A compact status label; add a leading glyph with the shared `-icon-<name>` form.
- * @remarks Unlike `badge`, which shows a count, or `tag`, which is removable, the pill is a static status label; its leading glyph is a masked `::before`, not an `<img>`. Let groups wrap with `flex-wrap: wrap` on their container so compact labels reflow on narrow screens.
+ * @remarks a11y - The status colors are visual only, so state the status in the label text or a visually hidden label. The leading glyph is a masked `::before` and isn't announced.
+ * @remarks - Unlike `badge`, which shows a count, or `tag`, which is removable, the pill is a static status label; its leading glyph is a masked `::before`, not an `<img>`. Let groups wrap with `flex-wrap: wrap` on their container so compact labels reflow on narrow screens.
  * @modifier -size-x-small — The smallest pill size.
  * @modifier -size-medium — The medium pill size.
  * @modifier -size-large — The largest pill size.
@@ -21,7 +20,7 @@
  * @modifier -color-stone — Stone accent status.
  * @modifier -icon-* — A leading glyph from the icon set (e.g. `-icon-check`), painted before the label.
  * @pseudo ::before — The leading icon glyph, sized and spaced to the pill.
- * @example -canvas-rce -docs
+ * @example canvas-rce,docs -
  * ```html
  * <div class="pfx-view --display-flex --gap-md" style="flex-wrap: wrap">
  *   <span class="instui-pill -color-success -icon-check">Published</span>
@@ -34,7 +33,7 @@
  * ```
  * @related badge — A badge is the count or notification counterpart.
  * @related tag — A tag is the removable, form-oriented counterpart.
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <div><span class="pfx-pill -color-neutral -size-x-small -icon-check">Draft checked</span></div>
  * <div><span class="pfx-pill -color-info -size-medium -icon-check">Review checked</span></div>
@@ -56,7 +55,7 @@
     align-items: center;
     height: var(--instui-component-pill-height);
     max-width: var(--instui-component-pill-max-width);
-    padding-block: var(--instui-component-pill-padding-vertical);
+    padding-block: 0;
     padding-inline: var(--instui-component-pill-padding-horizontal);
     gap: var(--instui-component-pill-gap-content);
     background: var(--instui-component-pill-neutral-background-color);
@@ -85,6 +84,7 @@
     padding-inline: var(--instui-component-pill-padding-horizontal-medium);
     font-size: var(--instui-component-pill-text-font-size-medium);
     gap: var(--instui-component-pill-gap-content);
+    line-height: var(--instui-component-pill-line-height-medium);
   }
 
   &.-size-large {
@@ -92,6 +92,7 @@
     padding-inline: var(--instui-component-pill-padding-horizontal-large);
     font-size: var(--instui-component-pill-text-font-size-large);
     gap: var(--instui-component-pill-gap-content);
+    line-height: var(--instui-component-pill-line-height-large);
   }
 
   &.-size-medium:is([class^="-icon-"], [class*=" -icon-"])::before {

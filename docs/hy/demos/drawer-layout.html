@@ -18,24 +18,26 @@
     open
     style="height: calc(100% - 48px); --drawer-layout-min-width: 36rem"
   >
-    <aside class="tray">
+    <div class="tray" role="region" aria-labelledby="demo-drawer-tray-title">
       <div style="padding: 12px">
-        <strong>Նավիգացիա</strong>
+        <strong id="demo-drawer-tray-title">Նավիգացիա</strong>
         <ul class="instui-list" style="margin-top: 8px">
           <li class="item">Ընդհանուր տեսք</li>
           <li class="item">Մոդուլներ</li>
           <li class="item">Կարգավորումներ</li>
         </ul>
       </div>
-    </aside>
-    <main class="content" role="region">
+    </div>
+    <div class="content" role="region" aria-labelledby="demo-drawer-content-title">
       <div style="padding: 16px">
-        <h3 class="instui-heading -level-h3">Հիմնական բովանդակություն</h3>
+        <h3 class="instui-heading -level-h3" id="demo-drawer-content-title">
+          Հիմնական բովանդակություն
+        </h3>
         <p class="instui-text -size-sm">
           Օգտվեք վերևի կոճակներից՝ բաց/փակ վիճակը փոխելու համար։ Թափանցիկ դիտասահման է արագանում՝
           նեղացրեք պատուհանը՝ տեսնելու համար թե ինչպես տուփը անցնում է վերապատասխանի ռեժիմ։
         </p>
       </div>
-    </main>
+    </div>
   </div>
 </div>

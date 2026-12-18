@@ -1,8 +1,7 @@
 /**
- * @component pendo-text
+ * @component pendo-text - Styles all Pendo text content elements using InstUI typography tokens.
  * @selector [class*="instui"]
- * @summary Styles all Pendo text content elements using InstUI typography tokens.
- * @remarks Covers body text, bold, italic, strikethrough, headings (h2/h3), links, and lists.
+ * @remarks - Covers body text, bold, italic, strikethrough, headings (h2/h3), links, and lists.
  *   Headings use smaller font-size overrides inside the tooltipBlank (popover) layout.
  *   Survey text has additional overrides for NPS question titles, bound labels, and CSAT/UX-Lite
  *   scale labels — these are handled at the end of the file and marked `@TODO` for cleanup.
@@ -11,8 +10,8 @@
  * @part ._pendo-text-bold — Bold inline text.
  * @part ._pendo-text-italic — Italic inline text; uses `text-content-important` tokens.
  * @part ._pendo-text-strike — Strikethrough inline text.
- * @part h2._pendo-text-title heading — Guide heading; maps to `heading-title-card-large` font-size.
- * @part h3._pendo-simple-text subheading — Guide subheading; maps to `heading-title-card-regular` font-size.
+ * @part h2._pendo-text-title {@as heading} — Guide heading; maps to `heading-title-card-large` font-size.
+ * @part h3._pendo-simple-text {@as subheading} — Guide subheading; maps to `heading-title-card-regular` font-size.
  * @part ._pendo-text-link — Inline link; maps to InstUI Link tokens with a focus-outline border-radius.
  * @related pendo-card — Provides the card container where text content is rendered.
  */
@@ -37,6 +36,7 @@
 ._pendo-text-italic {
   font-family: var(--instui-component-text-content-important-font-family);
   font-weight: var(--instui-component-text-content-important-font-weight);
+  font-style: italic;
   line-height: var(--instui-component-text-content-important-line-height);
 }
 
@@ -106,8 +106,9 @@ h3._pendo-simple-text {
     color: var(--instui-component-link-text-hover-color);
   }
 
-  &:disabled {
+  &:is(:disabled, [aria-disabled="true"]) {
     color: var(--instui-component-link-text-disabled-color);
+    cursor: not-allowed;
   }
 }
 
@@ -205,6 +206,38 @@ h3._pendo-simple-text {
     font-size: var(--instui-component-heading-title-card-mini-font-size);
     font-weight: var(--instui-component-heading-title-card-mini-font-weight);
     line-height: var(--instui-component-heading-title-card-mini-line-height);
+  }
+
+  ._pendo-step-container-styles > :nth-child(1 of :not(._pendo-close-guide)) {
+    /* Follow only the first-child path through Pendo's optional guide wrappers. */
+    &:is(
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      p,
+      div._pendo-simple-text:not(:has(h1, h2, h3, h4, h5, h6, p, div._pendo-simple-text))
+    ),
+    :is(
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        p,
+        div._pendo-simple-text:not(:has(h1, h2, h3, h4, h5, h6, p, div._pendo-simple-text))
+      ):first-child:not(
+        ._pendo-step-container-styles
+          > :nth-child(1 of :not(._pendo-close-guide))
+          :not(:first-child)
+          *
+      ) {
+      margin-block-start: 0;
+      padding-block-start: max(0px, (var(--_banner-icon-size) - 1lh) / 2);
+    }
   }
 }
 

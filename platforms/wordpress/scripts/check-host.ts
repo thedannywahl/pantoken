@@ -39,7 +39,7 @@ export function assertPresets(output: string, release: string): void {
 
 /** Install the generated theme on an ephemeral WordPress host for each supported release train. */
 export async function checkHost(
-  releases = commandTargetVersions("@pantoken/wordpress"),
+  releases: string[] = commandTargetVersions("@pantoken/wordpress"),
 ): Promise<void> {
   if (releases.length === 0) throw new Error("No WordPress releases selected");
   const id = randomUUID().slice(0, 8);

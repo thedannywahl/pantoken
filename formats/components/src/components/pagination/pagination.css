@@ -1,16 +1,15 @@
 /**
- * @component pagination
- * @summary Page navigation: numbered pages, first, previous, next, and last arrows, and an ellipsis for gaps.
- * @remarks Sets its own `gap` between page controls; chaining a `-gap-*` spacing utility modifier overrides that built-in value.
+ * @component pagination - Page navigation: numbered pages, first, previous, next, and last arrows, and an ellipsis for gaps.
+ * @remarks - Sets its own `gap` between page controls; chaining a `-gap-*` spacing utility modifier overrides that built-in value.
  * @modifier -variant-input — Compact variant with a page-number input.
  * @modifier -icon-* — Render arrow glyph icons inside the first/prev/next/last controls.
- * @remarks See the `pagination.page` member for the individual page controls.
+ * @remarks - See the `pagination.page` member for the individual page controls.
  * @part .arrow — A first, previous, next, or last control.
  * @part .ellipsis — The gap marker between page ranges.
  * @part .page-input-label — The label for the page-number input (input variant).
  * @cssstate disabled
- * @a11y Label the `<nav>` with aria-label, mark the current page with aria-current="page", give each arrow an aria-label, and disable end arrows with disabled or aria-disabled="true".
- * @example -canvas-rce -docs
+ * @remarks a11y - Label the `<nav>` with aria-label, mark the current page with aria-current="page", give each arrow an aria-label, and disable end arrows with disabled or aria-disabled="true".
+ * @example canvas-rce,docs -
  * ```html
  * <nav class="pfx-pagination" aria-label="Pagination">
  *   <button class="arrow" type="button" aria-label="First page" disabled><span class="pfx-icon -icon-chevrons-left"></span></button>
@@ -32,7 +31,7 @@
  *   .page:many {}
  *   .ellipsis:optional {}
  * }
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <nav class="pfx-pagination" aria-label="Pagination">
  *   <button class="arrow" type="button" aria-label="First page" disabled><span class="pfx-icon -icon-chevrons-left"></span></button>

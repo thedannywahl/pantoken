@@ -124,11 +124,13 @@ function makeWrapper(registry: ElementRegistry): RegisterContext["wrapper"] {
       invoker = false,
       valueChange,
       childrenChange = false,
+      hideEmptySlots = [],
     }: {
       display?: string;
       invoker?: boolean;
       valueChange?: "value" | "checked";
       childrenChange?: boolean;
+      hideEmptySlots?: readonly string[];
     } = {},
   ) => {
     if (registry.get(tag)) return;
@@ -139,6 +141,9 @@ function makeWrapper(registry: ElementRegistry): RegisterContext["wrapper"] {
         #lastValue: string | number | boolean | undefined;
         #toggleHandler: ((event: Event) => void) | undefined;
         #childrenObserver: MutationObserver | undefined;
+        #slotChangeHandler = (event: Event): void => {
+          if (event.target instanceof HTMLSlotElement) this.syncOptionalSlot(event.target);
+        };
         static observedAttributes = [
           "variant",
           "size",
@@ -188,6 +193,9 @@ function makeWrapper(registry: ElementRegistry): RegisterContext["wrapper"] {
         }
         connectedCallback(): void {
           this.paint();
+          if (hideEmptySlots.length) {
+            this.shadowRoot?.addEventListener("slotchange", this.#slotChangeHandler);
+          }
           this.#toggleHandler = (event): void => {
             if (!(event.target instanceof HTMLDetailsElement)) return;
             event.stopPropagation();
@@ -258,6 +266,7 @@ function makeWrapper(registry: ElementRegistry): RegisterContext["wrapper"] {
           this.paint();
         }
         disconnectedCallback(): void {
+          this.shadowRoot?.removeEventListener("slotchange", this.#slotChangeHandler);
           if (this.#toggleHandler) {
             this.shadowRoot?.removeEventListener("toggle", this.#toggleHandler, true);
             this.#toggleHandler = undefined;
@@ -273,8 +282,16 @@ function makeWrapper(registry: ElementRegistry): RegisterContext["wrapper"] {
         paint(): void {
           if (this.shadowRoot) {
             this.shadowRoot.innerHTML = `<style>:host{display:${display}}${css}</style>${render(this)}`;
+            if (hideEmptySlots.length) {
+              for (const slot of this.shadowRoot.querySelectorAll("slot"))
+                this.syncOptionalSlot(slot);
+            }
             if (invoker) syncInvoker(this);
           }
+        }
+        syncOptionalSlot(slot: HTMLSlotElement): void {
+          if (!hideEmptySlots.includes(slot.name)) return;
+          slot.parentElement?.toggleAttribute("hidden", slot.assignedNodes().length === 0);
         }
         syncControl(name: string, value: string | null): boolean {
           const control = this.shadowRoot?.querySelector<

@@ -4,7 +4,7 @@
   "description": "An InstUI-look CSS component library from the pantoken tokens: prose/content styling plus class-based components (button, alert, badge).",
   "homepage": "https://pantoken.app",
   "bugs": "https://github.com/thedannywahl/pantoken/issues",
-  "license": "MIT",
+  "license": "MIT AND ISC",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/thedannywahl/pantoken.git",
@@ -12,7 +12,8 @@
   },
   "files": [
     "dist",
-    "assets/fonts"
+    "assets/fonts",
+    "LUCIDE-LICENSE"
   ],
   "type": "module",
   "sideEffects": [

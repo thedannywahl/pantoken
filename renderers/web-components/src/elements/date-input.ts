@@ -58,8 +58,11 @@ export const dateInput: ElementDefinition = {
           root.addEventListener("change", (event) => {
             if ((event.target as HTMLElement).tagName !== calendarTag) return;
             event.stopPropagation();
+            const restoreFocus = this.#calendar !== null && root.activeElement === this.#calendar;
             this.#commit((event as CustomEvent<{ value: string }>).detail.value);
+            const returnFocus = restoreFocus && root.activeElement === this.#calendar;
             this.#popover?.hidePopover?.();
+            if (returnFocus) root.querySelector<HTMLButtonElement>(".trigger")?.focus();
           });
           // Manual typing: commit an empty or valid yyyy-mm-dd on change.
           this.#input?.addEventListener("change", () => {

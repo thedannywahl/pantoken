@@ -10,7 +10,7 @@ export const COMPONENT_MODIFIER_CONTEXT_TOOLBAR_NAME = "pantokenComponentModifie
 export const COMPONENT_MODIFIER_MENU_NAME = "pantokenComponentModifiers";
 
 /** The component entry and owning element resolved from a TinyMCE selection. */
-export interface ComponentContext {
+interface ComponentContext {
   /** The nearest selected element carrying the component class. */
   element: Element;
   /** Cssdoc metadata for the component class. */

@@ -20,136 +20,180 @@ const generatedPaths = new Set([
   "scripts/release/target-compatibility.json",
   "tools/upstream-diff/baseline/manifest.json",
 ]);
+const nonComponentReviewDestinations = new Set(
+  ["component-tokens", "reference-change", "removed-family"].flatMap((kind) => [
+    `truncate-text:${kind}:formats/components/src/utilities/truncate`,
+    `icon:${kind}:formats/components/src/utilities/icon`,
+    `shared-tokens:${kind}:packages/core/src/build.ts`,
+    `mobile-shared-tokens:${kind}:packages/core/src/build.ts`,
+  ]),
+);
 
-/** Fail closed before publishing a candidate-produced artifact into a privileged branch. */
-export function validateMaintenanceResult(
-  value: unknown,
-  base: string,
-  proposal: string,
-): MaintenanceResult {
-  assert.ok(value && typeof value === "object", "Missing maintenance artifact");
-  const result = value as MaintenanceResult;
-  assert.match(base, /^[a-f0-9]{40}$/u);
-  assert.match(proposal, /^[a-f0-9]{40}$/u);
-  assert.equal(result.base, base, "Stale maintenance base");
-  assert.equal(result.proposal, proposal, "Stale Renovate proposal");
+const componentReviewKinds = new Set([
+  "new-component",
+  "component-tokens",
+  "reference-change",
+  "promote-component",
+  "removed-family",
+  "inventory-unavailable",
+]);
+const maintenanceFailureKinds = new Set([
+  "compatibility",
+  "infrastructure",
+  "deferred",
+  "release-gate",
+]);
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function isReviewReference(value: unknown): boolean {
+  if (!isRecord(value)) return false;
+  if (typeof value.token !== "string" || typeof value.theme !== "string") return false;
+  if (value.before !== undefined && typeof value.before !== "string") return false;
+  if (value.after !== undefined && typeof value.after !== "string") return false;
+  return value.automatic === undefined || typeof value.automatic === "boolean";
+}
+
+function validateReviewIdentity(review: Record<string, unknown>): void {
+  assert.ok(typeof review.id === "string" && /^[a-f0-9]{20}$/u.test(review.id));
+  assert.ok(typeof review.component === "string" && /^[a-z][a-z0-9-]*$/u.test(review.component));
+  assert.ok(typeof review.kind === "string" && componentReviewKinds.has(review.kind));
+  assert.ok(review.upstream === null || typeof review.upstream === "boolean");
+}
+
+function validateReviewDetails(review: Record<string, unknown>): void {
   assert.ok(
-    Array.isArray(result.upgrades) &&
-      Array.isArray(result.accepted) &&
-      Array.isArray(result.failures),
+    review.scaffold === undefined ||
+      (typeof review.scaffold === "string" && Buffer.byteLength(review.scaffold) <= 256 * 1024),
   );
-  assert.ok(result.unchanged === undefined || Array.isArray(result.unchanged));
-  assert.ok(result.files && typeof result.files === "object" && !Array.isArray(result.files));
   assert.ok(
-    result.evidence && typeof result.evidence === "object" && !Array.isArray(result.evidence),
+    Array.isArray(review.tokens) &&
+      review.tokens.every(
+        (token: unknown) => typeof token === "string" && /^--[a-z0-9-]+$/u.test(token),
+      ),
   );
-  if (result.componentReviews !== undefined) {
-    assert.ok(Array.isArray(result.componentReviews));
-    for (const review of result.componentReviews) {
-      assert.match(review.id, /^[a-f0-9]{20}$/u);
-      assert.match(review.component, /^[a-z][a-z0-9-]*$/u);
-      assert.ok(
-        review.scaffold === undefined ||
-          (typeof review.scaffold === "string" && Buffer.byteLength(review.scaffold) <= 256 * 1024),
-      );
-      assert.ok(
-        [
-          "new-component",
-          "component-tokens",
-          "reference-change",
-          "promote-component",
-          "inventory-unavailable",
-        ].includes(review.kind),
-      );
-      assert.ok(
-        Array.isArray(review.tokens) &&
-          review.tokens.every(
-            (token) => typeof token === "string" && /^--[a-z0-9-]+$/u.test(token),
-          ),
-      );
-      assert.ok(
-        Array.isArray(review.references) &&
-          review.references.every(
-            (reference) =>
-              typeof reference.token === "string" &&
-              typeof reference.theme === "string" &&
-              (reference.before === undefined || typeof reference.before === "string") &&
-              (reference.after === undefined || typeof reference.after === "string"),
-          ),
-      );
-      assert.ok(
-        typeof review.destination === "string" &&
-          (/^(?:formats\/components|plugins\/pantoken\/custom-components)\/src\/components\/[a-z][a-z0-9-]*$/u.test(
-            review.destination,
-          ) ||
-            (review.kind === "reference-change" &&
-              review.destination === "packages/core/src/resolve.ts")),
-      );
-      assert.ok(review.upstream === null || typeof review.upstream === "boolean");
-      assert.ok(
-        review.references.every(
-          (reference) =>
-            reference.automatic === undefined || typeof reference.automatic === "boolean",
-        ),
-      );
-    }
+  assert.ok(Array.isArray(review.references) && review.references.every(isReviewReference));
+}
+
+function validateReviewDestination(review: Record<string, unknown>): void {
+  const destination = review.destination;
+  const isComponentDestination =
+    typeof destination === "string" &&
+    /^(?:formats\/components|plugins\/pantoken\/custom-components)\/src\/components\/[a-z][a-z0-9-]*$/u.test(
+      destination,
+    );
+  const isKnownException =
+    typeof destination === "string" &&
+    typeof review.component === "string" &&
+    typeof review.kind === "string" &&
+    (nonComponentReviewDestinations.has(`${review.component}:${review.kind}:${destination}`) ||
+      (review.kind === "reference-change" && destination === "packages/core/src/resolve.ts"));
+  assert.ok(typeof destination === "string" && (isComponentDestination || isKnownException));
+}
+
+function validateComponentReviews(value: unknown): void {
+  if (value === undefined) return;
+  assert.ok(Array.isArray(value));
+  for (const review of value) {
+    assert.ok(isRecord(review));
+    validateReviewIdentity(review);
+    validateReviewDetails(review);
+    validateReviewDestination(review);
   }
-  for (const [name, versions] of Object.entries(result.evidence)) {
-    assert.match(name, /^@pantoken\/[a-z-]+$/u);
+}
+
+function validateEvidence(value: unknown): void {
+  assert.ok(isRecord(value));
+  for (const [name, versions] of Object.entries(value)) {
+    assert.ok(/^@pantoken\/[a-z-]+$/u.test(name));
     assert.ok(
       Array.isArray(versions) &&
         versions.every(
-          (version) => typeof version === "string" && /^\d+\.\d+(?:\.\d+)?$/u.test(version),
+          (version: unknown) =>
+            typeof version === "string" && /^\d+\.\d+(?:\.\d+)?$/u.test(version),
         ),
     );
   }
-  for (const upgrade of [...result.upgrades, ...result.accepted, ...(result.unchanged ?? [])]) {
-    assert.ok(
-      upgrade &&
-        typeof upgrade.depName === "string" &&
-        typeof upgrade.newValue === "string" &&
-        typeof upgrade.manager === "string",
-    );
-    assert.ok(
-      typeof upgrade.packageFile === "string" &&
-        /^[\w./@-]+$/u.test(upgrade.packageFile) &&
-        !upgrade.packageFile.split("/").some((part) => !part || part === "." || part === ".."),
-    );
+}
+
+function validateUpgrade(value: unknown): void {
+  assert.ok(isRecord(value));
+  assert.ok(
+    typeof value.depName === "string" &&
+      typeof value.newValue === "string" &&
+      typeof value.manager === "string",
+  );
+  assert.ok(
+    typeof value.packageFile === "string" &&
+      /^[\w./@-]+$/u.test(value.packageFile) &&
+      !value.packageFile.split("/").some((part) => !part || part === "." || part === ".."),
+  );
+}
+
+function sameUpgrade(left: unknown, right: unknown): boolean {
+  return JSON.stringify(left) === JSON.stringify(right);
+}
+
+function includesUpgrade(upgrades: unknown[], candidate: unknown): boolean {
+  return upgrades.some((upgrade) => sameUpgrade(upgrade, candidate));
+}
+
+function failureIncludesUpgrade(failure: unknown, candidate: unknown): boolean {
+  return (
+    isRecord(failure) &&
+    Array.isArray(failure.upgrades) &&
+    failure.upgrades.some((upgrade: unknown) => sameUpgrade(upgrade, candidate))
+  );
+}
+
+function validateMaintenanceFailure(value: unknown, upgrades: unknown[]): void {
+  assert.ok(isRecord(value));
+  assert.ok(typeof value.id === "string" && /^[a-f0-9]{20}$/u.test(value.id));
+  assert.ok(
+    value.kind === undefined ||
+      (typeof value.kind === "string" && maintenanceFailureKinds.has(value.kind)),
+    "Invalid maintenance failure kind",
+  );
+  assert.ok(
+    typeof value.package === "string" &&
+      typeof value.version === "string" &&
+      typeof value.error === "string" &&
+      Array.isArray(value.upgrades),
+  );
+  for (const upgrade of value.upgrades) {
+    assert.ok(includesUpgrade(upgrades, upgrade), "Unproposed failed update");
   }
-  for (const upgrade of [...result.accepted, ...(result.unchanged ?? [])])
+}
+
+function validateUpgrades(result: Record<string, unknown>): unknown[] {
+  const upgrades = result.upgrades;
+  const accepted = result.accepted;
+  const failures = result.failures;
+  const unchanged = result.unchanged === undefined ? [] : result.unchanged;
+  assert.ok(Array.isArray(upgrades) && Array.isArray(accepted) && Array.isArray(failures));
+  assert.ok(Array.isArray(unchanged));
+
+  for (const upgrade of [...upgrades, ...accepted, ...unchanged]) validateUpgrade(upgrade);
+  for (const upgrade of [...accepted, ...unchanged]) {
+    assert.ok(includesUpgrade(upgrades, upgrade), "Unproposed accepted update");
+  }
+  for (const upgrade of unchanged) {
     assert.ok(
-      result.upgrades.some((original) => JSON.stringify(original) === JSON.stringify(upgrade)),
-      "Unproposed accepted update",
-    );
-  for (const upgrade of result.unchanged ?? [])
-    assert.ok(
-      !result.accepted.some((accepted) => JSON.stringify(accepted) === JSON.stringify(upgrade)) &&
-        !result.failures.some((failure) =>
-          failure.upgrades.some((failed) => JSON.stringify(failed) === JSON.stringify(upgrade)),
-        ),
+      !includesUpgrade(accepted, upgrade) &&
+        !failures.some((failure: unknown) => failureIncludesUpgrade(failure, upgrade)),
       "Unchanged entry cannot also be accepted or excluded",
     );
-  for (const failure of result.failures) {
-    assert.match(failure.id, /^[a-f0-9]{20}$/u);
-    assert.ok(
-      failure.kind === undefined ||
-        ["compatibility", "infrastructure", "deferred", "release-gate"].includes(failure.kind),
-      "Invalid maintenance failure kind",
-    );
-    assert.ok(
-      typeof failure.package === "string" &&
-        typeof failure.version === "string" &&
-        typeof failure.error === "string" &&
-        Array.isArray(failure.upgrades),
-    );
-    for (const upgrade of failure.upgrades)
-      assert.ok(
-        result.upgrades.some((original) => JSON.stringify(original) === JSON.stringify(upgrade)),
-        "Unproposed failed update",
-      );
   }
+  for (const failure of failures) validateMaintenanceFailure(failure, upgrades);
+  return accepted;
+}
+
+function validateFiles(value: unknown, accepted: unknown[]): void {
+  assert.ok(isRecord(value));
   let bytes = 0;
-  for (const [file, content] of Object.entries(result.files)) {
+  for (const [file, content] of Object.entries(value)) {
     assert.ok(
       /^[\w./@-]+$/u.test(file) &&
         !file.split("/").some((part) => !part || part === "." || part === ".."),
@@ -162,7 +206,7 @@ export function validateMaintenanceResult(
         ) ||
         /^\.changeset\/weekly-[a-f0-9]{20}\.md$/u.test(file) ||
         (file.startsWith(".github/workflows/") &&
-          result.accepted.some((upgrade) => upgrade.packageFile === file)),
+          accepted.some((upgrade) => isRecord(upgrade) && upgrade.packageFile === file)),
       `Unexpected generated path: ${file}`,
     );
     assert.ok(content === null || typeof content === "string", "Invalid generated content");
@@ -170,11 +214,38 @@ export function validateMaintenanceResult(
       content !== null || !generatedPaths.has(file),
       "Required generated files cannot be deleted",
     );
-    bytes += Buffer.byteLength(content ?? "");
-    assert.ok(Buffer.byteLength(content ?? "") <= 32 * 1024 * 1024, "Generated file too large");
+    const fileBytes = typeof content === "string" ? Buffer.byteLength(content) : 0;
+    assert.ok(fileBytes <= 32 * 1024 * 1024, "Generated file too large");
+    bytes += fileBytes;
   }
   assert.ok(bytes <= 100 * 1024 * 1024, "Maintenance artifact too large");
-  return result;
+}
+
+function assertValidMaintenanceResult(
+  value: unknown,
+  base: string,
+  proposal: string,
+): asserts value is MaintenanceResult {
+  assert.ok(isRecord(value), "Missing maintenance artifact");
+  const result = value;
+  assert.match(base, /^[a-f0-9]{40}$/u);
+  assert.match(proposal, /^[a-f0-9]{40}$/u);
+  assert.equal(result.base, base, "Stale maintenance base");
+  assert.equal(result.proposal, proposal, "Stale Renovate proposal");
+  validateComponentReviews(result.componentReviews);
+  validateEvidence(result.evidence);
+  const accepted = validateUpgrades(result);
+  validateFiles(result.files, accepted);
+}
+
+/** Fail closed before publishing a candidate-produced artifact into a privileged branch. */
+export function validateMaintenanceResult(
+  value: unknown,
+  base: string,
+  proposal: string,
+): MaintenanceResult {
+  assertValidMaintenanceResult(value, base, proposal);
+  return value;
 }
 
 /** Compare immutable manifest fields independently of dependency changes. */

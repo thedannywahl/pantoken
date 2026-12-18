@@ -1,32 +1,78 @@
 <div class="instui-card">
-  <!-- A static month grid. The dates and month navigation are the consumer's (or web-component's) job;
-       this styles the .nav header, the .weekday labels, and the .day cells (-today/-selected/-outside-month). -->
-  <div class="instui-calendar" role="table" aria-label="March 2026">
+  <!-- The companion script supplies calendar behavior and locale-specific dates. -->
+  <div class="instui-calendar">
     <div class="nav">
       <button
         class="instui-button -color-tertiary -shape-square -without-border -icon-chevron-left"
-        aria-label="Previous month"
+        type="button"
+        aria-label="前の月"
+        data-calendar-previous
+        disabled
       ></button>
-      <strong>March 2026</strong>
+      <strong id="calendar-demo-month" aria-live="polite" aria-atomic="true">March 2026</strong>
       <button
         class="instui-button -color-tertiary -shape-square -without-border -icon-chevron-right"
-        aria-label="Next month"
+        type="button"
+        aria-label="次の月"
+        data-calendar-next
+        disabled
       ></button>
     </div>
-    <div class="grid">
-      <span class="weekday">Su</span><span class="weekday">Mo</span><span class="weekday">Tu</span>
-      <span class="weekday">We</span><span class="weekday">Th</span><span class="weekday">Fr</span>
-      <span class="weekday">Sa</span>
-      <span class="day -outside-month">23</span><span class="day -outside-month">24</span>
-      <span class="day -outside-month">25</span><span class="day -outside-month">26</span>
-      <span class="day -outside-month">27</span><span class="day -outside-month">28</span>
-      <span class="day">1</span>
-      <span class="day">2</span><span class="day">3</span><span class="day">4</span>
-      <span class="day">5</span><span class="day">6</span><span class="day -today">7</span>
-      <span class="day">8</span>
-      <span class="day">9</span><span class="day">10</span><span class="day">11</span>
-      <span class="day -selected">12</span><span class="day">13</span><span class="day">14</span>
-      <span class="day">15</span>
+    <div class="grid" role="table" aria-labelledby="calendar-demo-month">
+      <div role="row" style="display: contents">
+        <span class="weekday" role="columnheader">Su</span>
+        <span class="weekday" role="columnheader">Mo</span>
+        <span class="weekday" role="columnheader">Tu</span>
+        <span class="weekday" role="columnheader">We</span>
+        <span class="weekday" role="columnheader">Th</span>
+        <span class="weekday" role="columnheader">Fr</span>
+        <span class="weekday" role="columnheader">Sa</span>
+      </div>
+      <div role="row" style="display: contents">
+        <time class="day" role="cell" datetime="2026-03-01">1</time>
+        <time class="day" role="cell" datetime="2026-03-02">2</time>
+        <time class="day" role="cell" datetime="2026-03-03">3</time>
+        <time class="day" role="cell" datetime="2026-03-04">4</time>
+        <time class="day" role="cell" datetime="2026-03-05">5</time>
+        <time class="day" role="cell" datetime="2026-03-06">6</time>
+        <time class="day" role="cell" datetime="2026-03-07">7</time>
+      </div>
+      <div role="row" style="display: contents">
+        <time class="day" role="cell" datetime="2026-03-08">8</time>
+        <time class="day" role="cell" datetime="2026-03-09">9</time>
+        <time class="day" role="cell" datetime="2026-03-10">10</time>
+        <time class="day" role="cell" datetime="2026-03-11">11</time>
+        <time class="day" role="cell" datetime="2026-03-12">12</time>
+        <time class="day" role="cell" datetime="2026-03-13">13</time>
+        <time class="day" role="cell" datetime="2026-03-14">14</time>
+      </div>
+      <div role="row" style="display: contents">
+        <time class="day" role="cell" datetime="2026-03-15">15</time>
+        <time class="day" role="cell" datetime="2026-03-16">16</time>
+        <time class="day" role="cell" datetime="2026-03-17">17</time>
+        <time class="day" role="cell" datetime="2026-03-18">18</time>
+        <time class="day" role="cell" datetime="2026-03-19">19</time>
+        <time class="day" role="cell" datetime="2026-03-20">20</time>
+        <time class="day" role="cell" datetime="2026-03-21">21</time>
+      </div>
+      <div role="row" style="display: contents">
+        <time class="day" role="cell" datetime="2026-03-22">22</time>
+        <time class="day" role="cell" datetime="2026-03-23">23</time>
+        <time class="day" role="cell" datetime="2026-03-24">24</time>
+        <time class="day" role="cell" datetime="2026-03-25">25</time>
+        <time class="day" role="cell" datetime="2026-03-26">26</time>
+        <time class="day" role="cell" datetime="2026-03-27">27</time>
+        <time class="day" role="cell" datetime="2026-03-28">28</time>
+      </div>
+      <div role="row" style="display: contents">
+        <time class="day" role="cell" datetime="2026-03-29">29</time>
+        <time class="day" role="cell" datetime="2026-03-30">30</time>
+        <time class="day" role="cell" datetime="2026-03-31">31</time>
+        <time class="day -outside-month" role="cell" datetime="2026-04-01">1</time>
+        <time class="day -outside-month" role="cell" datetime="2026-04-02">2</time>
+        <time class="day -outside-month" role="cell" datetime="2026-04-03">3</time>
+        <time class="day -outside-month" role="cell" datetime="2026-04-04">4</time>
+      </div>
     </div>
   </div>
 </div>

@@ -10,6 +10,7 @@ import { join } from "node:path";
 import { flutterIconManifest, getIconSvgs, toStyleDictionary } from "@pantoken/core";
 import { buildPlatform } from "@pantoken/sd-config";
 import { byTheme } from "@pantoken/tokens";
+import { lucideIconNames, withLucideLicense } from "@pantoken/tokens/license";
 import type { Mode } from "@pantoken/core";
 import type { Theme, Token } from "@pantoken/model";
 
@@ -30,13 +31,14 @@ export interface GenerateFlutterOptions {
 /** Copy the requested icon SVGs under `assets/pantoken/icons` and write a Dart manifest. */
 function writeFlutterIcons(tokens: readonly Token[], names: string[], outDir: string): void {
   const svgs = getIconSvgs(tokens);
+  const lucideNames = lucideIconNames(tokens);
   const dir = join(outDir, ICON_ASSET_DIR);
   mkdirSync(dir, { recursive: true });
   const written: string[] = [];
   for (const name of names) {
     const svg = svgs.get(name);
     if (!svg) continue;
-    writeFileSync(join(dir, `${name}.svg`), svg);
+    writeFileSync(join(dir, `${name}.svg`), lucideNames.has(name) ? withLucideLicense(svg) : svg);
     written.push(name);
   }
   writeFileSync(join(outDir, "pantoken_icons.dart"), flutterIconManifest(written, ICON_ASSET_DIR));

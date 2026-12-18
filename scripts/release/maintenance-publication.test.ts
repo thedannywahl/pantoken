@@ -47,6 +47,176 @@ test("accepts a bounded prepared handoff only for its immutable base and proposa
   );
 });
 
+test("accepts a removed-family review in the validated handoff", () => {
+  const empty = { rebrand: [], canvas: [], canvasHighContrast: [] };
+  const reviews = componentReviews(empty, empty, {
+    core: ["card"],
+    custom: [],
+    upstream: ["card"],
+    previousFamilies: ["card"],
+    families: [],
+  });
+  expect(reviews[0]).toMatchObject({ kind: "removed-family", component: "card" });
+  expect(() =>
+    validateMaintenanceResult({ ...artifact(), componentReviews: reviews }, base, proposal),
+  ).not.toThrow();
+});
+
+test("validates optional fields on token review references", () => {
+  const empty = { rebrand: [], canvas: [], canvasHighContrast: [] };
+  const review = componentReviews(empty, empty, {
+    core: ["card"],
+    custom: [],
+    upstream: ["card"],
+    previousFamilies: ["card"],
+    families: [],
+  })[0]!;
+  const references = [
+    { token: "--instui-color-text-primary", theme: "rebrand" },
+    {
+      token: "--instui-color-text-primary",
+      theme: "canvas",
+      before: "old",
+      after: "new",
+      automatic: true,
+    },
+  ];
+
+  expect(() =>
+    validateMaintenanceResult(
+      { ...artifact(), componentReviews: [{ ...review, references }] },
+      base,
+      proposal,
+    ),
+  ).not.toThrow();
+  expect(() =>
+    validateMaintenanceResult(
+      {
+        ...artifact(),
+        componentReviews: [{ ...review, references: [{ ...references[1]!, theme: 2 }] }],
+      },
+      base,
+      proposal,
+    ),
+  ).toThrow();
+});
+
+test("accepts only the TruncateText utility as a utility review destination", () => {
+  const empty = { rebrand: [], canvas: [], canvasHighContrast: [] };
+  const reviews = componentReviews(empty, empty, {
+    core: [],
+    custom: [],
+    utilities: ["truncate"],
+    upstream: ["truncate-text"],
+    previousFamilies: [],
+    families: ["truncate-text"],
+  });
+
+  expect(reviews[0]).toMatchObject({
+    kind: "component-tokens",
+    destination: "formats/components/src/utilities/truncate",
+  });
+  expect(() =>
+    validateMaintenanceResult({ ...artifact(), componentReviews: reviews }, base, proposal),
+  ).not.toThrow();
+  for (const change of [
+    { component: "other" },
+    { kind: "new-component" },
+    { destination: "formats/components/src/utilities/other" },
+    { destination: "formats/components/src/utilities/../truncate" },
+  ]) {
+    expect(() =>
+      validateMaintenanceResult(
+        { ...artifact(), componentReviews: [{ ...reviews[0], ...change }] },
+        base,
+        proposal,
+      ),
+    ).toThrow();
+  }
+});
+
+test("accepts only Icon review kinds at the icon utility destination", () => {
+  const empty = { rebrand: [], canvas: [], canvasHighContrast: [] };
+  const [review] = componentReviews(empty, empty, {
+    core: [],
+    custom: [],
+    utilities: ["icon"],
+    upstream: [],
+    previousFamilies: [],
+    families: ["icon"],
+  });
+  expect(review).toMatchObject({
+    kind: "component-tokens",
+    destination: "formats/components/src/utilities/icon",
+  });
+  for (const kind of ["component-tokens", "reference-change", "removed-family"]) {
+    expect(() =>
+      validateMaintenanceResult(
+        { ...artifact(), componentReviews: [{ ...review, kind }] },
+        base,
+        proposal,
+      ),
+    ).not.toThrow();
+  }
+  for (const change of [
+    { component: "other" },
+    { kind: "new-component" },
+    { kind: "promote-component" },
+    { destination: "formats/components/src/utilities/other" },
+    { destination: "formats/components/src/utilities/../icon" },
+  ]) {
+    expect(() =>
+      validateMaintenanceResult(
+        { ...artifact(), componentReviews: [{ ...review, ...change }] },
+        base,
+        proposal,
+      ),
+    ).toThrow();
+  }
+});
+
+test.each(["shared-tokens", "mobile-shared-tokens"])(
+  "limits %s review destinations to the token pipeline",
+  (family) => {
+    const empty = { rebrand: [], canvas: [], canvasHighContrast: [] };
+    const [review] = componentReviews(empty, empty, {
+      core: [],
+      custom: [],
+      upstream: [],
+      previousFamilies: [],
+      families: [family],
+    });
+    expect(review).toMatchObject({
+      kind: "component-tokens",
+      destination: "packages/core/src/build.ts",
+    });
+    for (const kind of ["component-tokens", "reference-change", "removed-family"]) {
+      expect(() =>
+        validateMaintenanceResult(
+          { ...artifact(), componentReviews: [{ ...review, kind }] },
+          base,
+          proposal,
+        ),
+      ).not.toThrow();
+    }
+    for (const change of [
+      { component: "other" },
+      { kind: "new-component" },
+      { kind: "promote-component" },
+      { destination: "packages/core/src/other.ts" },
+      { destination: "packages/core/src/../src/build.ts" },
+    ]) {
+      expect(() =>
+        validateMaintenanceResult(
+          { ...artifact(), componentReviews: [{ ...review, ...change }] },
+          base,
+          proposal,
+        ),
+      ).toThrow();
+    }
+  },
+);
+
 test("reports unchanged base entries separately and rejects overlapping outcomes", async () => {
   const unchanged = {
     depName: "react",
@@ -601,7 +771,9 @@ test("publishes component promotion issues and an independent scaffold draft wit
     core: [],
     custom: ["card"],
     upstream: ["card"],
+    families: ["card"],
   });
+
   const fixture = githubFixture({ ...artifact(), files: {}, componentReviews: reviews });
   await publishMaintenance(["publish", fixture.file, base, proposal]);
   expect(
@@ -619,7 +791,32 @@ test("publishes component promotion issues and an independent scaffold draft wit
   expect(fixture.calls.some((call) => call.endpoint === "graphql")).toBe(false);
   expect(
     fixture.calls.some((call) =>
-      String(call.body.content).includes("functional deprecated forwarder"),
+      String(call.body.content).includes("do not generate a deprecated forwarder"),
+    ),
+  ).toBe(true);
+});
+
+test("publishes a component review for a changed token value", async () => {
+  const previous = {
+    name: "--instui-component-card-padding",
+    value: "1px",
+    syntax: "<length>" as const,
+    inherits: true,
+  };
+  const current = { ...previous, value: "2px" };
+  const reviews = componentReviews(
+    { rebrand: [previous], canvas: [previous], canvasHighContrast: [previous] },
+    { rebrand: [current], canvas: [current], canvasHighContrast: [current] },
+    { core: ["card"], custom: [], upstream: ["card"] },
+  );
+  const fixture = githubFixture({ ...artifact(), files: {}, componentReviews: reviews });
+  await publishMaintenance(["publish", fixture.file, base, proposal]);
+  expect(
+    fixture.calls.some(
+      (call) =>
+        call.endpoint.endsWith("/issues") &&
+        String(call.body.title).includes("component-tokens / card") &&
+        String(call.body.body).includes("--instui-component-card-padding"),
     ),
   ).toBe(true);
 });

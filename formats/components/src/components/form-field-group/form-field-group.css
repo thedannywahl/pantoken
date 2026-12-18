@@ -1,8 +1,7 @@
 /**
- * @component form-field-group
+ * @component form-field-group - A `<fieldset>` group with a legend, a column or inline layout, and configurable spacing.
  * @selector .pfx-form-field-group
- * @summary A `<fieldset>` group with a legend, a column or inline layout, and configurable spacing.
- * @remarks Sets its own `gap` between fields, tunable with the `-col-spacing-*`/`-row-spacing-*` modifiers below — prefer those over chaining a generic `-gap-*` spacing utility modifier, which overrides the built-in value outright.
+ * @remarks - Sets its own `gap` between fields, tunable with the `-col-spacing-*`/`-row-spacing-*` modifiers below — prefer those over chaining a generic `-gap-*` spacing utility modifier, which overrides the built-in value outright.
  * @modifier -col-spacing-none — No column gap.
  * @modifier -col-spacing-small — Small column gap.
  * @modifier -col-spacing-medium — Medium column gap.
@@ -18,10 +17,10 @@
  * @modifier -v-align-top — Top-align the fields.
  * @modifier -v-align-middle — Middle-align the fields.
  * @modifier -v-align-bottom — Bottom-align the fields.
- * @pseudo ::after — Renders the decorative required-field asterisk after the legend text when the group is required.
- * @accessibility Renders a native `<fieldset>` with a `<legend>`, so the legend text names the whole group for assistive tech.
- * @compat The `-layout-aligned` mode uses CSS subgrid behind an `@supports` guard; where subgrid is unsupported, the fields fall back to their own stacked layout.
- * @example -canvas-rce -docs
+ * @remarks - The legend's `::after` renders the decorative required-field asterisk when the group is required.
+ * @remarks a11y - Renders a native `<fieldset>` with a `<legend>`, so the legend text names the whole group for assistive tech.
+ * @remarks compat - The `-layout-aligned` mode uses CSS subgrid behind an `@supports` guard; where subgrid is unsupported, the fields fall back to their own stacked layout.
+ * @example canvas-rce,docs -
  * ```html
  * <fieldset class="pfx-form-field-group -layout-columns -col-spacing-medium">
  *   <legend>Shipping address</legend>
@@ -60,7 +59,7 @@
  * }
  * @related form-field — The single field this group repeats.
  * @related radio-input-group — Groups radio inputs under a legend.
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <fieldset class="pfx-form-field-group">
  *   <legend>Stacked fields</legend>

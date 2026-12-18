@@ -1,9 +1,9 @@
 /**
- * @component segmented-control.segment
+ * @component segmented-control.segment - A selectable segmented-control label and its native radio input.
  * @memberOf segmented-control
- * @selector .pfx-segmented-control > label, .pfx-segmented-control > .viewport > .track > label
- * @summary A selectable segmented-control label and its native radio input.
- * @remarks A `-icon-*` class may live on the label or its native input; the interaction helper
+ * @selector .pfx-segmented-control
+ * @remarks - Segment labels can be direct children or appear inside `.viewport > .track`.
+ * @remarks - A `-icon-*` class may live on the label or its native input; the interaction helper
  *   promotes input classes to the label so the shared glyph painter can render it.
  * @structure
  * @component segmented-control {
@@ -11,7 +11,7 @@
  *     input {}
  *   }
  * }
- * @a11y Keep the native radio in the label so checked, focus, disabled, and keyboard semantics remain available.
+ * @remarks a11y - Keep the native radio in the label so checked, focus, disabled, and keyboard semantics remain available.
  */
 @scope (.pfx-segmented-control) {
   :scope {
@@ -42,11 +42,26 @@
         color: var(--instui-component-segmented-control-selected-item-text-color);
         background: var(--instui-component-segmented-control-selected-item-background-color);
         box-shadow: var(--pantoken-segmented-selected-shadow);
+
+        @media (forced-colors: active) {
+          text-decoration: underline;
+        }
       }
 
       &:has(input:focus-visible) {
         outline: var(--instui-focus-outline-width) solid var(--instui-focus-outline-color);
         outline-offset: var(--instui-focus-outline-offset);
+
+        @media (forced-colors: active) {
+          outline-color: Highlight;
+        }
+      }
+
+      &:has(input:focus) {
+        @media (forced-colors: active) {
+          outline: var(--instui-focus-outline-width) solid Highlight;
+          outline-offset: var(--instui-focus-outline-offset);
+        }
       }
 
       &:not(:has(input:checked)):hover {
@@ -80,6 +95,61 @@
           --instui-component-segmented-control-selected-item-background-disabled-color
         );
         box-shadow: none;
+      }
+    }
+
+    > .viewport > .track > label:has(input:focus) {
+      outline-offset: calc(-1 * var(--instui-focus-outline-width));
+    }
+
+    > .viewport > .track > label:has(input:checked:focus-visible) {
+      outline-color: currentColor;
+
+      @media (forced-colors: active) {
+        outline-color: Highlight;
+      }
+    }
+
+    @media (prefers-contrast: less) {
+      > label,
+      > .viewport > .track > label {
+        color: CanvasText;
+        -webkit-text-fill-color: currentColor;
+        background: Canvas;
+        box-shadow: none;
+      }
+
+      > label:has(input:checked),
+      > .viewport > .track > label:has(input:checked) {
+        color: CanvasText;
+        background: Canvas;
+        box-shadow: none;
+        text-decoration: underline;
+      }
+
+      > label:has(input:checked):is(:hover, :active),
+      > .viewport > .track > label:has(input:checked):is(:hover, :active),
+      > label:not(:has(input:checked)):is(:hover, :active),
+      > .viewport > .track > label:not(:has(input:checked)):is(:hover, :active) {
+        color: CanvasText;
+        background: Canvas;
+        box-shadow: none;
+      }
+
+      > label:has(input:disabled),
+      > .viewport > .track > label:has(input:disabled),
+      > label:has(input:checked:disabled),
+      > .viewport > .track > label:has(input:checked:disabled),
+      > label:has(input:disabled):is(:hover, :active),
+      > .viewport > .track > label:has(input:disabled):is(:hover, :active) {
+        color: CanvasText;
+        background: Canvas;
+        box-shadow: none;
+      }
+
+      > label:has(input:checked:disabled),
+      > .viewport > .track > label:has(input:checked:disabled) {
+        text-decoration: underline;
       }
     }
   }

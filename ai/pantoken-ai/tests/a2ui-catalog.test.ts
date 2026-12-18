@@ -2,7 +2,10 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "vite-plus/test";
 import { a2uiNameForElement } from "../../../renderers/web-components/src/a2ui-contracts.ts";
 import { ELEMENTS } from "../../../renderers/web-components/src/lib/elements-meta.ts";
-import { validateCatalog as validateGeneratedCatalog } from "../scripts/generate-a2ui-catalog.ts";
+import {
+  createA2uiCatalogDocument,
+  validateCatalog as validateGeneratedCatalog,
+} from "../scripts/generate-a2ui-catalog.ts";
 
 type CatalogFixture = {
   protocolVersion: string;
@@ -18,6 +21,10 @@ function readCatalog(): CatalogFixture {
 
 test("validates the checked-in Pantoken A2UI 1.0 catalog", () => {
   expect(() => validateGeneratedCatalog(readCatalog())).not.toThrow();
+});
+
+test("the checked-in catalog matches the current component and icon contracts", () => {
+  expect(readCatalog()).toEqual(createA2uiCatalogDocument());
 });
 
 test("generates exactly one component schema for every web-component export", () => {

@@ -1,16 +1,17 @@
 /**
- * @component segmented-control
- * @summary A single-select row of compact view or filter options.
+ * @component segmented-control - A single-select row of compact view or filter options.
  * @selector .pfx-segmented-control
- * @remarks The selected segment uses a distinct active-item shadow; it does not match an existing
+ * @remarks - The selected segment uses a distinct active-item shadow; it does not match an existing
  *   --instui-elevation-* composite. Overflow buttons use the upstream elevation3 component tokens.
  * @modifier -size-lg — Large segments.
  * @modifier -size-md — Medium segments (default).
  * @modifier -size-sm — Small segments.
- * @part viewport — Clips the segment row and anchors the overflow controls.
- * @part track — Scrollable row containing the selectable segments.
- * @part overflow-start — Scroll to the preceding hidden segment.
- * @part overflow-end — Scroll to the following hidden segment.
+ * @modifier -arrow-padding-lg — Large padding around arrow icons in overflow buttons.
+ * @cssstate :disabled — Styles the track when the fieldset is disabled.
+ * @part .viewport — Clips the segment row and anchors the overflow controls.
+ * @part .track — Scrollable row containing the selectable segments.
+ * @part .overflow-start — Scroll to the preceding hidden segment.
+ * @part .overflow-end — Scroll to the following hidden segment.
  * @structure
  * fieldset.pfx-segmented-control {
  *   .viewport {
@@ -21,11 +22,13 @@
  *     button.overflow-end:optional {}
  *   }
  * }
- * @a11y Use a labelled fieldset and one shared radio name with a checked default. Native radios
- *   announce their checked state; overflow buttons need labels describing their scroll direction.
- * @example
+ * @remarks a11y - Use a fieldset with a visible legend and one shared radio name with a checked default. Native radios
+ *   announce their checked state; overflow buttons need labels describing their scroll direction. In
+ *   `prefers-contrast: less`, segment labels retain readable system colors and the selected segment is underlined.
+ * @example canvas-rce -
  * ```html
- * <fieldset class="pfx-segmented-control" aria-label="Course view">
+ * <fieldset class="pfx-segmented-control">
+ *   <legend>Course view</legend>
  *   <div class="viewport">
  *     <button class="overflow-start" aria-label="Scroll to previous views" hidden></button>
  *     <div class="track">
@@ -40,9 +43,11 @@
  *   </div>
  * </fieldset>
  * ```
- * @example -automatica11y -nocard
+ * @example automatica11y -
+ * -nocard
  * ```html
- * <fieldset class="pfx-segmented-control" aria-label="Course view" data-a11y-root>
+ * <fieldset class="pfx-segmented-control" data-a11y-root>
+ *   <legend>Course view</legend>
  *   <div class="viewport">
  *     <button class="overflow-start" aria-label="Scroll to previous views" hidden></button>
  *     <div class="track">
@@ -56,7 +61,8 @@
  *     <button class="overflow-end" aria-label="Scroll to next views" hidden></button>
  *   </div>
  * </fieldset>
- * <fieldset class="pfx-segmented-control -size-sm" aria-label="Small course view">
+ * <fieldset class="pfx-segmented-control -size-sm">
+ *   <legend>Small course view</legend>
  *   <div class="viewport">
  *     <div class="track">
  *       <label class="-icon-settings"><input type="radio" name="small-course-view" checked>Settings</label>
@@ -64,7 +70,8 @@
  *     </div>
  *   </div>
  * </fieldset>
- * <fieldset class="pfx-segmented-control -size-md" aria-label="Medium course view">
+ * <fieldset class="pfx-segmented-control -size-md">
+ *   <legend>Medium course view</legend>
  *   <div class="viewport">
  *     <div class="track">
  *       <label><input type="radio" name="medium-course-view" checked>Overview</label>
@@ -72,7 +79,8 @@
  *     </div>
  *   </div>
  * </fieldset>
- * <fieldset class="pfx-segmented-control -size-lg" aria-label="Large course view">
+ * <fieldset class="pfx-segmented-control -size-lg">
+ *   <legend>Large course view</legend>
  *   <div class="viewport">
  *     <div class="track">
  *       <label><input type="radio" name="large-course-view" checked>Overview</label>
@@ -80,7 +88,8 @@
  *     </div>
  *   </div>
  * </fieldset>
- * <fieldset class="pfx-segmented-control" aria-label="Unavailable course view" disabled>
+ * <fieldset class="pfx-segmented-control" disabled>
+ *   <legend>Unavailable course view</legend>
  *   <div class="viewport">
  *     <div class="track">
  *       <label><input type="radio" name="disabled-course-view" checked>Overview</label>
@@ -246,5 +255,9 @@
 
   & > .viewport > :is(.overflow-start, .overflow-end)[hidden] {
     display: none;
+  }
+
+  &.-arrow-padding-lg > .viewport > :is(.overflow-start, .overflow-end)::before {
+    padding: var(--instui-component-segmented-control-arrow-padding-lg);
   }
 }

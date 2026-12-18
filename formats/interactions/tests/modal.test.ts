@@ -93,6 +93,25 @@ test.each([false, true])("initial open enters the top layer (separate host: %s)"
 });
 
 test.each([false, true])(
+  "selection inside a modal doesn't prevent a subsequent close (separate host: %s)",
+  (separate) => {
+    const { host, dialog, command } = setup(separate, true);
+    dialog.insertAdjacentHTML(
+      "beforeend",
+      '<select><option value="one">One</option><option value="two">Two</option></select>',
+    );
+    const select = dialog.querySelector("select")!;
+    select.value = "two";
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    expect(dialog.matches(":modal")).toBe(true);
+    command("--close");
+    expect(select.value).toBe("two");
+    expect(dialog.matches(":modal")).toBe(false);
+    expect(host.hasAttribute("open")).toBe(false);
+  },
+);
+
+test.each([false, true])(
   "external attributes synchronize native modality without a loop (separate host: %s)",
   async (separate) => {
     const { host, dialog } = setup(separate);

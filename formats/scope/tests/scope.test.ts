@@ -103,6 +103,7 @@ test("registering the same instance twice replaces the first scope", () => {
     theme: "rebrand",
     persist: false,
   });
+  expect(getScope()).toBe(first);
   const second = createScope(document.querySelector("#b") as HTMLElement, {
     theme: "canvas",
     persist: false,
@@ -110,7 +111,6 @@ test("registering the same instance twice replaces the first scope", () => {
 
   expect(getScope()).toBe(second);
   expect(document.querySelector("#a")?.hasAttribute("data-pantoken-theme")).toBe(false);
-  void first;
   second.destroy();
 });
 

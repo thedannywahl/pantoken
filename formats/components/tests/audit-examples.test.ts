@@ -1,4 +1,5 @@
 import { expect, test } from "vite-plus/test";
+import { CssDocConfigFile } from "@cssdoc/config";
 import { parseCssDocs } from "@cssdoc/core";
 import { resolveExampleTargets } from "@pantoken/utils/example-targets";
 import { Window } from "happy-dom";
@@ -8,37 +9,42 @@ import { CORE_AUDIT_EXTRAS, PLUGIN_AUDIT_RECORDS } from "../scripts/audit-plugin
 import { ARCHETYPES, exampleHtml } from "../scripts/audit-accessibility.ts";
 
 const records = [...COMPONENTS, focus, ...CORE_AUDIT_EXTRAS];
+const configuration = CssDocConfigFile.loadForFolder(import.meta.dirname).toConfiguration();
 
 test.each(PLUGIN_AUDIT_RECORDS)("documents and audits the plugin component $name", (record) => {
-  const entry = parseCssDocs(record.rules("instui-")).find(
+  const entry = parseCssDocs(record.rules("instui-"), { configuration }).find(
     (candidate) => candidate.name === record.name,
   );
-  expect(entry?.accessibility?.trim(), record.name).toBeTruthy();
-  expect(resolveExampleTargets(entry!.examples).automatica11y.length, record.name).toBeGreaterThan(
-    0,
-  );
+  expect(
+    entry?.prose?.some((prose) => prose.remarkKind === "a11y" && prose.text.trim()),
+    record.name,
+  ).toBe(true);
+  expect(resolveExampleTargets(entry!).automatica11y.length, record.name).toBeGreaterThan(0);
 });
 
 test.each(records)("documents accessibility guidance for $name", (record) => {
-  const entry = parseCssDocs(record.rules("instui-")).find(
+  const entry = parseCssDocs(record.rules("instui-"), { configuration }).find(
     (candidate) => candidate.name === record.name,
   );
-  expect(entry?.accessibility?.trim(), record.name).toBeTruthy();
+  expect(
+    entry?.prose?.some((prose) => prose.remarkKind === "a11y" && prose.text.trim()),
+    record.name,
+  ).toBe(true);
 });
 
 test.each([...records, ...PLUGIN_AUDIT_RECORDS])(
   "authors an explicit audit example for $name",
   (record) => {
-    const entries = parseCssDocs(record.rules("instui-"));
+    const entries = parseCssDocs(record.rules("instui-"), { configuration });
     const entry = entries.find((candidate) => candidate.name === record.name);
     expect(entry, record.name).toBeDefined();
     const examples = entry!.examples;
-    const selected = resolveExampleTargets(examples).automatica11y;
+    const selected = resolveExampleTargets(entry!).automatica11y;
     if (/^(?:modal(?:\.|$)|tray$|mask$|popover$|tooltip$)/u.test(record.name))
       expect(selected.length, record.name).toBeGreaterThan(0);
     else expect(selected.length, record.name).toBe(1);
     for (const index of selected) {
-      const example = examples[index]!;
+      const example = examples[index]!.text;
       expect(
         example,
         `${record.name}: keep rationale outside audit fences; CSS parsing escapes HTML comments`,
@@ -114,9 +120,11 @@ test.each([...records, ...PLUGIN_AUDIT_RECORDS])(
 test.each([...records, ...PLUGIN_AUDIT_RECORDS])(
   "covers canonical color, size, and state modifiers for $name",
   (record) => {
-    const entry = parseCssDocs(record.rules("instui-")).find((item) => item.name === record.name)!;
-    const markup = resolveExampleTargets(entry.examples)
-      .automatica11y.map((index) => exampleHtml(entry.examples[index]!))
+    const entry = parseCssDocs(record.rules("instui-"), { configuration }).find(
+      (item) => item.name === record.name,
+    )!;
+    const markup = resolveExampleTargets(entry)
+      .automatica11y.map((index) => exampleHtml(entry.examples[index]!.text))
       .join("\n");
     const window = new Window();
     window.document.body.innerHTML = markup;
@@ -146,8 +154,10 @@ test.each([...records, ...PLUGIN_AUDIT_RECORDS])(
 test.each(COMPONENTS.filter((record) => record.kind === "component" && !record.name.includes(".")))(
   "keeps documentation and Canvas examples available for $name",
   (record) => {
-    const entry = parseCssDocs(record.rules("instui-")).find((item) => item.name === record.name)!;
-    const targets = resolveExampleTargets(entry.examples);
+    const entry = parseCssDocs(record.rules("instui-"), { configuration }).find(
+      (item) => item.name === record.name,
+    )!;
+    const targets = resolveExampleTargets(entry);
     expect(targets.docs.length, record.name).toBeGreaterThan(0);
     expect(
       targets.docs.some((index) => !targets.automatica11y.includes(index)),

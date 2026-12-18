@@ -17,6 +17,7 @@ import { dirname, join } from "node:path";
 import { getIconSvgs, toStyleDictionary, toXcodeImageset } from "@pantoken/core";
 import { buildPlatform } from "@pantoken/sd-config";
 import { byTheme } from "@pantoken/tokens";
+import { lucideIconNames, withLucideLicense } from "@pantoken/tokens/license";
 import type { Mode } from "@pantoken/core";
 import type { Theme, Token } from "@pantoken/model";
 
@@ -40,6 +41,7 @@ export interface GenerateSwiftOptions {
 /** Write the requested icons into an `Icons.xcassets` asset catalog under `outDir`. */
 function writeXcassets(tokens: readonly Token[], names: string[], outDir: string): void {
   const svgs = getIconSvgs(tokens);
+  const lucideNames = lucideIconNames(tokens);
   const root = join(outDir, "Icons.xcassets");
   mkdirSync(root, { recursive: true });
   writeFileSync(
@@ -49,7 +51,8 @@ function writeXcassets(tokens: readonly Token[], names: string[], outDir: string
   for (const name of names) {
     const svg = svgs.get(name);
     if (!svg) continue;
-    for (const file of toXcodeImageset(name, svg)) {
+    const licensedSvg = lucideNames.has(name) ? withLucideLicense(svg) : svg;
+    for (const file of toXcodeImageset(name, licensedSvg)) {
       const path = join(root, file.path);
       mkdirSync(dirname(path), { recursive: true });
       writeFileSync(path, file.content);

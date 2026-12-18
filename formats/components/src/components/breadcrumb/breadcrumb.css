@@ -1,19 +1,21 @@
 /**
- * @component breadcrumb
+ * @component breadcrumb - A breadcrumb trail with separators; the last crumb is the current page.
  * @selector .pfx-breadcrumb
- * @summary A breadcrumb trail with separators; the last crumb is the current page.
- * @remarks Automatically collapses to a back arrow on small screens. Use `breadcrumb.link` for each crumb.
- * @modifier -size-sm — Small. @affects breadcrumb.link — Scales the crumb separator's spacing to match.
- * @modifier -size-md — Medium (default). @affects breadcrumb.link — Scales the crumb separator's spacing to match.
- * @modifier -size-lg — Large. @affects breadcrumb.link — Scales the crumb separator's spacing to match.
- * @a11y Wrap the `<ol>` in a `<nav aria-label>` landmark; mark the current page's crumb with `aria-current="page"`.
+ * @remarks - Automatically collapses to a back arrow on small screens. Use `breadcrumb.link` for each crumb.
+ * @modifier -size-sm — Small.
+ * @modifier -size-md — Medium (default).
+ * @modifier -size-lg — Large.
+ * @affects modifier(.-size-sm) -> component:breadcrumb.link — Scales the crumb separator's spacing to match.
+ * @affects modifier(.-size-md) -> component:breadcrumb.link — Scales the crumb separator's spacing to match.
+ * @affects modifier(.-size-lg) -> component:breadcrumb.link — Scales the crumb separator's spacing to match.
+ * @remarks a11y - Wrap the `<ol>` in a `<nav aria-label>` landmark; mark the current page's crumb with `aria-current="page"`.
  * @structure
  * .pfx-breadcrumb {
  *   ol {
  *     li:one-or-more {}
  *   }
  * }
- * @example -canvas-rce -docs
+ * @example canvas-rce,docs -
  * ```html
  * <nav class="pfx-breadcrumb" aria-label="Breadcrumb">
  *   <ol>
@@ -27,8 +29,8 @@
  * </nav>
  * ```
  * @sealed
- * @stable
- * @example -automatica11y
+ * @stage stable
+ * @example automatica11y -
  * ```html
  * <nav class="pfx-breadcrumb -size-sm" aria-label="Small breadcrumb"><ol><li><a href="#home">Home</a></li><li aria-current="page">Guides</li></ol></nav>
  * <nav class="pfx-breadcrumb -size-md" aria-label="Medium breadcrumb"><ol><li><a href="#home">Home</a></li><li aria-current="page">Guides</li></ol></nav>

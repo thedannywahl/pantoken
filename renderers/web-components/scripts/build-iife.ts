@@ -23,7 +23,7 @@
  * nested `vp` (vite-plus can't spawn a nested `vp` from inside a run task), and passes `configFile: false`
  * so it doesn't try to load this package's vite-plus config.
  */
-import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { build } from "vite";
 // From the metadata leaf module specifically, not "../src/index.ts" — that (transitively, via the
@@ -31,6 +31,15 @@ import { build } from "vite";
 import { ELEMENTS, ICON_ELEMENTS } from "../src/lib/elements-meta.ts";
 
 const root = resolve(import.meta.dirname, "..");
+const lucideLicense = readFileSync(resolve(root, "LUCIDE-LICENSE"), "utf8");
+if (lucideLicense.includes("*/"))
+  throw new Error("Lucide notice cannot be represented in a comment");
+const licenseBanner = `/*!\n${lucideLicense}*/\n`;
+
+function addLicenseBanner(file: string): void {
+  const path = resolve(root, "dist", file);
+  writeFileSync(path, licenseBanner + readFileSync(path, "utf8"));
+}
 
 await build({
   configFile: false,
@@ -55,6 +64,7 @@ await build({
   },
 });
 
+addLicenseBanner("web-components.iife.js");
 console.log("✓ web-components: wrote dist/web-components.iife.js");
 
 // ── Per-element bundles ──────────────────────────────────────────────────────────────────────────
@@ -114,6 +124,7 @@ if (typeof HTMLElement !== "undefined") {
       },
     },
   });
+  addLicenseBanner(`${name}.iife.js`);
 }
 
 rmSync(entriesDir, { recursive: true, force: true });

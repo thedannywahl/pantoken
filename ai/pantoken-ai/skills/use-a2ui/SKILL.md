@@ -64,6 +64,7 @@ Pantoken catalog and Universal components:
   or properties.
 - If a requested component or property is not listed in the catalog JSON, respond with the sentence "Pantoken component X is not supported in the v1 catalog," where X is the requested name. Do not write X as a code identifier. In the same response, name the A2UI Basic Catalog component that has the same role (for example, button for a button, text field for an input) and the most overlapping listed properties, and state which properties were dropped.
 
+- Give `PantokenInPlaceEdit` a `label` so its textbox has an accessible name.
 - The catalog defines no executable functions. Its actions dispatch through A2UI's normal
   action-handling path; the host application remains responsible for authorization.
 

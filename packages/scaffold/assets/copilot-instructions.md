@@ -33,6 +33,11 @@ When styling this project, use pantoken components, icons and tokens.
   `initInPlaceEdit`, `initCloseButton`). `initInPlaceEdit` accepts an optional `inputType` hint;
   supported hints are `text`, `number`, `email`, `url`, `tel`, and `search`. Validate its committed
   `change` value in the consuming application.
+- Name `<instui-in-place-edit>` with `aria-label` on the host; it labels the shadow textbox.
+- For `.instui-checkbox.-variant-toggle`, add `role="switch"` to the labeled checkbox input.
+  Switches don't support a mixed state.
+- Prefer native `disabled` for unavailable buttons. `aria-disabled="true"` doesn't prevent
+  activation; applications using it must suppress activation and related actions.
 - ARIA tree-browser markup needs `initTreeBrowser` or `tree-browser.iife.js` for keyboard navigation.
   Name the tree, use focusable treeitems, and associate collection rows with groups via `aria-owns`.
   Native details/summary disclosures can use the CSS without claiming tree roles.

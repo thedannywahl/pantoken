@@ -18,7 +18,8 @@ An InstUI-look CSS component library, built from the `--instui-*` tokens. The sh
   font; `fonts.css` _loads_ the woff2s, so text degrades gracefully without it.
 - **`select.css`** — opt-in, **experimental**: styles the open `.instui-simple-select` dropdown via the
   CSS Customizable Select model (`appearance: base-select`, Chrome 135+). Every rule is `@supports`-gated,
-  so it's inert where unsupported.
+  so it's inert where unsupported. With lean tokens, load `component-icons.css` for the selected check.
+  Disabled options use the text-input disabled text color and don't highlight on hover.
 - **`icons.css`** — one `.instui-icon-<name>` glyph class per icon.
 
 It's pure CSS derived from the tokens, so it tracks InstUI through the token IR with no dependency on
@@ -115,4 +116,5 @@ covers the styleable, static ones.
 
 ## License
 
-MIT
+MIT AND ISC. See `LUCIDE-LICENSE` for the Lucide and Feather notices.
+Standalone icon stylesheets containing Lucide glyphs include those notices as preserved comments.

@@ -1,5 +1,13 @@
 {
   "$schema": "https://pantoken.app/schemas/i18n.source.schema.json",
+  "prevMonth": {
+    "message": "Previous month",
+    "translate": { "en*": "optional", "*": "always" }
+  },
+  "nextMonth": {
+    "message": "Next month",
+    "translate": { "en*": "optional", "*": "always" }
+  },
   "text1": {
     "message": "March 2026",
     "translate": {

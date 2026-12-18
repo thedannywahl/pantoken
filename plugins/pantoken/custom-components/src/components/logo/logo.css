@@ -1,13 +1,12 @@
 /**
- * @utility logo
+ * @utility logo - The logo system preserves each product logo's colors and aspect ratio. Explicit current-color variants inherit the text color.
  * @selector .pfx-logo
- * @summary The logo system preserves each product logo's colors and aspect ratio. Explicit current-color variants inherit the text color.
  * @global
  * @modifier -logo-* — Set the glyph token (`--pantoken-glyph`) and its aspect ratio (`--pantoken-logo-aspect`), then render both via the shared painter (for example `-logo-canvas-horizontal-color`, from `@pantoken/plugin-logos`).
- * @a11y A logo is meaningful, not decorative — give the host element `role="img"` and an `aria-label` naming the product; never mark it `aria-hidden`.
- * @example
+ * @remarks a11y A logo is meaningful, not decorative — give the host element `role="img"` and an `aria-label` naming the product; never mark it `aria-hidden`.
+ * @example canvas-rce -
  * <span class="instui-logo -logo-canvas-horizontal-color" role="img" aria-label="Canvas logo"></span>
- * @example -automatica11y
+ * @example automatica11y -
  * ```html
  * <span class="pfx-logo -logo-canvas-horizontal-color" role="img" aria-label="Canvas logo" data-a11y-root></span>
  * ```

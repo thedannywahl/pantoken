@@ -1,3 +1,7 @@
+body {
+  background: var(--instui-color-background-page);
+}
+
 .pendo-showcase {
   display: grid;
   gap: 1.5rem;
@@ -83,5 +87,10 @@
   .pendo-showcase {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: start;
+  }
+
+  /* Pendo walkthrough guides are laid out edge-to-edge, so give them the full row. */
+  .pendo-example:has(> ._pendo-guide-walkthrough_) {
+    grid-column: 1 / -1;
   }
 }

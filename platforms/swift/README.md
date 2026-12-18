@@ -37,6 +37,8 @@ pantoken generate swift --out ./MyTokens
 - With `icons` set: an `Icons.xcassets` asset catalog of vector-preserving imagesets for the
   requested glyphs.
 
+Lucide-derived SVGs include the Lucide and Feather license notices as XML comments.
+
 The CLI wraps the same output in a Swift Package: it writes the source under
 `<out>/Sources/<className>/` and a `Package.swift` SwiftPM manifest stub at `<out>/`, so the
 directory is publishable to SwiftPM as-is. This emitter uses UIKit and targets iOS, not macOS.
