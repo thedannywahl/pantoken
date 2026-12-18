@@ -1,0 +1,42 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01MA4YZZ0J4B0W6YBN5GEA47VM",
+  "strategy": "manual-commit",
+  "branch": "design-tokens-2.6.0",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "packages/utils/src/declarations.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "redaction": {
+    "replacements": 507100,
+    "layers": {
+      "betterleaks": 45,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 93,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 1119539,
+      "goredact": 4,
+      "key_context": 205,
+      "pii": 63,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 63,
+      "IP": 0,
+      "PHONE": 0
+    }
+  }
+}
