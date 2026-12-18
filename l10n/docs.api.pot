@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: pantoken\n"
-"PO-Revision-Date: 2026-12-17 18:32+0000\n"
+"PO-Revision-Date: 2026-12-18 01:00+0000\n"
 "Last-Translator: pantoken localization engine\n"
 "Language-Team: pantoken\n"
 "MIME-Version: 1.0\n"
@@ -2890,7 +2890,10 @@ msgstr ""
 #: css/heading.md
 #: css/input-group.md
 #: css/link.md
+#: css/menu.group.md
 #: css/menu.md
+#: css/menu.md
+#: css/menu.separator.md
 #: css/modal.body.md
 #: css/modal.footer.md
 #: css/modal.header.md
@@ -2904,6 +2907,8 @@ msgstr ""
 #: css/simple-select.md
 #: css/tabs.md
 #: css/toggle-details.md
+#: css/toggle-group.md
+#: css/tooltip.md
 #: css/tooltip.md
 #: css/tray.md
 #, no-c-format, pantoken-verbatim
@@ -3103,6 +3108,7 @@ msgid "For an important message, add `role=\"alert\"` or an `aria-live` region s
 msgstr ""
 
 #: css/alert.md
+#: css/banner.md
 #: css/base.md
 #: css/billboard.md
 #: css/breadcrumb.link.md
@@ -3144,6 +3150,13 @@ msgstr ""
 #: css/side-nav-bar.item.md
 #: css/side-nav-bar.md
 #: css/simple-select.md
+#: css/table.body.md
+#: css/table.cell.md
+#: css/table.col-header.md
+#: css/table.head.md
+#: css/table.md
+#: css/table.row-header.md
+#: css/table.row.md
 #: css/tabs.md
 #: css/tabs.panel.md
 #: css/tabs.tab.md
@@ -3162,6 +3175,7 @@ msgid "forced-colors-focus-visible"
 msgstr ""
 
 #: css/alert.md
+#: css/banner.md
 #: css/base.md
 #: css/billboard.md
 #: css/breadcrumb.link.md
@@ -3203,6 +3217,13 @@ msgstr ""
 #: css/side-nav-bar.item.md
 #: css/side-nav-bar.md
 #: css/simple-select.md
+#: css/table.body.md
+#: css/table.cell.md
+#: css/table.col-header.md
+#: css/table.head.md
+#: css/table.md
+#: css/table.row-header.md
+#: css/table.row.md
 #: css/tabs.md
 #: css/tabs.panel.md
 #: css/tabs.tab.md
@@ -3225,6 +3246,7 @@ msgstr ""
 #: css/context-view.md
 #: css/drawer-layout.md
 #: css/drawer-layout.tray.md
+#: css/menu.md
 #: css/modal.body.md
 #: css/modal.footer.md
 #: css/modal.header.md
@@ -3233,6 +3255,8 @@ msgstr ""
 #: css/radio-input-group.md
 #: css/radio.md
 #: css/segmented-control.md
+#: css/toggle-group.md
+#: css/tooltip.md
 #: css/tray.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -4495,27 +4519,6 @@ msgstr ""
 
 #: css/button-set.md
 #: css/button.md
-#: css/card.md
-#: css/context-view.md
-#: css/file-drop.md
-#: css/form-field.md
-#: css/menu.group.md
-#: css/menu.item.md
-#: css/menu.md
-#: css/number-input.md
-#: css/segmented-control.md
-#: css/tabs.md
-#: css/tabs.tab.md
-#: css/tag.md
-#: css/toggle-details.md
-#: css/tooltip.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid "Not applicable"
-msgstr ""
-
-#: css/button-set.md
-#: css/button.md
 #: css/maskglobal.md
 #: css/number-input.md
 #: css/segmented-control.md
@@ -4536,6 +4539,24 @@ msgstr ""
 #, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
 msgid "WCAG 2.2 1.4.3, 1.4.11"
+msgstr ""
+
+#: css/button-set.md
+#: css/button.md
+#: css/file-drop.md
+#: css/menu.group.md
+#: css/menu.md
+#: css/menu.separator.md
+#: css/number-input.md
+#: css/segmented-control.md
+#: css/tag.md
+#: css/toggle-details.md
+#: css/toggle-group.md
+#: css/tooltip.md
+#: css/tray.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Not applicable"
 msgstr ""
 
 #: css/button-set.md
@@ -4856,13 +4877,6 @@ msgstr ""
 
 #: css/byline.md
 #: css/progress.md
-#: css/table.body.md
-#: css/table.cell.md
-#: css/table.col-header.md
-#: css/table.head.md
-#: css/table.md
-#: css/table.row-header.md
-#: css/table.row.md
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Canvas, Canvas High Contrast:"
@@ -7237,6 +7251,16 @@ msgctxt "docs.api:prose"
 msgid "Wrap the grouped items in an element with `role=\"group\"` and point `aria-labelledby` at the group heading so assistive technology announces the group name."
 msgstr ""
 
+#: css/menu.group.md
+#: css/menu.md
+#: css/menu.separator.md
+#: css/toggle-group.md
+#: css/tray.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "dark-mode-contrast"
+msgstr ""
+
 #: css/menu.item.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -9154,13 +9178,6 @@ msgid "Use a fieldset with a visible legend and one shared radio name with a che
 msgstr ""
 
 #: css/segmented-control.md
-#: css/table.body.md
-#: css/table.cell.md
-#: css/table.col-header.md
-#: css/table.head.md
-#: css/table.md
-#: css/table.row-header.md
-#: css/table.row.md
 #: css/tray.md
 #, no-c-format
 msgctxt "docs.api:prose"
@@ -9476,42 +9493,6 @@ msgstr ""
 #, no-c-format
 msgctxt "docs.api:prose"
 msgid "Use a native `<tbody>` so row and cell relationships are exposed. The parent's `-layout-stacked` changes `display`, which can drop table semantics in some browsers, so add explicit table roles when you use it."
-msgstr ""
-
-#: css/table.body.md
-#: css/table.cell.md
-#: css/table.col-header.md
-#: css/table.head.md
-#: css/table.md
-#: css/table.row-header.md
-#: css/table.row.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " In a 320px window, the page scrolls sideways (it is 327px wide in a 320px window), and 12 elements reach past the right edge: "
-msgstr ""
-
-#: css/table.body.md
-#: css/table.cell.md
-#: css/table.col-header.md
-#: css/table.head.md
-#: css/table.md
-#: css/table.row-header.md
-#: css/table.row.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " ends at 327px; "
-msgstr ""
-
-#: css/table.body.md
-#: css/table.cell.md
-#: css/table.col-header.md
-#: css/table.head.md
-#: css/table.md
-#: css/table.row-header.md
-#: css/table.row.md
-#, no-c-format
-msgctxt "docs.api:prose"
-msgid " ends at 327px; thead ends at 326px; and 5 more. WCAG 1.4.10 Reflow (level AA) exempts two-dimensional content such as data tables and maps, so a person should judge whether that applies."
 msgstr ""
 
 #: css/table.cell.md

@@ -5037,6 +5037,13 @@ msgctxt "docs.api:prose"
 msgid "Wrap the grouped items in an element with `role=\"group\"` and point `aria-labelledby` at the group heading so assistive technology announces the group name."
 msgstr "غلّف العناصر المجمّعة داخل عنصر يحمل `role=\"group\"`، واجعل `aria-labelledby` يشير إلى عنوان المجموعة كي تعلن التقنية المساعدة اسم المجموعة."
 
+#: css/menu.group.md css/menu.md css/menu.separator.md css/toggle-group.md
+#: css/tray.md
+#, no-c-format, pantoken-verbatim
+msgctxt "docs.api:prose"
+msgid "dark-mode-contrast"
+msgstr "dark-mode-contrast"
+
 #: css/menu.item.md
 #, no-c-format, pantoken-verbatim
 msgctxt "docs.api:prose"
@@ -20675,11 +20682,6 @@ msgstr "زر «عرض بملء الشاشة» يظهر عند التمرير، �
 #~ msgctxt "docs.api:prose"
 #~ msgid "A mask covers content visually but doesn't block assistive tech or the keyboard: make the covered region `inert` (or mark it `aria-busy`), keep the mask's own message as real text, and don't hide the focus indicator behind it."
 #~ msgstr "يحجب القناع المحتوى بصريًا، لكنه لا يمنع تقنيات المساعدة أو استخدام لوحة المفاتيح: اجعل المنطقة المحجوبة `inert` (أو أضف إليها `aria-busy`)، وأبقِ رسالة القناع نفسها نصًا فعليًا، ولا تُخفِ مؤشر التركيز خلفه."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "dark-mode-contrast"
-#~ msgstr "dark-mode-contrast"
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
