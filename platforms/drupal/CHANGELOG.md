@@ -1,5 +1,51 @@
 # CHANGELOG
 
+## 0.3.3
+
+### Patch Changes
+
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+  - @pantoken/components@3.0.0
+  - @pantoken/css@0.5.0
+
 ## 0.3.2
 
 ### Patch Changes

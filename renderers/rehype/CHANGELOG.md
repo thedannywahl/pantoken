@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 0.2.7
+
+### Patch Changes
+
+- Updated dependencies [264f682]
+  - @pantoken/icons@0.4.0
+
 ## 0.2.6
 
 ### Patch Changes

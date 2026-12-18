@@ -1,5 +1,17 @@
 # @pantoken/plugin-custom-theme-colors
 
+## 0.3.10
+
+### Patch Changes
+
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+  - @pantoken/tokens@0.9.0
+  - @pantoken/plugin-kit@0.3.11
+
 ## 0.3.9
 
 ### Patch Changes

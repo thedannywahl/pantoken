@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 0.4.1
+
+### Patch Changes
+
+- 264f682: chore: bump design tokens to v2.6.0
+
+  Updated component exports and styling to align with instructure-design-tokens v2.6.0.
+
 ## 0.4.0
 
 ### Minor Changes

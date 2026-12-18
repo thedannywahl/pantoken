@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## 0.2.0
+
+### Minor Changes
+
+- 264f682: Refresh generated token exports for design tokens v3, including retirement of the pill padding shim.
+
+### Patch Changes
+
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+  - @pantoken/utils@1.5.0
+  - @pantoken/tokens@0.9.0
+
 ## 0.1.26
 
 ### Patch Changes

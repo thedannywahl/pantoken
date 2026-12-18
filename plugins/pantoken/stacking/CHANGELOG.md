@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 1.0.18
+
+### Patch Changes
+
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+  - @pantoken/tokens@0.9.0
+  - @pantoken/plugin-kit@0.3.11
+
 ## 1.0.17
 
 ### Patch Changes

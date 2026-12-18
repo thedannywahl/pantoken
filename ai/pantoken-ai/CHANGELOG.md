@@ -1,5 +1,37 @@
 # CHANGELOG
 
+## 1.6.0
+
+### Minor Changes
+
+- 264f682: Upgrade to Instructure design tokens v3.0.0, update resolved token values and icons, retain removed GlobalNav tokens and Lucide icons as deprecated shims, and retire the previously deprecated --instui-component-pill-padding-vertical token at its v3 deadline.
+
+### Patch Changes
+
+- 264f682: Add banner, global-nav-bar, and global-nav-bar-item agent tools
+- 264f682: Use switch semantics for checkbox toggle examples and generated projects.
+- 264f682: Allow A2UI in-place edit controls to receive accessible labels.
+- 264f682: Remove the plugin Banner contract and stylesheet; use the beta Banner from @pantoken/components, with its theme modifiers and heading/content parts.
+- 264f682: Expose and synchronize readonly in-place-edit state and accessible names; document the host label.
+- 264f682: Clarify that aria-disabled buttons require application-managed activation suppression.
+- 264f682: Document optional spinner synchronization in mockup guidance.
+- 264f682: Add opt-in manual tab activation and roving keyboard focus while preserving automatic selection by default.
+- 264f682: Fix customizable select option indicators, keyboard focus, and long-label overflow, and document the icon dependency.
+- 264f682: Card belongs to `@pantoken/components`; the deprecated `cardRules` export and plugin `card.css`
+  are removed. Use `cardCss` or `@pantoken/components/card.css` instead. Scaffold guidance no longer
+  lists Card as a custom component.
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+- Updated dependencies [264f682]
+  - @pantoken/scaffold@1.7.6
+
 ## 1.5.2
 
 ### Patch Changes

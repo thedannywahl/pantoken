@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 0.9.0
+
+### Minor Changes
+
+- 264f682: Preserve Lucide and Feather license notices in standalone icon-bearing stylesheets and browser bundles.
+- 264f682: Upgrade to Instructure design tokens v3.0.0, update resolved token values and icons, retain removed GlobalNav tokens and Lucide icons as deprecated shims, and retire the previously deprecated --instui-component-pill-padding-vertical token at its v3 deadline.
+
+### Patch Changes
+
+- 264f682: chore: bump design tokens to v2.6.0
+
+  Updated component token mappings to align with instructure-design-tokens v2.6.0.
+
+- 264f682: Include Lucide and Feather notices in generated native icon assets.
+- 264f682: Include the Lucide and Feather license notices with packages that distribute icon artwork.
+
 ## 0.8.4
 
 ### Patch Changes

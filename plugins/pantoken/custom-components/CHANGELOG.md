@@ -1,5 +1,42 @@
 # @pantoken/plugin-custom-components
 
+## 1.0.0
+
+### Major Changes
+
+- 264f682: Migrate cssdoc integration to 1.0.0-rc.2. Published provider models now use the
+  versioned cssdoc model envelope instead of an array. TinyMCE and the example
+  audits consume structured examples and their labels.
+- 264f682: Remove the plugin Banner contract and stylesheet; use the beta Banner from @pantoken/components, with its theme modifiers and heading/content parts.
+- 264f682: Card belongs to `@pantoken/components`; the deprecated `cardRules` export and plugin `card.css`
+  are removed. Use `cardCss` or `@pantoken/components/card.css` instead. Scaffold guidance no longer
+  lists Card as a custom component.
+
+### Minor Changes
+
+- 264f682: Upgrade cssdoc to 0.18.1 with new visibility and stage tags for enhanced CSS documentation. This version introduces improved TypeDoc plugin integration with fixes for includeInternal option precedence and stale entry cleanup. Updated CssRecordKind type to match cssdoc's removal of the "rule" kind (now aliased to "component") and added support for the new "layout" kind.
+
+### Patch Changes
+
+- 264f682: Use system colors for forced-colors focus rings and scope the Tabs accessibility fixture to one tablist.
+- 264f682: Distinguish pressed toggle buttons without relying on color and preserve AI-secondary labels.
+- 264f682: Use cssdoc 0.17.1 example labels instead of Pantoken audience flags. The docs generator filters examples before preview rendering and localization, and Canvas and the accessibility audit select examples from the parsed labels.
+- 264f682: Keep segmented control focus indicators visible inside the scrolling track.
+- 264f682: Distinguish pressed toggle buttons with a double border in forced colors without shifting layout.
+- 264f682: Show the selected segment when forced colors remove backgrounds and shadows.
+- 264f682: Allow agent shells to fit containers narrower than 320 pixels.
+- 264f682: Respect contrast preferences in disabled controls and selected segmented controls.
+- 264f682: chore: bump design tokens to v2.6.0
+
+  Updated component exports and styling to align with instructure-design-tokens v2.6.0.
+
+- 264f682: Document a readable text pairing for AI gradient backgrounds.
+- 264f682: Keep block ButtonSet children within the row by sharing available width.
+- 264f682: Give half-width ButtonSet triggers a 24px minimum width; small and medium triggers are wider than before.
+- 264f682: Add a non-color underline cue to pressed toggle buttons.
+- 264f682: Use visible legends for segmented control examples.
+- @pantoken/plugin-kit@0.3.11
+
 ## 0.7.7
 
 ### Patch Changes

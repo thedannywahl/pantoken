@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 0.7.0
+
+### Minor Changes
+
+- 264f682: Upgrade cssdoc to 0.18.1 with new visibility and stage tags for enhanced CSS documentation. This version introduces improved TypeDoc plugin integration with fixes for includeInternal option precedence and stale entry cleanup. Updated CssRecordKind type to match cssdoc's removal of the "rule" kind (now aliased to "component") and added support for the new "layout" kind.
+
+### Patch Changes
+
+- 264f682: Make drift repair prepare sources, translate with the selected provider, render locales, and verify completion with bounded retries. Default to Copilot and refresh stale localized content.
+- 264f682: Use cssdoc 0.17.1 example labels instead of Pantoken audience flags. The docs generator filters examples before preview rendering and localization, and Canvas and the accessibility audit select examples from the parsed labels.
+- 264f682: fix: adjust i18n drift policy for docs.api and exclude compatibility.md from guides check
+
+  - Temporarily exclude compatibility.md from guides drift check until all locales have translations
+  - Adjust docs.api drift policy to warn (not block) for primary/secondary locales, as new API documentation may not have immediate translations for all locales
+
 ## 0.6.6
 
 ### Patch Changes

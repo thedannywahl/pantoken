@@ -1,5 +1,24 @@
 # @pantoken/scaffold
 
+## 1.7.6
+
+### Patch Changes
+
+- 264f682: Use switch semantics for checkbox toggle examples and generated projects.
+- 264f682: Migrate cssdoc integration to 1.0.0-rc.2. Published provider models now use the
+  versioned cssdoc model envelope instead of an array. TinyMCE and the example
+  audits consume structured examples and their labels.
+- 264f682: Allow A2UI in-place edit controls to receive accessible labels.
+- 264f682: Remove the plugin Banner contract and stylesheet; use the beta Banner from @pantoken/components, with its theme modifiers and heading/content parts.
+- 264f682: Expose and synchronize readonly in-place-edit state and accessible names; document the host label.
+- 264f682: Clarify that aria-disabled buttons require application-managed activation suppression.
+- 264f682: Document optional spinner synchronization in mockup guidance.
+- 264f682: Fix customizable select option indicators, keyboard focus, and long-label overflow, and document the icon dependency.
+- 264f682: Card belongs to `@pantoken/components`; the deprecated `cardRules` export and plugin `card.css`
+  are removed. Use `cardCss` or `@pantoken/components/card.css` instead. Scaffold guidance no longer
+  lists Card as a custom component.
+- 264f682: Preserve manual Tabs activation guidance in generated scaffold agent assets.
+
 ## 1.7.5
 
 ### Patch Changes
