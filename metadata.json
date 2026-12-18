@@ -39,7 +39,7 @@
     }
   },
   "redaction": {
-    "replacements": 9126,
+    "replacements": 9229,
     "layers": {
       "betterleaks": 15,
       "connection_string": 0,
@@ -47,7 +47,7 @@
       "credential_value": 6,
       "credentialed_uri": 0,
       "custom": 0,
-      "entropy": 22528,
+      "entropy": 22840,
       "goredact": 0,
       "key_context": 0,
       "pii": 7,
