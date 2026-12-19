@@ -11,6 +11,7 @@
  * @modifier -size-lg — Large.
  * @part .arrows — The +/- spinner column at the inline-end.
  * @part .down — The decrement button; the unclassed button increments.
+ * @pseudo .down::before — Renders the decrement button's masked chevron.
  * @remarks - Each spinner button's `::before` renders a masked chevron: up to increment, down on `.down`. The inner input's `::placeholder` displays placeholder text in a muted color.
  * @cssstate disabled
  * @remarks a11y - Name the native `<input type="number">` so it owns the value and keyboard controls. Mark redundant arrow buttons with both `aria-hidden="true"` and `tabindex="-1"`; never leave an assistive-technology-hidden button in the tab order.

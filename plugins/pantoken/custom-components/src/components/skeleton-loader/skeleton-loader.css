@@ -12,6 +12,7 @@
  * @modifier -size-xl — Extra-large text row.
  * @modifier -size-xxl — Largest text row.
  * @part .shape — The clipped placeholder surface sized for the selected loader type.
+ * @pseudo .shape::before — Paints the animated shimmer over the placeholder.
  * @part .skeleton-row — A repeated text-row wrapper that applies vertical spacing.
  * @property --pantoken-skeleton-sweep {@syntax "<percentage>"} — Controls the shimmer's position across each shape.
  * @keyframes pantoken-skeleton-sweep — Moves the shimmer across the placeholder shapes.

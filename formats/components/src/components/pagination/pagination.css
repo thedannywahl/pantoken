@@ -8,6 +8,8 @@
  * @part .ellipsis — The gap marker between page ranges.
  * @part .page-input-label — The label for the page-number input (input variant).
  * @cssstate disabled
+ * @cssstate .arrow:disabled — Mutes a disabled native arrow button.
+ * @cssstate .arrow[aria-disabled="true"] — Mutes an arrow marked as disabled.
  * @remarks a11y - Label the `<nav>` with aria-label, mark the current page with aria-current="page", give each arrow an aria-label, and disable end arrows with disabled or aria-disabled="true".
  * @example canvas-rce,docs -
  * ```html

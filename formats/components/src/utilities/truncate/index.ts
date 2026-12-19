@@ -36,7 +36,7 @@ export const truncate: Definition = defineUtility({
  * @utility truncate - Ellipsis truncation with line clamping controlled by \`--lines\` — usable bare or chained onto any component (\`.instui-button.--truncate\`).
  * @selector .--truncate
  * @global
- * @remarks The base class uses \`display: -webkit-box\` and reads the \`--lines\` custom property to clamp text to a fixed number of lines before it ends in an ellipsis.
+ * @remarks - The base class uses \`display: -webkit-box\` and reads the \`--lines\` custom property to clamp text to a fixed number of lines before it ends in an ellipsis.
  * @modifier --truncate — Enables truncation and line clamping on the target element.
  * @modifier --truncate-character — (default) Truncate at the character level.
  * @modifier --truncate-word — Truncate at the word level.
@@ -51,7 +51,9 @@ export const truncate: Definition = defineUtility({
  * @modifier --lines-3 — Alias of \`--max-lines-3\`.
  * @modifier --lines-4 — Alias of \`--max-lines-4\`.
  * @modifier --lines-5 — Alias of \`--max-lines-5\`.
- * @compat Clamping relies on \`-webkit-line-clamp\` with \`display: -webkit-box\`, paired with the standard \`line-clamp\`.
+ * @property --lines {@syntax "<integer>"} - The maximum number of lines before truncation.
+ * @property --ellipsis {@syntax "clip | ellipsis | <string> | fade"} - The overflow indicator used by \`text-overflow\`.
+ * @remarks compat - Clamping relies on \`-webkit-line-clamp\` with \`display: -webkit-box\`, paired with the standard \`line-clamp\`.
  * @example canvas-rce -
  * <div class="--truncate">This text is clamped to one line by default and ends in an ellipsis.</div>
  * <div class="--truncate" style="--lines: 3">This text is clamped to three lines and ends in an ellipsis.</div>

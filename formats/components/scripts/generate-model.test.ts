@@ -8,6 +8,18 @@ test("buildCssDocModel includes documented component and utility entries", () =>
   expect(model.length).toBeGreaterThan(30);
 });
 
+test("token utilities have their own documented global record", () => {
+  const model = buildCssDocModel();
+  const utility = model.find((entry) => entry.name === "token-utilities");
+  expect(utility?.global).toBe(true);
+  expect(utility?.modifiers).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ name: "--font-family-*", description: "Set the font family." }),
+      expect.objectContaining({ name: "--elevation-*", description: "Set the elevation shadow." }),
+    ]),
+  );
+});
+
 test("view's generated modifiers retain their authored descriptions", () => {
   const view = buildCssDocModel().find((entry) => entry.name === "view");
   expect(view?.modifiers).toEqual(

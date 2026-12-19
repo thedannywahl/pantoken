@@ -533,9 +533,10 @@ mandatory human-reviewed work before applying and merging the patch.
 ## Linting CSS
 
 Root `stylelint.config.js` runs error-only core CSS rules; anchor-positioning props are ignored and
-`@scope` is allowed. `lint:cssdoc` runs `@cssdoc/cli` with `--max-warnings 0` over the same
-web-components sources and generated components CSS, making it the single cssdoc lint instance.
-Stylelint remains because the CLI covers doc hygiene, not the 24 core CSS correctness rules.
+`@scope` is allowed. `lint:cssdoc` runs `@cssdoc/cli` with `--max-warnings 0` over authored CSS,
+interpolated component TypeScript, and generated CSS. It uses `--no-ignore` because the generated
+sheets are Git-ignored. Stylelint remains because the CLI covers doc hygiene, not the 24 core CSS
+correctness rules.
 
 ## The docs site
 

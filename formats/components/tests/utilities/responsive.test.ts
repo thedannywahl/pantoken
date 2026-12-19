@@ -94,6 +94,8 @@ test("responsive utilities document every hide class, the breakpoint thresholds,
   const css = responsiveUtilitiesCss({ prefix: "instui" });
   const [entry] = parseCssDocs(css, {});
 
+  expect(entry.className).toBe(':is([class*="-hidden-"],[class*="-show-"])');
+
   // -hidden-max-*/-hidden-min-* (and their -cq- variants) are each documented, not just auto-derived.
   const canonical = entry.modifiers.find((m) => m.name === "-hidden-max-sm");
   expect(canonical?.description).toMatch(/`sm` breakpoint/);

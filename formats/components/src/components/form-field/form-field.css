@@ -13,6 +13,7 @@
  * @modifier -v-align-bottom — Bottom-align the label with the controls.
  * @part .label — The field label.
  * @part .controls — The control area beside or below the label.
+ * @pseudo .label::after — Renders the decorative required-field asterisk.
  * @remarks - The label's `::after` renders the decorative required-field asterisk when the field is required.
  * @remarks a11y - A wrapping `<label>` names the control. When it also contains messages, use `aria-labelledby` to identify just the visible label text and `aria-describedby` for hints. Associate visible validation errors and synchronize `aria-invalid` in application code or with the opt-in native validation behavior; the decorative required asterisk isn't an accessible-name substitute.
  * @remarks compat - Contains its element styles with the CSS `@scope` at-rule; needs a recent Chromium, Firefox, or Safari.

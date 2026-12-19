@@ -3,6 +3,7 @@
  * @selector .instui-tooltip
  * @remarks - For a larger, click-triggered anchored surface, see the [popover](/api/css/popover.md) component.
  * @part .tip — The floating tip surface.
+ * @modifier .tip.-show — Reveals the tip.
  * @remarks - The `.tip` is revealed (opaque and visible) with `-show`; without it the tip is hidden.
  * @remarks a11y - The tip is a `role="tooltip"` revealed on both hover and focus, so keyboard users reach it; set its text via the `tip` attribute.
  * @example -

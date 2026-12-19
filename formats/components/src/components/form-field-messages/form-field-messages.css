@@ -4,6 +4,10 @@
  * @remarks - Sets its own `gap` between stacked messages; chaining a `-gap-*` spacing utility modifier overrides that built-in value.
  * @remarks - On an individual `.pfx-form-field-message`, the legacy `-type-new-error` class is an alias for `-type-error`.
  * @part .pfx-form-field-message — An individual message; its `-type-*` picks the hint, error, success, or screen-reader-only variant.
+ * @modifier .pfx-form-field-message.-type-hint — Displays a hint.
+ * @modifier .pfx-form-field-message.-type-success — Displays a success message.
+ * @modifier .pfx-form-field-message.-type-screenreader-only — Visually hides a message without removing it from the accessibility tree.
+ * @pseudo .pfx-form-field-message::before — Renders the status glyph for error and success messages.
  * @remarks - Each error or success message's `::before` renders its leading status glyph: an alert circle for errors and a check circle for success.
  * @remarks a11y - A `-type-screenreader-only` message is visually hidden but stays in the accessibility tree, so it's still announced; pair error and success messages with the field via aria-describedby so assistive tech reads them with the control.
  * @example canvas-rce,docs -

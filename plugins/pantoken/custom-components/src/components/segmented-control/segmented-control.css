@@ -12,6 +12,8 @@
  * @part .track — Scrollable row containing the selectable segments.
  * @part .overflow-start — Scroll to the preceding hidden segment.
  * @part .overflow-end — Scroll to the following hidden segment.
+ * @pseudo .overflow-start::before — Renders the preceding-segment arrow.
+ * @pseudo .overflow-end::before — Renders the following-segment arrow.
  * @structure
  * fieldset.pfx-segmented-control {
  *   .viewport {

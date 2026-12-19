@@ -4,6 +4,11 @@
  * @remarks - Load `@pantoken/interactions/tooltip.iife.js` for managed delays, Escape dismissal, and combined pointer/focus state. Without JavaScript, hover/focus remains a fallback without Escape or delay guarantees. Use a popover for interactive content.
  * @modifier -icon-* — Render a trigger glyph icon next to the tooltip bubble.
  * @part .tip — The bubble; `-placement-*` sets its preferred side. Initialized tooltips flip/clamp to fit the viewport.
+ * @modifier .tip.-placement-bottom — Places the bubble below the trigger.
+ * @modifier .tip.-placement-start — Places the bubble at the inline start.
+ * @modifier .tip.-placement-end — Places the bubble at the inline end.
+ * @modifier .tip.-show — Reveals the bubble.
+ * @pseudo .tip::before — Bridges the gap between the bubble and trigger.
  * @remarks a11y - Use a named, focusable trigger with aria-describedby pointing at the role="tooltip" bubble. Keep the content noninteractive. Initialized tooltips stay dismissed after Escape until both pointer and focus leave; the next entry can reopen them.
  * @example docs -
  * ```demo

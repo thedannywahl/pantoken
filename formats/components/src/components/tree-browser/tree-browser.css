@@ -6,6 +6,9 @@
  * @modifier -size-sm — Small.
  * @modifier -size-lg — Large.
  * @part .item — A leaf entry in the tree.
+ * @modifier .item.-selected — Marks a selected item.
+ * @cssstate .item[aria-selected="true"] — Styles an item selected through ARIA.
+ * @pseudo .item::before — Draws the disclosure chevron for an expandable item.
  * @remarks - Each collection's `::before` draws the disclosure chevron, a masked glyph that rotates to point down when the branch is open.
  * @cssstate open
  * @remarks a11y - Name the `role="tree"` root, use focusable `role="treeitem"` nodes, and associate each collection with its `role="group"` via `aria-owns`. Load `@pantoken/interactions/tree-browser.iife.js` for one tab stop and synchronized expansion. Add `aria-selected` to opt into single selection; focus alone doesn't select.

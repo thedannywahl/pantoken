@@ -196,19 +196,17 @@ const logosCss = [
 ].join("\n");
 
 // The cssdoc `@declaration` record for the static `logos.css` sheet only — NOT embedded in `LOGOS_CSS`
-// (the runtime `toCss` output), so the plugin's emitted CSS stays doc-free. One `@cssproperty` per logo
+// (the runtime `toCss` output), so the plugin's emitted CSS stays doc-free. One `@property` per logo
 // carries the prose description; the paired `@property` at-rule (below) carries the `<url>` type and the
 // data-URI `initial-value`, which cssdoc reads into the CSS-API table's Type and Default columns.
 const docProps = logos
   .map(
-    (l) =>
-      ` * @cssproperty --instui-logo-${l.name} — ${l.product} ${l.layout} logo (${l.colorMode}).`,
+    (l) => ` * @property --instui-logo-${l.name} — ${l.product} ${l.layout} logo (${l.colorMode}).`,
   )
   .join("\n");
 const DOC = `/**
- * @declaration logos
+ * @declaration logos - Instructure product logos as CSS image tokens: \`--instui-logo-<product>-<layout>-<mode>\` holds a data-URI SVG, so a logo paints via e.g. \`background-image: var(--instui-logo-canvas-horizontal-color)\`.
  * @group Plugins
- * @summary Instructure product logos as CSS image tokens: \`--instui-logo-<product>-<layout>-<mode>\` holds a data-URI SVG, so a logo paints via e.g. \`background-image: var(--instui-logo-canvas-horizontal-color)\`.
 ${docProps}
  */`;
 
@@ -227,7 +225,7 @@ const PROPERTY_RULES = logos
 // registrations — mirroring the stacking sheet's order so cssdoc folds the registrations into the record.
 writeFileSync(join(outDir, "logos.css"), `${logosCss}${DOC}\n${PROPERTY_RULES}\n`);
 
-// Doc-free per-product and per-individual-logo sheets (no `@declaration`/`@cssproperty` — those live
+// Doc-free per-product and per-individual-logo sheets (no `@declaration`/`@property` — those live
 // only in the combined logos.css record), so CDN consumers can adopt one logo, a whole product's set,
 // or everything — mirrors formats/components' per-component CSS split.
 function sheetFor(subset: LogoMeta[]): string {

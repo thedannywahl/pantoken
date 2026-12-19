@@ -333,6 +333,23 @@ const aiTextRule = multiAliasRule(["text-ai", "color-ai"], {
   color: "var(--instui-component-text-ai-color)",
   background: "var(--instui-component-text-ai-background-color)",
 });
+const tokenDoc = css`
+  /**
+ * @utility token-utilities - Token-backed typography, border, opacity, and elevation utilities.
+ * @selector .--font-family-base
+ * @global
+ * @modifier --font-family-* — Set the font family.
+ * @modifier --font-weight-* — Set the font weight.
+ * @modifier --font-size-* — Set the font size.
+ * @modifier --font-style-* — Set the font style.
+ * @modifier --line-height-* — Set the line height.
+ * @modifier --border-radius-* — Set the border radius.
+ * @modifier --border-width-* — Set the border width.
+ * @modifier --opacity-* — Set the opacity.
+ * @modifier --elevation-* — Set the elevation shadow.
+ * @modifier --text-* — Apply a typography preset or alias.
+ */
+`;
 writeFileSync(
   join(outDir, "utilities.css"),
   `${layoutUtilitiesCss(opts)}\n${responsiveUtilitiesCss(opts)}\n${positionUtilitiesCss(opts)}\n${overflowUtilitiesCss(opts)}\n${cursorUtilitiesCss(opts)}\n${stackingUtilityCss(opts)}\n${maskUtilityCss(opts)}\n${transitionCss(opts)}\n${truncateCss(opts)}\n${visualDebugCss(opts)}\n${spacingUtilitiesCss(opts)}\n${gapCss(opts)}\n${colorDoc}${colorUtilitiesCss(
@@ -342,7 +359,7 @@ writeFileSync(
       stroke: [...names("stroke"), ...strokeExtras],
     },
     opts,
-  )}\n${aiTextRule}\n${tokenUtilitiesCss(tokenGroups, opts)}\n${extraAliases}`,
+  )}\n${aiTextRule}\n${tokenDoc}${tokenUtilitiesCss(tokenGroups, opts)}\n${extraAliases}`,
 );
 console.log(
   `✓ components: wrote base.css + components.css + component-icons.css (${usedIcons.length} icons) + fonts.css + prose.css + select.css + icons.css + utilities.css`,

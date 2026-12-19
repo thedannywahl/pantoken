@@ -31,6 +31,7 @@
  * @part .pfx-left - Left column content area.
  * @part .pfx-right - Right column content area.
  * @part .pfx-divider - Optional visual divider between columns.
+ * @modifier .pfx-divider.-visible - Displays the divider.
  * @related page-layout
  */
 div[class~="pfx-two-column"] {
