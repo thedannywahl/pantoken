@@ -1,0 +1,57 @@
+@cssdoc@1.1-beta.1 adds a new package `@cssdoc/embedded-estree` and the broader beta allows for authoring against interpolated styles, which we have throughout the repo. I want to investigate an upgrade, and any issues can be reported against cssdoc for its 1.1-beta.2
+
+---
+
+@cssdoc@1.1-beta.1 adds a new package `@cssdoc/embedded-estree` and the broader beta allows for authoring against interpolated styles, which we have throughout the repo. I want to investigate an upgrade, and any issues can be reported against cssdoc for its 1.1-beta.2
+
+---
+
+continue.
+
+---
+
+the point here is not to add workarounds, it's to pause implementation and open issue(s) in the cssdoc repo, then they'll cut beta.2 and we'll continue implementation.
+
+---
+
+beta.2 is now available.
+
+---
+
+is there any extra info we can provide on 150?
+
+---
+
+is it something that we need to configure in our cssdoc.jsonc?
+
+---
+
+reason it and then if there's a rationale for any other updates for beta.3 add those as new issues or as comments on existing issues - i.e. if ignoring a .gitignore or if we should have a .cssdocignore or something.
+
+---
+
+beta.3 is released
+
+---
+
+continue with the implementation/migration of beta.3 surfacing changes needed (if necessary) in the pantoken workspace and if new bugs or enhancement requests surface for cssdoc open those on that repo. Our goal is to get stability in pantoken before cssdoc 1.1 is officially released.
+
+---
+
+if we run into bugs, don't revert pantoken, pause implementation and wait for beta.4 or rc.1
+
+---
+
+I mean if we run into cssdoc bugs and can't continue the implementation, then pause. But we can address findings now in pantoken.
+
+---
+
+rc.1 is now available, which should resolve the issue opened, continue with the implementation- cataloging/resolving issues in pantoken and opening issues in cssdoc.
+
+---
+
+were there any other issues in rc.1? or have we successfully implemented?
+
+---
+
+from what's changed already, do incremental conventional commits and changesets on this branch.
