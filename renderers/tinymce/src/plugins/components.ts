@@ -40,9 +40,7 @@ export const COMPONENTS_COMMAND = "pantokenOpenComponents";
  */
 interface ComponentRecord {
   name: string;
-  className: string;
   kind: "component" | "utility" | "custom-component";
-  description?: string;
   examples: CssDocEntry["examples"];
 }
 
@@ -153,9 +151,7 @@ function buildComponentList(model: CssDocEntry[]): ComponentRecord[] {
 
     list.push({
       name: entry.name,
-      className: entry.className,
       kind: entry.kind as any,
-      description: (entry as any).description || "",
       examples: entry.examples ?? [],
     });
   }

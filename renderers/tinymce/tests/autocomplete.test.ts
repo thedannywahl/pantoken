@@ -11,6 +11,10 @@ import { pantokenHtmlCompletion } from "../src/codemirror/autocomplete.js";
 
 const model = [
   {
+    name: "classless",
+    kind: "utility",
+  },
+  {
     name: "button",
     className: ".instui-button",
     kind: "component",

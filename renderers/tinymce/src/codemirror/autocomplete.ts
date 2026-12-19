@@ -52,13 +52,18 @@ function isComponentEntry(entry: CssDocEntry): boolean {
 
 function componentCompletions(model: readonly CssDocEntry[], existing: Set<string>): Completion[] {
   return model
-    .filter((entry) => entry.className.startsWith(".instui-"))
-    .map((entry) => ({
-      label: entry.className.slice(1),
-      detail: entry.kind,
-      type: "class",
-      info: entry.summary ?? "",
-    }))
+    .flatMap((entry) =>
+      entry.className?.startsWith(".instui-")
+        ? [
+            {
+              label: entry.className.slice(1),
+              detail: entry.kind,
+              type: "class",
+              info: entry.summary ?? "",
+            },
+          ]
+        : [],
+    )
     .filter((completion) => !existing.has(completion.label));
 }
 

@@ -256,17 +256,17 @@ catalogs:
       specifier: ^21.3.0
       version: 21.3.0
     '@cssdoc/cli':
-      specifier: 1.0.0
-      version: 1.0.0
+      specifier: 1.1.0-rc.1
+      version: 1.1.0-rc.1
     '@cssdoc/config':
-      specifier: 1.0.0
-      version: 1.0.0
+      specifier: 1.1.0-rc.1
+      version: 1.1.0-rc.1
     '@cssdoc/core':
-      specifier: 1.0.0
-      version: 1.0.0
+      specifier: 1.1.0-rc.1
+      version: 1.1.0-rc.1
     '@cssdoc/typedoc':
-      specifier: 1.0.0
-      version: 1.0.0
+      specifier: 1.1.0-rc.1
+      version: 1.1.0-rc.1
     '@dotenvx/dotenvx':
       specifier: ^2.38.2
       version: 2.38.2
@@ -592,7 +592,7 @@ importers:
         version: 21.3.0
       '@cssdoc/cli':
         specifier: 'catalog:'
-        version: 1.0.0(cac@7.1.1)(supports-color@8.1.1)
+        version: 1.1.0-rc.1(cac@7.1.1)(supports-color@8.1.1)
       '@dotenvx/dotenvx':
         specifier: 'catalog:'
         version: 2.38.2
@@ -883,13 +883,13 @@ importers:
         version: 6.2.5
       '@cssdoc/config':
         specifier: 'catalog:'
-        version: 1.0.0(supports-color@8.1.1)
+        version: 1.1.0-rc.1(supports-color@8.1.1)
       '@cssdoc/core':
         specifier: 'catalog:'
-        version: 1.0.0(supports-color@8.1.1)
+        version: 1.1.0-rc.1(supports-color@8.1.1)
       '@cssdoc/typedoc':
         specifier: 'catalog:'
-        version: 1.0.0(supports-color@8.1.1)(typedoc@0.28.20(typescript@6.0.3))
+        version: 1.1.0-rc.1(supports-color@8.1.1)(typedoc@0.28.20(typescript@6.0.3))
       '@pantoken/canvas-theme-editor':
         specifier: workspace:*
         version: link:../platforms/canvas-theme-editor
@@ -1076,10 +1076,10 @@ importers:
     devDependencies:
       '@cssdoc/config':
         specifier: 'catalog:'
-        version: 1.0.0(supports-color@8.1.1)
+        version: 1.1.0-rc.1(supports-color@8.1.1)
       '@cssdoc/core':
         specifier: 'catalog:'
-        version: 1.0.0(supports-color@8.1.1)
+        version: 1.1.0-rc.1(supports-color@8.1.1)
       '@pantoken/css':
         specifier: workspace:*
         version: link:../css
@@ -3481,7 +3481,7 @@ importers:
     dependencies:
       '@cssdoc/core':
         specifier: 'catalog:'
-        version: 1.0.0(supports-color@8.1.1)
+        version: 1.1.0-rc.1(supports-color@8.1.1)
       '@pantoken/cdn':
         specifier: workspace:*
         version: link:../../packages/cdn
@@ -3754,7 +3754,7 @@ importers:
     dependencies:
       '@cssdoc/core':
         specifier: 'catalog:'
-        version: 1.0.0(supports-color@8.1.1)
+        version: 1.1.0-rc.1(supports-color@8.1.1)
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -4458,57 +4458,69 @@ packages:
     resolution: {integrity: sha512-D2nzg47oxZOgxl3JY8mJkH6xSP8VIaY5CZV+j7mn2O0YfO2EE4ZFjGtqEuaYLOSCJR1kPkmW7gmq+2J8v5+EEA==}
     engines: {node: '>=16.0.0'}
 
-  '@cssdoc/cli@1.0.0':
-    resolution: {integrity: sha512-d15c32wLynJU9L4gs+52HhKTfWJdr0br/qPmIPdHHGszNsfFzQVLX0vuHMmDe9hkxBloNw8HmPae+g+N77beYw==}
+  '@cssdoc/cli@1.1.0-rc.1':
+    resolution: {integrity: sha512-2pJzs7kEvRh7mBquNIjMZp13YHLUjswxdHo1KXDuFB/p/hrmTOAhWMbNHGL5wtZcAFZBctbwOPf56BneDDmDUA==}
     engines: {node: '>=26.0.0'}
     hasBin: true
 
-  '@cssdoc/config@1.0.0':
-    resolution: {integrity: sha512-pEZCDFIRIRVl7+938NANNZ3PBbIj/hAOP5U6LwOd+8Zuu+ZQTd+JpJHCNQzERYmxu1YmbzX9Lfh0cXoSowHmTQ==}
+  '@cssdoc/config@1.1.0-rc.1':
+    resolution: {integrity: sha512-Y8oEwWzBCjiWb879XNz/ezWc12pwrpZeV+EgfZuvHODz+PcfgDeVI3ODsn1DTcqWr/iXdZIaISEzJyqSV6TFDA==}
     engines: {node: '>=26.0.0'}
 
-  '@cssdoc/core@1.0.0':
-    resolution: {integrity: sha512-76FHlBU0mzvVzP2TMqTKIuaddGRX5xi2dzKDODxSj+akb/Gb/F/BrLI1e3hDQPyLVWmESidow/gOOXc6c85hDg==}
+  '@cssdoc/core@1.1.0-rc.1':
+    resolution: {integrity: sha512-unbDPUItACh8U2jtvtW+uXPc70Nc7rgCJ5Rk0D9PotFAxhXEtB8nDGkZgqYfyax/dnqcfhNmcf8wrTXlVGa11A==}
     engines: {node: '>=26.0.0'}
 
-  '@cssdoc/dialects@1.0.0':
-    resolution: {integrity: sha512-P4ZcIAqGMK1mvN5QyYGf7O8zGxeuYtvwDNN1P08wkiW5SpJxxxnzkjim1A/jnrkuT+TtSJn6MYRXYwKNJwGx+A==}
+  '@cssdoc/dialects@1.1.0-rc.1':
+    resolution: {integrity: sha512-pHpbbeW9ZJXrcf1XFEx2etZ0xvzzAsWgo3nZxJTZF6D0uQQzHzIphzU56+qvdvrKZC6XfaDUMCnsj9qLop7AOg==}
     engines: {node: '>=26.0.0'}
 
-  '@cssdoc/embedded@1.0.0':
-    resolution: {integrity: sha512-BXsPufpLQCbpKxtAUeXos70AF0HEFlpdKHD6GgrBee4ZDEjBUtWQ/DLXuripTUEKWv0IU/DZo+8OLyxX4w6ZZQ==}
+  '@cssdoc/embedded-estree@1.1.0-rc.1':
+    resolution: {integrity: sha512-8v9VSLu0itvL7dIitHiRWrS9lKHg9L/TJ2Tjo0G6+gCB+XpFXX7H8bex+PLTYWQhGV6exGqNR+DlymVP3CHUrg==}
+    engines: {node: '>=26.0.0'}
+    peerDependencies:
+      '@babel/parser': ^7.29.17
+      oxc-parser: ^0.161.0
+    peerDependenciesMeta:
+      '@babel/parser':
+        optional: true
+      oxc-parser:
+        optional: true
+
+  '@cssdoc/embedded@1.1.0-rc.1':
+    resolution: {integrity: sha512-SsQo5TB4JYo6+o1t6T9Wd6wtQlWyInIMi2hZMcmbDIy/QnVtm+aZ5GIFjrQGxYR4sQc4dZFapmGvShjLVNT39Q==}
     engines: {node: '>=26.0.0'}
 
-  '@cssdoc/index@1.0.0':
-    resolution: {integrity: sha512-6rN3CyYGSS8RrPz1kSqm5QlYNKG73vLMOTWPwqAkNFkwN+DLHlti/D0uZIHvsIpRrY+H8JAnK2ZHgZCXbU8l1Q==}
+  '@cssdoc/index@1.1.0-rc.1':
+    resolution: {integrity: sha512-7US85tRop2qEBtGXoVF/kCB64OWXFQ+0ufC0A1n8+iDoXIXZakzwKXBP4U7jwpujND2EO9sBeLoRr+k6GRtHIQ==}
     engines: {node: '>=26.0.0'}
 
-  '@cssdoc/lint-core@1.0.0':
-    resolution: {integrity: sha512-82kJD8ZnaIevcoz1rQ9ZRPJ2us4ZSMB0gh6hBH9FMirrWiCTbbInCf/qHOb1eJXiKgeiQnuWkYj3eYkRWRyVoA==}
+  '@cssdoc/lint-core@1.1.0-rc.1':
+    resolution: {integrity: sha512-rclAV1V5xK074b/dicx61nRn7/r/4tGePdbUUP7Zjyo1fvFwPbkNUCxcBwqcryHI7J2KEA/Nt8miljzJnWrDVw==}
     engines: {node: '>=26.0.0'}
 
-  '@cssdoc/markdown@1.0.0':
-    resolution: {integrity: sha512-+uyqTNoLqXIaUP8UnJ0aM6jnqc8F+dpZVhBRtkJm6olWXuX6WGXLgy3Rqirdtz2aPxU0ScpTIag6b4Ae5v0I+w==}
+  '@cssdoc/markdown@1.1.0-rc.1':
+    resolution: {integrity: sha512-l+3jz+iPPE3EHRXLVp5ckaseS3kXHgc2DjliGsEyE+M658s4mPgpnXQsfMtnMVOPDppukimYnpGyZoxFwQIIGg==}
     engines: {node: '>=26.0.0'}
 
-  '@cssdoc/providers@1.0.0':
-    resolution: {integrity: sha512-5Pf6bsDGO+Pnfoj7j7ZnLsBO4x9xpAs+vh9uaeZ86dM8owbye+xUGm1U+okrROXFR91W+oKOaknGuJV5tod/Uw==}
+  '@cssdoc/providers@1.1.0-rc.1':
+    resolution: {integrity: sha512-dFxQAs0HysLjKHVlZsSzwU7VvCGtk6z7JyYqxuWTzdWTOQl8elKYT3tBzOW27N4GVxvKtep+AL0q4NZhiLVYUw==}
     engines: {node: '>=26.0.0'}
 
-  '@cssdoc/regex@1.0.0':
-    resolution: {integrity: sha512-Ln610J4+WbU4k6plxsXfnY+hlBOpOzlhGsKnkL9znBfT9jPAcuW5QLFSMh/2lUkoNz7jhp94xB4te6lNH31Mkw==}
+  '@cssdoc/regex@1.1.0-rc.1':
+    resolution: {integrity: sha512-pfaPeGVABm7CuuOsb0D9L/mJDZcEf42fRpxlmpvgClEmwr2jK4hOP4m8zp2toilf9Ba8kkR7cT4mm6nhVeQvsA==}
     engines: {node: '>=26.0.0'}
 
-  '@cssdoc/rules@1.0.0':
-    resolution: {integrity: sha512-gjsGhqXsdswGRGD63RizWAwhtW/kDgqpzQa3hubqKOIesTxNLkdXLXoDlGf0i9PEmWQqPYiHomR4od6Rwy7Wyg==}
+  '@cssdoc/rules@1.1.0-rc.1':
+    resolution: {integrity: sha512-nOFnJVT7GJIgYdzl5kp1AaQkOLoEOROu+pbfpM/SDCOapSSj7z+7AUYyn2NqponE8kBprP4fQtrKvTcpFWIt9g==}
     engines: {node: '>=26.0.0'}
 
-  '@cssdoc/spec@1.0.0':
-    resolution: {integrity: sha512-keWCH32+qI49Jr+RQIXoKouYSyf+lRurqhm9sLSxXEFStYKhCHG6xFH/TQpl/SND/WFNsWYYzv0MCne0V8wg+g==}
+  '@cssdoc/spec@1.1.0-rc.1':
+    resolution: {integrity: sha512-3Frb9PGFda9GQtbW1EQd6BG9B5V9EQkzF7QC956y/LqQzCbqeqq47EkHkEIy/CodgEm5ho151WFbgmSDKb90rw==}
     engines: {node: '>=26.0.0'}
 
-  '@cssdoc/typedoc@1.0.0':
-    resolution: {integrity: sha512-mC8lhnmB39t07tIwDzSeZTZ/ooE/cKvA8K8ClKXNbfM1G8Fq06myEuZm93s6p93di58JJPdnvAezgUMai7mPkg==}
+  '@cssdoc/typedoc@1.1.0-rc.1':
+    resolution: {integrity: sha512-1kDpS4gAhriBGZv+bRVQyTTPUyWXBQUFF6tJLoS5EptzuMQPy7gongX6EZz/8EoLLBfzilusT0fLx4wZjt78hQ==}
     engines: {node: '>=26.0.0'}
     peerDependencies:
       typedoc: ^0.28.20
@@ -6351,9 +6363,134 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@oxc-parser/binding-android-arm-eabi@0.161.0':
+    resolution: {integrity: sha512-7rZxHs0ZndC5wp8OAooueAJp+qMjycAvhGerKMg8Kc3y2x7pdvqJ6m9YxIwZ/cao0/w9R5/HL63zRMWrL7+PYQ==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm]
+    os: [android]
+
+  '@oxc-parser/binding-android-arm64@0.161.0':
+    resolution: {integrity: sha512-v8cNS3rcfFCbWBstttbhi784bMIqdGB3r8+LxHEM5umHR2XkQWiaOX7I/0lnUHF1f5zLSlA818sqg7TKFBn0Wg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [android]
+
+  '@oxc-parser/binding-darwin-arm64@0.161.0':
+    resolution: {integrity: sha512-m06qAJmRZfG2wIDZIunFmsf4E1CqzbEO54Gdll4bf9ahUOpL6JcnJHe/TRH3jbWJSJwc6ddxVyDI16N+oxhhoQ==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@oxc-parser/binding-darwin-x64@0.161.0':
+    resolution: {integrity: sha512-sxeOif3jV42oXbi2ruVjE7Z/vH3ifxUqbLvDdp4EjOj7R/6ADMelvj39Ra845uYR7akzZAF1AUu/8VdOmPociw==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [x64]
+    os: [darwin]
+
+  '@oxc-parser/binding-freebsd-x64@0.161.0':
+    resolution: {integrity: sha512-z2BzdDvFOFZ9GD58+cW/+wX76BU2vhzxpt8CHtcvlWT1O9CTuy3tuJAQbrvNCae89JbAzNG1RCvTTr8X7qSeEg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [x64]
+    os: [freebsd]
+
+  '@oxc-parser/binding-linux-arm-gnueabihf@0.161.0':
+    resolution: {integrity: sha512-nTcaamp9wEgYcfW5IJP2sMJhyf74x5kvVGFVCr35e+7ieJsjL+Gat/zqg+CtWsluEVAbqQ8A6MC8WyXkhz0a0w==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm]
+    os: [linux]
+
+  '@oxc-parser/binding-linux-arm-musleabihf@0.161.0':
+    resolution: {integrity: sha512-+/FA+S20pxKPmo9oXjCf6JXrs3/mzC4iUYI+bDJQt/4jYGeqrbI89wI2k5v3fOUdVHyjPfT6C6GIH6eoch63Hw==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm]
+    os: [linux]
+
+  '@oxc-parser/binding-linux-arm64-gnu@0.161.0':
+    resolution: {integrity: sha512-mqNTntheFrojC2pEb+D9IdyZ5wHyFojljrG/x2uG2MnAiKGE7UUcIKUUHR1MRl9hq0uonEt/NG3UiIuUzdY+Ww==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@oxc-parser/binding-linux-arm64-musl@0.161.0':
+    resolution: {integrity: sha512-pxicq28qXK4lZvascRUuRC0okky2Zo4fCX0X/Iv7UynmkronmpmDVvD6Sn6Uhuv7ZyhiS1sSU8mRrvuLq6P3UQ==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@oxc-parser/binding-linux-ppc64-gnu@0.161.0':
+    resolution: {integrity: sha512-jNXHd8V/QR/bDRIxuR4R/9Ivvk6sIy2lKmxAt4Ieilye2bXtaBqoOCME2BVFB+TwliMb9vMXM5F9Vt8z9l6DAg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [ppc64]
+    os: [linux]
+    libc: [glibc]
+
+  '@oxc-parser/binding-linux-riscv64-gnu@0.161.0':
+    resolution: {integrity: sha512-DrOazxIhCet2iIhQRtbZbT2qlVb/uVNf77IDWbArqW0qtudtz0tGMPPMyUD7UUmxChl8H9Mg9tSqJfM1Li2PeA==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [riscv64]
+    os: [linux]
+    libc: [glibc]
+
+  '@oxc-parser/binding-linux-riscv64-musl@0.161.0':
+    resolution: {integrity: sha512-HTjh2FpM6qOp+4kYfsxeU76idnLy4ReVR07mBfOH1usyWm8fk7vf8mZA/Qawd88lu3VFmoiHof+t6mAgSFBAvg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [riscv64]
+    os: [linux]
+    libc: [musl]
+
+  '@oxc-parser/binding-linux-s390x-gnu@0.161.0':
+    resolution: {integrity: sha512-pmj+3FQhHMRhdJcgdkeOqZ1Gj9B2WqvWuPvESj2qfJSEnLbTcJ/hyq3/WWJvEyGe7tf/Jn8R+etrsrxEhg9a+g==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [s390x]
+    os: [linux]
+    libc: [glibc]
+
+  '@oxc-parser/binding-linux-x64-gnu@0.161.0':
+    resolution: {integrity: sha512-ON0kPWLOJx9eS9439MjARiYqiI8GsbqV6QMYpNZiFy/Qbv8C6ZOksI5FIQNBT9tkd/29bk12HlqGaAPNwN8Vgg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@oxc-parser/binding-linux-x64-musl@0.161.0':
+    resolution: {integrity: sha512-dD+mCEBAeD9CledlhuO1Sbrh7l/0CAt/qH+ZMZY7ASTV/K7wkuUm+U5bRmiZcV3VqRD51uDkDvI7BVdims7EqQ==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@oxc-parser/binding-openharmony-arm64@0.161.0':
+    resolution: {integrity: sha512-kvDtrs7WonODzo+/RGHlUoB6RjZqiyz0NiVvMKAD1uAKwiIt6cViCoyWpGSG8yeroiP+j9CUqplGxeEPasayZg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [openharmony]
+
+  '@oxc-parser/binding-win32-arm64-msvc@0.161.0':
+    resolution: {integrity: sha512-FVsENeErPX95cc/zZ//iOIOlUO7EjlrmhZBUTaYo5vDTI10zuuSXelcFwCHv9FHpRoQ94yDp73NQo02Uc6m8rg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [win32]
+
+  '@oxc-parser/binding-win32-ia32-msvc@0.161.0':
+    resolution: {integrity: sha512-45YlP50q9WxwIX24S+NYeeNCI+QSZ+Yj86xzYAKMFmeq4vLMp/jCGY/G3mOvCiAr+U4r38DB31bn86OCH7Xa1g==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [ia32]
+    os: [win32]
+
+  '@oxc-parser/binding-win32-x64-msvc@0.161.0':
+    resolution: {integrity: sha512-XbGwtNTFWtTn6s5O+PQgDlht4JSfcdb35LVI4Dx5qug92C1r9KcFd/gy1/w9Z3w/+UyGp8Fnl8Y5dYLNHrtGTQ==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [x64]
+    os: [win32]
+
   '@oxc-project/runtime@0.162.0':
     resolution: {integrity: sha512-o6+hnD1eCYuFzUm3I6gOKMgeodCgG3AbUm0I4DeK9XPZIlmKygDnw9M/1FBBKFoNmPrphUSxfcsSV6vg6XqcVw==}
     engines: {node: ^20.19.0 || >=22.12.0}
+
+  '@oxc-project/types@0.161.0':
+    resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
 
   '@oxc-project/types@0.162.0':
     resolution: {integrity: sha512-SVukuGasuFVkkizEZzNKauDslMfxkN7zxH/62XF81EBwOutSbuiR+ZfhUNB5ub3qPou2Wdr0Pho2Q5fGal2hLQ==}
@@ -10174,6 +10311,10 @@ packages:
     resolution: {integrity: sha512-fv5DZVVuXmpYUW+i5E2d/yLqABzns+6ayt1fGBFqyTaunrNwF8f2AgIbXcTgoJjvLCSFq66QIxH/ZW7TUeu4hg==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
+  oxc-parser@0.161.0:
+    resolution: {integrity: sha512-l1gf4O5aRXIAcrxqknUJMWH+qVTG9v2AeBNrHz7EDxn8ncoZa/1qy/6Wy8M8EGngcZrxK4Jt00kIH3yebLWiGA==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+
   oxfmt@0.82.0:
     resolution: {integrity: sha512-eiQrzNIwQd5Ew2UT6MX1a5vIYYocIlXv2w0eNooVMWaD0+DoeR7l4SflissRIMx8mNjHBlPi+xDBf6nAKJxYQw==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -12556,42 +12697,46 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@cssdoc/cli@1.0.0(cac@7.1.1)(supports-color@8.1.1)':
+  '@cssdoc/cli@1.1.0-rc.1(cac@7.1.1)(supports-color@8.1.1)':
     dependencies:
+      '@babel/parser': 7.29.19
       '@bomb.sh/tab': 0.0.23(cac@7.1.1)(commander@15.1.0)
       '@clack/prompts': 1.9.0
       '@commander-js/extra-typings': 15.1.0(commander@15.1.0)
-      '@cssdoc/config': 1.0.0(supports-color@8.1.1)
-      '@cssdoc/dialects': 1.0.0
-      '@cssdoc/embedded': 1.0.0(supports-color@8.1.1)
-      '@cssdoc/lint-core': 1.0.0(supports-color@8.1.1)
+      '@cssdoc/config': 1.1.0-rc.1(supports-color@8.1.1)
+      '@cssdoc/dialects': 1.1.0-rc.1
+      '@cssdoc/embedded': 1.1.0-rc.1(supports-color@8.1.1)
+      '@cssdoc/embedded-estree': 1.1.0-rc.1(@babel/parser@7.29.19)(oxc-parser@0.161.0)(supports-color@8.1.1)
+      '@cssdoc/lint-core': 1.1.0-rc.1(supports-color@8.1.1)
       commander: 15.1.0
+      oxc-parser: 0.161.0
     transitivePeerDependencies:
       - cac
       - citty
       - supports-color
 
-  '@cssdoc/config@1.0.0(supports-color@8.1.1)':
+  '@cssdoc/config@1.1.0-rc.1(supports-color@8.1.1)':
     dependencies:
-      '@cssdoc/core': 1.0.0(supports-color@8.1.1)
-      '@cssdoc/dialects': 1.0.0
-      '@cssdoc/embedded': 1.0.0(supports-color@8.1.1)
-      '@cssdoc/index': 1.0.0(supports-color@8.1.1)
-      '@cssdoc/providers': 1.0.0(supports-color@8.1.1)
-      '@cssdoc/regex': 1.0.0
-      '@cssdoc/rules': 1.0.0
+      '@cssdoc/core': 1.1.0-rc.1(supports-color@8.1.1)
+      '@cssdoc/dialects': 1.1.0-rc.1
+      '@cssdoc/embedded': 1.1.0-rc.1(supports-color@8.1.1)
+      '@cssdoc/index': 1.1.0-rc.1(supports-color@8.1.1)
+      '@cssdoc/providers': 1.1.0-rc.1(supports-color@8.1.1)
+      '@cssdoc/regex': 1.1.0-rc.1
+      '@cssdoc/rules': 1.1.0-rc.1
       ajv: 8.20.0
       arktype: 3.0.6
+      ignore: 7.0.17
       jsonc-parser: 3.3.1
       postcss: 8.5.35
     transitivePeerDependencies:
       - supports-color
 
-  '@cssdoc/core@1.0.0(supports-color@8.1.1)':
+  '@cssdoc/core@1.1.0-rc.1(supports-color@8.1.1)':
     dependencies:
-      '@cssdoc/regex': 1.0.0
-      '@cssdoc/rules': 1.0.0
-      '@cssdoc/spec': 1.0.0
+      '@cssdoc/regex': 1.1.0-rc.1
+      '@cssdoc/rules': 1.1.0-rc.1
+      '@cssdoc/spec': 1.1.0-rc.1
       arktype: 3.0.6
       css-tree: 3.2.1
       mdast-util-from-markdown: 2.1.0(supports-color@8.1.1)
@@ -12599,72 +12744,82 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@cssdoc/dialects@1.0.0':
+  '@cssdoc/dialects@1.1.0-rc.1':
     dependencies:
-      '@cssdoc/regex': 1.0.0
+      '@cssdoc/regex': 1.1.0-rc.1
       postcss: 8.5.35
       postcss-less: 8.1.0(postcss@8.5.35)
       postcss-scss: 4.0.9(postcss@8.5.35)
 
-  '@cssdoc/embedded@1.0.0(supports-color@8.1.1)':
+  '@cssdoc/embedded-estree@1.1.0-rc.1(@babel/parser@7.29.19)(oxc-parser@0.161.0)(supports-color@8.1.1)':
     dependencies:
-      '@cssdoc/core': 1.0.0(supports-color@8.1.1)
-      '@cssdoc/dialects': 1.0.0
-      '@cssdoc/lint-core': 1.0.0(supports-color@8.1.1)
-      '@cssdoc/regex': 1.0.0
+      '@cssdoc/core': 1.1.0-rc.1(supports-color@8.1.1)
+      '@cssdoc/embedded': 1.1.0-rc.1(supports-color@8.1.1)
+    optionalDependencies:
+      '@babel/parser': 7.29.19
+      oxc-parser: 0.161.0
     transitivePeerDependencies:
       - supports-color
 
-  '@cssdoc/index@1.0.0(supports-color@8.1.1)':
+  '@cssdoc/embedded@1.1.0-rc.1(supports-color@8.1.1)':
     dependencies:
-      '@cssdoc/core': 1.0.0(supports-color@8.1.1)
-      '@cssdoc/regex': 1.0.0
+      '@cssdoc/core': 1.1.0-rc.1(supports-color@8.1.1)
+      '@cssdoc/dialects': 1.1.0-rc.1
+      '@cssdoc/lint-core': 1.1.0-rc.1(supports-color@8.1.1)
+      '@cssdoc/regex': 1.1.0-rc.1
+    transitivePeerDependencies:
+      - supports-color
+
+  '@cssdoc/index@1.1.0-rc.1(supports-color@8.1.1)':
+    dependencies:
+      '@cssdoc/core': 1.1.0-rc.1(supports-color@8.1.1)
+      '@cssdoc/regex': 1.1.0-rc.1
       postcss: 8.5.35
       postcss-value-parser: 4.2.0
     transitivePeerDependencies:
       - supports-color
 
-  '@cssdoc/lint-core@1.0.0(supports-color@8.1.1)':
+  '@cssdoc/lint-core@1.1.0-rc.1(supports-color@8.1.1)':
     dependencies:
-      '@cssdoc/core': 1.0.0(supports-color@8.1.1)
-      '@cssdoc/index': 1.0.0(supports-color@8.1.1)
-      '@cssdoc/providers': 1.0.0(supports-color@8.1.1)
+      '@cssdoc/core': 1.1.0-rc.1(supports-color@8.1.1)
+      '@cssdoc/index': 1.1.0-rc.1(supports-color@8.1.1)
+      '@cssdoc/providers': 1.1.0-rc.1(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
-  '@cssdoc/markdown@1.0.0(supports-color@8.1.1)':
+  '@cssdoc/markdown@1.1.0-rc.1(supports-color@8.1.1)':
     dependencies:
-      '@cssdoc/core': 1.0.0(supports-color@8.1.1)
-      '@cssdoc/dialects': 1.0.0
-      '@cssdoc/embedded': 1.0.0(supports-color@8.1.1)
-      '@cssdoc/index': 1.0.0(supports-color@8.1.1)
-      '@cssdoc/regex': 1.0.0
+      '@cssdoc/core': 1.1.0-rc.1(supports-color@8.1.1)
+      '@cssdoc/dialects': 1.1.0-rc.1
+      '@cssdoc/embedded': 1.1.0-rc.1(supports-color@8.1.1)
+      '@cssdoc/index': 1.1.0-rc.1(supports-color@8.1.1)
+      '@cssdoc/regex': 1.1.0-rc.1
       hast-util-to-html: 9.0.7
       mdast-util-from-markdown: 2.1.0(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
-  '@cssdoc/providers@1.0.0(supports-color@8.1.1)':
+  '@cssdoc/providers@1.1.0-rc.1(supports-color@8.1.1)':
     dependencies:
-      '@cssdoc/core': 1.0.0(supports-color@8.1.1)
-      '@cssdoc/index': 1.0.0(supports-color@8.1.1)
-      '@cssdoc/regex': 1.0.0
-      '@cssdoc/spec': 1.0.0
+      '@cssdoc/core': 1.1.0-rc.1(supports-color@8.1.1)
+      '@cssdoc/index': 1.1.0-rc.1(supports-color@8.1.1)
+      '@cssdoc/regex': 1.1.0-rc.1
+      '@cssdoc/spec': 1.1.0-rc.1
       css-tree: 3.2.1
     transitivePeerDependencies:
       - supports-color
 
-  '@cssdoc/regex@1.0.0': {}
+  '@cssdoc/regex@1.1.0-rc.1': {}
 
-  '@cssdoc/rules@1.0.0': {}
+  '@cssdoc/rules@1.1.0-rc.1': {}
 
-  '@cssdoc/spec@1.0.0': {}
+  '@cssdoc/spec@1.1.0-rc.1': {}
 
-  '@cssdoc/typedoc@1.0.0(supports-color@8.1.1)(typedoc@0.28.20(typescript@6.0.3))':
+  '@cssdoc/typedoc@1.1.0-rc.1(supports-color@8.1.1)(typedoc@0.28.20(typescript@6.0.3))':
     dependencies:
-      '@cssdoc/config': 1.0.0(supports-color@8.1.1)
-      '@cssdoc/core': 1.0.0(supports-color@8.1.1)
-      '@cssdoc/markdown': 1.0.0(supports-color@8.1.1)
+      '@cssdoc/config': 1.1.0-rc.1(supports-color@8.1.1)
+      '@cssdoc/core': 1.1.0-rc.1(supports-color@8.1.1)
+      '@cssdoc/markdown': 1.1.0-rc.1(supports-color@8.1.1)
       typedoc: 0.28.20(typescript@6.0.3)
     transitivePeerDependencies:
       - supports-color
@@ -15414,7 +15569,66 @@ snapshots:
   '@oxc-minify/binding-win32-x64-msvc@0.159.0':
     optional: true
 
+  '@oxc-parser/binding-android-arm-eabi@0.161.0':
+    optional: true
+
+  '@oxc-parser/binding-android-arm64@0.161.0':
+    optional: true
+
+  '@oxc-parser/binding-darwin-arm64@0.161.0':
+    optional: true
+
+  '@oxc-parser/binding-darwin-x64@0.161.0':
+    optional: true
+
+  '@oxc-parser/binding-freebsd-x64@0.161.0':
+    optional: true
+
+  '@oxc-parser/binding-linux-arm-gnueabihf@0.161.0':
+    optional: true
+
+  '@oxc-parser/binding-linux-arm-musleabihf@0.161.0':
+    optional: true
+
+  '@oxc-parser/binding-linux-arm64-gnu@0.161.0':
+    optional: true
+
+  '@oxc-parser/binding-linux-arm64-musl@0.161.0':
+    optional: true
+
+  '@oxc-parser/binding-linux-ppc64-gnu@0.161.0':
+    optional: true
+
+  '@oxc-parser/binding-linux-riscv64-gnu@0.161.0':
+    optional: true
+
+  '@oxc-parser/binding-linux-riscv64-musl@0.161.0':
+    optional: true
+
+  '@oxc-parser/binding-linux-s390x-gnu@0.161.0':
+    optional: true
+
+  '@oxc-parser/binding-linux-x64-gnu@0.161.0':
+    optional: true
+
+  '@oxc-parser/binding-linux-x64-musl@0.161.0':
+    optional: true
+
+  '@oxc-parser/binding-openharmony-arm64@0.161.0':
+    optional: true
+
+  '@oxc-parser/binding-win32-arm64-msvc@0.161.0':
+    optional: true
+
+  '@oxc-parser/binding-win32-ia32-msvc@0.161.0':
+    optional: true
+
+  '@oxc-parser/binding-win32-x64-msvc@0.161.0':
+    optional: true
+
   '@oxc-project/runtime@0.162.0': {}
+
+  '@oxc-project/types@0.161.0': {}
 
   '@oxc-project/types@0.162.0': {}
 
@@ -19809,6 +20023,30 @@ snapshots:
       '@oxc-minify/binding-win32-arm64-msvc': 0.159.0
       '@oxc-minify/binding-win32-ia32-msvc': 0.159.0
       '@oxc-minify/binding-win32-x64-msvc': 0.159.0
+
+  oxc-parser@0.161.0:
+    dependencies:
+      '@oxc-project/types': 0.161.0
+    optionalDependencies:
+      '@oxc-parser/binding-android-arm-eabi': 0.161.0
+      '@oxc-parser/binding-android-arm64': 0.161.0
+      '@oxc-parser/binding-darwin-arm64': 0.161.0
+      '@oxc-parser/binding-darwin-x64': 0.161.0
+      '@oxc-parser/binding-freebsd-x64': 0.161.0
+      '@oxc-parser/binding-linux-arm-gnueabihf': 0.161.0
+      '@oxc-parser/binding-linux-arm-musleabihf': 0.161.0
+      '@oxc-parser/binding-linux-arm64-gnu': 0.161.0
+      '@oxc-parser/binding-linux-arm64-musl': 0.161.0
+      '@oxc-parser/binding-linux-ppc64-gnu': 0.161.0
+      '@oxc-parser/binding-linux-riscv64-gnu': 0.161.0
+      '@oxc-parser/binding-linux-riscv64-musl': 0.161.0
+      '@oxc-parser/binding-linux-s390x-gnu': 0.161.0
+      '@oxc-parser/binding-linux-x64-gnu': 0.161.0
+      '@oxc-parser/binding-linux-x64-musl': 0.161.0
+      '@oxc-parser/binding-openharmony-arm64': 0.161.0
+      '@oxc-parser/binding-win32-arm64-msvc': 0.161.0
+      '@oxc-parser/binding-win32-ia32-msvc': 0.161.0
+      '@oxc-parser/binding-win32-x64-msvc': 0.161.0
 
   oxfmt@0.82.0(svelte@5.60.2(@typescript-eslint/types@8.75.0))(vite-plus@1.10.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.2000(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(esbuild@0.25.12)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(publint@0.3.25)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(typescript@7.1.0-dev.20261119.1)(yaml@2.9.1))(esbuild@0.25.12)(happy-dom@21.0.4)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(playwright@1.65.1)(publint@0.3.25)(sass-embedded@1.109.0)(sass@1.109.0)(svelte@5.60.2(@typescript-eslint/types@8.75.0))(terser@5.51.4)(typescript@7.1.0-dev.20261119.1)(yaml@2.9.1)):
     dependencies:

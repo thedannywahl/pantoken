@@ -44,9 +44,7 @@ export function findEntryByClassToken(
   classToken: string,
   model: readonly CssDocEntry[] = MERGED_MODEL,
 ): CssDocEntry | undefined {
-  return model.find(
-    (entry) => entry.className.startsWith(".") && entry.className.slice(1) === classToken,
-  );
+  return model.find((entry) => entry.className === `.${classToken}`);
 }
 
 function isLongFormAlias(modifier: CssModifier): boolean {

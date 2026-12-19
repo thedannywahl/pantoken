@@ -25,6 +25,7 @@ test("findEntry returns undefined for unknown entries", () => {
 
 test("findEntryByClassToken resolves hyphenated component classes in a supplied model", () => {
   const model = [
+    { name: "classless", kind: "utility" },
     { name: "close-button", className: ".instui-close-button", kind: "component" },
   ] as any;
 
