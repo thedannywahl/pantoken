@@ -1,0 +1,85 @@
+[[PLAN]] we keep getting into this:
+```
+vpr i18n:drift:fix:copilot
+...
+Blocking translation drift. Run `vp run docs:locales:translate` locally, then commit the updated translation cache. Loosen or tighten what blocks in `i18n.config.json`.
+^c
+vp run docs:locales:translate:copilot
+...
+git add -A; git commit -M "chore(i18n): update translations"
+vpr i18n:drift:fix:copilot
+Blocking translation drift. Run `vp run docs:locales:translate` locally, then commit the updated translation cache. Loosen or tighten what blocks in `i18n.config.json`.
+```
+loop. the i18n drift fix command is supposed to be a comprehensive "just make it work" vite task, but we get caught in this loop where thre's always remaining drift.
+
+---
+
+[[PLAN]] we keep getting into this:
+```
+vpr i18n:drift:fix:copilot
+...
+Blocking translation drift. Run `vp run docs:locales:translate` locally, then commit the updated translation cache. Loosen or tighten what blocks in `i18n.config.json`.
+^c
+vp run docs:locales:translate:copilot
+...
+git add -A; git commit -M "chore(i18n): update translations"
+vpr i18n:drift:fix:copilot
+Blocking translation drift. Run `vp run docs:locales:translate` locally, then commit the updated translation cache. Loosen or tighten what blocks in `i18n.config.json`.
+```
+loop. the i18n drift fix command is supposed to be a comprehensive "just make it work" vite task, but we get caught in this loop where thre's always remaining drift.
+
+---
+
+do changesets and incremental conventional commits and push.
+
+---
+
+do changesets and incremental conventional commits and push.
+
+---
+
+PR commit messages (https://github.com/thedannywahl/pantoken/actions/runs/50154994685/job/154662791004?pr=358) is failing CI and so is fallow (https://github.com/thedannywahl/pantoken/actions/runs/50154994685/job/154665450415?pr=358)
+
+---
+
+PR commit messages (https://github.com/thedannywahl/pantoken/actions/runs/50154994685/job/154662791004?pr=358) is failing CI and so is fallow (https://github.com/thedannywahl/pantoken/actions/runs/50154994685/job/154665450415?pr=358)
+
+---
+
+two security findings:
+```
+## [‎scripts/capture-figma.ts‎](https://github.com/thedannywahl/pantoken/pull/358/changes#r4952437940)Line 70
+```
+```
+Diff line number | Diff line change
+
+``  await writeFile(path, `${JSON.stringify(sorted(value), null, 2)}\n`, {``
+```
+Write to file system depends on [Untrusted data](https://github.com/thedannywahl/pantoken/pull/1).
+and
+scripts/capture-figma.ts‎
+Line 250
+```
+``    await writeFile(join(options.output, `${encodeURIComponent(id)}.png`), bytes, {``
+```
+Write to file system depends on [Untrusted data](https://github.com/thedannywahl/pantoken/pull/1).
+
+---
+
+two security findings:
+```
+## [‎scripts/capture-figma.ts‎](https://github.com/thedannywahl/pantoken/pull/358/changes#r4952437940)Line 70
+```
+```
+Diff line number | Diff line change
+
+``  await writeFile(path, `${JSON.stringify(sorted(value), null, 2)}\n`, {``
+```
+Write to file system depends on [Untrusted data](https://github.com/thedannywahl/pantoken/pull/1).
+and
+scripts/capture-figma.ts‎
+Line 250
+```
+``    await writeFile(join(options.output, `${encodeURIComponent(id)}.png`), bytes, {``
+```
+Write to file system depends on [Untrusted data](https://github.com/thedannywahl/pantoken/pull/1).
