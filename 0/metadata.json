@@ -1,0 +1,80 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01MA7DX9EE65TFE83STK0ZEAWJ",
+  "session_id": "e38e390f-cbd0-4591-8c26-f6b09c1f4d6b",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-19T15:14:46.910746Z",
+  "branch": "feat/document-interpolated-styles",
+  "checkpoints_count": 10,
+  "save_step_count": 1,
+  "files_touched": [
+    ".changeset/thick-deer-tickle.md",
+    "docs/conventions/build-and-docs.md",
+    "formats/components/scripts/generate-model.test.ts",
+    "formats/components/scripts/generate.ts",
+    "formats/components/src/components/form-field-messages/form-field-messages.css",
+    "formats/components/src/components/form-field/form-field.css",
+    "formats/components/src/components/number-input/number-input.css",
+    "formats/components/src/components/pagination/pagination.css",
+    "formats/components/src/components/tooltip/tooltip.css",
+    "formats/components/src/components/tree-browser/tree-browser.css",
+    "formats/components/src/utilities/responsive/index.ts",
+    "formats/components/src/utilities/truncate/index.ts",
+    "formats/components/tests/utilities/responsive.test.ts",
+    "formats/components/tests/utilities/truncate.test.ts",
+    "l10n/docs.api.pot",
+    "plugins/pantoken/custom-components/src/components/segmented-control/segmented-control.css",
+    "plugins/pantoken/custom-components/src/components/skeleton-loader/skeleton-loader.css",
+    "plugins/pantoken/custom-components/src/declarations/breakpoints/index.ts",
+    "plugins/pantoken/layouts/src/layouts/two-column/two-column.css",
+    "plugins/pantoken/logos/scripts/generate.ts",
+    "plugins/pantoken/primitives/scripts/generate.ts",
+    "plugins/pantoken/visual-debug/scripts/generate.ts",
+    "renderers/web-components/src/elements/tooltip.css",
+    "vite.config.ts"
+  ],
+  "agent": "Copilot CLI",
+  "model": "gpt-6.1-terra",
+  "turn_id": "0effd5e9e15d",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 9,
+    "cache_creation_tokens": 1748,
+    "cache_read_tokens": 623565,
+    "output_tokens": 535,
+    "api_call_count": 3
+  },
+  "session_token_usage": {
+    "input_tokens": 317857,
+    "cache_creation_tokens": 918906,
+    "cache_read_tokens": 35145672,
+    "output_tokens": 67419,
+    "api_call_count": 242
+  },
+  "redaction": {
+    "replacements": 9240,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "custom": 0,
+      "entropy": 22993,
+      "goredact": 0,
+      "key_context": 0,
+      "pii": 10,
+      "provider_token": 0,
+      "shell_stdin": 0
+    },
+    "custom_rules_active": 2,
+    "pii": {
+      "EMAIL": 10,
+      "IP": 0,
+      "PHONE": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 10
+  }
+}
