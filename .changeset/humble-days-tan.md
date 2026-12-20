@@ -5,4 +5,4 @@
 "@pantoken/plugin-custom-components": patch
 ---
 
-Update cssdoc to 1.1.0-rc.1 and support classless records in the TinyMCE integration.
+Update cssdoc to 1.1.0-rc.2 and support classless records in the TinyMCE integration.
