@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vite-plus/test";
 import { checkPoFile, isGettextAvailable, mergePoWithTemplate } from "../src/gettext.ts";
-import { parsePo, serializePot } from "../src/po.ts";
+import { parsePo, patchPoEntries, serializePot } from "../src/po.ts";
 
 let testDir: string;
 
@@ -25,6 +25,35 @@ afterEach(() => {
 });
 
 describe.runIf(gettextAvailable)("mergePoWithTemplate (real msgmerge)", () => {
+  test("merges a reactivated entry while retaining its obsolete translation as comments", async () => {
+    const potPath = join(testDir, "docs.api.pot");
+    const poPath = join(testDir, "sl.po");
+    const original = [
+      'msgid ""',
+      'msgstr "Content-Type: text/plain; charset=UTF-8\\n"',
+      "",
+      '#~ msgctxt "api"',
+      '#~ msgid "Returning"',
+      '#~ msgstr "Historical"',
+      "",
+    ].join("\n");
+    const old = parsePo(original)[0];
+    writeFileSync(
+      poPath,
+      patchPoEntries(original, [{ ...old, obsolete: false, msgstr: "Current" }]),
+    );
+    writeFileSync(
+      potPath,
+      serializePot([{ msgctxt: "api", msgid: "Returning", reference: "a.md:1" }]),
+    );
+
+    await mergePoWithTemplate(poPath, potPath);
+
+    const result = readFileSync(poPath, "utf8");
+    expect(parsePo(result)).toMatchObject([{ msgstr: "Current", obsolete: false }]);
+    expect(result).toContain('# #~ msgstr "Historical"');
+  });
+
   test("bootstraps a new PO from the template when none exists yet", async () => {
     const potPath = join(testDir, "docs.guides.pot");
     const poPath = join(testDir, "hu.po");

@@ -53,15 +53,23 @@ describe("patchPoEntries", () => {
     ).toBe(updated);
   });
 
-  test("appends a newly active unit without reviving or deleting obsolete history", () => {
+  test("preserves obsolete history as comments when a unit becomes active again", () => {
     const archived = parsePo(catalog).find((item) => item.obsolete)!;
     const updated = patchPoEntries(catalog, [{ ...archived, obsolete: false, msgstr: "Current" }]);
-    expect(updated.startsWith(catalog)).toBe(true);
     const matching = parsePo(updated).filter((item) => item.msgid === "Archived");
-    expect(matching.map((item) => [item.obsolete, item.msgstr])).toEqual([
-      [true, "Historical"],
-      [false, "Current"],
+    expect(matching.map((item) => [item.obsolete, item.msgstr])).toEqual([[false, "Current"]]);
+    expect(updated).toContain('# #~ msgstr "Historical"');
+    expect(patchPoEntries(updated, [])).toBe(updated);
+  });
+
+  test("repairs an existing active and obsolete duplicate without changing the translation", () => {
+    const invalid = `${catalog}\nmsgctxt "selected"\nmsgid "Archived"\nmsgstr "Current"\n`;
+    const updated = patchPoEntries(invalid, []);
+    expect(parsePo(updated).filter((item) => item.msgid === "Archived")).toMatchObject([
+      { obsolete: false, msgstr: "Current" },
     ]);
+    expect(updated).toContain('# #~ msgstr "Historical"');
+    expect(patchPoEntries(updated, [])).toBe(updated);
   });
 });
 

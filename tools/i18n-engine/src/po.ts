@@ -259,31 +259,66 @@ export function serializePo(entries: readonly PoEntry[]): string {
   return [header(), ...entries.map(serializeEntry)].join("\n\n") + "\n";
 }
 
-/** Replace exact active units without reformatting unrelated entries, headers, or obsolete history. */
+/** Replace exact active units without reformatting unrelated entries or headers. */
 export function patchPoEntries(catalog: string, replacements: readonly PoEntry[]): string {
   const pending = new Map(replacements.map((entry) => [catalogUnitKey(entry), entry]));
-  const updated = catalog
-    .split(/(\r?\n(?:[ \t]*\r?\n)+)/u)
+  const blocks = catalog.split(/(\r?\n(?:[ \t]*\r?\n)+)/u);
+  const active = new Set(pending.keys());
+  for (const block of blocks) {
+    const entry = parsePo(block)[0];
+    if (entry && !entry.obsolete) active.add(catalogUnitKey(entry));
+  }
+  const history = new Map<string, string[]>();
+  const remaining = blocks.map((block) => {
+    const entry = parsePo(block)[0];
+    if (!entry?.obsolete || !active.has(catalogUnitKey(entry))) return block;
+    const key = catalogUnitKey(entry);
+    const saved = history.get(key) ?? [];
+    saved.push(
+      "# Obsolete entry preserved before reactivation:",
+      ...block
+        .replace(/\r?\n$/u, "")
+        .split("\n")
+        .map((line) => `# ${line}`),
+    );
+    history.set(key, saved);
+    return "";
+  });
+  const withHistory = (key: string, block: string): string => {
+    const saved = history.get(key);
+    if (!saved) return block;
+    history.delete(key);
+    return `${saved.join("\n")}\n${block}`;
+  };
+  const updated = remaining
     .map((block) => {
       const current = parsePo(block)[0];
       if (!current || current.obsolete) return block;
       const key = catalogUnitKey(current);
       const replacement = pending.get(key);
-      if (!replacement) return block;
+      if (!replacement) return withHistory(key, block);
       pending.delete(key);
-      if (serializeEntry(current) === serializeEntry(replacement)) return block;
+      if (serializeEntry(current) === serializeEntry(replacement)) return withHistory(key, block);
       const comments = block
         .split("\n")
         .filter((line) => line.startsWith("#") && !line.startsWith("#:") && !line.startsWith("#,"));
-      return (
-        [...comments, serializeEntry(replacement)].join("\n") + (block.endsWith("\n") ? "\n" : "")
+      return withHistory(
+        key,
+        [...comments, serializeEntry(replacement)].join("\n") + (block.endsWith("\n") ? "\n" : ""),
       );
     })
     .join("");
   if (pending.size === 0) return updated;
   const base = updated === "" ? `${header()}\n` : updated;
   const separator = base.endsWith("\n\n") ? "" : base.endsWith("\n") ? "\n" : "\n\n";
-  return base + separator + [...pending.values()].map(serializeEntry).join("\n\n") + "\n";
+  return (
+    base +
+    separator +
+    [...pending.values()]
+      .map((entry) => withHistory(catalogUnitKey(entry), serializeEntry(entry)))
+      .join("\n\n") +
+    "\n"
+  );
 }
 
 const REVISION_DATE_LINE = /^"PO-Revision-Date:[^"]*"$/mu;
