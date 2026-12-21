@@ -20,7 +20,7 @@
     "zone.js": "^0.16.2"
   },
   "devDependencies": {
-    "@analogjs/vite-plugin-angular": "^2.7.0",
+    "@analogjs/vite-plugin-angular": "^3.0.0",
     "@pantoken/pantoken": "latest",
     "typescript": "^7.0.2",
     "vite": "^8.2.2"

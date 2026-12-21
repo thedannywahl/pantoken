@@ -19,15 +19,15 @@ packages:
 catalogMode: prefer
 
 catalog:
-  "@a2ui/web_core": ^0.15.0
+  "@a2ui/web_core": ^0.18.0
   lit: ^3.3.3
   acorn: ^8.19.2
   yaml: ^2.9.1
   "@types/node": ^26.6.6
-  typescript: 7.1.0-dev.20261119.1
-  arkregex: ^0.0.15
-  vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
-  vite-plus: 1.10.0
+  typescript: 7.1.2
+  arkregex: ^0.0.26
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4000
+  vite-plus: 1.11.0
   # Upstream Instructure sources. The design-tokens repo is GitHub-only and versioned independently of
   # the 11.7.x line, so it's pinned to a release tag (its package.json version is unreliable — stuck at
   # 1.0.0 across tags — so the tag + resolved commit are the provenance the upgrade pipeline records).
@@ -50,7 +50,7 @@ catalog:
   # Brand icons (plugin)
   simple-icons: ^16.38.0
   # Lucide Lab icons (plugin)
-  "@lucide/lab": ^0.14.0
+  "@lucide/lab": ^0.24.0
   # React markdown integration
   react: ^19.3.1
   react-dom: ^19.3.1
@@ -110,7 +110,7 @@ catalog:
   vue: ^3.5.45
   "@vue/server-renderer": ^3.5.45
   vitepress: 2.0.0-alpha.21
-  oxc-minify: ^0.159.0
+  oxc-minify: ^0.163.0
   typedoc: ^0.28.20
   typedoc-plugin-markdown: ^4.14.1
   typedoc-vitepress-theme: ^1.1.4
@@ -119,7 +119,7 @@ catalog:
   commander: ^15.1.0
   "@commander-js/extra-typings": ^15.1.0
   "@clack/prompts": ^1.9.0
-  "@bomb.sh/tab": ^0.0.23
+  "@bomb.sh/tab": ^0.0.24
   # @cssdoc/* toolchain — @cssdoc/markdown arrives transitively
   # via @cssdoc/typedoc; the entries below are pantoken's direct dependencies.
   "@cssdoc/cli": 1.0.0
@@ -142,16 +142,16 @@ catalog:
   changelogen: ^0.6.2
   "@vscode/vsce": ^4.1.1
   ovsx: ^1.4.0
-  vscode-languageclient: ^11.0.0
+  vscode-languageclient: ^12.0.0
   vscode-languageserver: ^11.0.0
   vscode-languageserver-textdocument: ^1.0.16
-  bingo-stratum: ^0.11.1
+  bingo-stratum: ^0.12.0
   zod: ^4.6.7
   # @pantoken/tinymce + canvas-theme-editor scaffold — tracks the current tinymce major, not
   # instructure/canvas-lms's own (older) production RCE version. v8's stricter DOMPurify
   # sanitization is stricter than canvas-lms's tinymce 5, which is an acceptable direction.
   tinymce: ^8.10.2
-  tinymce-i18n: 26.11.2
+  tinymce-i18n: 26.12.15
   less: ^4.9.1
   codemirror: ^6.0.2
   "@codemirror/lang-html": ^6.4.12
@@ -175,17 +175,17 @@ catalog:
   foundation-sites: ^6.9.0
   sass: ^1.108.2
   "@dotenvx/dotenvx": ^2.38.2
-  "@dotenvx/primitives": ^3.3.1
+  "@dotenvx/primitives": ^4.0.0
 catalogs:
   a2ui-conformance:
-    "@a2ui/angular": 0.14.0
-    "@a2ui/react": 0.15.0
-    "@a2ui/web_core": 0.15.0
-    "@angular/common": 22.2.6
-    "@angular/compiler": 22.2.6
-    "@angular/core": 22.2.6
-    "@angular/platform-browser": 22.2.6
-    "@playwright/test": 1.65.1
+    "@a2ui/angular": 0.18.0
+    "@a2ui/react": 0.17.1
+    "@a2ui/web_core": 0.18.0
+    "@angular/common": 22.3.3
+    "@angular/compiler": 22.3.3
+    "@angular/core": 22.3.3
+    "@angular/platform-browser": 22.3.3
+    "@playwright/test": 1.66.0
     rxjs: 7.8.2
     zod: 4.6.7
 overrides:
