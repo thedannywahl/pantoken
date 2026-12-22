@@ -36266,10 +36266,10 @@ msgid "initSpinner"
 msgstr "initSpinner"
 
 #: css/breakpoints.md
-#, fuzzy, no-c-format
+#, no-c-format
 msgctxt "docs.api:prose"
 msgid "Import `@pantoken/plugin-custom-components/custom-components.css`."
-msgstr "@import \"@pantoken/plugin-custom-components/custom-components.css\";"
+msgstr "Import fail `@pantoken/plugin-custom-components/custom-components.css`."
 
 #: css/color.md
 #, no-c-format
