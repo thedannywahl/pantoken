@@ -13,7 +13,7 @@ export const HOMEPAGE_URL = "https://pantoken.app";
 /** `bugs` — the shared issue tracker. */
 export const BUGS_URL = "https://github.com/thedannywahl/pantoken/issues";
 
-/** `engines` — mirrors the repo-root Node constraint. */
+/** `engines` — supported consumer runtime; workspace tooling may require a newer Node version. */
 export const ENGINES: Readonly<Record<string, string>> = { node: ">=22.18.0" };
 
 /** The `repository` field a package manifest should carry: git type, repo URL, and its directory. */
