@@ -1,0 +1,5 @@
+2.0.0-beta.1 is now released, it replaces 1.1-rc.3 and has a required node upgrade.
+
+---
+
+2.0.0-beta.1 is now released, it replaces 1.1-rc.3 and has a required node upgrade.
