@@ -1323,10 +1323,10 @@ msgid "A cautionary message."
 msgstr "Pesan peringatan."
 
 #: css/alert.md
-#, fuzzy, no-c-format
+#, no-c-format
 msgctxt "docs.api:prose"
 msgid "Swap the status glyph for a custom icon (e.g. `-icon-megaphone`)."
-msgstr "Ganti glif status dengan ikon kustom (mis. `-icon-megaphone`), dijaga berwarna putih pada bilah varian yang berwarna."
+msgstr "Ganti glif status dengan ikon khusus (misalnya `-icon-megaphone`))."
 
 #: css/alert.md
 #, no-c-format
@@ -36264,3 +36264,339 @@ msgstr "syncSpinner"
 msgctxt "docs.api:text"
 msgid "initSpinner"
 msgstr "initSpinner"
+
+#: css/breakpoints.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Import `@pantoken/plugin-custom-components/custom-components.css`."
+msgstr "Impor `@pantoken/plugin-custom-components/custom-components.css`."
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--bg-*`"
+msgstr "Keluarga: `.--bg-*`"
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-*`"
+msgstr "Keluarga: `.--border-*`"
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--color-*`"
+msgstr "Keluarga: `.--color-*`"
+
+#: css/color.md css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--text-*`"
+msgstr "Keluarga: `.--text-*`"
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays a hint."
+msgstr "Menampilkan petunjuk."
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Visually hides a message without removing it from the accessibility tree."
+msgstr "Menyembunyikan pesan secara visual tanpa menghapusnya dari pohon aksesibilitas."
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays a success message."
+msgstr "Menampilkan pesan sukses."
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the status glyph for error and success messages."
+msgstr "Merender glif status untuk pesan error dan sukses."
+
+#: css/form-field.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the decorative required-field asterisk."
+msgstr "Merender tanda bintang dekoratif pada bidang wajib."
+
+#: css/gap.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--gap-*`"
+msgstr "Keluarga: `.--gap-*`"
+
+#: css/index.md css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Token-backed typography, border, opacity, and elevation utilities."
+msgstr "Utilitas tipografi, batas, opasitas, dan elevasi yang didukung token."
+
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--display-*`"
+msgstr "Keluarga: `.--display-*`"
+
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--text-align-*`"
+msgstr "Keluarga: `.--text-align-*`"
+
+#: css/number-input.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the decrement button's masked chevron."
+msgstr "Merender chevron bertopeng pada tombol pengurangan."
+
+#: css/pagination.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Mutes an arrow marked as disabled."
+msgstr "Meredam panah yang ditandai sebagai dinonaktifkan."
+
+#: css/pagination.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Mutes a disabled native arrow button."
+msgstr "Meredam tombol panah bawaan yang dinonaktifkan."
+
+#: css/segmented-control.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the following-segment arrow."
+msgstr "Merender panah segmen berikutnya."
+
+#: css/segmented-control.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the preceding-segment arrow."
+msgstr "Merender panah segmen sebelumnya."
+
+#: css/skeleton-loader.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Paints the animated shimmer over the placeholder."
+msgstr "Melukiskan kilau animasi di atas placeholder."
+
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--m*`"
+msgstr "Keluarga: `.--m*`"
+
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--p*`"
+msgstr "Keluarga: `.--p*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-radius-*`"
+msgstr "Keluarga: `.--border-radius-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-width-*`"
+msgstr "Keluarga: `.--border-width-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--elevation-*`"
+msgstr "Keluarga: `.--elevation-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-family-*`"
+msgstr "Keluarga: `.--font-family-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-size-*`"
+msgstr "Keluarga: `.--font-size-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-style-*`"
+msgstr "Keluarga: `.--font-style-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-weight-*`"
+msgstr "Keluarga: `.--font-weight-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--line-height-*`"
+msgstr "Keluarga: `.--line-height-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--opacity-*`"
+msgstr "Keluarga: `.--opacity-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the border radius."
+msgstr "Atur radius border."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the border width."
+msgstr "Atur lebar border."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the elevation shadow."
+msgstr "Atur bayangan elevasi."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font family."
+msgstr "Atur keluarga font."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font size."
+msgstr "Atur ukuran font."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font style."
+msgstr "Atur gaya font."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font weight."
+msgstr "Atur ketebalan font."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the line height."
+msgstr "Atur tinggi baris."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the opacity."
+msgstr "Atur opasitas."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Apply a typography preset or alias."
+msgstr "Terapkan preset atau alias tipografi."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble below the trigger."
+msgstr "Menempatkan gelembung di bawah pemicu."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble at the inline end."
+msgstr "Menempatkan gelembung di ujung sebaris."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble at the inline start."
+msgstr "Menempatkan gelembung di awal sebaris."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Reveals the bubble."
+msgstr "Menampilkan gelembung."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Bridges the gap between the bubble and trigger."
+msgstr "Menutup celah antara gelembung dan pemicu."
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Marks a selected item."
+msgstr "Menandai item yang dipilih."
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Draws the disclosure chevron for an expandable item."
+msgstr "Menggambar chevron pengungkapan untuk item yang dapat diperluas."
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Styles an item selected through ARIA."
+msgstr "Mengatur gaya item yang dipilih melalui ARIA."
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The overflow indicator used by `text-overflow`."
+msgstr "Indikator luapan yang digunakan oleh `text-overflow`."
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The maximum number of lines before truncation."
+msgstr "Jumlah baris maksimum sebelum pemotongan."
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Clamping relies on `-webkit-line-clamp` with `display: -webkit-box`, paired with the standard `line-clamp`."
+msgstr "Pembatasan bergantung pada `-webkit-line-clamp` dengan `display: -webkit-box`, dipasangkan dengan `line-clamp` standar."
+
+#: css/two-column.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays the divider."
+msgstr "Menampilkan pembatas."
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The base CSS selector, inferred or authored with `@selector`. Absent for generated roots."
+msgstr "Selektor CSS dasar, disimpulkan atau ditulis dengan `@selector`. Tidak ada untuk akar yang dihasilkan."
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "CSS-derived selector contexts, independent of authored `@related` declarations."
+msgstr "Konteks selektor yang diturunkan dari CSS, terpisah dari deklarasi `@related` yang ditulis."
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Source-ordered custom occurrences and their portable declarations."
+msgstr "Kemunculan khusus yang diurutkan berdasarkan sumber beserta deklarasi portabelnya."

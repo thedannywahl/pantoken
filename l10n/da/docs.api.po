@@ -1323,10 +1323,10 @@ msgid "A cautionary message."
 msgstr "En advarende besked."
 
 #: css/alert.md
-#, fuzzy, no-c-format
+#, no-c-format
 msgctxt "docs.api:prose"
 msgid "Swap the status glyph for a custom icon (e.g. `-icon-megaphone`)."
-msgstr "Udskift statusikonet med et tilpasset ikon (f.eks. `-icon-megaphone`), holdt hvidt på variantens farvede bjælke."
+msgstr "Erstat statusglyfen med et brugerdefineret ikon (f.eks. `-icon-megaphone`)."
 
 #: css/alert.md
 #, no-c-format
@@ -36267,3 +36267,339 @@ msgstr "syncSpinner"
 msgctxt "docs.api:text"
 msgid "initSpinner"
 msgstr "initSpinner"
+
+#: css/breakpoints.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Import `@pantoken/plugin-custom-components/custom-components.css`."
+msgstr "Importer `@pantoken/plugin-custom-components/custom-components.css`."
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--bg-*`"
+msgstr "Familie: `.--bg-*`"
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-*`"
+msgstr "Familie: `.--border-*`"
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--color-*`"
+msgstr "Familie: `.--color-*`"
+
+#: css/color.md css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--text-*`"
+msgstr "Familie: `.--text-*`"
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays a hint."
+msgstr "Viser et tip."
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Visually hides a message without removing it from the accessibility tree."
+msgstr "Skjuler en besked visuelt uden at fjerne den fra tilgængelighedstræet."
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays a success message."
+msgstr "Viser en succesmeddelelse."
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the status glyph for error and success messages."
+msgstr "Gengiver statusglyfen for fejl- og succesmeddelelser."
+
+#: css/form-field.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the decorative required-field asterisk."
+msgstr "Gengiver den dekorative stjerne for obligatoriske felter."
+
+#: css/gap.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--gap-*`"
+msgstr "Familie: `.--gap-*`"
+
+#: css/index.md css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Token-backed typography, border, opacity, and elevation utilities."
+msgstr "Tekniske værktøjer til tokenbaseret typografi, kant, opacitet og højde."
+
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--display-*`"
+msgstr "Familie: `.--display-*`"
+
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--text-align-*`"
+msgstr "Familie: `.--text-align-*`"
+
+#: css/number-input.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the decrement button's masked chevron."
+msgstr "Gengiver nedtoningsknappens maskede chevron."
+
+#: css/pagination.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Mutes an arrow marked as disabled."
+msgstr "Dæmper en pil markeret som deaktiveret."
+
+#: css/pagination.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Mutes a disabled native arrow button."
+msgstr "Dæmper en deaktiveret indbygget pilknap."
+
+#: css/segmented-control.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the following-segment arrow."
+msgstr "Gengiver pilen for det følgende segment."
+
+#: css/segmented-control.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the preceding-segment arrow."
+msgstr "Gengiver pilen for det foregående segment."
+
+#: css/skeleton-loader.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Paints the animated shimmer over the placeholder."
+msgstr "Tegner den animerede skimmer over pladsholderen."
+
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--m*`"
+msgstr "Familie: `.--m*`"
+
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--p*`"
+msgstr "Familie: `.--p*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-radius-*`"
+msgstr "Familie: `.--border-radius-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-width-*`"
+msgstr "Familie: `.--border-width-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--elevation-*`"
+msgstr "Familie: `.--elevation-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-family-*`"
+msgstr "Familie: `.--font-family-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-size-*`"
+msgstr "Familie: `.--font-size-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-style-*`"
+msgstr "Familie: `.--font-style-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-weight-*`"
+msgstr "Familie: `.--font-weight-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--line-height-*`"
+msgstr "Familie: `.--line-height-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--opacity-*`"
+msgstr "Familie: `.--opacity-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the border radius."
+msgstr "Indstil kantradius."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the border width."
+msgstr "Indstil kantbredden."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the elevation shadow."
+msgstr "Indstil elevationsskyggen."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font family."
+msgstr "Indstil skrifttypen."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font size."
+msgstr "Indstil skriftstørrelsen."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font style."
+msgstr "Indstil skrifttypestilen."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font weight."
+msgstr "Indstil skriftens vægt."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the line height."
+msgstr "Indstil linjehøjden."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the opacity."
+msgstr "Indstil gennemsigtigheden."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Apply a typography preset or alias."
+msgstr "Anvend en typografiforudindstilling eller et alias."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble below the trigger."
+msgstr "Placerer boblen under udløseren."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble at the inline end."
+msgstr "Placerer boblen ved den indlejrede ende."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble at the inline start."
+msgstr "Placerer boblen ved den indlejrede start."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Reveals the bubble."
+msgstr "Viser boblen."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Bridges the gap between the bubble and trigger."
+msgstr "Overbygger afstanden mellem boblen og udløseren."
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Marks a selected item."
+msgstr "Markerer et valgt element."
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Draws the disclosure chevron for an expandable item."
+msgstr "Tegner udvidelsespil for et element, der kan udvides."
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Styles an item selected through ARIA."
+msgstr "Styler et element, der er valgt via ARIA."
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The overflow indicator used by `text-overflow`."
+msgstr "Overløbsindikatoren, der bruges af `text-overflow`."
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The maximum number of lines before truncation."
+msgstr "Det maksimale antal linjer før afkortning."
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Clamping relies on `-webkit-line-clamp` with `display: -webkit-box`, paired with the standard `line-clamp`."
+msgstr "Begrænsning afhænger af `-webkit-line-clamp` med `display: -webkit-box`, sammen med standarden `line-clamp`."
+
+#: css/two-column.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays the divider."
+msgstr "Viser skillestregen."
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The base CSS selector, inferred or authored with `@selector`. Absent for generated roots."
+msgstr "Den grundlæggende CSS-selektor, udledt eller angivet med `@selector`. Mangler for genererede rødder."
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "CSS-derived selector contexts, independent of authored `@related` declarations."
+msgstr "CSS-afledte selektorkontekster, uafhængigt af angivne `@related`-deklarationer."
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Source-ordered custom occurrences and their portable declarations."
+msgstr "Brugerdefinerede forekomster i kildekodelrækkefølge og deres bærbare deklarationer."

@@ -1323,10 +1323,10 @@ msgid "A cautionary message."
 msgstr "Զգուշացնող հաղորդագրություն։"
 
 #: css/alert.md
-#, fuzzy, no-c-format
+#, no-c-format
 msgctxt "docs.api:prose"
 msgid "Swap the status glyph for a custom icon (e.g. `-icon-megaphone`)."
-msgstr "Փոխարինեք կարգավիճակի գլիֆը անհատական պատկերակով (օր. `-icon-megaphone`), որը պահվում է սպիտակ տարբերակի գունավորված գոտու վրա։"
+msgstr "Փոխարինեք կարգավիճակի պատկերակը հատուկ պատկերակով (օր. `-icon-megaphone`))."
 
 #: css/alert.md
 #, no-c-format
@@ -33010,3 +33010,339 @@ msgstr "syncSpinner"
 msgctxt "docs.api:text"
 msgid "initSpinner"
 msgstr "initSpinner"
+
+#: css/breakpoints.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Import `@pantoken/plugin-custom-components/custom-components.css`."
+msgstr "Ներմուծեք `@pantoken/plugin-custom-components/custom-components.css`."
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--bg-*`"
+msgstr "Ընտանիք: `.--bg-*`"
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-*`"
+msgstr "Ընտանիք: `.--border-*`"
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--color-*`"
+msgstr "Ընտանիք: `.--color-*`"
+
+#: css/color.md css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--text-*`"
+msgstr "Ընտանիք: `.--text-*`"
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays a hint."
+msgstr "Ցուցադրում է ակնարկ:"
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Visually hides a message without removing it from the accessibility tree."
+msgstr "Տեսողականորեն թաքցնում է հաղորդագրությունը՝ առանց այն հասանելիության ծառից հեռացնելու:"
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays a success message."
+msgstr "Ցուցադրում է հաջողության հաղորդագրություն:"
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the status glyph for error and success messages."
+msgstr "Մատուցում է սխալի և հաջողության հաղորդագրությունների կարգավիճակի պատկերակը:"
+
+#: css/form-field.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the decorative required-field asterisk."
+msgstr "Մատուցում է պարտադիր դաշտի դեկորատիվ աստղանիշը:"
+
+#: css/gap.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--gap-*`"
+msgstr "Ընտանիք: `.--gap-*`"
+
+#: css/index.md css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Token-backed typography, border, opacity, and elevation utilities."
+msgstr "Տոկեններով ապահովված տպագրական, եզրագծային, թափանցիկության և բարձրության օգտակար պրimitives:"
+
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--display-*`"
+msgstr "Ընտանիք: `.--display-*`"
+
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--text-align-*`"
+msgstr "Ընտանիք: `.--text-align-*`"
+
+#: css/number-input.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the decrement button's masked chevron."
+msgstr "Մատուցում է նվազեցման կոճակի ծածկված չևրոնը:"
+
+#: css/pagination.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Mutes an arrow marked as disabled."
+msgstr "Անջատում է անջատված նշված սլաքի գույնը:"
+
+#: css/pagination.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Mutes a disabled native arrow button."
+msgstr "Անջատում է անջատված համակարգային սլաքաձև կոճակի գույնը:"
+
+#: css/segmented-control.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the following-segment arrow."
+msgstr "Մատուցում է հաջորդ հատվածի սլաքը:"
+
+#: css/segmented-control.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the preceding-segment arrow."
+msgstr "Մատուցում է նախորդ հատվածի սլաքը:"
+
+#: css/skeleton-loader.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Paints the animated shimmer over the placeholder."
+msgstr "Ներկում է անիմացիոն փայլը տեղապահի վրա:"
+
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--m*`"
+msgstr "Ընտանիք: `.--m*`"
+
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--p*`"
+msgstr "Ընտանիք: `.--p*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-radius-*`"
+msgstr "Ընտանիք: `.--border-radius-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-width-*`"
+msgstr "Ընտանիք: `.--border-width-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--elevation-*`"
+msgstr "Ընտանիք: `.--elevation-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-family-*`"
+msgstr "Ընտանիք: `.--font-family-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-size-*`"
+msgstr "Ընտանիք: `.--font-size-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-style-*`"
+msgstr "Ընտանիք: `.--font-style-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-weight-*`"
+msgstr "Ընտանիք: `.--font-weight-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--line-height-*`"
+msgstr "Ընտանիք: `.--line-height-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--opacity-*`"
+msgstr "Ընտանիք: `.--opacity-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the border radius."
+msgstr "Սահմանել եզրի շառավիղը:"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the border width."
+msgstr "Սահմանել եզրի լայնությունը:"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the elevation shadow."
+msgstr "Սահմանել բարձրացման ստվերը:"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font family."
+msgstr "Սահմանել տառատեսակի ընտանիքը:"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font size."
+msgstr "Սահմանել տառաչափը:"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font style."
+msgstr "Սահմանել տառատեսակի ոճը:"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font weight."
+msgstr "Սահմանել տառատեսակի հաստությունը:"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the line height."
+msgstr "Սահմանել տողերի բարձրությունը:"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the opacity."
+msgstr "Սահմանել անթափանցությունը:"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Apply a typography preset or alias."
+msgstr "Կիրառել տառատեսակի նախապես սահմանված ձևանմուշը կամ այլանուն:"
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble below the trigger."
+msgstr "Բացիկը տեղադրում է գործարկչից ներքև:"
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble at the inline end."
+msgstr "Բացիկը տեղադրում է տողի վերջում:"
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble at the inline start."
+msgstr "Բացիկը տեղադրում է տողի սկզբում:"
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Reveals the bubble."
+msgstr "Ցուցադրում է բացիկը:"
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Bridges the gap between the bubble and trigger."
+msgstr "Հաղորդում է բացիկի և գործարկչի միջև եղած բացը:"
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Marks a selected item."
+msgstr "Նշում է ընտրված տարրը:"
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Draws the disclosure chevron for an expandable item."
+msgstr "Մտնելաձև է, ցուցադրում է ընդլայնվող տարրի բացվող ցուցիչը:"
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Styles an item selected through ARIA."
+msgstr "Ոճավորում է ARIA-ի միջոցով ընտրված տարրը:"
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The overflow indicator used by `text-overflow`."
+msgstr "`text-overflow`-ով օգտագործվող գերծավալման ցուցիչ:"
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The maximum number of lines before truncation."
+msgstr "Կտրման նախորդող առավելագույն տողերի թիվը:"
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Clamping relies on `-webkit-line-clamp` with `display: -webkit-box`, paired with the standard `line-clamp`."
+msgstr "Կտրումը հիմնվում է `-webkit-line-clamp`-ի վրա `display: -webkit-box`-ով, որը զուգակցված է ստանդարտ `line-clamp`-ի հետ:"
+
+#: css/two-column.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays the divider."
+msgstr "Ցուցադրում է բաժանարարը:"
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The base CSS selector, inferred or authored with `@selector`. Absent for generated roots."
+msgstr "Հիմնական CSS ընտրիչը, որը եզրակացվել է կամ ստեղծվել է `@selector`-ով: Բացակայում է ստեղծված արմատների համար:"
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "CSS-derived selector contexts, independent of authored `@related` declarations."
+msgstr "CSS-ից բխող ընտրիչի համատեքստեր, անկախ `@related` հեղինակային հայտարարություններից:"
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Source-ordered custom occurrences and their portable declarations."
+msgstr "Աղբյուրում դասավորված հատուկ դեպքեր և դրանց տեղափոխելի հայտարարությունները:"

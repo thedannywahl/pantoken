@@ -11874,10 +11874,7 @@ msgstr "一個可在懸停時顯示的「檢視全螢幕」按鈕，覆蓋在示
 #~ msgid "This component's CSS renders and works on its own; pair it with `@pantoken/interactions` to add the interactive behavior. Its `-timeout` modifier is driven by that behavior. See the [modifier table below](#modifiers)."
 #~ msgstr "此元件的 CSS 可獨立呈現與運作；與 `@pantoken/interactions` 搭配可加入互動行為。其 `-timeout` 修飾符由該行為驅動。參見下方的 [modifier table](#modifiers)。"
 
-#, fuzzy, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Swap the status glyph for a custom icon (e.g. `-icon-megaphone`)."
-#~ msgstr "用自訂圖示替換狀態圖示（例如 `-icon-megaphone`），在變體的彩色色條上保持為白色。"
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12074,10 +12071,7 @@ msgstr "一個可在懸停時顯示的「檢視全螢幕」按鈕，覆蓋在示
 #~ msgid "`.breakpoints` — Extra-small viewport width for phone-sized previews."
 #~ msgstr "`.breakpoints` — 用於手機預覽的超小視窗寬度。"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Extra-small viewport width (20em / 320px)."
-#~ msgstr "超小視窗寬度 (20em / 320px))。"
+
 
 #, fuzzy, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12274,25 +12268,13 @@ msgctxt "docs.api:prose"
 msgid "Something went wrong."
 msgstr "發生錯誤。"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Background colour utilities for semantic and component-aligned names."
-#~ msgstr "用於語義與組件對齊名稱的背景顏色工具。"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Border colour utilities for semantic and component-aligned names."
-#~ msgstr "用於語義與組件對齊名稱的邊框顏色工具。"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Alias of `--text-*` for text colour utilities."
-#~ msgstr "`--text-*` 在文字顏色工具中的別名。"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Text colour utilities for semantic and component-aligned names."
-#~ msgstr "用於語義與組件對齊名稱的文字顏色工具。"
+
+
+
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12434,10 +12416,7 @@ msgstr "發生錯誤。"
 #~ msgid "Sets its own `gap` between stacked messages; chaining a `-gap-*` spacing utility modifier overrides that built-in value."
 #~ msgstr "在堆疊訊息之間設定其自身的 `gap`；串接 `-gap-*` 間距工具修飾子會覆蓋該內建值。"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "An individual message; its `-type-*` picks the hint, error, success, or screen-reader-only variant."
-#~ msgstr "單一訊息；其 `-type-*` 可選擇提示、錯誤、成功或僅供螢幕閱讀器使用的變體。"
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12494,10 +12473,7 @@ msgstr "發生錯誤。"
 #~ msgid "Two"
 #~ msgstr "二"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Gap utilities across short and long spacing-step spellings."
-#~ msgstr "支援短寫與長寫間距步階拼寫的間隙工具。"
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12599,20 +12575,11 @@ msgstr "發生錯誤。"
 #~ msgid "The logo system: `.instui-logo` sizing plus the shared `-logo-<name>` painter that masks a product logo (in `currentColor`) before any element, preserving the logo's own aspect ratio instead of a fixed 1:1 box."
 #~ msgstr "圖示系統：`.instui-icon` 大小設定，以及共享的 `-icon-<name>` 繪製器，會在任何元素之前以遮罩方式渲染字形（在 `currentColor` 中）。"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Extra-small viewport width for phone-sized previews."
-#~ msgstr "用於手機預覽的超小視窗寬度。"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Instructure product logos as CSS image tokens: `--instui-logo-<product>-<layout>-<mode>` holds a data-URI SVG, so a logo paints via e.g. `background-image: var(--instui-logo-canvas-horizontal-color)`."
-#~ msgstr "Instructure 產品標誌作為 CSS 圖像 token：`--instui-logo-<product>-<layout>-<mode>` 包含 data-URI SVG，因此標誌可透過例如 `background-image: var(--instui-logo-canvas-horizontal-color)` 來繪製。"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
-#~ msgstr "原始基礎色板的選用工具類別：`.instui-bg-`/`fg-`/`border-primitive-color-<name>` 從原始色彩 token 塗色，另有 `font-family`/`font-weight` 為原始字型 token 的工具。這些保留在語意工具之外以維持語意覆寫的純粹性。"
+
+
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12639,15 +12606,9 @@ msgstr "發生錯誤。"
 #~ msgid "`.--display-flex` — Display and text-align utilities — `.--display-<value>` and `.--text-align-<value>` — as composable, global classes, usable bare or chained onto any component."
 #~ msgstr "`.--display-flex` — 顯示及文字對齊工具 — `.--display-<value>` 與 `.--text-align-<value>` — 作為可組合的全域類別，可單獨使用或串接於任何元件上。"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Display utilities: `block`, `inline-block`, `inline`, `flex`, `inline-flex`, and `none`."
-#~ msgstr "顯示工具：`block`、`inline-block`、`inline`、`flex`、`inline-flex` 以及 `none`。"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Text-alignment utilities: `start`, `center`, `end`, and `justify`."
-#~ msgstr "文字對齊工具：`start`、`center`、`end` 以及 `justify`。"
+
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12749,370 +12710,151 @@ msgstr "發生錯誤。"
 #~ msgid "`.logos` — Instructure product logos as CSS image tokens: `--instui-logo-<product>-<layout>-<mode>` holds a data-URI SVG, so a logo paints via e.g. `background-image: var(--instui-logo-canvas-horizontal-color)`."
 #~ msgstr "`.logos` — 將 Instructure 產品標誌作為 CSS 圖像代幣：`--instui-logo-<product>-<layout>-<mode>` 包含 data-URI SVG，因此可透過例如 `background-image: var(--instui-logo-canvas-horizontal-color)` 繪製標誌。"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas horizontal logo (color)."
-#~ msgstr "canvas 橫向標誌（彩色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas horizontal logo (dark)."
-#~ msgstr "canvas 橫向標誌（深色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas horizontal logo (full-color)."
-#~ msgstr "canvas 橫向標誌（全彩）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas horizontal logo (reversed)."
-#~ msgstr "canvas 橫向標誌（反白）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas icon logo (color)."
-#~ msgstr "canvas 圖示標誌（彩色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas icon logo (current-color)."
-#~ msgstr "canvas 圖示標誌（當前顏色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas icon logo (dark)."
-#~ msgstr "canvas 圖示標誌（深色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas icon logo (reversed)."
-#~ msgstr "canvas 圖示標誌（反白）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas stacked logo (color)."
-#~ msgstr "canvas 堆疊標誌（彩色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas stacked logo (dark)."
-#~ msgstr "canvas 堆疊標誌（深色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas stacked logo (full-color)."
-#~ msgstr "canvas 堆疊標誌（全彩）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas stacked logo (reversed)."
-#~ msgstr "canvas 堆疊標誌（反白）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai horizontal logo (dark)."
-#~ msgstr "igniteai 橫向標誌（深色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai horizontal logo (full-color)."
-#~ msgstr "igniteai 橫向標誌（全彩）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai horizontal logo (reversed)."
-#~ msgstr "igniteai 橫向標誌（反白）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai icon logo (color)."
-#~ msgstr "igniteai 圖示標誌（彩色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai icon logo (current-color)."
-#~ msgstr "igniteai 圖示標誌（當前顏色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai icon logo (dark)."
-#~ msgstr "igniteai 圖示標誌（深色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai icon logo (reversed)."
-#~ msgstr "igniteai 圖示標誌（反白）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure horizontal logo (dark)."
-#~ msgstr "instructure 橫向標誌（深色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure horizontal logo (full-color)."
-#~ msgstr "instructure 橫向標誌（全彩）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure horizontal logo (full-color-reversed)."
-#~ msgstr "instructure 橫向標誌（全彩，反白）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure horizontal logo (reversed)."
-#~ msgstr "instructure 橫向標誌（反白）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (current-color)."
-#~ msgstr "instructure 單點圖示標誌（當前顏色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (dark)."
-#~ msgstr "instructure 單點圖示標誌（深色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (full-color)."
-#~ msgstr "instructure 單點圖示標誌（全彩）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (full-color-bg)."
-#~ msgstr "instructure 單點圖示標誌（全彩背景）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (reversed)."
-#~ msgstr "instructure 單點圖示標誌（反白）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (reversed-bg)."
-#~ msgstr "instructure 單點圖示標誌（反白背景）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (current-color)."
-#~ msgstr "instructure 三點圖示標誌（當前顏色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (dark)."
-#~ msgstr "instructure 三點圖示標誌（深色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (full-color)."
-#~ msgstr "instructure 三點圖示標誌（全彩）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (full-color-bg)."
-#~ msgstr "instructure 三點圖示標誌（全彩背景）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (reversed)."
-#~ msgstr "instructure 三點圖示標誌（反白）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (reversed-bg)."
-#~ msgstr "instructure 三點圖示標誌（反白背景）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform horizontal logo (dark)."
-#~ msgstr "learnplatform 橫向標誌（深色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform horizontal logo (full-color)."
-#~ msgstr "learnplatform 橫向標誌（全彩）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform horizontal logo (light)."
-#~ msgstr "learnplatform 橫向標誌（淺色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform horizontal logo (reversed)."
-#~ msgstr "learnplatform 橫向標誌（反白）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform icon logo (color)."
-#~ msgstr "learnplatform 圖示標誌（彩色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform icon logo (current-color)."
-#~ msgstr "learnplatform 圖示標誌（當前顏色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform icon logo (dark)."
-#~ msgstr "learnplatform 圖示標誌（深色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform icon logo (reversed)."
-#~ msgstr "learnplatform 圖示標誌（反白）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery horizontal logo (color)."
-#~ msgstr "mastery 橫向標誌（彩色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery horizontal logo (dark)."
-#~ msgstr "mastery 橫向標誌（深色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery horizontal logo (full-color)."
-#~ msgstr "mastery 橫向標誌（全彩）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery horizontal logo (reversed)."
-#~ msgstr "mastery 橫向標誌（反白）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery icon logo (color)."
-#~ msgstr "mastery 圖示標誌（彩色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery icon logo (current-color)."
-#~ msgstr "mastery 圖示標誌（當前顏色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery icon logo (dark)."
-#~ msgstr "mastery 圖示標誌（深色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery icon logo (reversed)."
-#~ msgstr "mastery 圖示標誌（反白）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery stacked logo (color)."
-#~ msgstr "mastery 堆疊標誌（彩色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery stacked logo (dark)."
-#~ msgstr "mastery 堆疊標誌（深色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery stacked logo (full-color)."
-#~ msgstr "mastery 堆疊標誌（全彩）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery stacked logo (reversed)."
-#~ msgstr "mastery 堆疊標誌（反白）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken horizontal logo (full-color)."
-#~ msgstr "pantoken 橫向標誌（全彩）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken horizontal logo (reversed)."
-#~ msgstr "pantoken 橫向標誌（反白）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken icon logo (color)."
-#~ msgstr "pantoken 圖示標誌（彩色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken icon logo (current-color)."
-#~ msgstr "pantoken 圖示標誌（當前顏色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken icon logo (dark)."
-#~ msgstr "pantoken 圖示標誌（深色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken icon logo (reversed)."
-#~ msgstr "pantoken 圖示標誌（反白）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment horizontal logo (color)."
-#~ msgstr "parchment 橫向標誌（彩色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment horizontal logo (dark)."
-#~ msgstr "parchment 橫向標誌（深色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment horizontal logo (full-color)."
-#~ msgstr "parchment 橫向標誌（全彩）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment horizontal logo (reversed)."
-#~ msgstr "parchment 橫向標誌（反白）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment icon logo (color)."
-#~ msgstr "parchment 圖示標誌（彩色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment icon logo (current-color)."
-#~ msgstr "parchment 圖示標誌（當前顏色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment icon logo (dark)."
-#~ msgstr "parchment 圖示標誌（深色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment icon logo (reversed)."
-#~ msgstr "parchment 圖示標誌（反白）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment stacked logo (color)."
-#~ msgstr "parchment 堆疊標誌（彩色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment stacked logo (dark)."
-#~ msgstr "parchment 堆疊標誌（深色）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment stacked logo (full-color)."
-#~ msgstr "parchment 堆疊標誌（全彩）。"
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment stacked logo (reversed)."
-#~ msgstr "parchment 堆疊標誌（反白）。"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -13359,10 +13101,7 @@ msgstr "發生錯誤。"
 #~ msgid "`.instui-bg-primitive-color-white` — Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
 #~ msgstr "`.instui-bg-primitive-color-white` — Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-&lt;name&gt;` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Primitive-painted box."
-#~ msgstr "原始繪製的方塊。"
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -13654,15 +13393,9 @@ msgstr "發生錯誤。"
 #~ msgid "Padded box with a large top margin."
 #~ msgstr "有內邊距且頂部外距大的方塊。"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Margin utilities across short, legacy-long, and fully long spellings."
-#~ msgstr "提供邊距工具類，支援短寫、舊式長寫與完整長寫拼法。"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Padding utilities across short, legacy-long, and fully long spellings."
-#~ msgstr "提供內距工具類，支援短寫、舊式長寫與完整長寫拼法。"
+
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -14114,10 +13847,7 @@ msgstr "發生錯誤。"
 #~ msgid "**Group:** Plugins · **Source:** [visual-debug.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/utilities/visual-debug/visual-debug.css)"
 #~ msgstr "**群組:** 外掛 · **來源:** [visual-debug.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/utilities/visual-debug/visual-debug.css)"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Outlined child."
-#~ msgstr "有外框的子項。"
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -33159,3 +32889,1329 @@ msgstr "syncSpinner"
 msgctxt "docs.api:text"
 msgid "initSpinner"
 msgstr "initSpinner"
+
+# Obsolete entry preserved before reactivation:
+# #, fuzzy, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Swap the status glyph for a custom icon (e.g. `-icon-megaphone`)."
+# #~ msgstr "用自訂圖示替換狀態圖示（例如 `-icon-megaphone`），在變體的彩色色條上保持為白色。"
+#: css/alert.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Swap the status glyph for a custom icon (e.g. `-icon-megaphone`)."
+msgstr "將狀態圖示替換為自訂圖示（例如 `-icon-megaphone`)。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Extra-small viewport width for phone-sized previews."
+# #~ msgstr "用於手機預覽的超小視窗寬度。"
+#: css/breakpoints.md css/index.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Extra-small viewport width for phone-sized previews."
+msgstr "用於手機預覽的超小視窗寬度。"
+
+#: css/breakpoints.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Import `@pantoken/plugin-custom-components/custom-components.css`."
+msgstr "匯入 `@pantoken/plugin-custom-components/custom-components.css`。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Extra-small viewport width (20em / 320px)."
+# #~ msgstr "超小視窗寬度 (20em / 320px))。"
+#: css/breakpoints.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Extra-small viewport width (20em / 320px)."
+msgstr "超小視窗寬度 (20em / 320px))。"
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--bg-*`"
+msgstr "系列：`.--bg-*`"
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-*`"
+msgstr "系列：`.--border-*`"
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--color-*`"
+msgstr "系列：`.--color-*`"
+
+#: css/color.md css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--text-*`"
+msgstr "系列：`.--text-*`"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Background colour utilities for semantic and component-aligned names."
+# #~ msgstr "用於語義與組件對齊名稱的背景顏色工具。"
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Background colour utilities for semantic and component-aligned names."
+msgstr "用於語義與組件對齊名稱的背景顏色工具。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Border colour utilities for semantic and component-aligned names."
+# #~ msgstr "用於語義與組件對齊名稱的邊框顏色工具。"
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Border colour utilities for semantic and component-aligned names."
+msgstr "用於語義與組件對齊名稱的邊框顏色工具。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Alias of `--text-*` for text colour utilities."
+# #~ msgstr "`--text-*` 在文字顏色工具中的別名。"
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Alias of `--text-*` for text colour utilities."
+msgstr "`--text-*` 在文字顏色工具中的別名。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Text colour utilities for semantic and component-aligned names."
+# #~ msgstr "用於語義與組件對齊名稱的文字顏色工具。"
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Text colour utilities for semantic and component-aligned names."
+msgstr "用於語義與組件對齊名稱的文字顏色工具。"
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays a hint."
+msgstr "顯示提示。"
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Visually hides a message without removing it from the accessibility tree."
+msgstr "在視覺上隱藏訊息，但不將其從無障礙樹中移除。"
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays a success message."
+msgstr "顯示成功訊息。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "An individual message; its `-type-*` picks the hint, error, success, or screen-reader-only variant."
+# #~ msgstr "單一訊息；其 `-type-*` 可選擇提示、錯誤、成功或僅供螢幕閱讀器使用的變體。"
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "An individual message; its `-type-*` picks the hint, error, success, or screen-reader-only variant."
+msgstr "單一訊息；其 `-type-*` 可選擇提示、錯誤、成功或僅供螢幕閱讀器使用的變體。"
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the status glyph for error and success messages."
+msgstr "為錯誤和成功訊息繪製狀態圖示。"
+
+#: css/form-field.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the decorative required-field asterisk."
+msgstr "繪製裝飾性的必填欄位星號。"
+
+#: css/gap.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--gap-*`"
+msgstr "系列：`.--gap-*`"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Gap utilities across short and long spacing-step spellings."
+# #~ msgstr "支援短寫與長寫間距步階拼寫的間隙工具。"
+#: css/gap.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Gap utilities across short and long spacing-step spellings."
+msgstr "支援短寫與長寫間距步階拼寫的間隙工具。"
+
+#: css/index.md css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Token-backed typography, border, opacity, and elevation utilities."
+msgstr "以權杖為基礎的字體、邊框、不透明度和浮層公用程式。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Instructure product logos as CSS image tokens: `--instui-logo-<product>-<layout>-<mode>` holds a data-URI SVG, so a logo paints via e.g. `background-image: var(--instui-logo-canvas-horizontal-color)`."
+# #~ msgstr "Instructure 產品標誌作為 CSS 圖像 token：`--instui-logo-<product>-<layout>-<mode>` 包含 data-URI SVG，因此標誌可透過例如 `background-image: var(--instui-logo-canvas-horizontal-color)` 來繪製。"
+#: css/index.md css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Instructure product logos as CSS image tokens: `--instui-logo-<product>-<layout>-<mode>` holds a data-URI SVG, so a logo paints via e.g. `background-image: var(--instui-logo-canvas-horizontal-color)`."
+msgstr "Instructure 產品標誌作為 CSS 圖像 token：`--instui-logo-<product>-<layout>-<mode>` 包含 data-URI SVG，因此標誌可透過例如 `background-image: var(--instui-logo-canvas-horizontal-color)` 來繪製。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
+# #~ msgstr "原始基礎色板的選用工具類別：`.instui-bg-`/`fg-`/`border-primitive-color-<name>` 從原始色彩 token 塗色，另有 `font-family`/`font-weight` 為原始字型 token 的工具。這些保留在語意工具之外以維持語意覆寫的純粹性。"
+#: css/index.md css/primitives.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
+msgstr "原始基礎色板的選用工具類別：`.instui-bg-`/`fg-`/`border-primitive-color-<name>` 從原始色彩 token 塗色，另有 `font-family`/`font-weight` 為原始字型 token 的工具。這些保留在語意工具之外以維持語意覆寫的純粹性。"
+
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--display-*`"
+msgstr "系列：`.--display-*`"
+
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--text-align-*`"
+msgstr "系列：`.--text-align-*`"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Display utilities: `block`, `inline-block`, `inline`, `flex`, `inline-flex`, and `none`."
+# #~ msgstr "顯示工具：`block`、`inline-block`、`inline`、`flex`、`inline-flex` 以及 `none`。"
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Display utilities: `block`, `inline-block`, `inline`, `flex`, `inline-flex`, and `none`."
+msgstr "顯示工具：`block`、`inline-block`、`inline`、`flex`、`inline-flex` 以及 `none`。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Text-alignment utilities: `start`, `center`, `end`, and `justify`."
+# #~ msgstr "文字對齊工具：`start`、`center`、`end` 以及 `justify`。"
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Text-alignment utilities: `start`, `center`, `end`, and `justify`."
+msgstr "文字對齊工具：`start`、`center`、`end` 以及 `justify`。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas horizontal logo (color)."
+# #~ msgstr "canvas 橫向標誌（彩色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas horizontal logo (color)."
+msgstr "canvas 橫向標誌（彩色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas horizontal logo (dark)."
+# #~ msgstr "canvas 橫向標誌（深色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas horizontal logo (dark)."
+msgstr "canvas 橫向標誌（深色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas horizontal logo (full-color)."
+# #~ msgstr "canvas 橫向標誌（全彩）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas horizontal logo (full-color)."
+msgstr "canvas 橫向標誌（全彩）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas horizontal logo (reversed)."
+# #~ msgstr "canvas 橫向標誌（反白）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas horizontal logo (reversed)."
+msgstr "canvas 橫向標誌（反白）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas icon logo (color)."
+# #~ msgstr "canvas 圖示標誌（彩色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas icon logo (color)."
+msgstr "canvas 圖示標誌（彩色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas icon logo (current-color)."
+# #~ msgstr "canvas 圖示標誌（當前顏色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas icon logo (current-color)."
+msgstr "canvas 圖示標誌（當前顏色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas icon logo (dark)."
+# #~ msgstr "canvas 圖示標誌（深色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas icon logo (dark)."
+msgstr "canvas 圖示標誌（深色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas icon logo (reversed)."
+# #~ msgstr "canvas 圖示標誌（反白）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas icon logo (reversed)."
+msgstr "canvas 圖示標誌（反白）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas stacked logo (color)."
+# #~ msgstr "canvas 堆疊標誌（彩色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas stacked logo (color)."
+msgstr "canvas 堆疊標誌（彩色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas stacked logo (dark)."
+# #~ msgstr "canvas 堆疊標誌（深色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas stacked logo (dark)."
+msgstr "canvas 堆疊標誌（深色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas stacked logo (full-color)."
+# #~ msgstr "canvas 堆疊標誌（全彩）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas stacked logo (full-color)."
+msgstr "canvas 堆疊標誌（全彩）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas stacked logo (reversed)."
+# #~ msgstr "canvas 堆疊標誌（反白）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas stacked logo (reversed)."
+msgstr "canvas 堆疊標誌（反白）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai horizontal logo (dark)."
+# #~ msgstr "igniteai 橫向標誌（深色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai horizontal logo (dark)."
+msgstr "igniteai 橫向標誌（深色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai horizontal logo (full-color)."
+# #~ msgstr "igniteai 橫向標誌（全彩）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai horizontal logo (full-color)."
+msgstr "igniteai 橫向標誌（全彩）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai horizontal logo (reversed)."
+# #~ msgstr "igniteai 橫向標誌（反白）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai horizontal logo (reversed)."
+msgstr "igniteai 橫向標誌（反白）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai icon logo (color)."
+# #~ msgstr "igniteai 圖示標誌（彩色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai icon logo (color)."
+msgstr "igniteai 圖示標誌（彩色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai icon logo (current-color)."
+# #~ msgstr "igniteai 圖示標誌（當前顏色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai icon logo (current-color)."
+msgstr "igniteai 圖示標誌（當前顏色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai icon logo (dark)."
+# #~ msgstr "igniteai 圖示標誌（深色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai icon logo (dark)."
+msgstr "igniteai 圖示標誌（深色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai icon logo (reversed)."
+# #~ msgstr "igniteai 圖示標誌（反白）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai icon logo (reversed)."
+msgstr "igniteai 圖示標誌（反白）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure horizontal logo (dark)."
+# #~ msgstr "instructure 橫向標誌（深色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure horizontal logo (dark)."
+msgstr "instructure 橫向標誌（深色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure horizontal logo (full-color)."
+# #~ msgstr "instructure 橫向標誌（全彩）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure horizontal logo (full-color)."
+msgstr "instructure 橫向標誌（全彩）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure horizontal logo (full-color-reversed)."
+# #~ msgstr "instructure 橫向標誌（全彩，反白）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure horizontal logo (full-color-reversed)."
+msgstr "instructure 橫向標誌（全彩，反白）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure horizontal logo (reversed)."
+# #~ msgstr "instructure 橫向標誌（反白）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure horizontal logo (reversed)."
+msgstr "instructure 橫向標誌（反白）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (current-color)."
+# #~ msgstr "instructure 單點圖示標誌（當前顏色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (current-color)."
+msgstr "instructure 單點圖示標誌（當前顏色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (dark)."
+# #~ msgstr "instructure 單點圖示標誌（深色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (dark)."
+msgstr "instructure 單點圖示標誌（深色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (full-color)."
+# #~ msgstr "instructure 單點圖示標誌（全彩）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (full-color)."
+msgstr "instructure 單點圖示標誌（全彩）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (full-color-bg)."
+# #~ msgstr "instructure 單點圖示標誌（全彩背景）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (full-color-bg)."
+msgstr "instructure 單點圖示標誌（全彩背景）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (reversed)."
+# #~ msgstr "instructure 單點圖示標誌（反白）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (reversed)."
+msgstr "instructure 單點圖示標誌（反白）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (reversed-bg)."
+# #~ msgstr "instructure 單點圖示標誌（反白背景）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (reversed-bg)."
+msgstr "instructure 單點圖示標誌（反白背景）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (current-color)."
+# #~ msgstr "instructure 三點圖示標誌（當前顏色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (current-color)."
+msgstr "instructure 三點圖示標誌（當前顏色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (dark)."
+# #~ msgstr "instructure 三點圖示標誌（深色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (dark)."
+msgstr "instructure 三點圖示標誌（深色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (full-color)."
+# #~ msgstr "instructure 三點圖示標誌（全彩）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (full-color)."
+msgstr "instructure 三點圖示標誌（全彩）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (full-color-bg)."
+# #~ msgstr "instructure 三點圖示標誌（全彩背景）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (full-color-bg)."
+msgstr "instructure 三點圖示標誌（全彩背景）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (reversed)."
+# #~ msgstr "instructure 三點圖示標誌（反白）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (reversed)."
+msgstr "instructure 三點圖示標誌（反白）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (reversed-bg)."
+# #~ msgstr "instructure 三點圖示標誌（反白背景）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (reversed-bg)."
+msgstr "instructure 三點圖示標誌（反白背景）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform horizontal logo (dark)."
+# #~ msgstr "learnplatform 橫向標誌（深色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform horizontal logo (dark)."
+msgstr "learnplatform 橫向標誌（深色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform horizontal logo (full-color)."
+# #~ msgstr "learnplatform 橫向標誌（全彩）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform horizontal logo (full-color)."
+msgstr "learnplatform 橫向標誌（全彩）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform horizontal logo (light)."
+# #~ msgstr "learnplatform 橫向標誌（淺色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform horizontal logo (light)."
+msgstr "learnplatform 橫向標誌（淺色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform horizontal logo (reversed)."
+# #~ msgstr "learnplatform 橫向標誌（反白）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform horizontal logo (reversed)."
+msgstr "learnplatform 橫向標誌（反白）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform icon logo (color)."
+# #~ msgstr "learnplatform 圖示標誌（彩色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform icon logo (color)."
+msgstr "learnplatform 圖示標誌（彩色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform icon logo (current-color)."
+# #~ msgstr "learnplatform 圖示標誌（當前顏色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform icon logo (current-color)."
+msgstr "learnplatform 圖示標誌（當前顏色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform icon logo (dark)."
+# #~ msgstr "learnplatform 圖示標誌（深色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform icon logo (dark)."
+msgstr "learnplatform 圖示標誌（深色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform icon logo (reversed)."
+# #~ msgstr "learnplatform 圖示標誌（反白）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform icon logo (reversed)."
+msgstr "learnplatform 圖示標誌（反白）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery horizontal logo (color)."
+# #~ msgstr "mastery 橫向標誌（彩色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery horizontal logo (color)."
+msgstr "mastery 橫向標誌（彩色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery horizontal logo (dark)."
+# #~ msgstr "mastery 橫向標誌（深色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery horizontal logo (dark)."
+msgstr "mastery 橫向標誌（深色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery horizontal logo (full-color)."
+# #~ msgstr "mastery 橫向標誌（全彩）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery horizontal logo (full-color)."
+msgstr "mastery 橫向標誌（全彩）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery horizontal logo (reversed)."
+# #~ msgstr "mastery 橫向標誌（反白）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery horizontal logo (reversed)."
+msgstr "mastery 橫向標誌（反白）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery icon logo (color)."
+# #~ msgstr "mastery 圖示標誌（彩色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery icon logo (color)."
+msgstr "mastery 圖示標誌（彩色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery icon logo (current-color)."
+# #~ msgstr "mastery 圖示標誌（當前顏色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery icon logo (current-color)."
+msgstr "mastery 圖示標誌（當前顏色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery icon logo (dark)."
+# #~ msgstr "mastery 圖示標誌（深色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery icon logo (dark)."
+msgstr "mastery 圖示標誌（深色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery icon logo (reversed)."
+# #~ msgstr "mastery 圖示標誌（反白）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery icon logo (reversed)."
+msgstr "mastery 圖示標誌（反白）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery stacked logo (color)."
+# #~ msgstr "mastery 堆疊標誌（彩色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery stacked logo (color)."
+msgstr "mastery 堆疊標誌（彩色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery stacked logo (dark)."
+# #~ msgstr "mastery 堆疊標誌（深色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery stacked logo (dark)."
+msgstr "mastery 堆疊標誌（深色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery stacked logo (full-color)."
+# #~ msgstr "mastery 堆疊標誌（全彩）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery stacked logo (full-color)."
+msgstr "mastery 堆疊標誌（全彩）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery stacked logo (reversed)."
+# #~ msgstr "mastery 堆疊標誌（反白）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery stacked logo (reversed)."
+msgstr "mastery 堆疊標誌（反白）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken horizontal logo (full-color)."
+# #~ msgstr "pantoken 橫向標誌（全彩）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken horizontal logo (full-color)."
+msgstr "pantoken 橫向標誌（全彩）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken horizontal logo (reversed)."
+# #~ msgstr "pantoken 橫向標誌（反白）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken horizontal logo (reversed)."
+msgstr "pantoken 橫向標誌（反白）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken icon logo (color)."
+# #~ msgstr "pantoken 圖示標誌（彩色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken icon logo (color)."
+msgstr "pantoken 圖示標誌（彩色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken icon logo (current-color)."
+# #~ msgstr "pantoken 圖示標誌（當前顏色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken icon logo (current-color)."
+msgstr "pantoken 圖示標誌（當前顏色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken icon logo (dark)."
+# #~ msgstr "pantoken 圖示標誌（深色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken icon logo (dark)."
+msgstr "pantoken 圖示標誌（深色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken icon logo (reversed)."
+# #~ msgstr "pantoken 圖示標誌（反白）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken icon logo (reversed)."
+msgstr "pantoken 圖示標誌（反白）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment horizontal logo (color)."
+# #~ msgstr "parchment 橫向標誌（彩色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment horizontal logo (color)."
+msgstr "parchment 橫向標誌（彩色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment horizontal logo (dark)."
+# #~ msgstr "parchment 橫向標誌（深色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment horizontal logo (dark)."
+msgstr "parchment 橫向標誌（深色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment horizontal logo (full-color)."
+# #~ msgstr "parchment 橫向標誌（全彩）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment horizontal logo (full-color)."
+msgstr "parchment 橫向標誌（全彩）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment horizontal logo (reversed)."
+# #~ msgstr "parchment 橫向標誌（反白）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment horizontal logo (reversed)."
+msgstr "parchment 橫向標誌（反白）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment icon logo (color)."
+# #~ msgstr "parchment 圖示標誌（彩色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment icon logo (color)."
+msgstr "parchment 圖示標誌（彩色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment icon logo (current-color)."
+# #~ msgstr "parchment 圖示標誌（當前顏色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment icon logo (current-color)."
+msgstr "parchment 圖示標誌（當前顏色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment icon logo (dark)."
+# #~ msgstr "parchment 圖示標誌（深色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment icon logo (dark)."
+msgstr "parchment 圖示標誌（深色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment icon logo (reversed)."
+# #~ msgstr "parchment 圖示標誌（反白）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment icon logo (reversed)."
+msgstr "parchment 圖示標誌（反白）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment stacked logo (color)."
+# #~ msgstr "parchment 堆疊標誌（彩色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment stacked logo (color)."
+msgstr "parchment 堆疊標誌（彩色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment stacked logo (dark)."
+# #~ msgstr "parchment 堆疊標誌（深色）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment stacked logo (dark)."
+msgstr "parchment 堆疊標誌（深色）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment stacked logo (full-color)."
+# #~ msgstr "parchment 堆疊標誌（全彩）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment stacked logo (full-color)."
+msgstr "parchment 堆疊標誌（全彩）。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment stacked logo (reversed)."
+# #~ msgstr "parchment 堆疊標誌（反白）。"
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment stacked logo (reversed)."
+msgstr "parchment 堆疊標誌（反白）。"
+
+#: css/number-input.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the decrement button's masked chevron."
+msgstr "繪製減少按鈕的遮罩箭頭。"
+
+#: css/pagination.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Mutes an arrow marked as disabled."
+msgstr "將標示為停用的箭頭調暗。"
+
+#: css/pagination.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Mutes a disabled native arrow button."
+msgstr "將停用的原生箭頭按鈕調暗。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Outlined child."
+# #~ msgstr "有外框的子項。"
+#: css/plugins/visual-debug.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Outlined child."
+msgstr "有外框的子項。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Primitive-painted box."
+# #~ msgstr "原始繪製的方塊。"
+#: css/primitives.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Primitive-painted box."
+msgstr "原始繪製的方塊。"
+
+#: css/segmented-control.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the following-segment arrow."
+msgstr "繪製下一區段箭頭。"
+
+#: css/segmented-control.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the preceding-segment arrow."
+msgstr "繪製上一區段箭頭。"
+
+#: css/skeleton-loader.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Paints the animated shimmer over the placeholder."
+msgstr "在預留位置上繪製動畫閃爍效果。"
+
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--m*`"
+msgstr "系列：`.--m*`"
+
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--p*`"
+msgstr "系列：`.--p*`"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Margin utilities across short, legacy-long, and fully long spellings."
+# #~ msgstr "提供邊距工具類，支援短寫、舊式長寫與完整長寫拼法。"
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Margin utilities across short, legacy-long, and fully long spellings."
+msgstr "提供邊距工具類，支援短寫、舊式長寫與完整長寫拼法。"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Padding utilities across short, legacy-long, and fully long spellings."
+# #~ msgstr "提供內距工具類，支援短寫、舊式長寫與完整長寫拼法。"
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Padding utilities across short, legacy-long, and fully long spellings."
+msgstr "提供內距工具類，支援短寫、舊式長寫與完整長寫拼法。"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-radius-*`"
+msgstr "系列：`.--border-radius-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-width-*`"
+msgstr "系列：`.--border-width-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--elevation-*`"
+msgstr "系列：`.--elevation-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-family-*`"
+msgstr "系列：`.--font-family-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-size-*`"
+msgstr "系列：`.--font-size-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-style-*`"
+msgstr "系列：`.--font-style-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-weight-*`"
+msgstr "系列：`.--font-weight-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--line-height-*`"
+msgstr "系列：`.--line-height-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--opacity-*`"
+msgstr "系列：`.--opacity-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the border radius."
+msgstr "設定邊框圓角。"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the border width."
+msgstr "設定邊框寬度。"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the elevation shadow."
+msgstr "設定立體陰影。"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font family."
+msgstr "設定字型家族。"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font size."
+msgstr "設定字型大小。"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font style."
+msgstr "設定字型樣式。"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font weight."
+msgstr "設定字型粗細。"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the line height."
+msgstr "設定行高。"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the opacity."
+msgstr "設定不透明度。"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Apply a typography preset or alias."
+msgstr "套用排版預設或別名。"
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble below the trigger."
+msgstr "將氣泡放置在觸發元件下方。"
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble at the inline end."
+msgstr "將氣泡放置在行內結尾。"
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble at the inline start."
+msgstr "將氣泡放置在行內開頭。"
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Reveals the bubble."
+msgstr "顯示氣泡。"
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Bridges the gap between the bubble and trigger."
+msgstr "填補氣泡與觸發元件之間的間隙。"
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Marks a selected item."
+msgstr "標記已選取的項目。"
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Draws the disclosure chevron for an expandable item."
+msgstr "繪製可展開項目的展開式 V 型箭頭。"
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Styles an item selected through ARIA."
+msgstr "為透過 ARIA 選取的項目套用樣式。"
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The overflow indicator used by `text-overflow`."
+msgstr "由`text-overflow`使用的溢出指示器。"
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The maximum number of lines before truncation."
+msgstr "截斷前的最大行數。"
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Clamping relies on `-webkit-line-clamp` with `display: -webkit-box`, paired with the standard `line-clamp`."
+msgstr "截斷功能依賴`-webkit-line-clamp`搭配`display: -webkit-box`，並與標準`line-clamp`搭配使用。"
+
+#: css/two-column.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays the divider."
+msgstr "顯示分隔線。"
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The base CSS selector, inferred or authored with `@selector`. Absent for generated roots."
+msgstr "基礎 CSS 選擇器，可推斷或使用`@selector`撰寫。產生的根元素中不會出現。"
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "CSS-derived selector contexts, independent of authored `@related` declarations."
+msgstr "CSS 衍生的選擇器內容，不受撰寫的`@related`宣告影響。"
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Source-ordered custom occurrences and their portable declarations."
+msgstr "依來源順序排列的自訂出現位置及其可攜式宣告。"

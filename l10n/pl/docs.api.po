@@ -1323,10 +1323,10 @@ msgid "A cautionary message."
 msgstr "Ostrzegawczy komunikat."
 
 #: css/alert.md
-#, fuzzy, no-c-format
+#, no-c-format
 msgctxt "docs.api:prose"
 msgid "Swap the status glyph for a custom icon (e.g. `-icon-megaphone`)."
-msgstr "Zamień glyph stanu na niestandardową ikonę (np. `-icon-megaphone`), zachowaną na biało na kolorowym pasku wariantu."
+msgstr "Zastąp symbol statusu niestandardową ikoną (np. `-icon-megaphone`))."
 
 #: css/alert.md
 #, no-c-format
@@ -36257,3 +36257,339 @@ msgstr "initSpinner"
 msgctxt "docs.api:prose"
 msgid "Keep a spinner synchronized when its CSS animation starts or restarts."
 msgstr "Utrzymuj synchronizację wskaźnika ładowania, gdy jego animacja CSS zaczyna się od nowa lub jest ponownie uruchamiana."
+
+#: css/breakpoints.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Import `@pantoken/plugin-custom-components/custom-components.css`."
+msgstr "Zaimportuj `@pantoken/plugin-custom-components/custom-components.css`."
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--bg-*`"
+msgstr "Rodzina: `.--bg-*`"
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-*`"
+msgstr "Rodzina: `.--border-*`"
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--color-*`"
+msgstr "Rodzina: `.--color-*`"
+
+#: css/color.md css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--text-*`"
+msgstr "Rodzina: `.--text-*`"
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays a hint."
+msgstr "Wyświetla podpowiedź."
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Visually hides a message without removing it from the accessibility tree."
+msgstr "Wizualnie ukrywa komunikat bez usuwania go z drzewa dostępności."
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays a success message."
+msgstr "Wyświetla komunikat o powodzeniu."
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the status glyph for error and success messages."
+msgstr "Renderuje symbol statusu dla komunikatów o błędach i powodzeniu."
+
+#: css/form-field.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the decorative required-field asterisk."
+msgstr "Renderuje dekoracyjną gwiazdkę pola wymaganej."
+
+#: css/gap.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--gap-*`"
+msgstr "Rodzina: `.--gap-*`"
+
+#: css/index.md css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Token-backed typography, border, opacity, and elevation utilities."
+msgstr "Narzędzia typografii, obramowania, przezroczystości i elewacji oparte na tokenach."
+
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--display-*`"
+msgstr "Rodzina: `.--display-*`"
+
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--text-align-*`"
+msgstr "Rodzina: `.--text-align-*`"
+
+#: css/number-input.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the decrement button's masked chevron."
+msgstr "Renderuje maskowany szewron przycisku zmniejszania."
+
+#: css/pagination.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Mutes an arrow marked as disabled."
+msgstr "Przyciemnia strzałkę oznaczoną jako wyłączoną."
+
+#: css/pagination.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Mutes a disabled native arrow button."
+msgstr "Przyciemnia wyłączony natywny przycisk ze strzałką."
+
+#: css/segmented-control.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the following-segment arrow."
+msgstr "Renderuje strzałkę następnego segmentu."
+
+#: css/segmented-control.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the preceding-segment arrow."
+msgstr "Renderuje strzałkę poprzedzającego segmentu."
+
+#: css/skeleton-loader.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Paints the animated shimmer over the placeholder."
+msgstr "Maluje animowany połysk nad symbolem zastępczym."
+
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--m*`"
+msgstr "Rodzina: `.--m*`"
+
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--p*`"
+msgstr "Rodzina: `.--p*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-radius-*`"
+msgstr "Rodzina: `.--border-radius-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-width-*`"
+msgstr "Rodzina: `.--border-width-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--elevation-*`"
+msgstr "Rodzina: `.--elevation-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-family-*`"
+msgstr "Rodzina: `.--font-family-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-size-*`"
+msgstr "Rodzina: `.--font-size-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-style-*`"
+msgstr "Rodzina: `.--font-style-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-weight-*`"
+msgstr "Rodzina: `.--font-weight-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--line-height-*`"
+msgstr "Rodzina: `.--line-height-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--opacity-*`"
+msgstr "Rodzina: `.--opacity-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the border radius."
+msgstr "Ustaw promień obramowania."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the border width."
+msgstr "Ustaw szerokość obramowania."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the elevation shadow."
+msgstr "Ustaw cień podniesienia."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font family."
+msgstr "Ustaw rodzinę czcionek."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font size."
+msgstr "Ustaw rozmiar czcionki."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font style."
+msgstr "Ustaw styl czcionki."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font weight."
+msgstr "Ustaw grubość czcionki."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the line height."
+msgstr "Ustaw wysokość wiersza."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the opacity."
+msgstr "Ustaw nieprzezroczystość."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Apply a typography preset or alias."
+msgstr "Zastosuj preset typografii lub alias."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble below the trigger."
+msgstr "Umieszcza dymek poniżej elementu wyzwalającego."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble at the inline end."
+msgstr "Umieszcza dymek na końcu wiersza."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble at the inline start."
+msgstr "Umieszcza dymek na początku wiersza."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Reveals the bubble."
+msgstr "Pokazuje dymek."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Bridges the gap between the bubble and trigger."
+msgstr "Mostkuje odstęp między dymkiem a elementem wyzwalającym."
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Marks a selected item."
+msgstr "Oznacza wybrany element."
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Draws the disclosure chevron for an expandable item."
+msgstr "Rysuje strzałkę rozwinięcia dla rozszerzalnego elementu."
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Styles an item selected through ARIA."
+msgstr "Nadaje styl elementowi wybranemu przez ARIA."
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The overflow indicator used by `text-overflow`."
+msgstr "Wskaźnik przepełnienia używany przez `text-overflow`. "
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The maximum number of lines before truncation."
+msgstr "Maksymalna liczba wierszy przed obcięciem."
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Clamping relies on `-webkit-line-clamp` with `display: -webkit-box`, paired with the standard `line-clamp`."
+msgstr "Obcinanie opiera się na `-webkit-line-clamp` z `display: -webkit-box`, w połączeniu ze standardowym `line-clamp`."
+
+#: css/two-column.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays the divider."
+msgstr "Wyświetla rozdzielacz."
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The base CSS selector, inferred or authored with `@selector`. Absent for generated roots."
+msgstr "Bazowy selektor CSS, wywnioskowany lub zdefiniowany za pomocą `@selector`. Nie występuje w przypadku wygenerowanych korzeni."
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "CSS-derived selector contexts, independent of authored `@related` declarations."
+msgstr "Konteksty selektorów pochodzące z CSS, niezależne od zdefiniowanych deklaracji `@related`."
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Source-ordered custom occurrences and their portable declarations."
+msgstr "Własne wystąpienia uporządkowane według źródła oraz ich przenośne deklaracje."

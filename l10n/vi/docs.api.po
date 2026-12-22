@@ -11874,10 +11874,7 @@ msgstr "Một nút \"xem toàn màn hình\" hiện khi rê chuột, phủ lên k
 #~ msgid "This component's CSS renders and works on its own; pair it with `@pantoken/interactions` to add the interactive behavior. Its `-timeout` modifier is driven by that behavior. See the [modifier table below](#modifiers)."
 #~ msgstr "CSS của thành phần này hiển thị và hoạt động độc lập; ghép nó với `@pantoken/interactions` để thêm hành vi tương tác. Bộ sửa `-timeout` của nó được điều khiển bởi hành vi đó. Xem [bảng bộ sửa phía dưới](#modifiers)."
 
-#, fuzzy, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Swap the status glyph for a custom icon (e.g. `-icon-megaphone`)."
-#~ msgstr "Thay biểu tượng trạng thái bằng một biểu tượng tùy chỉnh (ví dụ `-icon-megaphone`), giữ màu trắng trên thanh màu của biến thể."
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12074,10 +12071,7 @@ msgstr "Một nút \"xem toàn màn hình\" hiện khi rê chuột, phủ lên k
 #~ msgid "`.breakpoints` — Extra-small viewport width for phone-sized previews."
 #~ msgstr "`.breakpoints` — Chiều rộng khung nhìn rất nhỏ cho bản xem trước kích thước điện thoại."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Extra-small viewport width (20em / 320px)."
-#~ msgstr "Chiều rộng khung nhìn rất nhỏ (20em / 320px)."
+
 
 #, fuzzy, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12274,25 +12268,13 @@ msgctxt "docs.api:prose"
 msgid "Something went wrong."
 msgstr "Đã xảy ra lỗi."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Background colour utilities for semantic and component-aligned names."
-#~ msgstr "Các tiện ích màu nền cho tên theo ngữ nghĩa và phù hợp với thành phần."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Border colour utilities for semantic and component-aligned names."
-#~ msgstr "Các tiện ích màu viền cho tên theo ngữ nghĩa và phù hợp với thành phần."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Alias of `--text-*` for text colour utilities."
-#~ msgstr "Bí danh của `--text-*` cho các tiện ích màu chữ."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Text colour utilities for semantic and component-aligned names."
-#~ msgstr "Các tiện ích màu chữ cho tên theo ngữ nghĩa và phù hợp với thành phần."
+
+
+
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12434,10 +12416,7 @@ msgstr "Đã xảy ra lỗi."
 #~ msgid "Sets its own `gap` between stacked messages; chaining a `-gap-*` spacing utility modifier overrides that built-in value."
 #~ msgstr "Tự đặt `gap` của chính nó giữa các thông báo xếp chồng; nối chuỗi một bộ điều chỉnh khoảng cách `-gap-*` sẽ ghi đè giá trị tích hợp đó."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "An individual message; its `-type-*` picks the hint, error, success, or screen-reader-only variant."
-#~ msgstr "Một thông báo riêng lẻ; `-type-*` của nó chọn biến thể gợi ý, lỗi, thành công hoặc chỉ-hiển-thị-trình-đọc-màn-hình."
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12494,10 +12473,7 @@ msgstr "Đã xảy ra lỗi."
 #~ msgid "Two"
 #~ msgstr "Hai"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Gap utilities across short and long spacing-step spellings."
-#~ msgstr "Tiện ích gap cho cả cách viết bước khoảng cách ngắn và dài."
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12599,20 +12575,11 @@ msgstr "Đã xảy ra lỗi."
 #~ msgid "The logo system: `.instui-logo` sizing plus the shared `-logo-<name>` painter that masks a product logo (in `currentColor`) before any element, preserving the logo's own aspect ratio instead of a fixed 1:1 box."
 #~ msgstr "Hệ thống biểu tượng: kích thước `.instui-icon` cộng bộ vẽ chung `-icon-<name>` che phủ glyph (trong `currentColor`) trước bất kỳ phần tử nào."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Extra-small viewport width for phone-sized previews."
-#~ msgstr "Chiều rộng khung nhìn rất nhỏ cho bản xem trước kích thước điện thoại."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Instructure product logos as CSS image tokens: `--instui-logo-<product>-<layout>-<mode>` holds a data-URI SVG, so a logo paints via e.g. `background-image: var(--instui-logo-canvas-horizontal-color)`."
-#~ msgstr "Logo sản phẩm Instructure dưới dạng token ảnh CSS: `--instui-logo-<product>-<layout>-<mode>` chứa data-URI SVG, vì vậy logo có thể hiển thị bằng ví dụ `background-image: var(--instui-logo-canvas-horizontal-color)`."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
-#~ msgstr "Lớp tiện ích tùy chọn cho bảng màu primitive: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` tô màu từ các token màu primitive, cộng với tiện ích `font-family`/`font-weight` cho token font primitive. Để riêng khỏi các tiện ích ngữ nghĩa để ghi đè ở đó vẫn chỉ mang tính ngữ nghĩa."
+
+
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12639,15 +12606,9 @@ msgstr "Đã xảy ra lỗi."
 #~ msgid "`.--display-flex` — Display and text-align utilities — `.--display-<value>` and `.--text-align-<value>` — as composable, global classes, usable bare or chained onto any component."
 #~ msgstr "`.--display-flex` — Tiện ích hiển thị và căn chỉnh văn bản — `.--display-<value>` và `.--text-align-<value>` — dưới dạng các lớp toàn cục có thể kết hợp, dùng độc lập hoặc nối vào bất kỳ thành phần nào."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Display utilities: `block`, `inline-block`, `inline`, `flex`, `inline-flex`, and `none`."
-#~ msgstr "Tiện ích hiển thị: `block`, `inline-block`, `inline`, `flex`, `inline-flex` và `none`."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Text-alignment utilities: `start`, `center`, `end`, and `justify`."
-#~ msgstr "Tiện ích căn chỉnh văn bản: `start`, `center`, `end` và `justify`."
+
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12749,370 +12710,151 @@ msgstr "Đã xảy ra lỗi."
 #~ msgid "`.logos` — Instructure product logos as CSS image tokens: `--instui-logo-<product>-<layout>-<mode>` holds a data-URI SVG, so a logo paints via e.g. `background-image: var(--instui-logo-canvas-horizontal-color)`."
 #~ msgstr "`.logos` — Logo sản phẩm Instructure dưới dạng token hình ảnh CSS: `--instui-logo-<product>-<layout>-<mode>` chứa một SVG data-URI, nên một logo được vẽ ví dụ bằng `background-image: var(--instui-logo-canvas-horizontal-color)`."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas horizontal logo (color)."
-#~ msgstr "canvas logo ngang (màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas horizontal logo (dark)."
-#~ msgstr "canvas logo ngang (tối)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas horizontal logo (full-color)."
-#~ msgstr "canvas logo ngang (toàn màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas horizontal logo (reversed)."
-#~ msgstr "canvas logo ngang (đảo màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas icon logo (color)."
-#~ msgstr "canvas logo biểu tượng (màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas icon logo (current-color)."
-#~ msgstr "canvas logo biểu tượng (màu hiện tại)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas icon logo (dark)."
-#~ msgstr "canvas logo biểu tượng (tối)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas icon logo (reversed)."
-#~ msgstr "canvas logo biểu tượng (đảo màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas stacked logo (color)."
-#~ msgstr "canvas logo xếp chồng (màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas stacked logo (dark)."
-#~ msgstr "canvas logo xếp chồng (tối)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas stacked logo (full-color)."
-#~ msgstr "canvas logo xếp chồng (toàn màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas stacked logo (reversed)."
-#~ msgstr "canvas logo xếp chồng (đảo màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai horizontal logo (dark)."
-#~ msgstr "igniteai logo ngang (tối)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai horizontal logo (full-color)."
-#~ msgstr "igniteai logo ngang (toàn màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai horizontal logo (reversed)."
-#~ msgstr "igniteai logo ngang (đảo màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai icon logo (color)."
-#~ msgstr "igniteai logo biểu tượng (màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai icon logo (current-color)."
-#~ msgstr "igniteai logo biểu tượng (màu hiện tại)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai icon logo (dark)."
-#~ msgstr "igniteai logo biểu tượng (tối)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai icon logo (reversed)."
-#~ msgstr "igniteai logo biểu tượng (đảo màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure horizontal logo (dark)."
-#~ msgstr "instructure logo ngang (tối)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure horizontal logo (full-color)."
-#~ msgstr "instructure logo ngang (toàn màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure horizontal logo (full-color-reversed)."
-#~ msgstr "instructure logo ngang (toàn màu - đảo)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure horizontal logo (reversed)."
-#~ msgstr "instructure logo ngang (đảo màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (current-color)."
-#~ msgstr "instructure logo icon-single-dot (màu hiện tại)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (dark)."
-#~ msgstr "instructure logo icon-single-dot (tối)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (full-color)."
-#~ msgstr "instructure logo icon-single-dot (toàn màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (full-color-bg)."
-#~ msgstr "instructure logo icon-single-dot (toàn màu - nền)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (reversed)."
-#~ msgstr "instructure logo icon-single-dot (đảo màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (reversed-bg)."
-#~ msgstr "instructure logo icon-single-dot (đảo màu - nền)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (current-color)."
-#~ msgstr "instructure logo icon-three-dot (màu hiện tại)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (dark)."
-#~ msgstr "instructure logo icon-three-dot (tối)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (full-color)."
-#~ msgstr "instructure logo icon-three-dot (toàn màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (full-color-bg)."
-#~ msgstr "instructure logo icon-three-dot (toàn màu - nền)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (reversed)."
-#~ msgstr "instructure logo icon-three-dot (đảo màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (reversed-bg)."
-#~ msgstr "instructure logo icon-three-dot (đảo màu - nền)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform horizontal logo (dark)."
-#~ msgstr "learnplatform logo ngang (tối)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform horizontal logo (full-color)."
-#~ msgstr "learnplatform logo ngang (toàn màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform horizontal logo (light)."
-#~ msgstr "learnplatform logo ngang (sáng)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform horizontal logo (reversed)."
-#~ msgstr "learnplatform logo ngang (đảo màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform icon logo (color)."
-#~ msgstr "learnplatform logo biểu tượng (màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform icon logo (current-color)."
-#~ msgstr "learnplatform logo biểu tượng (màu hiện tại)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform icon logo (dark)."
-#~ msgstr "learnplatform logo biểu tượng (tối)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform icon logo (reversed)."
-#~ msgstr "learnplatform logo biểu tượng (đảo màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery horizontal logo (color)."
-#~ msgstr "mastery logo ngang (màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery horizontal logo (dark)."
-#~ msgstr "mastery logo ngang (tối)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery horizontal logo (full-color)."
-#~ msgstr "mastery logo ngang (toàn màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery horizontal logo (reversed)."
-#~ msgstr "mastery logo ngang (đảo màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery icon logo (color)."
-#~ msgstr "mastery logo biểu tượng (màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery icon logo (current-color)."
-#~ msgstr "mastery logo biểu tượng (màu hiện tại)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery icon logo (dark)."
-#~ msgstr "mastery logo biểu tượng (tối)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery icon logo (reversed)."
-#~ msgstr "mastery logo biểu tượng (đảo màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery stacked logo (color)."
-#~ msgstr "mastery logo xếp chồng (màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery stacked logo (dark)."
-#~ msgstr "mastery logo xếp chồng (tối)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery stacked logo (full-color)."
-#~ msgstr "mastery logo xếp chồng (toàn màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery stacked logo (reversed)."
-#~ msgstr "mastery logo xếp chồng (đảo màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken horizontal logo (full-color)."
-#~ msgstr "pantoken logo ngang (toàn màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken horizontal logo (reversed)."
-#~ msgstr "pantoken logo ngang (đảo màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken icon logo (color)."
-#~ msgstr "pantoken logo biểu tượng (màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken icon logo (current-color)."
-#~ msgstr "pantoken logo biểu tượng (màu hiện tại)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken icon logo (dark)."
-#~ msgstr "pantoken logo biểu tượng (tối)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken icon logo (reversed)."
-#~ msgstr "pantoken logo biểu tượng (đảo màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment horizontal logo (color)."
-#~ msgstr "parchment logo ngang (màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment horizontal logo (dark)."
-#~ msgstr "parchment logo ngang (tối)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment horizontal logo (full-color)."
-#~ msgstr "parchment logo ngang (toàn màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment horizontal logo (reversed)."
-#~ msgstr "parchment logo ngang (đảo màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment icon logo (color)."
-#~ msgstr "parchment logo biểu tượng (màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment icon logo (current-color)."
-#~ msgstr "parchment logo biểu tượng (màu hiện tại)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment icon logo (dark)."
-#~ msgstr "parchment logo biểu tượng (tối)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment icon logo (reversed)."
-#~ msgstr "parchment logo biểu tượng (đảo màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment stacked logo (color)."
-#~ msgstr "parchment logo xếp chồng (màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment stacked logo (dark)."
-#~ msgstr "parchment logo xếp chồng (tối)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment stacked logo (full-color)."
-#~ msgstr "parchment logo xếp chồng (toàn màu)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment stacked logo (reversed)."
-#~ msgstr "parchment logo xếp chồng (đảo màu)."
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -13359,10 +13101,7 @@ msgstr "Đã xảy ra lỗi."
 #~ msgid "`.instui-bg-primitive-color-white` — Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
 #~ msgstr "`.instui-bg-primitive-color-white` — Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-&lt;name&gt;` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Primitive-painted box."
-#~ msgstr "Hộp được sơn nguyên thủy."
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -13654,15 +13393,9 @@ msgstr "Đã xảy ra lỗi."
 #~ msgid "Padded box with a large top margin."
 #~ msgstr "Hộp có padding với lề trên lớn."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Margin utilities across short, legacy-long, and fully long spellings."
-#~ msgstr "Các tiện ích margin theo dạng viết tắt, dạng dài cũ và dạng dài đầy đủ."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Padding utilities across short, legacy-long, and fully long spellings."
-#~ msgstr "Các tiện ích padding theo dạng viết tắt, dạng dài cũ và dạng dài đầy đủ."
+
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -14114,10 +13847,7 @@ msgstr "Đã xảy ra lỗi."
 #~ msgid "**Group:** Plugins · **Source:** [visual-debug.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/utilities/visual-debug/visual-debug.css)"
 #~ msgstr "**Nhóm:** Plugins · **Nguồn:** [visual-debug.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/utilities/visual-debug/visual-debug.css)"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Outlined child."
-#~ msgstr "Phần tử con có viền."
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -33172,3 +32902,1329 @@ msgstr "initSpinner"
 msgctxt "docs.api:prose"
 msgid "Keep a spinner synchronized when its CSS animation starts or restarts."
 msgstr "Giữ đồng bộ con quay khi hoạt ảnh CSS bắt đầu hoặc khởi động lại."
+
+# Obsolete entry preserved before reactivation:
+# #, fuzzy, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Swap the status glyph for a custom icon (e.g. `-icon-megaphone`)."
+# #~ msgstr "Thay biểu tượng trạng thái bằng một biểu tượng tùy chỉnh (ví dụ `-icon-megaphone`), giữ màu trắng trên thanh màu của biến thể."
+#: css/alert.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Swap the status glyph for a custom icon (e.g. `-icon-megaphone`)."
+msgstr "Thay thế biểu tượng trạng thái bằng biểu tượng tùy chỉnh (ví dụ: `-icon-megaphone`)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Extra-small viewport width for phone-sized previews."
+# #~ msgstr "Chiều rộng khung nhìn rất nhỏ cho bản xem trước kích thước điện thoại."
+#: css/breakpoints.md css/index.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Extra-small viewport width for phone-sized previews."
+msgstr "Chiều rộng khung nhìn rất nhỏ cho bản xem trước kích thước điện thoại."
+
+#: css/breakpoints.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Import `@pantoken/plugin-custom-components/custom-components.css`."
+msgstr "Nhập `@pantoken/plugin-custom-components/custom-components.css`."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Extra-small viewport width (20em / 320px)."
+# #~ msgstr "Chiều rộng khung nhìn rất nhỏ (20em / 320px)."
+#: css/breakpoints.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Extra-small viewport width (20em / 320px)."
+msgstr "Chiều rộng khung nhìn rất nhỏ (20em / 320px)."
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--bg-*`"
+msgstr "Họ: `.--bg-*`"
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-*`"
+msgstr "Họ: `.--border-*`"
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--color-*`"
+msgstr "Họ: `.--color-*`"
+
+#: css/color.md css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--text-*`"
+msgstr "Họ: `.--text-*`"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Background colour utilities for semantic and component-aligned names."
+# #~ msgstr "Các tiện ích màu nền cho tên theo ngữ nghĩa và phù hợp với thành phần."
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Background colour utilities for semantic and component-aligned names."
+msgstr "Các tiện ích màu nền cho tên theo ngữ nghĩa và phù hợp với thành phần."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Border colour utilities for semantic and component-aligned names."
+# #~ msgstr "Các tiện ích màu viền cho tên theo ngữ nghĩa và phù hợp với thành phần."
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Border colour utilities for semantic and component-aligned names."
+msgstr "Các tiện ích màu viền cho tên theo ngữ nghĩa và phù hợp với thành phần."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Alias of `--text-*` for text colour utilities."
+# #~ msgstr "Bí danh của `--text-*` cho các tiện ích màu chữ."
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Alias of `--text-*` for text colour utilities."
+msgstr "Bí danh của `--text-*` cho các tiện ích màu chữ."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Text colour utilities for semantic and component-aligned names."
+# #~ msgstr "Các tiện ích màu chữ cho tên theo ngữ nghĩa và phù hợp với thành phần."
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Text colour utilities for semantic and component-aligned names."
+msgstr "Các tiện ích màu chữ cho tên theo ngữ nghĩa và phù hợp với thành phần."
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays a hint."
+msgstr "Hiển thị gợi ý."
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Visually hides a message without removing it from the accessibility tree."
+msgstr "Ẩn thông báo về mặt trực quan mà không loại bỏ khỏi cây khả năng truy cập."
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays a success message."
+msgstr "Hiển thị thông báo thành công."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "An individual message; its `-type-*` picks the hint, error, success, or screen-reader-only variant."
+# #~ msgstr "Một thông báo riêng lẻ; `-type-*` của nó chọn biến thể gợi ý, lỗi, thành công hoặc chỉ-hiển-thị-trình-đọc-màn-hình."
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "An individual message; its `-type-*` picks the hint, error, success, or screen-reader-only variant."
+msgstr "Một thông báo riêng lẻ; `-type-*` của nó chọn biến thể gợi ý, lỗi, thành công hoặc chỉ-hiển-thị-trình-đọc-màn-hình."
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the status glyph for error and success messages."
+msgstr "Hiển thị biểu tượng trạng thái cho các thông báo lỗi và thành công."
+
+#: css/form-field.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the decorative required-field asterisk."
+msgstr "Hiển thị dấu hoa thị trang trí cho trường bắt buộc."
+
+#: css/gap.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--gap-*`"
+msgstr "Họ: `.--gap-*`"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Gap utilities across short and long spacing-step spellings."
+# #~ msgstr "Tiện ích gap cho cả cách viết bước khoảng cách ngắn và dài."
+#: css/gap.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Gap utilities across short and long spacing-step spellings."
+msgstr "Tiện ích gap cho cả cách viết bước khoảng cách ngắn và dài."
+
+#: css/index.md css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Token-backed typography, border, opacity, and elevation utilities."
+msgstr "Các tiện ích kiểu chữ, viền, độ mờ và độ nâng được hỗ trợ bằng token."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Instructure product logos as CSS image tokens: `--instui-logo-<product>-<layout>-<mode>` holds a data-URI SVG, so a logo paints via e.g. `background-image: var(--instui-logo-canvas-horizontal-color)`."
+# #~ msgstr "Logo sản phẩm Instructure dưới dạng token ảnh CSS: `--instui-logo-<product>-<layout>-<mode>` chứa data-URI SVG, vì vậy logo có thể hiển thị bằng ví dụ `background-image: var(--instui-logo-canvas-horizontal-color)`."
+#: css/index.md css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Instructure product logos as CSS image tokens: `--instui-logo-<product>-<layout>-<mode>` holds a data-URI SVG, so a logo paints via e.g. `background-image: var(--instui-logo-canvas-horizontal-color)`."
+msgstr "Logo sản phẩm Instructure dưới dạng token ảnh CSS: `--instui-logo-<product>-<layout>-<mode>` chứa data-URI SVG, vì vậy logo có thể hiển thị bằng ví dụ `background-image: var(--instui-logo-canvas-horizontal-color)`."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
+# #~ msgstr "Lớp tiện ích tùy chọn cho bảng màu primitive: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` tô màu từ các token màu primitive, cộng với tiện ích `font-family`/`font-weight` cho token font primitive. Để riêng khỏi các tiện ích ngữ nghĩa để ghi đè ở đó vẫn chỉ mang tính ngữ nghĩa."
+#: css/index.md css/primitives.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
+msgstr "Lớp tiện ích tùy chọn cho bảng màu primitive: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` tô màu từ các token màu primitive, cộng với tiện ích `font-family`/`font-weight` cho token font primitive. Để riêng khỏi các tiện ích ngữ nghĩa để ghi đè ở đó vẫn chỉ mang tính ngữ nghĩa."
+
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--display-*`"
+msgstr "Họ: `.--display-*`"
+
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--text-align-*`"
+msgstr "Họ: `.--text-align-*`"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Display utilities: `block`, `inline-block`, `inline`, `flex`, `inline-flex`, and `none`."
+# #~ msgstr "Tiện ích hiển thị: `block`, `inline-block`, `inline`, `flex`, `inline-flex` và `none`."
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Display utilities: `block`, `inline-block`, `inline`, `flex`, `inline-flex`, and `none`."
+msgstr "Tiện ích hiển thị: `block`, `inline-block`, `inline`, `flex`, `inline-flex` và `none`."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Text-alignment utilities: `start`, `center`, `end`, and `justify`."
+# #~ msgstr "Tiện ích căn chỉnh văn bản: `start`, `center`, `end` và `justify`."
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Text-alignment utilities: `start`, `center`, `end`, and `justify`."
+msgstr "Tiện ích căn chỉnh văn bản: `start`, `center`, `end` và `justify`."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas horizontal logo (color)."
+# #~ msgstr "canvas logo ngang (màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas horizontal logo (color)."
+msgstr "canvas logo ngang (màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas horizontal logo (dark)."
+# #~ msgstr "canvas logo ngang (tối)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas horizontal logo (dark)."
+msgstr "canvas logo ngang (tối)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas horizontal logo (full-color)."
+# #~ msgstr "canvas logo ngang (toàn màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas horizontal logo (full-color)."
+msgstr "canvas logo ngang (toàn màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas horizontal logo (reversed)."
+# #~ msgstr "canvas logo ngang (đảo màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas horizontal logo (reversed)."
+msgstr "canvas logo ngang (đảo màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas icon logo (color)."
+# #~ msgstr "canvas logo biểu tượng (màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas icon logo (color)."
+msgstr "canvas logo biểu tượng (màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas icon logo (current-color)."
+# #~ msgstr "canvas logo biểu tượng (màu hiện tại)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas icon logo (current-color)."
+msgstr "canvas logo biểu tượng (màu hiện tại)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas icon logo (dark)."
+# #~ msgstr "canvas logo biểu tượng (tối)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas icon logo (dark)."
+msgstr "canvas logo biểu tượng (tối)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas icon logo (reversed)."
+# #~ msgstr "canvas logo biểu tượng (đảo màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas icon logo (reversed)."
+msgstr "canvas logo biểu tượng (đảo màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas stacked logo (color)."
+# #~ msgstr "canvas logo xếp chồng (màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas stacked logo (color)."
+msgstr "canvas logo xếp chồng (màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas stacked logo (dark)."
+# #~ msgstr "canvas logo xếp chồng (tối)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas stacked logo (dark)."
+msgstr "canvas logo xếp chồng (tối)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas stacked logo (full-color)."
+# #~ msgstr "canvas logo xếp chồng (toàn màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas stacked logo (full-color)."
+msgstr "canvas logo xếp chồng (toàn màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas stacked logo (reversed)."
+# #~ msgstr "canvas logo xếp chồng (đảo màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas stacked logo (reversed)."
+msgstr "canvas logo xếp chồng (đảo màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai horizontal logo (dark)."
+# #~ msgstr "igniteai logo ngang (tối)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai horizontal logo (dark)."
+msgstr "igniteai logo ngang (tối)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai horizontal logo (full-color)."
+# #~ msgstr "igniteai logo ngang (toàn màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai horizontal logo (full-color)."
+msgstr "igniteai logo ngang (toàn màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai horizontal logo (reversed)."
+# #~ msgstr "igniteai logo ngang (đảo màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai horizontal logo (reversed)."
+msgstr "igniteai logo ngang (đảo màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai icon logo (color)."
+# #~ msgstr "igniteai logo biểu tượng (màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai icon logo (color)."
+msgstr "igniteai logo biểu tượng (màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai icon logo (current-color)."
+# #~ msgstr "igniteai logo biểu tượng (màu hiện tại)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai icon logo (current-color)."
+msgstr "igniteai logo biểu tượng (màu hiện tại)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai icon logo (dark)."
+# #~ msgstr "igniteai logo biểu tượng (tối)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai icon logo (dark)."
+msgstr "igniteai logo biểu tượng (tối)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai icon logo (reversed)."
+# #~ msgstr "igniteai logo biểu tượng (đảo màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai icon logo (reversed)."
+msgstr "igniteai logo biểu tượng (đảo màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure horizontal logo (dark)."
+# #~ msgstr "instructure logo ngang (tối)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure horizontal logo (dark)."
+msgstr "instructure logo ngang (tối)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure horizontal logo (full-color)."
+# #~ msgstr "instructure logo ngang (toàn màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure horizontal logo (full-color)."
+msgstr "instructure logo ngang (toàn màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure horizontal logo (full-color-reversed)."
+# #~ msgstr "instructure logo ngang (toàn màu - đảo)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure horizontal logo (full-color-reversed)."
+msgstr "instructure logo ngang (toàn màu - đảo)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure horizontal logo (reversed)."
+# #~ msgstr "instructure logo ngang (đảo màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure horizontal logo (reversed)."
+msgstr "instructure logo ngang (đảo màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (current-color)."
+# #~ msgstr "instructure logo icon-single-dot (màu hiện tại)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (current-color)."
+msgstr "instructure logo icon-single-dot (màu hiện tại)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (dark)."
+# #~ msgstr "instructure logo icon-single-dot (tối)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (dark)."
+msgstr "instructure logo icon-single-dot (tối)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (full-color)."
+# #~ msgstr "instructure logo icon-single-dot (toàn màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (full-color)."
+msgstr "instructure logo icon-single-dot (toàn màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (full-color-bg)."
+# #~ msgstr "instructure logo icon-single-dot (toàn màu - nền)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (full-color-bg)."
+msgstr "instructure logo icon-single-dot (toàn màu - nền)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (reversed)."
+# #~ msgstr "instructure logo icon-single-dot (đảo màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (reversed)."
+msgstr "instructure logo icon-single-dot (đảo màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (reversed-bg)."
+# #~ msgstr "instructure logo icon-single-dot (đảo màu - nền)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (reversed-bg)."
+msgstr "instructure logo icon-single-dot (đảo màu - nền)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (current-color)."
+# #~ msgstr "instructure logo icon-three-dot (màu hiện tại)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (current-color)."
+msgstr "instructure logo icon-three-dot (màu hiện tại)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (dark)."
+# #~ msgstr "instructure logo icon-three-dot (tối)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (dark)."
+msgstr "instructure logo icon-three-dot (tối)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (full-color)."
+# #~ msgstr "instructure logo icon-three-dot (toàn màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (full-color)."
+msgstr "instructure logo icon-three-dot (toàn màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (full-color-bg)."
+# #~ msgstr "instructure logo icon-three-dot (toàn màu - nền)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (full-color-bg)."
+msgstr "instructure logo icon-three-dot (toàn màu - nền)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (reversed)."
+# #~ msgstr "instructure logo icon-three-dot (đảo màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (reversed)."
+msgstr "instructure logo icon-three-dot (đảo màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (reversed-bg)."
+# #~ msgstr "instructure logo icon-three-dot (đảo màu - nền)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (reversed-bg)."
+msgstr "instructure logo icon-three-dot (đảo màu - nền)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform horizontal logo (dark)."
+# #~ msgstr "learnplatform logo ngang (tối)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform horizontal logo (dark)."
+msgstr "learnplatform logo ngang (tối)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform horizontal logo (full-color)."
+# #~ msgstr "learnplatform logo ngang (toàn màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform horizontal logo (full-color)."
+msgstr "learnplatform logo ngang (toàn màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform horizontal logo (light)."
+# #~ msgstr "learnplatform logo ngang (sáng)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform horizontal logo (light)."
+msgstr "learnplatform logo ngang (sáng)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform horizontal logo (reversed)."
+# #~ msgstr "learnplatform logo ngang (đảo màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform horizontal logo (reversed)."
+msgstr "learnplatform logo ngang (đảo màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform icon logo (color)."
+# #~ msgstr "learnplatform logo biểu tượng (màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform icon logo (color)."
+msgstr "learnplatform logo biểu tượng (màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform icon logo (current-color)."
+# #~ msgstr "learnplatform logo biểu tượng (màu hiện tại)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform icon logo (current-color)."
+msgstr "learnplatform logo biểu tượng (màu hiện tại)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform icon logo (dark)."
+# #~ msgstr "learnplatform logo biểu tượng (tối)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform icon logo (dark)."
+msgstr "learnplatform logo biểu tượng (tối)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform icon logo (reversed)."
+# #~ msgstr "learnplatform logo biểu tượng (đảo màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform icon logo (reversed)."
+msgstr "learnplatform logo biểu tượng (đảo màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery horizontal logo (color)."
+# #~ msgstr "mastery logo ngang (màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery horizontal logo (color)."
+msgstr "mastery logo ngang (màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery horizontal logo (dark)."
+# #~ msgstr "mastery logo ngang (tối)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery horizontal logo (dark)."
+msgstr "mastery logo ngang (tối)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery horizontal logo (full-color)."
+# #~ msgstr "mastery logo ngang (toàn màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery horizontal logo (full-color)."
+msgstr "mastery logo ngang (toàn màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery horizontal logo (reversed)."
+# #~ msgstr "mastery logo ngang (đảo màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery horizontal logo (reversed)."
+msgstr "mastery logo ngang (đảo màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery icon logo (color)."
+# #~ msgstr "mastery logo biểu tượng (màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery icon logo (color)."
+msgstr "mastery logo biểu tượng (màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery icon logo (current-color)."
+# #~ msgstr "mastery logo biểu tượng (màu hiện tại)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery icon logo (current-color)."
+msgstr "mastery logo biểu tượng (màu hiện tại)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery icon logo (dark)."
+# #~ msgstr "mastery logo biểu tượng (tối)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery icon logo (dark)."
+msgstr "mastery logo biểu tượng (tối)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery icon logo (reversed)."
+# #~ msgstr "mastery logo biểu tượng (đảo màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery icon logo (reversed)."
+msgstr "mastery logo biểu tượng (đảo màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery stacked logo (color)."
+# #~ msgstr "mastery logo xếp chồng (màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery stacked logo (color)."
+msgstr "mastery logo xếp chồng (màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery stacked logo (dark)."
+# #~ msgstr "mastery logo xếp chồng (tối)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery stacked logo (dark)."
+msgstr "mastery logo xếp chồng (tối)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery stacked logo (full-color)."
+# #~ msgstr "mastery logo xếp chồng (toàn màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery stacked logo (full-color)."
+msgstr "mastery logo xếp chồng (toàn màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery stacked logo (reversed)."
+# #~ msgstr "mastery logo xếp chồng (đảo màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery stacked logo (reversed)."
+msgstr "mastery logo xếp chồng (đảo màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken horizontal logo (full-color)."
+# #~ msgstr "pantoken logo ngang (toàn màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken horizontal logo (full-color)."
+msgstr "pantoken logo ngang (toàn màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken horizontal logo (reversed)."
+# #~ msgstr "pantoken logo ngang (đảo màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken horizontal logo (reversed)."
+msgstr "pantoken logo ngang (đảo màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken icon logo (color)."
+# #~ msgstr "pantoken logo biểu tượng (màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken icon logo (color)."
+msgstr "pantoken logo biểu tượng (màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken icon logo (current-color)."
+# #~ msgstr "pantoken logo biểu tượng (màu hiện tại)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken icon logo (current-color)."
+msgstr "pantoken logo biểu tượng (màu hiện tại)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken icon logo (dark)."
+# #~ msgstr "pantoken logo biểu tượng (tối)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken icon logo (dark)."
+msgstr "pantoken logo biểu tượng (tối)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken icon logo (reversed)."
+# #~ msgstr "pantoken logo biểu tượng (đảo màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken icon logo (reversed)."
+msgstr "pantoken logo biểu tượng (đảo màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment horizontal logo (color)."
+# #~ msgstr "parchment logo ngang (màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment horizontal logo (color)."
+msgstr "parchment logo ngang (màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment horizontal logo (dark)."
+# #~ msgstr "parchment logo ngang (tối)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment horizontal logo (dark)."
+msgstr "parchment logo ngang (tối)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment horizontal logo (full-color)."
+# #~ msgstr "parchment logo ngang (toàn màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment horizontal logo (full-color)."
+msgstr "parchment logo ngang (toàn màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment horizontal logo (reversed)."
+# #~ msgstr "parchment logo ngang (đảo màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment horizontal logo (reversed)."
+msgstr "parchment logo ngang (đảo màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment icon logo (color)."
+# #~ msgstr "parchment logo biểu tượng (màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment icon logo (color)."
+msgstr "parchment logo biểu tượng (màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment icon logo (current-color)."
+# #~ msgstr "parchment logo biểu tượng (màu hiện tại)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment icon logo (current-color)."
+msgstr "parchment logo biểu tượng (màu hiện tại)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment icon logo (dark)."
+# #~ msgstr "parchment logo biểu tượng (tối)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment icon logo (dark)."
+msgstr "parchment logo biểu tượng (tối)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment icon logo (reversed)."
+# #~ msgstr "parchment logo biểu tượng (đảo màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment icon logo (reversed)."
+msgstr "parchment logo biểu tượng (đảo màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment stacked logo (color)."
+# #~ msgstr "parchment logo xếp chồng (màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment stacked logo (color)."
+msgstr "parchment logo xếp chồng (màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment stacked logo (dark)."
+# #~ msgstr "parchment logo xếp chồng (tối)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment stacked logo (dark)."
+msgstr "parchment logo xếp chồng (tối)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment stacked logo (full-color)."
+# #~ msgstr "parchment logo xếp chồng (toàn màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment stacked logo (full-color)."
+msgstr "parchment logo xếp chồng (toàn màu)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment stacked logo (reversed)."
+# #~ msgstr "parchment logo xếp chồng (đảo màu)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment stacked logo (reversed)."
+msgstr "parchment logo xếp chồng (đảo màu)."
+
+#: css/number-input.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the decrement button's masked chevron."
+msgstr "Hiển thị ký hiệu chevron được che của nút giảm."
+
+#: css/pagination.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Mutes an arrow marked as disabled."
+msgstr "Làm mờ mũi tên được đánh dấu là bị vô hiệu hóa."
+
+#: css/pagination.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Mutes a disabled native arrow button."
+msgstr "Làm mờ một nút mũi tên gốc bị vô hiệu hóa."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Outlined child."
+# #~ msgstr "Phần tử con có viền."
+#: css/plugins/visual-debug.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Outlined child."
+msgstr "Phần tử con có viền."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Primitive-painted box."
+# #~ msgstr "Hộp được sơn nguyên thủy."
+#: css/primitives.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Primitive-painted box."
+msgstr "Hộp được sơn nguyên thủy."
+
+#: css/segmented-control.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the following-segment arrow."
+msgstr "Hiển thị mũi tên của đoạn theo sau."
+
+#: css/segmented-control.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the preceding-segment arrow."
+msgstr "Hiển thị mũi tên của đoạn đứng trước."
+
+#: css/skeleton-loader.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Paints the animated shimmer over the placeholder."
+msgstr "Tô hiệu ứng lấp lánh chuyển động trên trình giữ chỗ."
+
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--m*`"
+msgstr "Họ: `.--m*`"
+
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--p*`"
+msgstr "Họ: `.--p*`"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Margin utilities across short, legacy-long, and fully long spellings."
+# #~ msgstr "Các tiện ích margin theo dạng viết tắt, dạng dài cũ và dạng dài đầy đủ."
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Margin utilities across short, legacy-long, and fully long spellings."
+msgstr "Các tiện ích margin theo dạng viết tắt, dạng dài cũ và dạng dài đầy đủ."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Padding utilities across short, legacy-long, and fully long spellings."
+# #~ msgstr "Các tiện ích padding theo dạng viết tắt, dạng dài cũ và dạng dài đầy đủ."
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Padding utilities across short, legacy-long, and fully long spellings."
+msgstr "Các tiện ích padding theo dạng viết tắt, dạng dài cũ và dạng dài đầy đủ."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-radius-*`"
+msgstr "Họ: `.--border-radius-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-width-*`"
+msgstr "Họ: `.--border-width-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--elevation-*`"
+msgstr "Họ: `.--elevation-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-family-*`"
+msgstr "Họ: `.--font-family-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-size-*`"
+msgstr "Họ: `.--font-size-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-style-*`"
+msgstr "Họ: `.--font-style-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-weight-*`"
+msgstr "Họ: `.--font-weight-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--line-height-*`"
+msgstr "Họ: `.--line-height-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--opacity-*`"
+msgstr "Họ: `.--opacity-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the border radius."
+msgstr "Thiết lập bán kính đường viền."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the border width."
+msgstr "Thiết lập độ dày đường viền."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the elevation shadow."
+msgstr "Thiết lập bóng nổi."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font family."
+msgstr "Thiết lập họ phông chữ."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font size."
+msgstr "Thiết lập cỡ phông chữ."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font style."
+msgstr "Thiết lập kiểu phông chữ."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font weight."
+msgstr "Thiết lập độ đậm phông chữ."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the line height."
+msgstr "Thiết lập chiều cao dòng."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the opacity."
+msgstr "Thiết lập độ trong suốt."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Apply a typography preset or alias."
+msgstr "Áp dụng một preset hoặc bí danh kiểu chữ."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble below the trigger."
+msgstr "Đặt bong bóng bên dưới phần kích hoạt."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble at the inline end."
+msgstr "Đặt bong bóng ở cuối dòng nội tuyến."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble at the inline start."
+msgstr "Đặt bong bóng ở đầu dòng nội tuyến."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Reveals the bubble."
+msgstr "Hiển thị bong bóng."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Bridges the gap between the bubble and trigger."
+msgstr "Nối khoảng cách giữa bong bóng và phần kích hoạt."
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Marks a selected item."
+msgstr "Đánh dấu mục đã chọn."
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Draws the disclosure chevron for an expandable item."
+msgstr "Vẽ biểu tượng mũi tên mở rộng cho một mục có thể mở rộng."
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Styles an item selected through ARIA."
+msgstr "Định kiểu mục được chọn thông qua ARIA."
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The overflow indicator used by `text-overflow`."
+msgstr "Chỉ báo tràn được dùng bởi `text-overflow`."
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The maximum number of lines before truncation."
+msgstr "Số dòng tối đa trước khi cắt ngắn."
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Clamping relies on `-webkit-line-clamp` with `display: -webkit-box`, paired with the standard `line-clamp`."
+msgstr "Cắt ngắn dòng dựa trên `-webkit-line-clamp` với `display: -webkit-box`, kết hợp với `line-clamp` tiêu chuẩn."
+
+#: css/two-column.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays the divider."
+msgstr "Hiển thị đường phân cách."
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The base CSS selector, inferred or authored with `@selector`. Absent for generated roots."
+msgstr "Bộ chọn CSS cơ sở, được suy ra hoặc được tạo bằng `@selector`. Không có đối với các gốc được tạo."
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "CSS-derived selector contexts, independent of authored `@related` declarations."
+msgstr "Các ngữ cảnh bộ chọn được suy ra từ CSS, độc lập với các khai báo `@related` do tác giả tạo."
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Source-ordered custom occurrences and their portable declarations."
+msgstr "Các trường hợp tùy chỉnh theo thứ tự trong nguồn và các khai báo di động của chúng."

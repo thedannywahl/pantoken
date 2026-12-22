@@ -11874,10 +11874,7 @@ msgstr "Botwm “gweld sgrîn lawn” sy’n ymddangos wrth hofran, wedi’i orc
 #~ msgid "This component's CSS renders and works on its own; pair it with `@pantoken/interactions` to add the interactive behavior. Its `-timeout` modifier is driven by that behavior. See the [modifier table below](#modifiers)."
 #~ msgstr "Mae CSS y cydran hon yn rendro ac yn gweithio ar ei phen ei hun; pairediwch gydag `@pantoken/interactions` i ychwanegu’r ymddygiad rhyngweithiol. Mae ei foddwyr `-timeout` yn cael ei gyrru gan y ymddygiad hwnnw. Gweler y [tabledi modifier isod](#modifiers)."
 
-#, fuzzy, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Swap the status glyph for a custom icon (e.g. `-icon-megaphone`)."
-#~ msgstr "Cyfnewid y glyph statws am eicon arferol (e.e. `-icon-megaphone`), wedi'i gadw'n wen ar bar lliw y fath."
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12074,10 +12071,7 @@ msgstr "Botwm “gweld sgrîn lawn” sy’n ymddangos wrth hofran, wedi’i orc
 #~ msgid "`.breakpoints` — Extra-small viewport width for phone-sized previews."
 #~ msgstr "`.breakpoints` — Lled ffenestr hynod fach ar gyfer rhagolwg maint ffôn."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Extra-small viewport width (20em / 320px)."
-#~ msgstr "Lled ffenestr hynod fach (20em / 320px)."
+
 
 #, fuzzy, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12274,25 +12268,13 @@ msgctxt "docs.api:prose"
 msgid "Something went wrong."
 msgstr "Aeth rhywbeth o'i le."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Background colour utilities for semantic and component-aligned names."
-#~ msgstr "Offerynnau lliw cefndir ar gyfer enwau semantig ac enwau sy'n gydnaws â chydrannau."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Border colour utilities for semantic and component-aligned names."
-#~ msgstr "Offerynnau lliw ffin ar gyfer enwau semantig ac enwau sy'n gydnaws â chydrannau."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Alias of `--text-*` for text colour utilities."
-#~ msgstr "Alias o `--text-*` ar gyfer offerynnau lliw testun."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Text colour utilities for semantic and component-aligned names."
-#~ msgstr "Offerynnau lliw testun ar gyfer enwau semantig ac enwau sy'n gydnaws â chydrannau."
+
+
+
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12434,10 +12416,7 @@ msgstr "Aeth rhywbeth o'i le."
 #~ msgid "Sets its own `gap` between stacked messages; chaining a `-gap-*` spacing utility modifier overrides that built-in value."
 #~ msgstr "Gosodir ei `gap` ei hun rhwng negeseuon wedi'u stacio; mae clymu modiwleiddydd utiliti bylchiad `-gap-*` yn disodli'r gwerth adeiledig hwnnw."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "An individual message; its `-type-*` picks the hint, error, success, or screen-reader-only variant."
-#~ msgstr "Neges unigol; mae ei `-type-*` yn dewis y newidyn awgrym, gwall, llwyddiant, neu 'ar gyfer darllenwyr sgrîn yn unig'."
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12494,10 +12473,7 @@ msgstr "Aeth rhywbeth o'i le."
 #~ msgid "Two"
 #~ msgstr "Dau"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Gap utilities across short and long spacing-step spellings."
-#~ msgstr "Goffer bwlch ar draws ffurfiau sillafu camau bylchu byr a hir."
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12599,20 +12575,11 @@ msgstr "Aeth rhywbeth o'i le."
 #~ msgid "The logo system: `.instui-logo` sizing plus the shared `-logo-<name>` painter that masks a product logo (in `currentColor`) before any element, preserving the logo's own aspect ratio instead of a fixed 1:1 box."
 #~ msgstr "Y system eicon: maint `.instui-icon` ynghyd â'r paentwr rhannol `-icon-<name>` sy'n guddio glyph (yn `currentColor`) cyn unrhyw elfen."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Extra-small viewport width for phone-sized previews."
-#~ msgstr "Lled ffenestr hynod fach ar gyfer rhagolwg maint ffôn."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Instructure product logos as CSS image tokens: `--instui-logo-<product>-<layout>-<mode>` holds a data-URI SVG, so a logo paints via e.g. `background-image: var(--instui-logo-canvas-horizontal-color)`."
-#~ msgstr "Logotipiau cynnyrch Instructure fel tocynnau delwedd CSS: mae `--instui-logo-<product>-<layout>-<mode>` yn dal data-URI SVG, felly mae logo yn paentio trwy er enghraifft `background-image: var(--instui-logo-canvas-horizontal-color)`."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
-#~ msgstr "Dosbarthiadau defnyddiol optio-i-mewn ar gyfer y palet primal crai: mae `.instui-bg-`/`fg-`/`border-primitive-color-<name>` yn peintio lliw o’r tocynnau lliw primal, ynghyd â defnyddiau `font-family`/`font-weight` ar gyfer tocynnau ffont primal. Wedi’u cadw allan o’r defnyddiau semanteg fel bod gorchmyllyriadau yno yn aros yn semanteg-yn-unig."
+
+
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12639,15 +12606,9 @@ msgstr "Aeth rhywbeth o'i le."
 #~ msgid "`.--display-flex` — Display and text-align utilities — `.--display-<value>` and `.--text-align-<value>` — as composable, global classes, usable bare or chained onto any component."
 #~ msgstr "`.--display-flex` — offerynnau arddangos a alinio-testun — `.--display-<value>` a `.--text-align-<value>` — fel dosbarthiadau byd-eang y gellir eu cyfansoddi, a’u defnyddio’n unig neu eu cadwynu ar unrhyw gydran."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Display utilities: `block`, `inline-block`, `inline`, `flex`, `inline-flex`, and `none`."
-#~ msgstr "Offerynnau arddangos: `block`, `inline-block`, `inline`, `flex`, `inline-flex`, a `none`."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Text-alignment utilities: `start`, `center`, `end`, and `justify`."
-#~ msgstr "Offerynnau alinio testun: `start`, `center`, `end`, a `justify`."
+
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12749,370 +12710,151 @@ msgstr "Aeth rhywbeth o'i le."
 #~ msgid "`.logos` — Instructure product logos as CSS image tokens: `--instui-logo-<product>-<layout>-<mode>` holds a data-URI SVG, so a logo paints via e.g. `background-image: var(--instui-logo-canvas-horizontal-color)`."
 #~ msgstr "`.logos` — logoau cynnyrch Instructure fel tokenau delwedd CSS: `--instui-logo-<product>-<layout>-<mode>` yn cynnwys SVG data-URI, felly caiff logo ei baentio er enghraifft drwy `background-image: var(--instui-logo-canvas-horizontal-color)`."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas horizontal logo (color)."
-#~ msgstr "logo llorweddol canvas (lliw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas horizontal logo (dark)."
-#~ msgstr "logo llorweddol canvas (tywyll)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas horizontal logo (full-color)."
-#~ msgstr "logo llorweddol canvas (llawn-liw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas horizontal logo (reversed)."
-#~ msgstr "logo llorweddol canvas (wedi'i wrthdroi)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas icon logo (color)."
-#~ msgstr "logo eicon canvas (lliw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas icon logo (current-color)."
-#~ msgstr "logo eicon canvas (lliw-cyfredol)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas icon logo (dark)."
-#~ msgstr "logo eicon canvas (tywyll)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas icon logo (reversed)."
-#~ msgstr "logo eicon canvas (wedi'i wrthdroi)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas stacked logo (color)."
-#~ msgstr "logo staciedig canvas (lliw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas stacked logo (dark)."
-#~ msgstr "logo staciedig canvas (tywyll)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas stacked logo (full-color)."
-#~ msgstr "logo staciedig canvas (llawn-liw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas stacked logo (reversed)."
-#~ msgstr "logo staciedig canvas (wedi'i wrthdroi)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai horizontal logo (dark)."
-#~ msgstr "logo llorweddol igniteai (tywyll)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai horizontal logo (full-color)."
-#~ msgstr "logo llorweddol igniteai (llawn-liw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai horizontal logo (reversed)."
-#~ msgstr "logo llorweddol igniteai (wedi'i wrthdroi)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai icon logo (color)."
-#~ msgstr "logo eicon igniteai (lliw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai icon logo (current-color)."
-#~ msgstr "logo eicon igniteai (lliw-cyfredol)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai icon logo (dark)."
-#~ msgstr "logo eicon igniteai (tywyll)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai icon logo (reversed)."
-#~ msgstr "logo eicon igniteai (wedi'i wrthdroi)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure horizontal logo (dark)."
-#~ msgstr "logo llorweddol instructure (tywyll)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure horizontal logo (full-color)."
-#~ msgstr "logo llorweddol instructure (llawn-liw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure horizontal logo (full-color-reversed)."
-#~ msgstr "logo llorweddol instructure (llawn-liw - wedi'i wrthdroi)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure horizontal logo (reversed)."
-#~ msgstr "logo llorweddol instructure (wedi'i wrthdroi)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (current-color)."
-#~ msgstr "logo eicon-pwynt-sengl instructure (lliw-cyfredol)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (dark)."
-#~ msgstr "logo eicon-pwynt-sengl instructure (tywyll)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (full-color)."
-#~ msgstr "logo eicon-pwynt-sengl instructure (llawn-liw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (full-color-bg)."
-#~ msgstr "logo eicon-pwynt-sengl instructure (llawn-liw - cefndir)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (reversed)."
-#~ msgstr "logo eicon-pwynt-sengl instructure (wedi'i wrthdroi)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (reversed-bg)."
-#~ msgstr "logo eicon-pwynt-sengl instructure (wedi'i wrthdroi - cefndir)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (current-color)."
-#~ msgstr "logo eicon-tair-pwynt instructure (lliw-cyfredol)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (dark)."
-#~ msgstr "logo eicon-tair-pwynt instructure (tywyll)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (full-color)."
-#~ msgstr "logo eicon-tair-pwynt instructure (llawn-liw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (full-color-bg)."
-#~ msgstr "logo eicon-tair-pwynt instructure (llawn-liw - cefndir)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (reversed)."
-#~ msgstr "logo eicon-tair-pwynt instructure (wedi'i wrthdroi)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (reversed-bg)."
-#~ msgstr "logo eicon-tair-pwynt instructure (wedi'i wrthdroi - cefndir)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform horizontal logo (dark)."
-#~ msgstr "logo llorweddol learnplatform (tywyll)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform horizontal logo (full-color)."
-#~ msgstr "logo llorweddol learnplatform (llawn-liw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform horizontal logo (light)."
-#~ msgstr "logo llorweddol learnplatform (golau)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform horizontal logo (reversed)."
-#~ msgstr "logo llorweddol learnplatform (wedi'i wrthdroi)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform icon logo (color)."
-#~ msgstr "logo eicon learnplatform (lliw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform icon logo (current-color)."
-#~ msgstr "logo eicon learnplatform (lliw-cyfredol)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform icon logo (dark)."
-#~ msgstr "logo eicon learnplatform (tywyll)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform icon logo (reversed)."
-#~ msgstr "logo eicon learnplatform (wedi'i wrthdroi)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery horizontal logo (color)."
-#~ msgstr "logo llorweddol mastery (lliw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery horizontal logo (dark)."
-#~ msgstr "logo llorweddol mastery (tywyll)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery horizontal logo (full-color)."
-#~ msgstr "logo llorweddol mastery (llawn-liw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery horizontal logo (reversed)."
-#~ msgstr "logo llorweddol mastery (wedi'i wrthdroi)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery icon logo (color)."
-#~ msgstr "logo eicon mastery (lliw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery icon logo (current-color)."
-#~ msgstr "logo eicon mastery (lliw-cyfredol)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery icon logo (dark)."
-#~ msgstr "logo eicon mastery (tywyll)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery icon logo (reversed)."
-#~ msgstr "logo eicon mastery (wedi'i wrthdroi)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery stacked logo (color)."
-#~ msgstr "logo staciedig mastery (lliw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery stacked logo (dark)."
-#~ msgstr "logo staciedig mastery (tywyll)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery stacked logo (full-color)."
-#~ msgstr "logo staciedig mastery (llawn-liw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery stacked logo (reversed)."
-#~ msgstr "logo staciedig mastery (wedi'i wrthdroi)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken horizontal logo (full-color)."
-#~ msgstr "logo llorweddol pantoken (llawn-liw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken horizontal logo (reversed)."
-#~ msgstr "logo llorweddol pantoken (wedi'i wrthdroi)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken icon logo (color)."
-#~ msgstr "logo eicon pantoken (lliw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken icon logo (current-color)."
-#~ msgstr "logo eicon pantoken (lliw-cyfredol)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken icon logo (dark)."
-#~ msgstr "logo eicon pantoken (tywyll)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken icon logo (reversed)."
-#~ msgstr "logo eicon pantoken (wedi'i wrthdroi)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment horizontal logo (color)."
-#~ msgstr "logo llorweddol parchment (lliw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment horizontal logo (dark)."
-#~ msgstr "logo llorweddol parchment (tywyll)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment horizontal logo (full-color)."
-#~ msgstr "logo llorweddol parchment (llawn-liw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment horizontal logo (reversed)."
-#~ msgstr "logo llorweddol parchment (wedi'i wrthdroi)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment icon logo (color)."
-#~ msgstr "logo eicon parchment (lliw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment icon logo (current-color)."
-#~ msgstr "logo eicon parchment (lliw-cyfredol)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment icon logo (dark)."
-#~ msgstr "logo eicon parchment (tywyll)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment icon logo (reversed)."
-#~ msgstr "logo eicon parchment (wedi'i wrthdroi)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment stacked logo (color)."
-#~ msgstr "logo staciedig parchment (lliw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment stacked logo (dark)."
-#~ msgstr "logo staciedig parchment (tywyll)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment stacked logo (full-color)."
-#~ msgstr "logo staciedig parchment (llawn-liw)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment stacked logo (reversed)."
-#~ msgstr "logo staciedig parchment (wedi'i wrthdroi)."
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -13359,10 +13101,7 @@ msgstr "Aeth rhywbeth o'i le."
 #~ msgid "`.instui-bg-primitive-color-white` — Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
 #~ msgstr "`.instui-bg-primitive-color-white` — Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-&lt;name&gt;` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Primitive-painted box."
-#~ msgstr "Bocs wedi'i baentio'n syml."
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -13654,15 +13393,9 @@ msgstr "Aeth rhywbeth o'i le."
 #~ msgid "Padded box with a large top margin."
 #~ msgstr "Blwch wedi'i baddio gyda margîn uchaf mawr."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Margin utilities across short, legacy-long, and fully long spellings."
-#~ msgstr "Cyfleustodau margin ar gyfer ffurfiau byr, traddodiadol-hir, a hir llawn."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Padding utilities across short, legacy-long, and fully long spellings."
-#~ msgstr "Cyfleustodau padio ar gyfer ffurfiau byr, traddodiadol-hir, a hir llawn."
+
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -14114,10 +13847,7 @@ msgstr "Aeth rhywbeth o'i le."
 #~ msgid "**Group:** Plugins · **Source:** [visual-debug.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/utilities/visual-debug/visual-debug.css)"
 #~ msgstr "**Grŵp:** Plugins · **Ffynhonnell:** [visual-debug.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/utilities/visual-debug/visual-debug.css)"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Outlined child."
-#~ msgstr "Plentyn wedi'i amlinellu."
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -33165,3 +32895,1329 @@ msgstr "syncSpinner"
 msgctxt "docs.api:text"
 msgid "initSpinner"
 msgstr "initSpinner"
+
+# Obsolete entry preserved before reactivation:
+# #, fuzzy, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Swap the status glyph for a custom icon (e.g. `-icon-megaphone`)."
+# #~ msgstr "Cyfnewid y glyph statws am eicon arferol (e.e. `-icon-megaphone`), wedi'i gadw'n wen ar bar lliw y fath."
+#: css/alert.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Swap the status glyph for a custom icon (e.g. `-icon-megaphone`)."
+msgstr "Cyfnewidiwch y glyff statws am eicon personol (e.e. `-icon-megaphone`))."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Extra-small viewport width for phone-sized previews."
+# #~ msgstr "Lled ffenestr hynod fach ar gyfer rhagolwg maint ffôn."
+#: css/breakpoints.md css/index.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Extra-small viewport width for phone-sized previews."
+msgstr "Lled ffenestr hynod fach ar gyfer rhagolwg maint ffôn."
+
+#: css/breakpoints.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Import `@pantoken/plugin-custom-components/custom-components.css`."
+msgstr "Mewnforiwch `@pantoken/plugin-custom-components/custom-components.css`."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Extra-small viewport width (20em / 320px)."
+# #~ msgstr "Lled ffenestr hynod fach (20em / 320px)."
+#: css/breakpoints.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Extra-small viewport width (20em / 320px)."
+msgstr "Lled ffenestr hynod fach (20em / 320px)."
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--bg-*`"
+msgstr "Teulu: `.--bg-*`"
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-*`"
+msgstr "Teulu: `.--border-*`"
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--color-*`"
+msgstr "Teulu: `.--color-*`"
+
+#: css/color.md css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--text-*`"
+msgstr "Teulu: `.--text-*`"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Background colour utilities for semantic and component-aligned names."
+# #~ msgstr "Offerynnau lliw cefndir ar gyfer enwau semantig ac enwau sy'n gydnaws â chydrannau."
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Background colour utilities for semantic and component-aligned names."
+msgstr "Offerynnau lliw cefndir ar gyfer enwau semantig ac enwau sy'n gydnaws â chydrannau."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Border colour utilities for semantic and component-aligned names."
+# #~ msgstr "Offerynnau lliw ffin ar gyfer enwau semantig ac enwau sy'n gydnaws â chydrannau."
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Border colour utilities for semantic and component-aligned names."
+msgstr "Offerynnau lliw ffin ar gyfer enwau semantig ac enwau sy'n gydnaws â chydrannau."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Alias of `--text-*` for text colour utilities."
+# #~ msgstr "Alias o `--text-*` ar gyfer offerynnau lliw testun."
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Alias of `--text-*` for text colour utilities."
+msgstr "Alias o `--text-*` ar gyfer offerynnau lliw testun."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Text colour utilities for semantic and component-aligned names."
+# #~ msgstr "Offerynnau lliw testun ar gyfer enwau semantig ac enwau sy'n gydnaws â chydrannau."
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Text colour utilities for semantic and component-aligned names."
+msgstr "Offerynnau lliw testun ar gyfer enwau semantig ac enwau sy'n gydnaws â chydrannau."
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays a hint."
+msgstr "Yn dangos awgrym."
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Visually hides a message without removing it from the accessibility tree."
+msgstr "Yn cuddio neges yn weledol heb ei thynnu o'r goeden hygyrchedd."
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays a success message."
+msgstr "Yn dangos neges llwyddiant."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "An individual message; its `-type-*` picks the hint, error, success, or screen-reader-only variant."
+# #~ msgstr "Neges unigol; mae ei `-type-*` yn dewis y newidyn awgrym, gwall, llwyddiant, neu 'ar gyfer darllenwyr sgrîn yn unig'."
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "An individual message; its `-type-*` picks the hint, error, success, or screen-reader-only variant."
+msgstr "Neges unigol; mae ei `-type-*` yn dewis y newidyn awgrym, gwall, llwyddiant, neu 'ar gyfer darllenwyr sgrîn yn unig'."
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the status glyph for error and success messages."
+msgstr "Yn rendro'r glyff statws ar gyfer negeseuon gwall a llwyddiant."
+
+#: css/form-field.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the decorative required-field asterisk."
+msgstr "Yn rendro'r seren addurniadol ar gyfer maes gofynnol."
+
+#: css/gap.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--gap-*`"
+msgstr "Teulu: `.--gap-*`"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Gap utilities across short and long spacing-step spellings."
+# #~ msgstr "Goffer bwlch ar draws ffurfiau sillafu camau bylchu byr a hir."
+#: css/gap.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Gap utilities across short and long spacing-step spellings."
+msgstr "Goffer bwlch ar draws ffurfiau sillafu camau bylchu byr a hir."
+
+#: css/index.md css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Token-backed typography, border, opacity, and elevation utilities."
+msgstr "Cyfleustodau teipograffeg, border, didreithder a drychiad sydd wedi'u cefnogi gan docynnau."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Instructure product logos as CSS image tokens: `--instui-logo-<product>-<layout>-<mode>` holds a data-URI SVG, so a logo paints via e.g. `background-image: var(--instui-logo-canvas-horizontal-color)`."
+# #~ msgstr "Logotipiau cynnyrch Instructure fel tocynnau delwedd CSS: mae `--instui-logo-<product>-<layout>-<mode>` yn dal data-URI SVG, felly mae logo yn paentio trwy er enghraifft `background-image: var(--instui-logo-canvas-horizontal-color)`."
+#: css/index.md css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Instructure product logos as CSS image tokens: `--instui-logo-<product>-<layout>-<mode>` holds a data-URI SVG, so a logo paints via e.g. `background-image: var(--instui-logo-canvas-horizontal-color)`."
+msgstr "Logotipiau cynnyrch Instructure fel tocynnau delwedd CSS: mae `--instui-logo-<product>-<layout>-<mode>` yn dal data-URI SVG, felly mae logo yn paentio trwy er enghraifft `background-image: var(--instui-logo-canvas-horizontal-color)`."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
+# #~ msgstr "Dosbarthiadau defnyddiol optio-i-mewn ar gyfer y palet primal crai: mae `.instui-bg-`/`fg-`/`border-primitive-color-<name>` yn peintio lliw o’r tocynnau lliw primal, ynghyd â defnyddiau `font-family`/`font-weight` ar gyfer tocynnau ffont primal. Wedi’u cadw allan o’r defnyddiau semanteg fel bod gorchmyllyriadau yno yn aros yn semanteg-yn-unig."
+#: css/index.md css/primitives.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
+msgstr "Dosbarthiadau defnyddiol optio-i-mewn ar gyfer y palet primal crai: mae `.instui-bg-`/`fg-`/`border-primitive-color-<name>` yn peintio lliw o’r tocynnau lliw primal, ynghyd â defnyddiau `font-family`/`font-weight` ar gyfer tocynnau ffont primal. Wedi’u cadw allan o’r defnyddiau semanteg fel bod gorchmyllyriadau yno yn aros yn semanteg-yn-unig."
+
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--display-*`"
+msgstr "Teulu: `.--display-*`"
+
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--text-align-*`"
+msgstr "Teulu: `.--text-align-*`"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Display utilities: `block`, `inline-block`, `inline`, `flex`, `inline-flex`, and `none`."
+# #~ msgstr "Offerynnau arddangos: `block`, `inline-block`, `inline`, `flex`, `inline-flex`, a `none`."
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Display utilities: `block`, `inline-block`, `inline`, `flex`, `inline-flex`, and `none`."
+msgstr "Offerynnau arddangos: `block`, `inline-block`, `inline`, `flex`, `inline-flex`, a `none`."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Text-alignment utilities: `start`, `center`, `end`, and `justify`."
+# #~ msgstr "Offerynnau alinio testun: `start`, `center`, `end`, a `justify`."
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Text-alignment utilities: `start`, `center`, `end`, and `justify`."
+msgstr "Offerynnau alinio testun: `start`, `center`, `end`, a `justify`."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas horizontal logo (color)."
+# #~ msgstr "logo llorweddol canvas (lliw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas horizontal logo (color)."
+msgstr "logo llorweddol canvas (lliw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas horizontal logo (dark)."
+# #~ msgstr "logo llorweddol canvas (tywyll)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas horizontal logo (dark)."
+msgstr "logo llorweddol canvas (tywyll)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas horizontal logo (full-color)."
+# #~ msgstr "logo llorweddol canvas (llawn-liw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas horizontal logo (full-color)."
+msgstr "logo llorweddol canvas (llawn-liw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas horizontal logo (reversed)."
+# #~ msgstr "logo llorweddol canvas (wedi'i wrthdroi)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas horizontal logo (reversed)."
+msgstr "logo llorweddol canvas (wedi'i wrthdroi)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas icon logo (color)."
+# #~ msgstr "logo eicon canvas (lliw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas icon logo (color)."
+msgstr "logo eicon canvas (lliw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas icon logo (current-color)."
+# #~ msgstr "logo eicon canvas (lliw-cyfredol)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas icon logo (current-color)."
+msgstr "logo eicon canvas (lliw-cyfredol)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas icon logo (dark)."
+# #~ msgstr "logo eicon canvas (tywyll)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas icon logo (dark)."
+msgstr "logo eicon canvas (tywyll)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas icon logo (reversed)."
+# #~ msgstr "logo eicon canvas (wedi'i wrthdroi)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas icon logo (reversed)."
+msgstr "logo eicon canvas (wedi'i wrthdroi)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas stacked logo (color)."
+# #~ msgstr "logo staciedig canvas (lliw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas stacked logo (color)."
+msgstr "logo staciedig canvas (lliw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas stacked logo (dark)."
+# #~ msgstr "logo staciedig canvas (tywyll)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas stacked logo (dark)."
+msgstr "logo staciedig canvas (tywyll)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas stacked logo (full-color)."
+# #~ msgstr "logo staciedig canvas (llawn-liw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas stacked logo (full-color)."
+msgstr "logo staciedig canvas (llawn-liw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas stacked logo (reversed)."
+# #~ msgstr "logo staciedig canvas (wedi'i wrthdroi)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas stacked logo (reversed)."
+msgstr "logo staciedig canvas (wedi'i wrthdroi)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai horizontal logo (dark)."
+# #~ msgstr "logo llorweddol igniteai (tywyll)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai horizontal logo (dark)."
+msgstr "logo llorweddol igniteai (tywyll)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai horizontal logo (full-color)."
+# #~ msgstr "logo llorweddol igniteai (llawn-liw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai horizontal logo (full-color)."
+msgstr "logo llorweddol igniteai (llawn-liw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai horizontal logo (reversed)."
+# #~ msgstr "logo llorweddol igniteai (wedi'i wrthdroi)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai horizontal logo (reversed)."
+msgstr "logo llorweddol igniteai (wedi'i wrthdroi)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai icon logo (color)."
+# #~ msgstr "logo eicon igniteai (lliw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai icon logo (color)."
+msgstr "logo eicon igniteai (lliw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai icon logo (current-color)."
+# #~ msgstr "logo eicon igniteai (lliw-cyfredol)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai icon logo (current-color)."
+msgstr "logo eicon igniteai (lliw-cyfredol)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai icon logo (dark)."
+# #~ msgstr "logo eicon igniteai (tywyll)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai icon logo (dark)."
+msgstr "logo eicon igniteai (tywyll)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai icon logo (reversed)."
+# #~ msgstr "logo eicon igniteai (wedi'i wrthdroi)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai icon logo (reversed)."
+msgstr "logo eicon igniteai (wedi'i wrthdroi)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure horizontal logo (dark)."
+# #~ msgstr "logo llorweddol instructure (tywyll)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure horizontal logo (dark)."
+msgstr "logo llorweddol instructure (tywyll)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure horizontal logo (full-color)."
+# #~ msgstr "logo llorweddol instructure (llawn-liw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure horizontal logo (full-color)."
+msgstr "logo llorweddol instructure (llawn-liw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure horizontal logo (full-color-reversed)."
+# #~ msgstr "logo llorweddol instructure (llawn-liw - wedi'i wrthdroi)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure horizontal logo (full-color-reversed)."
+msgstr "logo llorweddol instructure (llawn-liw - wedi'i wrthdroi)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure horizontal logo (reversed)."
+# #~ msgstr "logo llorweddol instructure (wedi'i wrthdroi)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure horizontal logo (reversed)."
+msgstr "logo llorweddol instructure (wedi'i wrthdroi)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (current-color)."
+# #~ msgstr "logo eicon-pwynt-sengl instructure (lliw-cyfredol)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (current-color)."
+msgstr "logo eicon-pwynt-sengl instructure (lliw-cyfredol)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (dark)."
+# #~ msgstr "logo eicon-pwynt-sengl instructure (tywyll)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (dark)."
+msgstr "logo eicon-pwynt-sengl instructure (tywyll)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (full-color)."
+# #~ msgstr "logo eicon-pwynt-sengl instructure (llawn-liw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (full-color)."
+msgstr "logo eicon-pwynt-sengl instructure (llawn-liw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (full-color-bg)."
+# #~ msgstr "logo eicon-pwynt-sengl instructure (llawn-liw - cefndir)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (full-color-bg)."
+msgstr "logo eicon-pwynt-sengl instructure (llawn-liw - cefndir)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (reversed)."
+# #~ msgstr "logo eicon-pwynt-sengl instructure (wedi'i wrthdroi)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (reversed)."
+msgstr "logo eicon-pwynt-sengl instructure (wedi'i wrthdroi)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (reversed-bg)."
+# #~ msgstr "logo eicon-pwynt-sengl instructure (wedi'i wrthdroi - cefndir)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (reversed-bg)."
+msgstr "logo eicon-pwynt-sengl instructure (wedi'i wrthdroi - cefndir)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (current-color)."
+# #~ msgstr "logo eicon-tair-pwynt instructure (lliw-cyfredol)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (current-color)."
+msgstr "logo eicon-tair-pwynt instructure (lliw-cyfredol)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (dark)."
+# #~ msgstr "logo eicon-tair-pwynt instructure (tywyll)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (dark)."
+msgstr "logo eicon-tair-pwynt instructure (tywyll)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (full-color)."
+# #~ msgstr "logo eicon-tair-pwynt instructure (llawn-liw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (full-color)."
+msgstr "logo eicon-tair-pwynt instructure (llawn-liw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (full-color-bg)."
+# #~ msgstr "logo eicon-tair-pwynt instructure (llawn-liw - cefndir)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (full-color-bg)."
+msgstr "logo eicon-tair-pwynt instructure (llawn-liw - cefndir)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (reversed)."
+# #~ msgstr "logo eicon-tair-pwynt instructure (wedi'i wrthdroi)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (reversed)."
+msgstr "logo eicon-tair-pwynt instructure (wedi'i wrthdroi)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (reversed-bg)."
+# #~ msgstr "logo eicon-tair-pwynt instructure (wedi'i wrthdroi - cefndir)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (reversed-bg)."
+msgstr "logo eicon-tair-pwynt instructure (wedi'i wrthdroi - cefndir)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform horizontal logo (dark)."
+# #~ msgstr "logo llorweddol learnplatform (tywyll)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform horizontal logo (dark)."
+msgstr "logo llorweddol learnplatform (tywyll)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform horizontal logo (full-color)."
+# #~ msgstr "logo llorweddol learnplatform (llawn-liw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform horizontal logo (full-color)."
+msgstr "logo llorweddol learnplatform (llawn-liw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform horizontal logo (light)."
+# #~ msgstr "logo llorweddol learnplatform (golau)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform horizontal logo (light)."
+msgstr "logo llorweddol learnplatform (golau)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform horizontal logo (reversed)."
+# #~ msgstr "logo llorweddol learnplatform (wedi'i wrthdroi)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform horizontal logo (reversed)."
+msgstr "logo llorweddol learnplatform (wedi'i wrthdroi)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform icon logo (color)."
+# #~ msgstr "logo eicon learnplatform (lliw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform icon logo (color)."
+msgstr "logo eicon learnplatform (lliw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform icon logo (current-color)."
+# #~ msgstr "logo eicon learnplatform (lliw-cyfredol)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform icon logo (current-color)."
+msgstr "logo eicon learnplatform (lliw-cyfredol)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform icon logo (dark)."
+# #~ msgstr "logo eicon learnplatform (tywyll)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform icon logo (dark)."
+msgstr "logo eicon learnplatform (tywyll)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform icon logo (reversed)."
+# #~ msgstr "logo eicon learnplatform (wedi'i wrthdroi)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform icon logo (reversed)."
+msgstr "logo eicon learnplatform (wedi'i wrthdroi)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery horizontal logo (color)."
+# #~ msgstr "logo llorweddol mastery (lliw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery horizontal logo (color)."
+msgstr "logo llorweddol mastery (lliw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery horizontal logo (dark)."
+# #~ msgstr "logo llorweddol mastery (tywyll)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery horizontal logo (dark)."
+msgstr "logo llorweddol mastery (tywyll)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery horizontal logo (full-color)."
+# #~ msgstr "logo llorweddol mastery (llawn-liw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery horizontal logo (full-color)."
+msgstr "logo llorweddol mastery (llawn-liw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery horizontal logo (reversed)."
+# #~ msgstr "logo llorweddol mastery (wedi'i wrthdroi)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery horizontal logo (reversed)."
+msgstr "logo llorweddol mastery (wedi'i wrthdroi)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery icon logo (color)."
+# #~ msgstr "logo eicon mastery (lliw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery icon logo (color)."
+msgstr "logo eicon mastery (lliw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery icon logo (current-color)."
+# #~ msgstr "logo eicon mastery (lliw-cyfredol)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery icon logo (current-color)."
+msgstr "logo eicon mastery (lliw-cyfredol)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery icon logo (dark)."
+# #~ msgstr "logo eicon mastery (tywyll)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery icon logo (dark)."
+msgstr "logo eicon mastery (tywyll)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery icon logo (reversed)."
+# #~ msgstr "logo eicon mastery (wedi'i wrthdroi)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery icon logo (reversed)."
+msgstr "logo eicon mastery (wedi'i wrthdroi)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery stacked logo (color)."
+# #~ msgstr "logo staciedig mastery (lliw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery stacked logo (color)."
+msgstr "logo staciedig mastery (lliw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery stacked logo (dark)."
+# #~ msgstr "logo staciedig mastery (tywyll)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery stacked logo (dark)."
+msgstr "logo staciedig mastery (tywyll)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery stacked logo (full-color)."
+# #~ msgstr "logo staciedig mastery (llawn-liw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery stacked logo (full-color)."
+msgstr "logo staciedig mastery (llawn-liw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery stacked logo (reversed)."
+# #~ msgstr "logo staciedig mastery (wedi'i wrthdroi)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery stacked logo (reversed)."
+msgstr "logo staciedig mastery (wedi'i wrthdroi)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken horizontal logo (full-color)."
+# #~ msgstr "logo llorweddol pantoken (llawn-liw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken horizontal logo (full-color)."
+msgstr "logo llorweddol pantoken (llawn-liw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken horizontal logo (reversed)."
+# #~ msgstr "logo llorweddol pantoken (wedi'i wrthdroi)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken horizontal logo (reversed)."
+msgstr "logo llorweddol pantoken (wedi'i wrthdroi)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken icon logo (color)."
+# #~ msgstr "logo eicon pantoken (lliw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken icon logo (color)."
+msgstr "logo eicon pantoken (lliw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken icon logo (current-color)."
+# #~ msgstr "logo eicon pantoken (lliw-cyfredol)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken icon logo (current-color)."
+msgstr "logo eicon pantoken (lliw-cyfredol)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken icon logo (dark)."
+# #~ msgstr "logo eicon pantoken (tywyll)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken icon logo (dark)."
+msgstr "logo eicon pantoken (tywyll)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken icon logo (reversed)."
+# #~ msgstr "logo eicon pantoken (wedi'i wrthdroi)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken icon logo (reversed)."
+msgstr "logo eicon pantoken (wedi'i wrthdroi)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment horizontal logo (color)."
+# #~ msgstr "logo llorweddol parchment (lliw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment horizontal logo (color)."
+msgstr "logo llorweddol parchment (lliw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment horizontal logo (dark)."
+# #~ msgstr "logo llorweddol parchment (tywyll)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment horizontal logo (dark)."
+msgstr "logo llorweddol parchment (tywyll)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment horizontal logo (full-color)."
+# #~ msgstr "logo llorweddol parchment (llawn-liw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment horizontal logo (full-color)."
+msgstr "logo llorweddol parchment (llawn-liw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment horizontal logo (reversed)."
+# #~ msgstr "logo llorweddol parchment (wedi'i wrthdroi)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment horizontal logo (reversed)."
+msgstr "logo llorweddol parchment (wedi'i wrthdroi)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment icon logo (color)."
+# #~ msgstr "logo eicon parchment (lliw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment icon logo (color)."
+msgstr "logo eicon parchment (lliw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment icon logo (current-color)."
+# #~ msgstr "logo eicon parchment (lliw-cyfredol)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment icon logo (current-color)."
+msgstr "logo eicon parchment (lliw-cyfredol)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment icon logo (dark)."
+# #~ msgstr "logo eicon parchment (tywyll)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment icon logo (dark)."
+msgstr "logo eicon parchment (tywyll)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment icon logo (reversed)."
+# #~ msgstr "logo eicon parchment (wedi'i wrthdroi)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment icon logo (reversed)."
+msgstr "logo eicon parchment (wedi'i wrthdroi)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment stacked logo (color)."
+# #~ msgstr "logo staciedig parchment (lliw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment stacked logo (color)."
+msgstr "logo staciedig parchment (lliw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment stacked logo (dark)."
+# #~ msgstr "logo staciedig parchment (tywyll)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment stacked logo (dark)."
+msgstr "logo staciedig parchment (tywyll)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment stacked logo (full-color)."
+# #~ msgstr "logo staciedig parchment (llawn-liw)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment stacked logo (full-color)."
+msgstr "logo staciedig parchment (llawn-liw)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment stacked logo (reversed)."
+# #~ msgstr "logo staciedig parchment (wedi'i wrthdroi)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment stacked logo (reversed)."
+msgstr "logo staciedig parchment (wedi'i wrthdroi)."
+
+#: css/number-input.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the decrement button's masked chevron."
+msgstr "Yn rendro chevron cudd y botwm lleihau."
+
+#: css/pagination.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Mutes an arrow marked as disabled."
+msgstr "Yn pylu saeth sydd wedi'i marcio fel analluog."
+
+#: css/pagination.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Mutes a disabled native arrow button."
+msgstr "Yn pylu botwm saeth cynhenid analluog."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Outlined child."
+# #~ msgstr "Plentyn wedi'i amlinellu."
+#: css/plugins/visual-debug.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Outlined child."
+msgstr "Plentyn wedi'i amlinellu."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Primitive-painted box."
+# #~ msgstr "Bocs wedi'i baentio'n syml."
+#: css/primitives.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Primitive-painted box."
+msgstr "Bocs wedi'i baentio'n syml."
+
+#: css/segmented-control.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the following-segment arrow."
+msgstr "Yn rendro saeth y segment sy'n dilyn."
+
+#: css/segmented-control.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the preceding-segment arrow."
+msgstr "Yn rendro saeth y segment blaenorol."
+
+#: css/skeleton-loader.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Paints the animated shimmer over the placeholder."
+msgstr "Yn paentio'r effaith siwmer animeiddiedig dros y deiliad lle."
+
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--m*`"
+msgstr "Teulu: `.--m*`"
+
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--p*`"
+msgstr "Teulu: `.--p*`"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Margin utilities across short, legacy-long, and fully long spellings."
+# #~ msgstr "Cyfleustodau margin ar gyfer ffurfiau byr, traddodiadol-hir, a hir llawn."
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Margin utilities across short, legacy-long, and fully long spellings."
+msgstr "Cyfleustodau margin ar gyfer ffurfiau byr, traddodiadol-hir, a hir llawn."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Padding utilities across short, legacy-long, and fully long spellings."
+# #~ msgstr "Cyfleustodau padio ar gyfer ffurfiau byr, traddodiadol-hir, a hir llawn."
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Padding utilities across short, legacy-long, and fully long spellings."
+msgstr "Cyfleustodau padio ar gyfer ffurfiau byr, traddodiadol-hir, a hir llawn."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-radius-*`"
+msgstr "Teulu: `.--border-radius-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-width-*`"
+msgstr "Teulu: `.--border-width-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--elevation-*`"
+msgstr "Teulu: `.--elevation-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-family-*`"
+msgstr "Teulu: `.--font-family-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-size-*`"
+msgstr "Teulu: `.--font-size-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-style-*`"
+msgstr "Teulu: `.--font-style-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-weight-*`"
+msgstr "Teulu: `.--font-weight-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--line-height-*`"
+msgstr "Teulu: `.--line-height-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--opacity-*`"
+msgstr "Teulu: `.--opacity-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the border radius."
+msgstr "Pennu radiws y ffin."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the border width."
+msgstr "Pennu lled y ffin."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the elevation shadow."
+msgstr "Pennu cysgod yr drychiad."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font family."
+msgstr "Pennu'r teulu ffont."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font size."
+msgstr "Pennu maint y ffont."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font style."
+msgstr "Pennu arddull y ffont."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font weight."
+msgstr "Pennu pwysau'r ffont."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the line height."
+msgstr "Pennu uchder y llinell."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the opacity."
+msgstr "Pennu'r afloywder."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Apply a typography preset or alias."
+msgstr "Gosod rhagosodiad neu alias teipograffeg."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble below the trigger."
+msgstr "Mae'n gosod y swigen o dan y sbardun."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble at the inline end."
+msgstr "Mae'n gosod y swigen ar ddiwedd y llinell."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble at the inline start."
+msgstr "Mae'n gosod y swigen ar ddechrau'r llinell."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Reveals the bubble."
+msgstr "Yn datgelu'r swigen."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Bridges the gap between the bubble and trigger."
+msgstr "Yn pontio'r bwlch rhwng y swigen a'r sbardun."
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Marks a selected item."
+msgstr "Yn marcio eitem a ddewiswyd."
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Draws the disclosure chevron for an expandable item."
+msgstr "Yn tynnu'r cewron datgeliad ar gyfer eitem y gellir ei hagor."
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Styles an item selected through ARIA."
+msgstr "Yn steilio eitem a ddewisir drwy ARIA."
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The overflow indicator used by `text-overflow`."
+msgstr "Y dangosydd gorlif a ddefnyddir gan `text-overflow`."
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The maximum number of lines before truncation."
+msgstr "Yr uchafswm llinellau cyn tocio."
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Clamping relies on `-webkit-line-clamp` with `display: -webkit-box`, paired with the standard `line-clamp`."
+msgstr "Mae clampio'n dibynnu ar `-webkit-line-clamp` gyda `display: -webkit-box`, wedi'i baru â'r `line-clamp` safonol."
+
+#: css/two-column.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays the divider."
+msgstr "Yn dangos y rhanwr."
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The base CSS selector, inferred or authored with `@selector`. Absent for generated roots."
+msgstr "Y dewiswr CSS sylfaenol, wedi'i gasglu neu'i greu gyda `@selector`. Yn absennol ar gyfer gwreiddiau a gynhyrchir."
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "CSS-derived selector contexts, independent of authored `@related` declarations."
+msgstr "Cyd-destunau dewiswr sy'n deillio o CSS, yn annibynnol ar ddatganiadau `@related` a awdurwyd."
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Source-ordered custom occurrences and their portable declarations."
+msgstr "Digwyddiadau personol mewn trefn y ffynhonnell a'u datganiadau cludadwy."

@@ -11874,10 +11874,7 @@ msgstr "Un botón \"ver en pantalla completa\" que aparece al pasar el cursor, s
 #~ msgid "This component's CSS renders and works on its own; pair it with `@pantoken/interactions` to add the interactive behavior. Its `-timeout` modifier is driven by that behavior. See the [modifier table below](#modifiers)."
 #~ msgstr "El CSS de este componente se renderiza y funciona por sí solo; emparejarlo con `@pantoken/interactions` añade el comportamiento interactivo. Su modificador `-timeout` está controlado por ese comportamiento. Ver la [tabla de modificadores abajo](#modifiers)."
 
-#, fuzzy, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Swap the status glyph for a custom icon (e.g. `-icon-megaphone`)."
-#~ msgstr "Intercambia el glifo de estado por un icono personalizado (p. ej. `-icon-megaphone`), mantenido en blanco sobre la barra coloreada de la variante."
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12074,10 +12071,7 @@ msgstr "Un botón \"ver en pantalla completa\" que aparece al pasar el cursor, s
 #~ msgid "`.breakpoints` — Extra-small viewport width for phone-sized previews."
 #~ msgstr "`.breakpoints` — Ancho de vista extra pequeño para vistas previas en teléfonos."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Extra-small viewport width (20em / 320px)."
-#~ msgstr "Ancho de vista extra pequeño (20em / 320px)."
+
 
 #, fuzzy, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12274,25 +12268,13 @@ msgctxt "docs.api:prose"
 msgid "Something went wrong."
 msgstr "Algo salió mal."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Background colour utilities for semantic and component-aligned names."
-#~ msgstr "Utilidades de color de fondo para nombres semánticos y alineados con componentes."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Border colour utilities for semantic and component-aligned names."
-#~ msgstr "Utilidades de color de borde para nombres semánticos y alineados con componentes."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Alias of `--text-*` for text colour utilities."
-#~ msgstr "Alias de `--text-*` para utilidades de color de texto."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Text colour utilities for semantic and component-aligned names."
-#~ msgstr "Utilidades de color de texto para nombres semánticos y alineados con componentes."
+
+
+
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12434,10 +12416,7 @@ msgstr "Algo salió mal."
 #~ msgid "Sets its own `gap` between stacked messages; chaining a `-gap-*` spacing utility modifier overrides that built-in value."
 #~ msgstr "Establece su propio `gap` entre mensajes apilados; encadenar un modificador de utilidad de espaciado `-gap-*` anula ese valor incorporado."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "An individual message; its `-type-*` picks the hint, error, success, or screen-reader-only variant."
-#~ msgstr "Un mensaje individual; su `-type-*` selecciona la variante sugerencia, error, éxito o solo para lectores de pantalla."
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12494,10 +12473,7 @@ msgstr "Algo salió mal."
 #~ msgid "Two"
 #~ msgstr "Dos"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Gap utilities across short and long spacing-step spellings."
-#~ msgstr "Utilidades de gap para las variantes de espaciado en forma corta y larga."
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12599,20 +12575,11 @@ msgstr "Algo salió mal."
 #~ msgid "The logo system: `.instui-logo` sizing plus the shared `-logo-<name>` painter that masks a product logo (in `currentColor`) before any element, preserving the logo's own aspect ratio instead of a fixed 1:1 box."
 #~ msgstr "El sistema de iconos: dimensionado `.instui-icon` más el pintor compartido `-icon-<name>` que enmascara un glifo (en `currentColor`) antes de cualquier elemento."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Extra-small viewport width for phone-sized previews."
-#~ msgstr "Ancho de vista extra pequeño para vistas previas en teléfonos."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Instructure product logos as CSS image tokens: `--instui-logo-<product>-<layout>-<mode>` holds a data-URI SVG, so a logo paints via e.g. `background-image: var(--instui-logo-canvas-horizontal-color)`."
-#~ msgstr "Logotipos de productos Instructure como tokens de imagen CSS: `--instui-logo-<product>-<layout>-<mode>` contiene un SVG en data-URI, por lo que un logo se pinta por ejemplo con `background-image: var(--instui-logo-canvas-horizontal-color)`."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
-#~ msgstr "Clases utilitarias opt-in para la paleta primitiva cruda: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` pintan un color desde los tokens de color primitivo, además de utilidades `font-family`/`font-weight` para los tokens de fuente primitivos. Se mantienen fuera de las utilidades semánticas para que las sobreescrituras allí sigan siendo solo semánticas."
+
+
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12639,15 +12606,9 @@ msgstr "Algo salió mal."
 #~ msgid "`.--display-flex` — Display and text-align utilities — `.--display-<value>` and `.--text-align-<value>` — as composable, global classes, usable bare or chained onto any component."
 #~ msgstr "`.--display-flex` — Utilidades de display y alineación de texto — `.--display-<value>` y `.--text-align-<value>` — como clases globales componibles, utilizables solas o encadenadas a cualquier componente."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Display utilities: `block`, `inline-block`, `inline`, `flex`, `inline-flex`, and `none`."
-#~ msgstr "Utilidades de display: `block`, `inline-block`, `inline`, `flex`, `inline-flex`, y `none`."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Text-alignment utilities: `start`, `center`, `end`, and `justify`."
-#~ msgstr "Utilidades de alineación de texto: `start`, `center`, `end`, y `justify`."
+
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -12749,370 +12710,151 @@ msgstr "Algo salió mal."
 #~ msgid "`.logos` — Instructure product logos as CSS image tokens: `--instui-logo-<product>-<layout>-<mode>` holds a data-URI SVG, so a logo paints via e.g. `background-image: var(--instui-logo-canvas-horizontal-color)`."
 #~ msgstr "`.logos` — Logotipos de producto de Instructure como tokens de imagen CSS: `--instui-logo-<product>-<layout>-<mode>` contiene un SVG en data-URI, por lo que un logotipo se pinta p. ej. con `background-image: var(--instui-logo-canvas-horizontal-color)`."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas horizontal logo (color)."
-#~ msgstr "logotipo horizontal de canvas (color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas horizontal logo (dark)."
-#~ msgstr "logotipo horizontal de canvas (oscuro)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas horizontal logo (full-color)."
-#~ msgstr "logotipo horizontal de canvas (a todo color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas horizontal logo (reversed)."
-#~ msgstr "logotipo horizontal de canvas (invertido)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas icon logo (color)."
-#~ msgstr "logotipo de ícono de canvas (color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas icon logo (current-color)."
-#~ msgstr "logotipo de ícono de canvas (color actual)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas icon logo (dark)."
-#~ msgstr "logotipo de ícono de canvas (oscuro)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas icon logo (reversed)."
-#~ msgstr "logotipo de ícono de canvas (invertido)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas stacked logo (color)."
-#~ msgstr "logotipo apilado de canvas (color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas stacked logo (dark)."
-#~ msgstr "logotipo apilado de canvas (oscuro)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas stacked logo (full-color)."
-#~ msgstr "logotipo apilado de canvas (a todo color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "canvas stacked logo (reversed)."
-#~ msgstr "logotipo apilado de canvas (invertido)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai horizontal logo (dark)."
-#~ msgstr "logotipo horizontal de igniteai (oscuro)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai horizontal logo (full-color)."
-#~ msgstr "logotipo horizontal de igniteai (a todo color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai horizontal logo (reversed)."
-#~ msgstr "logotipo horizontal de igniteai (invertido)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai icon logo (color)."
-#~ msgstr "logotipo de ícono de igniteai (color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai icon logo (current-color)."
-#~ msgstr "logotipo de ícono de igniteai (color actual)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai icon logo (dark)."
-#~ msgstr "logotipo de ícono de igniteai (oscuro)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "igniteai icon logo (reversed)."
-#~ msgstr "logotipo de ícono de igniteai (invertido)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure horizontal logo (dark)."
-#~ msgstr "logotipo horizontal de instructure (oscuro)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure horizontal logo (full-color)."
-#~ msgstr "logotipo horizontal de instructure (a todo color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure horizontal logo (full-color-reversed)."
-#~ msgstr "logotipo horizontal de instructure (a todo color - invertido)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure horizontal logo (reversed)."
-#~ msgstr "logotipo horizontal de instructure (invertido)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (current-color)."
-#~ msgstr "logotipo de instructure icon-single-dot (color actual)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (dark)."
-#~ msgstr "logotipo de instructure icon-single-dot (oscuro)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (full-color)."
-#~ msgstr "logotipo de instructure icon-single-dot (a todo color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (full-color-bg)."
-#~ msgstr "logotipo de instructure icon-single-dot (fondo a todo color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (reversed)."
-#~ msgstr "logotipo de instructure icon-single-dot (invertido)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-single-dot logo (reversed-bg)."
-#~ msgstr "logotipo de instructure icon-single-dot (fondo invertido)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (current-color)."
-#~ msgstr "logotipo de instructure icon-three-dot (color actual)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (dark)."
-#~ msgstr "logotipo de instructure icon-three-dot (oscuro)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (full-color)."
-#~ msgstr "logotipo de instructure icon-three-dot (a todo color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (full-color-bg)."
-#~ msgstr "logotipo de instructure icon-three-dot (fondo a todo color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (reversed)."
-#~ msgstr "logotipo de instructure icon-three-dot (invertido)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "instructure icon-three-dot logo (reversed-bg)."
-#~ msgstr "logotipo de instructure icon-three-dot (fondo invertido)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform horizontal logo (dark)."
-#~ msgstr "logotipo horizontal de learnplatform (oscuro)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform horizontal logo (full-color)."
-#~ msgstr "logotipo horizontal de learnplatform (a todo color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform horizontal logo (light)."
-#~ msgstr "logotipo horizontal de learnplatform (claro)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform horizontal logo (reversed)."
-#~ msgstr "logotipo horizontal de learnplatform (invertido)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform icon logo (color)."
-#~ msgstr "logotipo de ícono de learnplatform (color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform icon logo (current-color)."
-#~ msgstr "logotipo de ícono de learnplatform (color actual)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform icon logo (dark)."
-#~ msgstr "logotipo de ícono de learnplatform (oscuro)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "learnplatform icon logo (reversed)."
-#~ msgstr "logotipo de ícono de learnplatform (invertido)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery horizontal logo (color)."
-#~ msgstr "logotipo horizontal de mastery (color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery horizontal logo (dark)."
-#~ msgstr "logotipo horizontal de mastery (oscuro)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery horizontal logo (full-color)."
-#~ msgstr "logotipo horizontal de mastery (a todo color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery horizontal logo (reversed)."
-#~ msgstr "logotipo horizontal de mastery (invertido)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery icon logo (color)."
-#~ msgstr "logotipo de ícono de mastery (color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery icon logo (current-color)."
-#~ msgstr "logotipo de ícono de mastery (color actual)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery icon logo (dark)."
-#~ msgstr "logotipo de ícono de mastery (oscuro)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery icon logo (reversed)."
-#~ msgstr "logotipo de ícono de mastery (invertido)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery stacked logo (color)."
-#~ msgstr "logotipo apilado de mastery (color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery stacked logo (dark)."
-#~ msgstr "logotipo apilado de mastery (oscuro)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery stacked logo (full-color)."
-#~ msgstr "logotipo apilado de mastery (a todo color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "mastery stacked logo (reversed)."
-#~ msgstr "logotipo apilado de mastery (invertido)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken horizontal logo (full-color)."
-#~ msgstr "logotipo horizontal de pantoken (a todo color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken horizontal logo (reversed)."
-#~ msgstr "logotipo horizontal de pantoken (invertido)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken icon logo (color)."
-#~ msgstr "logotipo de ícono de pantoken (color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken icon logo (current-color)."
-#~ msgstr "logotipo de ícono de pantoken (color actual)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken icon logo (dark)."
-#~ msgstr "logotipo de ícono de pantoken (oscuro)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "pantoken icon logo (reversed)."
-#~ msgstr "logotipo de ícono de pantoken (invertido)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment horizontal logo (color)."
-#~ msgstr "logotipo horizontal de parchment (color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment horizontal logo (dark)."
-#~ msgstr "logotipo horizontal de parchment (oscuro)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment horizontal logo (full-color)."
-#~ msgstr "logotipo horizontal de parchment (a todo color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment horizontal logo (reversed)."
-#~ msgstr "logotipo horizontal de parchment (invertido)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment icon logo (color)."
-#~ msgstr "logotipo de ícono de parchment (color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment icon logo (current-color)."
-#~ msgstr "logotipo de ícono de parchment (color actual)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment icon logo (dark)."
-#~ msgstr "logotipo de ícono de parchment (oscuro)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment icon logo (reversed)."
-#~ msgstr "logotipo de ícono de parchment (invertido)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment stacked logo (color)."
-#~ msgstr "logotipo apilado de parchment (color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment stacked logo (dark)."
-#~ msgstr "logotipo apilado de parchment (oscuro)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment stacked logo (full-color)."
-#~ msgstr "logotipo apilado de parchment (a todo color)."
-
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "parchment stacked logo (reversed)."
-#~ msgstr "logotipo apilado de parchment (invertido)."
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -13359,10 +13101,7 @@ msgstr "Algo salió mal."
 #~ msgid "`.instui-bg-primitive-color-white` — Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
 #~ msgstr "`.instui-bg-primitive-color-white` — Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-&lt;name&gt;` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Primitive-painted box."
-#~ msgstr "Caja pintada primitiva."
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -13654,15 +13393,9 @@ msgstr "Algo salió mal."
 #~ msgid "Padded box with a large top margin."
 #~ msgstr "Caja con relleno y un gran margen superior."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Margin utilities across short, legacy-long, and fully long spellings."
-#~ msgstr "Utilidades de margen en las formas corta, legacy-long y totalmente largas."
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Padding utilities across short, legacy-long, and fully long spellings."
-#~ msgstr "Utilidades de relleno en las formas corta, legacy-long y totalmente largas."
+
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -14114,10 +13847,7 @@ msgstr "Algo salió mal."
 #~ msgid "**Group:** Plugins · **Source:** [visual-debug.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/utilities/visual-debug/visual-debug.css)"
 #~ msgstr "**Grupo:** Plugins · **Origen:** [visual-debug.css](https://github.com/thedannywahl/pantoken/blob/main/formats/components/src/utilities/visual-debug/visual-debug.css)"
 
-#, no-c-format
-#~ msgctxt "docs.api:prose"
-#~ msgid "Outlined child."
-#~ msgstr "Hijo delineado."
+
 
 #, no-c-format
 #~ msgctxt "docs.api:prose"
@@ -33167,3 +32897,1329 @@ msgstr "syncSpinner"
 msgctxt "docs.api:text"
 msgid "initSpinner"
 msgstr "initSpinner"
+
+# Obsolete entry preserved before reactivation:
+# #, fuzzy, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Swap the status glyph for a custom icon (e.g. `-icon-megaphone`)."
+# #~ msgstr "Intercambia el glifo de estado por un icono personalizado (p. ej. `-icon-megaphone`), mantenido en blanco sobre la barra coloreada de la variante."
+#: css/alert.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Swap the status glyph for a custom icon (e.g. `-icon-megaphone`)."
+msgstr "Cambia el glifo de estado por un icono personalizado (p. ej., `-icon-megaphone`))."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Extra-small viewport width for phone-sized previews."
+# #~ msgstr "Ancho de vista extra pequeño para vistas previas en teléfonos."
+#: css/breakpoints.md css/index.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Extra-small viewport width for phone-sized previews."
+msgstr "Ancho de vista extra pequeño para vistas previas en teléfonos."
+
+#: css/breakpoints.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Import `@pantoken/plugin-custom-components/custom-components.css`."
+msgstr "Importa `@pantoken/plugin-custom-components/custom-components.css`."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Extra-small viewport width (20em / 320px)."
+# #~ msgstr "Ancho de vista extra pequeño (20em / 320px)."
+#: css/breakpoints.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Extra-small viewport width (20em / 320px)."
+msgstr "Ancho de vista extra pequeño (20em / 320px)."
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--bg-*`"
+msgstr "Familia: `.--bg-*`"
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-*`"
+msgstr "Familia: `.--border-*`"
+
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--color-*`"
+msgstr "Familia: `.--color-*`"
+
+#: css/color.md css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--text-*`"
+msgstr "Familia: `.--text-*`"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Background colour utilities for semantic and component-aligned names."
+# #~ msgstr "Utilidades de color de fondo para nombres semánticos y alineados con componentes."
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Background colour utilities for semantic and component-aligned names."
+msgstr "Utilidades de color de fondo para nombres semánticos y alineados con componentes."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Border colour utilities for semantic and component-aligned names."
+# #~ msgstr "Utilidades de color de borde para nombres semánticos y alineados con componentes."
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Border colour utilities for semantic and component-aligned names."
+msgstr "Utilidades de color de borde para nombres semánticos y alineados con componentes."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Alias of `--text-*` for text colour utilities."
+# #~ msgstr "Alias de `--text-*` para utilidades de color de texto."
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Alias of `--text-*` for text colour utilities."
+msgstr "Alias de `--text-*` para utilidades de color de texto."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Text colour utilities for semantic and component-aligned names."
+# #~ msgstr "Utilidades de color de texto para nombres semánticos y alineados con componentes."
+#: css/color.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Text colour utilities for semantic and component-aligned names."
+msgstr "Utilidades de color de texto para nombres semánticos y alineados con componentes."
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays a hint."
+msgstr "Muestra una pista."
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Visually hides a message without removing it from the accessibility tree."
+msgstr "Oculta visualmente un mensaje sin eliminarlo del árbol de accesibilidad."
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays a success message."
+msgstr "Muestra un mensaje de éxito."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "An individual message; its `-type-*` picks the hint, error, success, or screen-reader-only variant."
+# #~ msgstr "Un mensaje individual; su `-type-*` selecciona la variante sugerencia, error, éxito o solo para lectores de pantalla."
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "An individual message; its `-type-*` picks the hint, error, success, or screen-reader-only variant."
+msgstr "Un mensaje individual; su `-type-*` selecciona la variante sugerencia, error, éxito o solo para lectores de pantalla."
+
+#: css/form-field-messages.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the status glyph for error and success messages."
+msgstr "Muestra el glifo de estado para los mensajes de error y éxito."
+
+#: css/form-field.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the decorative required-field asterisk."
+msgstr "Muestra el asterisco decorativo de campo obligatorio."
+
+#: css/gap.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--gap-*`"
+msgstr "Familia: `.--gap-*`"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Gap utilities across short and long spacing-step spellings."
+# #~ msgstr "Utilidades de gap para las variantes de espaciado en forma corta y larga."
+#: css/gap.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Gap utilities across short and long spacing-step spellings."
+msgstr "Utilidades de gap para las variantes de espaciado en forma corta y larga."
+
+#: css/index.md css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Token-backed typography, border, opacity, and elevation utilities."
+msgstr "Utilidades de tipografía, borde, opacidad y elevación respaldadas por tokens."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Instructure product logos as CSS image tokens: `--instui-logo-<product>-<layout>-<mode>` holds a data-URI SVG, so a logo paints via e.g. `background-image: var(--instui-logo-canvas-horizontal-color)`."
+# #~ msgstr "Logotipos de productos Instructure como tokens de imagen CSS: `--instui-logo-<product>-<layout>-<mode>` contiene un SVG en data-URI, por lo que un logo se pinta por ejemplo con `background-image: var(--instui-logo-canvas-horizontal-color)`."
+#: css/index.md css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Instructure product logos as CSS image tokens: `--instui-logo-<product>-<layout>-<mode>` holds a data-URI SVG, so a logo paints via e.g. `background-image: var(--instui-logo-canvas-horizontal-color)`."
+msgstr "Logotipos de productos Instructure como tokens de imagen CSS: `--instui-logo-<product>-<layout>-<mode>` contiene un SVG en data-URI, por lo que un logo se pinta por ejemplo con `background-image: var(--instui-logo-canvas-horizontal-color)`."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
+# #~ msgstr "Clases utilitarias opt-in para la paleta primitiva cruda: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` pintan un color desde los tokens de color primitivo, además de utilidades `font-family`/`font-weight` para los tokens de fuente primitivos. Se mantienen fuera de las utilidades semánticas para que las sobreescrituras allí sigan siendo solo semánticas."
+#: css/index.md css/primitives.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Opt-in utility classes for the raw primitive palette: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` paint a colour from the primitive colour tokens, plus `font-family`/`font-weight` utilities for the primitive font tokens. Kept out of the semantic utilities so overrides there stay semantic-only."
+msgstr "Clases utilitarias opt-in para la paleta primitiva cruda: `.instui-bg-`/`fg-`/`border-primitive-color-<name>` pintan un color desde los tokens de color primitivo, además de utilidades `font-family`/`font-weight` para los tokens de fuente primitivos. Se mantienen fuera de las utilidades semánticas para que las sobreescrituras allí sigan siendo solo semánticas."
+
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--display-*`"
+msgstr "Familia: `.--display-*`"
+
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--text-align-*`"
+msgstr "Familia: `.--text-align-*`"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Display utilities: `block`, `inline-block`, `inline`, `flex`, `inline-flex`, and `none`."
+# #~ msgstr "Utilidades de display: `block`, `inline-block`, `inline`, `flex`, `inline-flex`, y `none`."
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Display utilities: `block`, `inline-block`, `inline`, `flex`, `inline-flex`, and `none`."
+msgstr "Utilidades de display: `block`, `inline-block`, `inline`, `flex`, `inline-flex`, y `none`."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Text-alignment utilities: `start`, `center`, `end`, and `justify`."
+# #~ msgstr "Utilidades de alineación de texto: `start`, `center`, `end`, y `justify`."
+#: css/layout.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Text-alignment utilities: `start`, `center`, `end`, and `justify`."
+msgstr "Utilidades de alineación de texto: `start`, `center`, `end`, y `justify`."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas horizontal logo (color)."
+# #~ msgstr "logotipo horizontal de canvas (color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas horizontal logo (color)."
+msgstr "logotipo horizontal de canvas (color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas horizontal logo (dark)."
+# #~ msgstr "logotipo horizontal de canvas (oscuro)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas horizontal logo (dark)."
+msgstr "logotipo horizontal de canvas (oscuro)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas horizontal logo (full-color)."
+# #~ msgstr "logotipo horizontal de canvas (a todo color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas horizontal logo (full-color)."
+msgstr "logotipo horizontal de canvas (a todo color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas horizontal logo (reversed)."
+# #~ msgstr "logotipo horizontal de canvas (invertido)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas horizontal logo (reversed)."
+msgstr "logotipo horizontal de canvas (invertido)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas icon logo (color)."
+# #~ msgstr "logotipo de ícono de canvas (color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas icon logo (color)."
+msgstr "logotipo de ícono de canvas (color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas icon logo (current-color)."
+# #~ msgstr "logotipo de ícono de canvas (color actual)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas icon logo (current-color)."
+msgstr "logotipo de ícono de canvas (color actual)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas icon logo (dark)."
+# #~ msgstr "logotipo de ícono de canvas (oscuro)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas icon logo (dark)."
+msgstr "logotipo de ícono de canvas (oscuro)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas icon logo (reversed)."
+# #~ msgstr "logotipo de ícono de canvas (invertido)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas icon logo (reversed)."
+msgstr "logotipo de ícono de canvas (invertido)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas stacked logo (color)."
+# #~ msgstr "logotipo apilado de canvas (color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas stacked logo (color)."
+msgstr "logotipo apilado de canvas (color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas stacked logo (dark)."
+# #~ msgstr "logotipo apilado de canvas (oscuro)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas stacked logo (dark)."
+msgstr "logotipo apilado de canvas (oscuro)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas stacked logo (full-color)."
+# #~ msgstr "logotipo apilado de canvas (a todo color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas stacked logo (full-color)."
+msgstr "logotipo apilado de canvas (a todo color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "canvas stacked logo (reversed)."
+# #~ msgstr "logotipo apilado de canvas (invertido)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "canvas stacked logo (reversed)."
+msgstr "logotipo apilado de canvas (invertido)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai horizontal logo (dark)."
+# #~ msgstr "logotipo horizontal de igniteai (oscuro)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai horizontal logo (dark)."
+msgstr "logotipo horizontal de igniteai (oscuro)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai horizontal logo (full-color)."
+# #~ msgstr "logotipo horizontal de igniteai (a todo color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai horizontal logo (full-color)."
+msgstr "logotipo horizontal de igniteai (a todo color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai horizontal logo (reversed)."
+# #~ msgstr "logotipo horizontal de igniteai (invertido)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai horizontal logo (reversed)."
+msgstr "logotipo horizontal de igniteai (invertido)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai icon logo (color)."
+# #~ msgstr "logotipo de ícono de igniteai (color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai icon logo (color)."
+msgstr "logotipo de ícono de igniteai (color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai icon logo (current-color)."
+# #~ msgstr "logotipo de ícono de igniteai (color actual)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai icon logo (current-color)."
+msgstr "logotipo de ícono de igniteai (color actual)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai icon logo (dark)."
+# #~ msgstr "logotipo de ícono de igniteai (oscuro)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai icon logo (dark)."
+msgstr "logotipo de ícono de igniteai (oscuro)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "igniteai icon logo (reversed)."
+# #~ msgstr "logotipo de ícono de igniteai (invertido)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "igniteai icon logo (reversed)."
+msgstr "logotipo de ícono de igniteai (invertido)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure horizontal logo (dark)."
+# #~ msgstr "logotipo horizontal de instructure (oscuro)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure horizontal logo (dark)."
+msgstr "logotipo horizontal de instructure (oscuro)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure horizontal logo (full-color)."
+# #~ msgstr "logotipo horizontal de instructure (a todo color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure horizontal logo (full-color)."
+msgstr "logotipo horizontal de instructure (a todo color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure horizontal logo (full-color-reversed)."
+# #~ msgstr "logotipo horizontal de instructure (a todo color - invertido)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure horizontal logo (full-color-reversed)."
+msgstr "logotipo horizontal de instructure (a todo color - invertido)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure horizontal logo (reversed)."
+# #~ msgstr "logotipo horizontal de instructure (invertido)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure horizontal logo (reversed)."
+msgstr "logotipo horizontal de instructure (invertido)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (current-color)."
+# #~ msgstr "logotipo de instructure icon-single-dot (color actual)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (current-color)."
+msgstr "logotipo de instructure icon-single-dot (color actual)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (dark)."
+# #~ msgstr "logotipo de instructure icon-single-dot (oscuro)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (dark)."
+msgstr "logotipo de instructure icon-single-dot (oscuro)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (full-color)."
+# #~ msgstr "logotipo de instructure icon-single-dot (a todo color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (full-color)."
+msgstr "logotipo de instructure icon-single-dot (a todo color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (full-color-bg)."
+# #~ msgstr "logotipo de instructure icon-single-dot (fondo a todo color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (full-color-bg)."
+msgstr "logotipo de instructure icon-single-dot (fondo a todo color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (reversed)."
+# #~ msgstr "logotipo de instructure icon-single-dot (invertido)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (reversed)."
+msgstr "logotipo de instructure icon-single-dot (invertido)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-single-dot logo (reversed-bg)."
+# #~ msgstr "logotipo de instructure icon-single-dot (fondo invertido)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-single-dot logo (reversed-bg)."
+msgstr "logotipo de instructure icon-single-dot (fondo invertido)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (current-color)."
+# #~ msgstr "logotipo de instructure icon-three-dot (color actual)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (current-color)."
+msgstr "logotipo de instructure icon-three-dot (color actual)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (dark)."
+# #~ msgstr "logotipo de instructure icon-three-dot (oscuro)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (dark)."
+msgstr "logotipo de instructure icon-three-dot (oscuro)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (full-color)."
+# #~ msgstr "logotipo de instructure icon-three-dot (a todo color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (full-color)."
+msgstr "logotipo de instructure icon-three-dot (a todo color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (full-color-bg)."
+# #~ msgstr "logotipo de instructure icon-three-dot (fondo a todo color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (full-color-bg)."
+msgstr "logotipo de instructure icon-three-dot (fondo a todo color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (reversed)."
+# #~ msgstr "logotipo de instructure icon-three-dot (invertido)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (reversed)."
+msgstr "logotipo de instructure icon-three-dot (invertido)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "instructure icon-three-dot logo (reversed-bg)."
+# #~ msgstr "logotipo de instructure icon-three-dot (fondo invertido)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "instructure icon-three-dot logo (reversed-bg)."
+msgstr "logotipo de instructure icon-three-dot (fondo invertido)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform horizontal logo (dark)."
+# #~ msgstr "logotipo horizontal de learnplatform (oscuro)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform horizontal logo (dark)."
+msgstr "logotipo horizontal de learnplatform (oscuro)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform horizontal logo (full-color)."
+# #~ msgstr "logotipo horizontal de learnplatform (a todo color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform horizontal logo (full-color)."
+msgstr "logotipo horizontal de learnplatform (a todo color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform horizontal logo (light)."
+# #~ msgstr "logotipo horizontal de learnplatform (claro)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform horizontal logo (light)."
+msgstr "logotipo horizontal de learnplatform (claro)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform horizontal logo (reversed)."
+# #~ msgstr "logotipo horizontal de learnplatform (invertido)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform horizontal logo (reversed)."
+msgstr "logotipo horizontal de learnplatform (invertido)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform icon logo (color)."
+# #~ msgstr "logotipo de ícono de learnplatform (color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform icon logo (color)."
+msgstr "logotipo de ícono de learnplatform (color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform icon logo (current-color)."
+# #~ msgstr "logotipo de ícono de learnplatform (color actual)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform icon logo (current-color)."
+msgstr "logotipo de ícono de learnplatform (color actual)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform icon logo (dark)."
+# #~ msgstr "logotipo de ícono de learnplatform (oscuro)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform icon logo (dark)."
+msgstr "logotipo de ícono de learnplatform (oscuro)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "learnplatform icon logo (reversed)."
+# #~ msgstr "logotipo de ícono de learnplatform (invertido)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "learnplatform icon logo (reversed)."
+msgstr "logotipo de ícono de learnplatform (invertido)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery horizontal logo (color)."
+# #~ msgstr "logotipo horizontal de mastery (color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery horizontal logo (color)."
+msgstr "logotipo horizontal de mastery (color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery horizontal logo (dark)."
+# #~ msgstr "logotipo horizontal de mastery (oscuro)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery horizontal logo (dark)."
+msgstr "logotipo horizontal de mastery (oscuro)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery horizontal logo (full-color)."
+# #~ msgstr "logotipo horizontal de mastery (a todo color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery horizontal logo (full-color)."
+msgstr "logotipo horizontal de mastery (a todo color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery horizontal logo (reversed)."
+# #~ msgstr "logotipo horizontal de mastery (invertido)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery horizontal logo (reversed)."
+msgstr "logotipo horizontal de mastery (invertido)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery icon logo (color)."
+# #~ msgstr "logotipo de ícono de mastery (color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery icon logo (color)."
+msgstr "logotipo de ícono de mastery (color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery icon logo (current-color)."
+# #~ msgstr "logotipo de ícono de mastery (color actual)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery icon logo (current-color)."
+msgstr "logotipo de ícono de mastery (color actual)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery icon logo (dark)."
+# #~ msgstr "logotipo de ícono de mastery (oscuro)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery icon logo (dark)."
+msgstr "logotipo de ícono de mastery (oscuro)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery icon logo (reversed)."
+# #~ msgstr "logotipo de ícono de mastery (invertido)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery icon logo (reversed)."
+msgstr "logotipo de ícono de mastery (invertido)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery stacked logo (color)."
+# #~ msgstr "logotipo apilado de mastery (color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery stacked logo (color)."
+msgstr "logotipo apilado de mastery (color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery stacked logo (dark)."
+# #~ msgstr "logotipo apilado de mastery (oscuro)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery stacked logo (dark)."
+msgstr "logotipo apilado de mastery (oscuro)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery stacked logo (full-color)."
+# #~ msgstr "logotipo apilado de mastery (a todo color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery stacked logo (full-color)."
+msgstr "logotipo apilado de mastery (a todo color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "mastery stacked logo (reversed)."
+# #~ msgstr "logotipo apilado de mastery (invertido)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "mastery stacked logo (reversed)."
+msgstr "logotipo apilado de mastery (invertido)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken horizontal logo (full-color)."
+# #~ msgstr "logotipo horizontal de pantoken (a todo color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken horizontal logo (full-color)."
+msgstr "logotipo horizontal de pantoken (a todo color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken horizontal logo (reversed)."
+# #~ msgstr "logotipo horizontal de pantoken (invertido)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken horizontal logo (reversed)."
+msgstr "logotipo horizontal de pantoken (invertido)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken icon logo (color)."
+# #~ msgstr "logotipo de ícono de pantoken (color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken icon logo (color)."
+msgstr "logotipo de ícono de pantoken (color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken icon logo (current-color)."
+# #~ msgstr "logotipo de ícono de pantoken (color actual)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken icon logo (current-color)."
+msgstr "logotipo de ícono de pantoken (color actual)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken icon logo (dark)."
+# #~ msgstr "logotipo de ícono de pantoken (oscuro)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken icon logo (dark)."
+msgstr "logotipo de ícono de pantoken (oscuro)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "pantoken icon logo (reversed)."
+# #~ msgstr "logotipo de ícono de pantoken (invertido)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "pantoken icon logo (reversed)."
+msgstr "logotipo de ícono de pantoken (invertido)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment horizontal logo (color)."
+# #~ msgstr "logotipo horizontal de parchment (color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment horizontal logo (color)."
+msgstr "logotipo horizontal de parchment (color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment horizontal logo (dark)."
+# #~ msgstr "logotipo horizontal de parchment (oscuro)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment horizontal logo (dark)."
+msgstr "logotipo horizontal de parchment (oscuro)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment horizontal logo (full-color)."
+# #~ msgstr "logotipo horizontal de parchment (a todo color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment horizontal logo (full-color)."
+msgstr "logotipo horizontal de parchment (a todo color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment horizontal logo (reversed)."
+# #~ msgstr "logotipo horizontal de parchment (invertido)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment horizontal logo (reversed)."
+msgstr "logotipo horizontal de parchment (invertido)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment icon logo (color)."
+# #~ msgstr "logotipo de ícono de parchment (color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment icon logo (color)."
+msgstr "logotipo de ícono de parchment (color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment icon logo (current-color)."
+# #~ msgstr "logotipo de ícono de parchment (color actual)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment icon logo (current-color)."
+msgstr "logotipo de ícono de parchment (color actual)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment icon logo (dark)."
+# #~ msgstr "logotipo de ícono de parchment (oscuro)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment icon logo (dark)."
+msgstr "logotipo de ícono de parchment (oscuro)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment icon logo (reversed)."
+# #~ msgstr "logotipo de ícono de parchment (invertido)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment icon logo (reversed)."
+msgstr "logotipo de ícono de parchment (invertido)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment stacked logo (color)."
+# #~ msgstr "logotipo apilado de parchment (color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment stacked logo (color)."
+msgstr "logotipo apilado de parchment (color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment stacked logo (dark)."
+# #~ msgstr "logotipo apilado de parchment (oscuro)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment stacked logo (dark)."
+msgstr "logotipo apilado de parchment (oscuro)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment stacked logo (full-color)."
+# #~ msgstr "logotipo apilado de parchment (a todo color)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment stacked logo (full-color)."
+msgstr "logotipo apilado de parchment (a todo color)."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "parchment stacked logo (reversed)."
+# #~ msgstr "logotipo apilado de parchment (invertido)."
+#: css/logos.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "parchment stacked logo (reversed)."
+msgstr "logotipo apilado de parchment (invertido)."
+
+#: css/number-input.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the decrement button's masked chevron."
+msgstr "Muestra el galón enmascarado del botón de disminución."
+
+#: css/pagination.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Mutes an arrow marked as disabled."
+msgstr "Atenúa una flecha marcada como deshabilitada."
+
+#: css/pagination.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Mutes a disabled native arrow button."
+msgstr "Atenúa un botón de flecha nativo deshabilitado."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Outlined child."
+# #~ msgstr "Hijo delineado."
+#: css/plugins/visual-debug.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Outlined child."
+msgstr "Hijo delineado."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Primitive-painted box."
+# #~ msgstr "Caja pintada primitiva."
+#: css/primitives.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Primitive-painted box."
+msgstr "Caja pintada primitiva."
+
+#: css/segmented-control.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the following-segment arrow."
+msgstr "Muestra la flecha del segmento siguiente."
+
+#: css/segmented-control.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Renders the preceding-segment arrow."
+msgstr "Muestra la flecha del segmento anterior."
+
+#: css/skeleton-loader.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Paints the animated shimmer over the placeholder."
+msgstr "Pinta el destello animado sobre el marcador de posición."
+
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--m*`"
+msgstr "Familia: `.--m*`"
+
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--p*`"
+msgstr "Familia: `.--p*`"
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Margin utilities across short, legacy-long, and fully long spellings."
+# #~ msgstr "Utilidades de margen en las formas corta, legacy-long y totalmente largas."
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Margin utilities across short, legacy-long, and fully long spellings."
+msgstr "Utilidades de margen en las formas corta, legacy-long y totalmente largas."
+
+# Obsolete entry preserved before reactivation:
+# #, no-c-format
+# #~ msgctxt "docs.api:prose"
+# #~ msgid "Padding utilities across short, legacy-long, and fully long spellings."
+# #~ msgstr "Utilidades de relleno en las formas corta, legacy-long y totalmente largas."
+#: css/spacing.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Padding utilities across short, legacy-long, and fully long spellings."
+msgstr "Utilidades de relleno en las formas corta, legacy-long y totalmente largas."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-radius-*`"
+msgstr "Familia: `.--border-radius-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--border-width-*`"
+msgstr "Familia: `.--border-width-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--elevation-*`"
+msgstr "Familia: `.--elevation-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-family-*`"
+msgstr "Familia: `.--font-family-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-size-*`"
+msgstr "Familia: `.--font-size-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-style-*`"
+msgstr "Familia: `.--font-style-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--font-weight-*`"
+msgstr "Familia: `.--font-weight-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--line-height-*`"
+msgstr "Familia: `.--line-height-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Family: `.--opacity-*`"
+msgstr "Familia: `.--opacity-*`"
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the border radius."
+msgstr "Establece el radio del borde."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the border width."
+msgstr "Establece el ancho del borde."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the elevation shadow."
+msgstr "Establece la sombra de elevación."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font family."
+msgstr "Establece la familia tipográfica."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font size."
+msgstr "Establece el tamaño de fuente."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font style."
+msgstr "Establece el estilo de fuente."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the font weight."
+msgstr "Establece el grosor de fuente."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the line height."
+msgstr "Establece la altura de línea."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Set the opacity."
+msgstr "Establece la opacidad."
+
+#: css/token-utilities.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Apply a typography preset or alias."
+msgstr "Aplica un ajuste preestablecido tipográfico o un alias."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble below the trigger."
+msgstr "Coloca la burbuja debajo del activador."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble at the inline end."
+msgstr "Coloca la burbuja al final en línea."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Places the bubble at the inline start."
+msgstr "Coloca la burbuja al principio en línea."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Reveals the bubble."
+msgstr "Muestra la burbuja."
+
+#: css/tooltip.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Bridges the gap between the bubble and trigger."
+msgstr "Cierra el espacio entre la burbuja y el activador."
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Marks a selected item."
+msgstr "Marca un elemento seleccionado."
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Draws the disclosure chevron for an expandable item."
+msgstr "Dibuja el chevron de divulgación para un elemento expandible."
+
+#: css/tree-browser.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Styles an item selected through ARIA."
+msgstr "Aplica estilos a un elemento seleccionado mediante ARIA."
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The overflow indicator used by `text-overflow`."
+msgstr "El indicador de desbordamiento usado por `text-overflow`."
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The maximum number of lines before truncation."
+msgstr "El número máximo de líneas antes del truncamiento."
+
+#: css/truncate.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Clamping relies on `-webkit-line-clamp` with `display: -webkit-box`, paired with the standard `line-clamp`."
+msgstr "El ajuste se basa en `-webkit-line-clamp` con `display: -webkit-box`, junto con el `line-clamp` estándar."
+
+#: css/two-column.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Displays the divider."
+msgstr "Muestra el divisor."
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "The base CSS selector, inferred or authored with `@selector`. Absent for generated roots."
+msgstr "El selector CSS base, inferido o definido con `@selector`. Ausente para las raíces generadas."
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "CSS-derived selector contexts, independent of authored `@related` declarations."
+msgstr "Contextos de selectores derivados de CSS, independientes de las declaraciones `@related` definidas."
+
+#: renderers/tinymce/src/interfaces/CssDocEntry.md
+#, no-c-format
+msgctxt "docs.api:prose"
+msgid "Source-ordered custom occurrences and their portable declarations."
+msgstr "Ocurrencias personalizadas en el orden del origen y sus declaraciones portables."
